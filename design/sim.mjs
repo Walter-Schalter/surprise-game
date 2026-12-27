@@ -1,10 +1,10 @@
 // Tempo-Simulation: node design/sim.mjs [--csv]   Rechnet Nächte, Käufe und Rebirths durch. Modell, kein echtes Spiel.
-import { QUILT, SKY, cost } from './data.mjs';
-export const M = { sleep:20, hp:7, hpG:1.30, val:.8, valG:1.27, spawn:1.5, reach:.95, dmg:4, aspd:2.2, craft:13, maxNight:95, quota:9, quotaG:.5, hushFrom:15 };
-const fresh = () => ({ q:{}, h:{}, coins:0, beads:0, best:0, hush:0 });
+import { QUILT, SKY, LUCID, cost } from './data.mjs';
+export const M = { sleep:20, hp:7, hpG:1.52, val:.8, valG:1.36, spawn:2.6, reach:.95, dmg:4, aspd:2.2, craft:13, maxNight:95, quota:9, quotaG:3, hushFrom:15, lucidFrom:35 };
+const fresh = () => ({ q:{}, h:{}, l:{}, luc:0, coins:0, beads:0, best:0, hush:0 });
 function stats(st) {
-  const m = { dmg:1,aspd:1,area:1,move:1,fluff:1,value:1,spawn:1,bead:1,craft:1,keep:1 }, a = { time:0,ftime:0,safe:0,start:0,pre:0 };
-  for (const [set, lv] of [[QUILT, st.q],[SKY, st.h]]) for (const n of set) { const l = lv[n.id]; if (!l) continue;
+  const m = { dmg:1,aspd:1,area:1,move:1,fluff:1,value:1,spawn:1,bead:1,craft:1,keep:1,hush:1 }, a = { time:0,ftime:0,safe:0,start:0,pre:0 };
+  for (const [set, lv] of [[QUILT, st.q],[SKY, st.h],[LUCID, st.l]]) for (const n of set) { const l = lv[n.id]; if (!l) continue;
     for (const e of n.sim) e.op === 'x' ? m[e.key] *= (1 + e.v) ** l : a[e.key] += e.v * l; }
   return { ...m, ...a };
 }
@@ -19,9 +19,9 @@ export function night(st, skill, s = stats(st), start = null) {
   const lose = Math.max(.02, .22 / skill * (1 - Math.min(.8, s.safe)));
   left *= 1 - lose;
   while (left > 0 && f < 400) {
-    const hp = M.hp * M.hpG ** (f - 1), swings = Math.ceil(hp / (M.dmg * s.dmg)), targets = Math.min(9, 1.15 * s.area ** 1.1);
-    const rate = Math.min(M.spawn * s.spawn * (1 + .02 * f), targets / (swings / (M.aspd * s.aspd) + 1 / (M.reach * s.move * 1.6))) * skill;
-    const quota = M.quota + M.quotaG * Math.min(40, f), need = quota / rate + 1.1, use = Math.min(left, need);
+    const hp = M.hp * M.hpG ** (f - 1), swings = Math.ceil(hp / (M.dmg * s.dmg)), targets = Math.min(45, 2 * s.area ** 1.5);
+    const rate = Math.min(M.spawn * s.spawn * (1 + .02 * f), targets / (swings / (M.aspd * s.aspd) + 1 / (M.reach * s.move * 1.6 * s.area ** .5))) * skill;
+    const quota = M.quota + M.quotaG * Math.min(40, f) * s.spawn ** .7 * (1 - .1 * Math.min(5, st.ease || 0)), need = quota / rate + 1.1, use = Math.min(left, need);
     const k = rate * Math.max(0, use - 1.1); kills += k; fl += k * M.val * M.valG ** (f - 1) * s.fluff * (1 + over / 60);
     t += use; left -= use;
     if (use < need) break;
@@ -35,14 +35,19 @@ const hushGain = best => best < M.hushFrom ? 0 : Math.floor(5 + (best - M.hushFr
 export function play({ skill = 1, hours = 40, log = null, rebirth = true } = {}) {
   const st = fresh(); let t = 0, nights = 0, desc = 1, tDesc = 0, lastBuy = 0, lastNew = 0, maxEver = 0, lastDepth = 0;
   const ev = [], gaps = [], buys = []; const seen = new Set(), curve = [];
+  let descL = 0, tLucid = 0;
+  const shop = (set, own, cur) => { for (let guard = 0; guard < 300; guard++) { // billigstes zuerst
+    const av = set.filter(n => (own[n.id] || 0) < n.max && n.req.every(x => own[x])).map(n => ({ n, c: cost(n, own[n.id] || 0) })).filter(x => x.c <= st[cur]).sort((a, b) => a.c - b.c)[0];
+    if (!av) break; st[cur] -= av.c; own[av.n.id] = (own[av.n.id] || 0) + 1; } };
   while (t < hours * 3600) {
     const s = stats(st); let r = night(st, skill, s); if (nights % 3 === 2 || r.deep.best > st.best) r = r.deep;
     const over = 4 + M.craft / s.craft; t += r.t + over; nights++;
     st.coins += r.fluff; st.beads += r.beads;
+    st.idle = r.best > st.best ? 0 : (st.idle || 0) + 1; st.ease = desc === 1 ? Math.max(0, st.idle - 2) : 0;
     if (r.best > st.best) { st.best = r.best; lastDepth = t; if (st.best > maxEver) { maxEver = st.best; ev.push({ t, k:'floor', v:maxEver, desc }); } }
-    let bought = 0;
+    let bought = 0, fresh1 = 0;
     for (let guard = 0; guard < 60; guard++) {
-      const avail = QUILT.filter(n => (st.q[n.id] || 0) < n.max && n.req.every(x => st.q[x]) && n.beads <= st.beads);
+      const avail = QUILT.filter(n => (st.q[n.id] || 0) < n.max && n.req.every(x => st.q[x]) && n.beads <= st.beads && !(fresh1 && !seen.has(n.id) && n.mark !== 'Z'));
       const inc = income(st, skill); let best = null;
       for (const n of avail) { const l = st.q[n.id] || 0, c = cost(n, l); if (c > st.coins) continue;
         st.q[n.id] = l + 1; const g = income(st, skill) / inc - 1; if (l) st.q[n.id] = l; else delete st.q[n.id];
@@ -50,34 +55,36 @@ export function play({ skill = 1, hours = 40, log = null, rebirth = true } = {})
       if (!best) break;
       st.coins -= best.c; st.beads -= best.n.beads; st.q[best.n.id] = best.l + 1; bought++; t += nights < 200 ? 3 : 1;
       buys.push({ t, id: best.n.id, l: best.l + 1, desc });
-      if (!best.l && !seen.has(best.n.id)) { seen.add(best.n.id); ev.push({ t, k:'neu', v:best.n.name, mark:best.n.mark, desc }); lastNew = t; }
+      if (!best.l && !seen.has(best.n.id)) { if (best.n.mark !== 'Z') fresh1++; seen.add(best.n.id); ev.push({ t, k:'neu', v:best.n.name, mark:best.n.mark, desc }); lastNew = t; }
     }
     if (bought) { gaps.push({ t, gap: t - lastBuy, desc }); lastBuy = t; }
     curve.push({ t, inc: r.fluff, best: st.best, dur: r.t, rate: r.rate, bought, desc, start: r.start, end: r.end });
-    const g = hushGain(st.best);
-    if (rebirth && g && t - lastDepth > (desc === 1 ? 900 : 480) && t - tDesc > 1200) {
-      ev.push({ t, k:'rebirth', v:desc, hush:g, floor:st.best, dur:t - tDesc }); st.hush += g; desc++; tDesc = t; lastDepth = t; lastBuy = t;
-      Object.assign(st, { q:{}, coins:0, beads:0, best:0 });
-      for (let guard = 0; guard < 200; guard++) { // Himmel kaufen: billigstes zuerst, Endlos zuletzt
-        const av = SKY.filter(n => (st.h[n.id] || 0) < n.max && n.req.every(x => st.h[x])).map(n => ({ n, c: cost(n, st.h[n.id] || 0) })).filter(x => x.c <= st.hush).sort((a, b) => a.c - b.c)[0];
-        if (!av) break; st.hush -= av.c; st.h[av.n.id] = (st.h[av.n.id] || 0) + 1;
-      }
-      const pre = st.h.h4 || 0; if (pre) for (const n of QUILT) if (n.tier <= pre + 1 && !n.beads) st.q[n.id] = 1;
+    const g = Math.floor(hushGain(st.best) * s.hush);
+    const floorGap = t - lastDepth, wait = desc === 1 ? 1200 : 600;
+    if (rebirth && g && floorGap > wait && t - tDesc > 1200) {
+      const lucidNow = maxEver >= M.lucidFrom && descL >= 5 && st.best >= M.lucidFrom && t - tLucid > 5 * 3600;
+      ev.push({ t, k: lucidNow ? 'lucid' : 'rebirth', v:desc, hush:g, floor:st.best, dur:t - tDesc }); st.hush += g; desc++; descL++; tDesc = t; lastDepth = t; lastBuy = t;
+      if (lucidNow) { const lg = Math.floor(3 * 1.12 ** (st.best - M.lucidFrom)); st.luc += lg; ev.at(-1).lg = lg; st.h = {}; st.hush = Math.floor(st.hush * .25); descL = 0; tLucid = t; shop(LUCID, st.l, 'luc'); }
+      Object.assign(st, { q:{}, coins:0, beads:0, best:0 }); shop(SKY, st.h, 'hush');
+      const pre = stats(st).pre; if (pre) for (const n of QUILT) if (n.tier <= pre + 1 && !n.beads) st.q[n.id] = 1;
     }
   }
   return { ev, gaps, buys, curve, st, nights, desc, maxEver };
 }
 function income(st, skill) { const s = stats(st), r = night(st, skill, s), d = r.deep; return (r.fluff + .35 * d.fluff) / (r.t + 4 + M.craft / s.craft); }
-const mm = t => t < 5400 ? (t / 60).toFixed(1) + ' min' : (t / 3600).toFixed(2) + ' h';
+const mm = t => t < 5400 ? (t / 60).toFixed(1).replace('.', ',') + ' min' : (t / 3600).toFixed(1).replace('.', ',') + ' h';
 if (import.meta.url === 'file://' + process.argv[1]) {
-  for (const [name, skill] of [['gemütlich', .7], ['normal', 1], ['geübt', 1.25]]) {
-    const r = play({ skill, hours: +(process.argv[2] || 30) });
-    console.log(`\n=== ${name} (Faktor ${skill}) – ${r.nights} Nächte, tiefste Ebene ${r.maxEver}`);
-    const g1 = r.gaps.filter(g => g.t < 1800), max = (a) => a.reduce((m, g) => g.gap > m.gap ? g : m, { gap: 0, t: 0 });
-    console.log(`Käufe in 30 min: ${r.buys.filter(b => b.t < 1800).length}; längste Kaufpause 0-30 min: ${mm(max(g1).gap)}; danach: ${mm(max(r.gaps.filter(g => g.t >= 1800)).gap)} bei ${mm(max(r.gaps.filter(g => g.t >= 1800)).t)}`);
-    console.log('Ebenen:', r.ev.filter(e => e.k === 'floor').filter(e => e.v % 5 === 0 || e.v < 5).map(e => `${e.v}@${mm(e.t)}`).join(' '));
-    console.log('Rebirths:', r.ev.filter(e => e.k === 'rebirth').map(e => `#${e.v}@${mm(e.t)} (Ebene ${e.floor}, ${e.hush} Hush, ${mm(e.dur)})`).join(' | '));
-    if (name === 'normal') { console.log('Neu:', r.ev.filter(e => e.k === 'neu').map(e => `${e.v}${e.mark === 'S' ? '*' : ''}@${mm(e.t)}`).join(', '));
-      console.log('Nächte:', r.curve.slice(0, 12).map(c => `${c.dur.toFixed(0)}s ${c.inc.toFixed(0)}W ${c.start}-${c.end} b${c.bought}`).join(' | ')); }
+  const hours = +(process.argv[2] || 30), only = process.argv[3];
+  for (const [name, skill] of [['gemütlich', .7], ['normal', 1], ['geübt', 1.25]].filter(x => !only || x[0] === only)) {
+    const r = play({ skill, hours }), big = a => a.reduce((m, g) => g.gap > m.gap ? g : m, { gap: 0, t: 0 });
+    const at = f => { const e = r.ev.find(e => e.k === 'floor' && e.v >= f); return e ? mm(e.t) : '–'; };
+    const rb = r.ev.filter(e => e.k === 'rebirth' || e.k === 'lucid'), lu = rb.filter(e => e.k === 'lucid'), b = x => r.buys.filter(b => b.t < x).length;
+    console.log(`\n## ${name} (Faktor ${skill}), ${hours} h: ${r.nights} Nächte`);
+    console.log(`Käufe 10/30/60 min: ${b(600)}/${b(1800)}/${b(3600)} | längste Kaufpause bis 30 min ${mm(big(r.gaps.filter(g => g.t < 1800)).gap)}, 30 min bis 10 h ${mm(big(r.gaps.filter(g => g.t >= 1800 && g.t < 36000)).gap)}, danach ${mm(big(r.gaps.filter(g => g.t >= 36000)).gap)}`);
+    console.log('Ebene erstmals geschafft: ' + [1,2,3,5,10,15,20,25,30,35,40,50,60,70,80,90,100].map(f => `${f}: ${at(f)}`).join(' | '));
+    console.log(`Rebirths ${rb.length}: ` + rb.slice(0, 6).map(e => `${mm(e.t)} (Ebene ${e.floor}, +${e.hush})`).join(', ') + ` | 2. Stufe: ` + lu.slice(0, 5).map(e => mm(e.t)).join(', '));
+    console.log('Tiefe alle 10 h: ' + [10,20,30,40,50,60,70,80,90,100].filter(h => h <= hours).map(h => Math.max(0, ...r.ev.filter(e => e.k === 'floor' && e.t <= h * 3600).map(e => e.v))).join(' '));
+    if (process.argv.includes('--neu')) console.log('Neu: ' + r.ev.filter(e => e.k === 'neu').map(e => `${e.v}${e.mark === 'Z' ? '' : '*'} ${mm(e.t)}`).join('; '));
+    if (process.argv.includes('--nacht')) console.log(r.curve.filter((_, i) => i < 14 || i % 25 === 0).slice(0, 40).map(c => `${mm(c.t)}: ${c.dur.toFixed(0)}s, ${c.inc.toExponential(1)}W, E${c.start}-${c.end}, ${c.rate.toFixed(1)}/s`).join('\n'));
   }
 }

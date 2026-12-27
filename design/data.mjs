@@ -2,15 +2,15 @@
 // Zeile: id|Name|Bereich|Stufe(Tier)|max. Level|Kostenfaktor pro Level|Mondperlen pro Level|braucht|Modellwirkung pro Level|Marke|Wirkung
 // Marke: S = verändert das Spielgefühl, Z = Zahl, K = Komfort, X = Spoiler (nur design/SPOILERS.md)
 // Modellwirkung: Schlüssel:Wert. "x" = multiplikativ (1+Wert)^Level, "+" = additiv. Mechaniken sind im Modell geschätzt.
-export const TIER_COST = [0, 6, 22, 85, 260, 750, 2300, 7500, 26000, 95000, 360000, 1.5e6, 7e6];
+export const TIER_COST = [0, 15, 48, 520, 5000, 4.8e4, 6e5, 9e6, 1.6e8, 3.2e9, 7e10, 1.8e12, 5e13];
 export const BRANCHES = { W:'Wallop (Schlag)', D:'Doze (Zeit & Bewegung)', F:'Fluff (Beute)', T:'Stitchery (Werkstatt)', N:'Frets (Gegner)', S:'Snooze (Risiko)', U:'Unterfutter (spät)' };
 
 const Q = `
 w1|Firmer Stuffing|W|1|5|1.55|0|-|xdmg:.25|Z|+25 % Schlagkraft
 w2|Quick Wrists|W|1|4|1.7|0|w1|xaspd:.12|Z|+12 % Schlagtempo
 w3|Long Pillowcase|W|2|3|1.9|0|w1|xarea:.18|Z|+18 % Schlagbreite und Reichweite
-w4|Corner Hit|W|2|4|1.6|0|w2|xdmg:.09|S|8 % Chance je Level auf „WHUMP“: dreifacher Schaden und Federwolke
-w5|Bounce Back|W|3|3|1.8|0|w3|xarea:.07|S|Getroffene Gegner fliegen weg und schaden allem, was sie rammen
+w4|Corner Hit|W|1|4|1.9|0|w1|xdmg:.09|S|8 % Chance je Level auf „WHUMP“: dreifacher Schaden und Federwolke
+w5|Bounce Back|W|2|3|1.8|0|w3|xarea:.07|S|Getroffene Gegner fliegen weg und schaden allem, was sie rammen
 w6|Big Windup|W|3|1|1|1|w4|xdmg:.18|S|Maus halten lädt einen Rundumschlag; loslassen räumt den Kreis frei
 w7|Heavy Down|W|4|5|1.55|0|w4|xdmg:.25|Z|+25 % Schlagkraft
 w8|Double Tap|W|4|3|1.8|0|w2|xaspd:.10|S|Jeder 5./4./3. Schlag schlägt sofort ein zweites Mal zu
@@ -23,7 +23,7 @@ w14|Twin Pillows|W|8|1|1|6|w12,w13|xaspd:.35|S|Zweites Kissen in der anderen Han
 w15|Critical Fluff|W|8|4|1.7|0|w9|xdmg:.16|Z|WHUMP macht +60 % Schaden
 w16|Aftershock|W|9|3|1.9|0|w10|xarea:.12|S|WHUMP-Opfer platzen und treffen Nachbarn
 w17|Meteor Nap|W|10|1|1|10|w14|xdmg:.30|S|Nach einem Sturz in die nächste Ebene landet Nod als Einschlag
-w18|Endless Stuffing|W|9|999|1.42|0|w11|xdmg:.12|Z|+12 % Schlagkraft, ohne Obergrenze
+w18|Endless Stuffing|W|9|999|2.1|0|w11|xdmg:.12|Z|+12 % Schlagkraft, ohne Obergrenze
 d1|Deeper Breath|D|1|5|1.6|0|w1|+time:2|Z|+2 s Schlaf pro Nacht
 d2|Slipper Skates|D|2|4|1.6|0|d1|xmove:.09|Z|+9 % Lauftempo
 d3|Soft Landing|D|2|3|1.8|0|d1|+ftime:.7|Z|+0,7 s Schlaf bei jedem Sturz in eine tiefere Ebene
@@ -52,7 +52,7 @@ f10|Bead String|F|7|3|1.9|0|f4|xbead:.25|S|Drei Starke in einer Nacht: eine Perl
 f11|Golden Lint|F|8|3|1.9|0|f9|xfluff:.14|S|1 von 200 Gegnern ist golden, flieht und platzt in Flausch
 f12|Lost & Found|F|8|1|1|6|f10|xvalue:.10|S|Schaltet Keepsakes frei: sehr seltene Fundstücke mit eigener Wirkung
 f13|Avalanche|F|9|3|1.9|3|f8|xfluff:.16|S|Der Beuteball teilt sich und rollt eigene Bahnen
-f14|Endless Pile|F|9|999|1.42|0|f7|xfluff:.11|Z|+11 % Flausch, ohne Obergrenze
+f14|Endless Pile|F|9|999|2.1|0|f7|xfluff:.11|Z|+11 % Flausch, ohne Obergrenze
 f15|Finder's Itch|F|10|5|1.8|5|f12|xkeep:.15|Z|+15 % Fundchance für Keepsakes
 t1|Neat Stitches|T|1|5|1.6|0|w1|xvalue:.15|Z|+15 % Verkaufspreis
 t2|Faster Needle|T|2|4|1.6|0|t1|xcraft:.20|Z|Kissen stopfen 20 % schneller
@@ -68,7 +68,7 @@ t11|Bulk Order|T|7|3|1.8|0|t7|xvalue:.10|S|Großauftrag über mehrere Nächte, d
 t12|Night Market|T|8|5|1.7|0|t10|xvalue:.17|Z|+17 % Verkaufspreis
 t13|Second Machine|T|8|1|1|6|t11|xcraft:.6,xvalue:.10|K|Stopfen läuft während der nächsten Nacht weiter
 t14|Masterpiece|T|9|3|1.9|4|t9|xvalue:.12|S|Sehr selten gelingt ein Meisterstück: verkaufen oder als dauerhafte Füllung behalten
-t15|Endless Demand|T|9|999|1.42|0|t12|xvalue:.10|Z|+10 % Verkaufspreis, ohne Obergrenze
+t15|Endless Demand|T|9|999|2.1|0|t12|xvalue:.10|Z|+10 % Verkaufspreis, ohne Obergrenze
 n1|Restless Night|N|2|4|1.65|0|f1|xspawn:.14|Z|+14 % Gegner
 n2|Big Frets|N|3|3|1.8|0|n1|xbead:.20,xfluff:.05|S|Starke Gegner erscheinen öfter; sie tragen Mondperlen
 n3|Bunched Up|N|4|3|1.8|0|n1|xspawn:.08,xarea:.06|S|Gegner kommen in Knäueln, ideal für breite Schläge
@@ -81,7 +81,7 @@ n9|Tangle|N|8|3|1.9|0|n7|xarea:.13|S|Gegner verknoten sich: Schaden springt übe
 n10|Sleepless City|N|9|4|1.8|0|n6|xspawn:.14|Z|+14 % Gegner
 n11|Rare Breeds|N|9|3|1.9|4|n8|xfluff:.12|S|Seltene Varianten mit eigenem Verhalten und eigener Beute
 n12|Overcrowded|N|10|1|1|10|n10|xspawn:.25|S|Kein Nachschub-Limit mehr: Wer schnell genug ist, bekommt immer mehr
-s1|Snooze Button|S|3|1|1|0|d1|xfluff:.14|S|Klingelt der Wecker: noch 5 s dranhängen? Gegner wilder, Beute +50 %. Ein Treffer halbiert nur die Snooze-Beute
+s1|Snooze Button|S|2|1|1|0|d1|xfluff:.14|S|Klingelt der Wecker: noch 5 s dranhängen? Gegner wilder, Beute +50 %. Ein Treffer halbiert nur die Snooze-Beute
 s2|Five More Minutes|S|4|3|1.8|0|s1|xfluff:.06|S|Bis zu 2/3/4-mal hintereinander snoozen, Beute steigt jedes Mal
 s3|Warm Side|S|5|3|1.8|0|s2|xfluff:.05|Z|Ein Snooze dauert +1 s
 s4|Cold Side|S|6|3|1.8|0|s2|xdmg:.07|S|Kissen umdrehen: Jeder Snooze lädt das nächste WHUMP sicher auf
@@ -128,5 +128,44 @@ const parse = s => s.trim().split('\n').map(l => {
 export const QUILT = parse(Q), SKY = parse(H);
 export const HUSH_COST = [0, 2, 4, 8, 14, 24, 40, 65, 105, 170];
 const nice = x => { if (x < 10) return Math.round(x); const p = 10 ** (Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };
-export const cost = (n, lvl) => nice((n.br === 'H' ? HUSH_COST : TIER_COST)[n.tier] * n.g ** lvl);
+export const cost = (n, lvl) => nice((n.br === 'L' ? LUCID_COST : n.br === 'H' ? HUSH_COST : TIER_COST)[n.tier] * n.g ** lvl);
 for (const set of [QUILT, SKY]) { const ids = new Set(set.map(n => n.id)); for (const n of set) for (const r of n.req) if (!ids.has(r)) throw Error(n.id + ' braucht unbekannt ' + r); }
+// Zweite Rebirth-Ebene (Spoiler). Währung Lucidity.
+const L = `
+l1|Remember the Dream|L|1|3|2|0|-|xdmg:1,xvalue:1|X|Schlagkraft und Preis ×2 für immer
+l2|Unfold Slowly|L|1|1|1|0|-|+pre:4|X|Die Decke startet immer mit allen Flicken bis Stufe 5
+l3|Night Keeper|L|2|1|1|0|l1|xhush:.5|X|+50 % Hush; ein Helfer kauft im Himmel nach deiner Wunschliste
+l4|Two Dreams at Once|L|2|1|1|0|l2|xfluff:1|X|Zwei Traumwelten verschmelzen: Gegner und Farben beider
+l5|Hold the Alarm|L|3|1|1|0|l3|+time:8|X|Einmal pro Nacht den Wecker festhalten: Zeit steht, Schläge laden sich auf
+l6|Dream Architect|L|3|3|2|0|l4|xfluff:.5|X|Eigene Nächte bauen: Welt, Starke und Regel wählen
+l7|Every Pillow at Once|L|4|1|1|0|l5|xdmg:3|X|Jeder WHUMP wechselt den Kissentyp und behält die Füllung
+l8|Keepsake Echo|L|4|3|2|0|l6|xvalue:.6|X|Fundstücke wirken doppelt, wenn ihre Heimatwelt verschmolzen ist
+l9|Endless Lucidity|L|3|999|1.32|0|l3|xdmg:.6,xvalue:.6|X|+60 % Schlagkraft und Preis, ohne Obergrenze
+`;
+export const LUCID = parse(L);
+export const LUCID_COST = [0, 1, 2, 4, 8];
+// Keepsakes: Chance je besiegtem Starken. Weicher Pechschutz ab dem Erwartungswert, sicher beim 2,5-fachen.
+export const RARITY = { 'Odd':60, 'Rare':400, 'Fabled':3000, 'Once in a Dream':25000 };
+export const KEEPSAKES = `
+Lost Left Sock|Odd|Sockodiles lassen doppelt Flausch fallen
+Bent Safety Pin|Odd|Der erste Schlag jeder Nacht ist ein WHUMP
+Night-Light Stub|Odd|Starke Gegner sind durch Wände und Nebel sichtbar, +10 % Mondperlen
+Chewed Pencil|Odd|Kundenwünsche zeigen ihren besten Preis vorab
+Warm Pebble|Odd|+3 s Schlaf in der ersten Ebene
+Squeaky Duck|Odd|Treffer, die dich erwischen, schubsen alle Gegner weg
+Marble of Marbles|Rare|Knöpfe rollen und schlagen Gegner um
+Borrowed Umbrella|Rare|Flausch-Regen dauert doppelt so lang
+Half a Whistle|Rare|Das Schaf kommt immer zu zweit
+Unposted Letter|Rare|Jeder zehnte Kunde zahlt das Zehnfache
+Tin Moon|Rare|Rundumschläge ziehen Beute aus dem ganzen Bild an
+Tangled Kite|Rare|Der Rutscher hinterlässt eine Schnur, an der Gegner hängen bleiben
+Third Slipper|Fabled|Du darfst zweimal direkt hintereinander rutschen
+Upside-Down Clock|Fabled|Die letzten 3 Sekunden jeder Nacht laufen doppelt so lang
+Grandmother's Thimble|Fabled|Ein Prachtkissen gelingt immer beim ersten Kissen
+Button of Everything|Fabled|Knöpfe zählen als alle Farben zugleich
+Snoring Seashell|Fabled|Alle 10 s zieht eine Welle Gegner zu einem Haufen
+Cloud on a String|Fabled|Eine Wolke folgt dir und wiederholt jeden fünften Schlag
+The Last Yawn|Once in a Dream|WHUMP gähnt durch das ganze Bild: Gegner schlafen ein, der nächste Schlag trifft alle
+Feather That Fell Up|Once in a Dream|Federn kehren um und treffen beliebig oft
+Patch from Nowhere|Once in a Dream|Ein Flicken auf der Decke zählt als jeder Nachbar
+`.trim().split('\n').map(l => { const [name, rarity, text] = l.split('|'); return { name, rarity, text }; });
