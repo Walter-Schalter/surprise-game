@@ -24,7 +24,8 @@
 - Spielstände aus Bot-Läufen nach 6, 14, 28 und 55 Minuten.
 - Unter dem Ziel von 15 bis 25 %: Mondstrahl (der Bot stellt sich nur grob ins Licht) und der Riese auf
   Ebene 1 und 16 (ihn umzuhauen kostet selbst Zeit). Auf Ebene 6 und 11 liegt der Riese darüber.
-- Tempo über 8 Startwerte: Ebene 10 nach 27,9 min ohne und 28,1 min mit Überraschungen.
+- Tempo über 8 Startwerte, zusammengeführter Stand: Ebene 25 nach 111,1 min ohne und 111,8 min mit Überraschungen,
+  Nächte ohne Kauf 9,4 und 10,5 %. Einzelne Startwerte streuen stark (design/check: Ebene 25 nach 98 gegen 110 min).
 - Bildzeit im Software-Browser mit und ohne Überraschung gleich (Mitte 20 bis 24 ms). Auf echtem Gerät nicht gemessen.
 
 ## Nicht geprüft
