@@ -19,3 +19,17 @@ Hauptzweig zuerst einmischen. Nur hinter `WORLDS >= 5`.
 - Browser bei 1280×720, 915×412 und 740×360: Frage, Zurück, Umwählen, nächste Gruppe, Start. Nichts läuft über, nichts rollt, die gewählte Regel kommt im Kampf an.
 - Werkstatt mit allen Stoffen und Kunden aus Welt 4 und 5 mit den echten Bildern: passt.
 - Nicht geprüft: echtes Handy, Klang, ein ganzer Gruppenwechsel mitten in einer Nacht im Browser (nur im Test des Kampfs).
+
+## Nachtrag: Prüfer Runde 5 (U1, U2, U7)
+
+- [x] Preisschilder auf der Decke zweizeilig, keins verdeckt ein anderes.
+- [x] U1: Neue Bestellung kommt als Karte, beim ersten Mal mit der Belohnung. Danach liegt ein Zettel über der Kissenwahl („Einpacken“ legt beide Stoffe ins Kissen, dann „Ist dabei“), auch die Taschenkarten der Decke nennen sie.
+- [x] U2: Alle Flickenkarten automatisch geprüft (leer, Stufe 1, fast voll; 740×360, 915×412, 1280×720). Lange Werte brechen um, Doppelpreise passen, der Kaufknopf ist überall ganz zu sehen (höchstens 2 px Innenrand fehlen).
+- [x] Dabei gefunden: `.own` war doppelt vergeben, dadurch lag die Kissenauswahl auf First Filling, Second Pocket, Keen Nose, Row Bonus und anderen quer über der Karte. Behoben. Die Auswahl springt jetzt zum getragenen Stoff.
+- [x] U7: Namen unter allen Frets, alle ohne Scrollen sichtbar.
+- [x] Rezept- und First-Filling-Karten der hohen Welten angesehen.
+
+### Wunsch an den Orchestrator
+- `core/data.js`, Rezept „Tick-Tock Bolster“ (Ebene 103): dort steht `Buttons:4`, der Stoff heißt `Button`. So kann das Kissen nie genäht werden und zeigt ein Ersatzbild. Nicht selbst geändert, Datei gehört nicht zu diesem Bereich.
+
+Nicht geprüft: echtes Handy, Ton.

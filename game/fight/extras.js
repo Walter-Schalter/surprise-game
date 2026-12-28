@@ -1,5 +1,5 @@
 // Was sonst noch im Zimmer passiert: Schaf, Wecker, Parade, Gähnen, Schneeball, Schnarch-Schild, Schlafwandeln.
-import { M } from '../core/data.js'; import { hurt, ARENA, MARBLE } from './hit.js'; import { SPECIAL } from './special.js'; import { swat } from './world4.js';
+import { M } from '../core/data.js'; import { hurt, ARENA, MARBLE } from './hit.js'; import { SPECIAL } from './special.js'; import { swat } from './world4.js'; import { set } from './late.js';
 export const SHEEP = { after:1.5, speed:185, secs:.75 };            // d10: je Stufe 0,75 s, getroffen wird es meistens
 export const CLOCK = { radius:340, dmg:1.5, push:820, stun:1.2 };    // s4
 export const PARADE = { count:22, speed:95, loot:2, hp:.6, from:5, to:9 }; // n5
@@ -44,7 +44,7 @@ function punch(N) {
   const c = N.clock; N.clock = null;
   if (c.bonus) { N.bonus = c.bonus; N.left += c.bonus; N.total = Math.max(N.total, N.left); N.ev.push({ k:'bonus', on:true, x:c.x, y:c.y - 20, secs:c.bonus }); return; } // Double Alarm
   N.ev.push({ k:'punch', x:c.x, y:c.y - 20, r:CLOCK.radius });
-  for (const e of N.foes) if (near(e, c.x, c.y, CLOCK.radius)) { if (e.st !== 'walk') { e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .9); } if (hurt(N, e, base(N) * CLOCK.dmg, { push:0, src:'punch', stun:CLOCK.stun })) shove(e, c.x, c.y, CLOCK.push); } }
+  for (const e of N.foes) if (near(e, c.x, c.y, CLOCK.radius)) { if (e.st !== 'walk' && !set(N, e)) { e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .9); } if (hurt(N, e, base(N) * CLOCK.dmg, { push:0, src:'punch', stun:CLOCK.stun })) shove(e, c.x, c.y, CLOCK.push); } }
 
 // Fret Parade: einmal je Nacht marschiert ein bunter Zug quer durchs Zimmer
 export function parade(N, make) {
@@ -67,7 +67,7 @@ export function march(e, dt) { e.vx += (e.f * PARADE.speed - e.vx) * 6 * dt; e.v
 // Combo Yawn: alle 15 Treffer ohne Pause gähnt Nod, ringsum fallen die Augen zu
 export function yawn(N) {
   const n = N.nod, r = YAWN.radius + YAWN.more * N.S.yawn, t = YAWN.time + YAWN.plus * N.S.yawn;
-  for (const e of N.foes) if (near(e, n.x, n.y, r)) { e.stun = Math.max(e.stun, t); e.sleep = t; if (e.st !== 'walk') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
+  for (const e of N.foes) if (near(e, n.x, n.y, r) && !set(N, e)) { e.stun = Math.max(e.stun, t); e.sleep = t; if (e.st !== 'walk') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
   N.ev.push({ k:'yawn', x:n.x, y:n.y - 50, r }); }
 
 // Snowball: die eingesammelte Beute rollt als Ball hinter Nod her und wächst
@@ -108,7 +108,7 @@ export function string(N, x1, y1, x2, y2) {
   N.ev.push({ k:'thread', kite:true, pts:[0, .25, .5, .75, 1].map(u => [x1 + (x2 - x1) * u, y1 + (y2 - y1) * u - 10]) }); }
 export function strings(N, dt) {
   for (const s of N.strings) { s.t -= dt; const dx = s.x2 - s.x1, dy = s.y2 - s.y1, len = dx * dx + dy * dy || 1;
-    for (const e of N.foes) { if (e.dead || e.par || e.born < 1 || s.held.has(e.id)) continue; const u = Math.max(0, Math.min(1, ((e.x - s.x1) * dx + (e.y - s.y1) * dy) / len)); if (!near(e, s.x1 + dx * u, s.y1 + dy * u, KITE.r + 10 * e.z)) continue;
+    for (const e of N.foes) { if (e.dead || e.par || e.born < 1 || s.held.has(e.id) || set(N, e)) continue; const u = Math.max(0, Math.min(1, ((e.x - s.x1) * dx + (e.y - s.y1) * dy) / len)); if (!near(e, s.x1 + dx * u, s.y1 + dy * u, KITE.r + 10 * e.z)) continue;
       s.held.add(e.id); e.stun = Math.max(e.stun, e.strong ? KITE.strong : KITE.stun); e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .8); e.vx = e.vy = e.kx = e.ky = 0; N.ev.push({ k:'snag', x:e.x, y:e.y - 20 }); } }
   if (N.strings.some(s => s.t <= 0)) N.strings = N.strings.filter(s => s.t > 0); }
 

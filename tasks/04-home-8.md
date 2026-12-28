@@ -41,3 +41,10 @@ Nichts davon verändert Kampfwerte oder setzt je etwas zurück. Alles hinter `WO
 ## Nachtrag: Winks-Erklärung (T3 aus Prüfrunde 4)
 - [x] `st.seen.winks` wird erst gesetzt, wenn der Zettel 2,5 s zu sehen war. Wer die Werkstatt vorher verlässt, bekommt ihn auf der Decke, sonst in der nächsten Werkstatt. Nur bis zur zehnten Nacht, damit alte Stände ihn nicht mehr sehen.
 - Geprüft im Browser bei 915×412 (ganzer Ablauf) und 740×360 (Ansicht).
+
+## Nachtrag: das Ende mit den echten Bildern
+- [x] Ganz durchgespielt bei 1280×720, 915×412 und 740×360: Einladung, vier Szenen, Snooze, Aufstehen, Überspringen, Abspann, Album, Vorhang. Dazu Esc-Taste und „Weniger Bewegung“ (740×360).
+- [x] Abbruch mittendrin (Seite in Szene 3 neu geladen): `seen.morning` bleibt leer, Ebene und Nächte unverändert, das Ende steht weiter offen.
+- [x] Am Handy lagen Snooze und Aufstehen auf Nods Kissen, der Abspann auf den Frets. Jetzt Satz und Knöpfe in einer Zeile unten, der Abspann als schmales Band.
+- [x] `love` und `snoozed` werden an `art/morning.js` übergeben, auch im Album.
+- Nicht geprüft: Klang, echtes Handy.

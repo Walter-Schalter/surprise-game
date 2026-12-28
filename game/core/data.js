@@ -51,7 +51,7 @@ t7|Rag Mill|T|15|1|1|0|t6|xvalue:0.05|K|Macht überschüssiges Material von selb
 t8|Helping Paws|T|16|2|1.7|1|t7|xcraft:0.5|K|Ein Traumhelfer stopft allein; Level 2 verkauft auch
 d9|Shortcut Hole|D|16|2|1.7|2|d8|xvalue:.01|S|Du darfst näher an deiner Bestmarke starten: 4, dann 3 Ebenen davor
 t9|Third Pocket|T|17|1|1|3|t4|xvalue:0.18,xdmg:0.12|S|Das getragene Kissen wirkt mit drei Materialien zugleich
-n6|Restless Night II|N|17|4|1.6|0|n1|xspawn:.12|Z|+12 % Frets
+n6|Restless Night II|N|17|4|1.6|0|n1|xspawn:.12|Z|+12 % Frets. Ist das Zimmer voll, bringt jeder mehr Fluff
 n7|Loose Threads|N|18|1|1|3|n6|xarea:0.15|S|Ein markierter Fret reißt beim Platzen seine Nachbarn mit auf
 f8|Snowball|F|18|1|1|3|f5|xfluff:0.15|S|Beute rollt als Ball hinter Nod her, wächst und überrollt Frets
 w12|Firmer Stuffing III|W|18|5|1.5|0|w7|xdmg:.25|Z|+25 % Schlagkraft
@@ -86,7 +86,7 @@ s6|Overslept|S|36|3|1.7|0|s2|xfluff:0.09|S|Ab dem 3. Snooze können Starke doppe
 s7|Sweet Spot|S|38|3|1.7|0|s2|xvalue:0.08|S|Snooze genau beim letzten Klingeln drücken: +15/20/25 % Beute für die ganze Nacht
 w20|Quick Wrists III|W|38|4|1.6|0|w11|xaspd:.08|Z|+8 % Schlagtempo
 w21|Second Filling|W|40|1|1|8|t9|xdmg:0.35|S|Zwei Kissen ineinander tragen: beide wirken
-n10|Restless Night III|N|40|4|1.6|0|n6|xspawn:.12|Z|+12 % Frets
+n10|Restless Night III|N|40|4|1.6|0|n6|xspawn:.12|Z|+12 % Frets. Ist das Zimmer voll, bringt jeder mehr Fluff
 f17|Avalanche|F|42|3|1.7|3|f8|xfluff:0.16|S|Der Beuteball teilt sich und rollt eigene Bahnen
 w22|Firmer Stuffing V|W|42|8|1.5|0|w19|xdmg:.25|Z|+25 % Schlagkraft
 t16|Neat Stitches V|T|43|8|1.5|0|t14|xvalue:.15|Z|+15 % Verkaufspreis
@@ -98,10 +98,10 @@ w24|Aftershock|W|48|3|1.7|0|w10|xarea:0.12|S|WHUMP-Opfer platzen und treffen Nac
 f19|Finder's Itch|F|50|5|1.6|0|f14|xkeep:0.15|Z|+15 % Fundchance für Fundstücke
 w25|Body Pillow|W|51|1|1|10|w24|xarea:0.35|S|Neues Kissen: lang, langsam, fegt den halben Bildschirm
 d15|Night Express|D|53|3|1.7|3|d9|xvalue:.01|S|Start noch näher an der nächsten neuen Ebene, übersprungene Beute zu 60 % gutgeschrieben
-w26|Firmer Stuffing VI|W|55|8|1.4|0|w22|xdmg:.25|Z|+25 % Schlagkraft
+w26|Firmer Stuffing VI|W|55|12|1.4|0|w22|xdmg:.25|Z|+25 % Schlagkraft
 d16|Time Lint|D|56|3|1.7|0|d15|+ftime:0.5|S|Goldene Flusen lassen die Uhr 1 s stillstehen
-t18|Neat Stitches VI|T|56|8|1.4|0|t16|xvalue:.15|Z|+15 % Verkaufspreis
-f20|Fluffier Frets VI|F|57|8|1.4|0|f18|xfluff:.15|Z|+15 % Beute pro Fret
+t18|Neat Stitches VI|T|56|12|1.4|0|t16|xvalue:.15|Z|+15 % Verkaufspreis
+f20|Fluffier Frets VI|F|57|12|1.4|0|f18|xfluff:.15|Z|+15 % Beute pro Fret
 t19|Showpiece Rack|T|58|1|1|12|t3|xvalue:0.2|S|Zwei Prachtkissen pro Nacht, eines darf ein Geschenk sein: Stammkunden zahlen es später dreifach zurück
 d17|Slipper Skates III|D|58|3|1.6|0|d13|xmove:.08|Z|+8 % Lauftempo
 w27|Meteor Nap|W|60|1|1|10|w17|xdmg:0.3|S|Auf jeder neuen Ebene landet Nod als Einschlag
@@ -109,39 +109,39 @@ d18|Deeper Breath IV|D|60|4|1.6|0|d14|+time:2|Z|+2 s Schlaf pro Nacht
 s8|Deep Snooze|S|62|1|1|10|s6|xfluff:0.22|S|Der 4. Snooze öffnet das Mauseloch statt aufzuwecken
 n12|Overcrowded|N|64|1|1|10|n6|xspawn:0.25|S|Kein Nachschub-Limit mehr: Wer schnell genug ist, bekommt immer mehr
 w28|Quick Wrists IV|W|64|4|1.6|0|w20|xaspd:.08|Z|+8 % Schlagtempo
-n13|Restless Night IV|N|66|4|1.6|0|n10|xspawn:.12|Z|+12 % Frets
+n13|Restless Night IV|N|66|4|1.6|0|n10|xspawn:.12|Z|+12 % Frets. Ist das Zimmer voll, bringt jeder mehr Fluff
 w29|Pufferfish Pillow|W|67|1|1|13|w25|xdmg:0.35|S|Neues Kissen: bläht sich bei Treffern auf und platzt
-w30|Firmer Stuffing VII|W|68|8|1.4|0|w26|xdmg:.25|Z|+25 % Schlagkraft
-t20|Neat Stitches VII|T|69|8|1.4|0|t18|xvalue:.15|Z|+15 % Verkaufspreis
+w30|Firmer Stuffing VII|W|68|12|1.4|0|w26|xdmg:.25|Z|+25 % Schlagkraft
+t20|Neat Stitches VII|T|69|12|1.4|0|t18|xvalue:.15|Z|+15 % Verkaufspreis
 s9|Snore Choir|S|70|1|1|14|t8|xarea:0.3|S|Traumhelfer schnarchen im Takt; Schläge im Takt sind WHUMPs
-f21|Fluffier Frets VII|F|70|8|1.4|0|f20|xfluff:.15|Z|+15 % Beute pro Fret
+f21|Fluffier Frets VII|F|70|12|1.4|0|f20|xfluff:.15|Z|+15 % Beute pro Fret
 w31|Long Pillowcase IV|W|72|3|1.7|0|w23|xarea:.10|Z|+10 % Schlagfläche
 w32|Loose Lining|W|73|1|1|12|w31|xdmg:0.35|S|Das Material im Kissen wechselt bei jedem WHUMP
 t21|Favourite Patch|T|76|3|1.7|0|t20|xdmg:0.2,xvalue:0.2|S|Je Level ein Liebling: Ein voller Flicken mit Zahlenwert darf zwei Stufen über sein Maximum
 w33|Echo Sleeper|W|79|3|1.7|6|w32|xaspd:0.18|S|Ein Echo wiederholt deine Schläge 2 s später
-w34|Firmer Stuffing VIII|W|81|8|1.4|0|w30|xdmg:.25|Z|+25 % Schlagkraft
+w34|Firmer Stuffing VIII|W|81|12|1.4|0|w30|xdmg:.25|Z|+25 % Schlagkraft
 t22|Row Bonus|T|82|3|1.7|0|t21|xvalue:0.3,xfluff:0.3|S|Jede volle Reihe gibt je Level +2 % Beute und Verkaufspreis. Fünf Flicken eines Bereichs sind eine Reihe, volle leuchten golden
-t23|Neat Stitches VIII|T|82|8|1.4|0|t20|xvalue:.15|Z|+15 % Verkaufspreis
-f22|Fluffier Frets VIII|F|83|8|1.4|0|f21|xfluff:.15|Z|+15 % Beute pro Fret
+t23|Neat Stitches VIII|T|82|12|1.4|0|t20|xvalue:.15|Z|+15 % Verkaufspreis
+f22|Fluffier Frets VIII|F|83|12|1.4|0|f21|xfluff:.15|Z|+15 % Beute pro Fret
 w35|Bubble Pillow|W|85|1|1|17|w29|xaspd:0.4|S|Neues Kissen: fängt Frets in Blasen, die andere mitnehmen
 d19|Deeper Breath V|D|87|4|1.6|0|d18|+time:2|Z|+2 s Schlaf pro Nacht
 f23|Keepsake Shelf|F|88|3|1.7|0|f14|xvalue:0.25|S|Je Level steht ein Fundstück auf dem Nähtisch und lockt Kunden an: +15 bis +60 % Verkaufspreis, je seltener, desto mehr
 t24|Reversible Quilt|T|91|1|1|15|t23|xvalue:0.4|S|Jede volle Reihe gibt +2 % mehr. Und du kannst die Decke umdrehen: Hinten geben die Reihen Schlagkraft statt Beute und Verkaufspreis
 w36|Quick Wrists V|W|92|4|1.6|0|w28|xaspd:.08|Z|+8 % Schlagtempo
 n14|Night Terror Pact|N|94|5|1.7|8|n13|xfluff:0.25|S|Freiwillige Erschwernisse wählen, jede erhöht die Beute
-w37|Firmer Stuffing IX|W|94|8|1.4|0|w34|xdmg:.25|Z|+25 % Schlagkraft
-t25|Neat Stitches IX|T|95|8|1.4|0|t23|xvalue:.15|Z|+15 % Verkaufspreis
+w37|Firmer Stuffing IX|W|94|12|1.4|0|w34|xdmg:.25|Z|+25 % Schlagkraft
+t25|Neat Stitches IX|T|95|12|1.4|0|t23|xvalue:.15|Z|+15 % Verkaufspreis
 d20|Slipper Skates IV|D|96|3|1.6|0|d17|xmove:.08|Z|+8 % Lauftempo
-f24|Fluffier Frets IX|F|96|8|1.4|0|f22|xfluff:.15|Z|+15 % Beute pro Fret
+f24|Fluffier Frets IX|F|96|12|1.4|0|f22|xfluff:.15|Z|+15 % Beute pro Fret
 d21|Hold the Alarm|D|97|1|1|19|d20|+time:8|S|Einmal pro Nacht den Wecker festhalten: Zeit steht, Schläge laden sich auf
-n15|Restless Night V|N|98|4|1.6|0|n13|xspawn:.12|Z|+12 % Frets
+n15|Restless Night V|N|98|4|1.6|0|n13|xspawn:.12|Z|+12 % Frets. Ist das Zimmer voll, bringt jeder mehr Fluff
 w38|Long Pillowcase V|W|100|3|1.7|0|w31|xarea:.10|Z|+10 % Schlagfläche
 w39|Third Filling|W|101|1|1|20|w21|xdmg:0.6|S|Drei Kissen ineinander tragen: alle wirken
 n16|Unravel|N|104|3|1.7|10|n14|xdmg:0.3|S|Alle 100 Besiegten reißt ein Faden durchs Bild: alle Frets hängen daran
 d22|Dream Architect|D|108|3|1.7|0|d21|xfluff:0.5|S|Eigene Nächte bauen: Umgebung, Frets und Regel wählen
-w40|Firmer Stuffing X|W|108|8|1.4|0|w37|xdmg:.25|Z|+25 % Schlagkraft
-t26|Neat Stitches X|T|109|8|1.4|0|t25|xvalue:.15|Z|+15 % Verkaufspreis
-f25|Fluffier Frets X|F|110|8|1.4|0|f24|xfluff:.15|Z|+15 % Beute pro Fret
+w40|Firmer Stuffing X|W|108|12|1.4|0|w37|xdmg:.25|Z|+25 % Schlagkraft
+t26|Neat Stitches X|T|109|12|1.4|0|t25|xvalue:.15|Z|+15 % Verkaufspreis
+f25|Fluffier Frets X|F|110|12|1.4|0|f24|xfluff:.15|Z|+15 % Beute pro Fret
 w41|Pillow Fort|W|112|1|1|20|w25|xarea:0.3|S|Kissen stapeln eine Burg, die mitwächst und mitschlägt
 w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kissentyp und behält das Material
 s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten ist der Wecker selbst nur geträumt: Die Nacht beginnt neu, Beute bleibt
@@ -167,7 +167,7 @@ export const M = { sleep:20, val:1, lootG:1.1, priceG:1.18, spawn:2.6, reach:.95
 // Zum Entwickeln umschaltbar: TTD_WORLDS=3 vor node, ?worlds=3 im Browser.
 export const WORLDS = +(globalThis.process?.env?.TTD_WORLDS || new URLSearchParams(globalThis.location?.search).get('worlds') || 2);
 // Material | Fret | ab Ebene | Kennung des Frets in fight/ und art/
-const ALL_MATERIALS = [['Fluff', 'Dust Bunny', 1, 'bunny'], ['Sock', 'Sockling', 6, 'sock'], ['Wool', 'Woolly', 11, 'wool'], ['Feather', 'Downling', 16, 'down'], ['Button', 'Buttonbug', 21, 'button'],
+export const ALL_MATERIALS = [['Fluff', 'Dust Bunny', 1, 'bunny'], ['Sock', 'Sockling', 6, 'sock'], ['Wool', 'Woolly', 11, 'wool'], ['Feather', 'Downling', 16, 'down'], ['Button', 'Buttonbug', 21, 'button'],
   ['Linen', 'Towelin', 26, 'towelin'], ['Popcorn', 'Popper', 31, 'popper'], ['Lavender', 'Lavendling', 36, 'lavendling'], ['Cork', 'Corky', 41, 'corky'], ['Beeswax', 'Waxbee', 46, 'waxbee'],
   ['Sponge', 'Spongle', 51, 'spongle'], ['Chalk', 'Chalkie', 56, 'chalkie'], ['Paper', 'Paperduck', 61, 'paperduck'], ['Leather', 'Satchel Snail', 66, 'satchel'], ['Canvas', 'Atlas Crab', 71, 'atlas'],
   ['Leaves', 'Leafling', 76, 'leafling'], ['Seed Down', 'Dandel', 81, 'dandel'], ['Sailcloth', 'Kitebat', 86, 'kitebat'], ['Rope', 'Ropeworm', 91, 'ropeworm'], ['Rubber', 'Balloony', 96, 'balloony'],
@@ -177,7 +177,7 @@ export const RECIPES = [[1, 'Tiny Pillow', { Fluff:1 }], [3, 'Puffy Pillow', { F
   [26, 'Linen Pillow', { Linen:3 }], [28, 'Embroidered Cushion', { Button:2, Linen:5 }], [31, 'Popcorn Pillow', { Linen:2, Popcorn:4 }], [33, 'Movie Night Bolster', { Linen:3, Wool:2, Popcorn:5 }], [36, 'Lavender Sachet', { Linen:2, Lavender:4 }], [38, 'Sweet Dreams Cushion', { Linen:4, Feather:4, Lavender:5 }], [41, 'Cork Headrest', { Linen:3, Lavender:2, Cork:4 }], [43, 'Picnic Bolster', { Sock:3, Linen:4, Popcorn:4, Cork:4 }], [46, 'Honeycomb Pillow', { Linen:3, Cork:3, Beeswax:4 }], [48, 'Midnight Feast Bed', { Fluff:6, Linen:6, Popcorn:4, Lavender:4, Cork:4, Beeswax:6 }],
   [51, 'Sponge Pillow', { Sponge:4 }], [53, 'Bath Time Bolster', { Linen:3, Sponge:5 }], [56, 'Chalk Stripe Cushion', { Linen:3, Sponge:2, Chalk:4 }], [58, 'Blackboard Bolster', { Wool:4, Sponge:4, Chalk:5 }], [61, 'Origami Pillow', { Chalk:3, Paper:5 }], [63, 'Love Letter Cushion', { Lavender:3, Chalk:3, Paper:6 }], [66, 'Satchel Seat', { Sponge:4, Paper:3, Leather:4 }], [68, 'Reading Nook Bolster', { Feather:5, Paper:5, Leather:5 }], [71, 'Sailcloth Pillow', { Sponge:4, Leather:3, Canvas:5 }], [73, 'Grand Voyage Bed', { Feather:6, Sponge:6, Chalk:4, Paper:4, Leather:4, Canvas:7 }],
   [76, 'Leaf Pile Pillow', { Leaves:5 }], [78, 'Autumn Nap Bolster', { Wool:4, Leaves:6 }], [81, 'Dandelion Cushion', { Leaves:3, 'Seed Down':5 }], [83, 'Daydream Duvet', { Feather:5, Leaves:4, 'Seed Down':6 }], [86, 'Kite Tail Pillow', { 'Seed Down':3, Sailcloth:5 }], [88, 'Windy Day Bolster', { Canvas:4, 'Seed Down':4, Sailcloth:6 }], [91, 'Hammock Pillow', { Leaves:4, Sailcloth:3, Rope:5 }], [93, 'Treehouse Bed', { Cork:5, Leaves:5, Sailcloth:4, Rope:6 }], [96, 'Bouncy Cushion', { Sailcloth:3, Rope:4, Rubber:5 }], [98, 'Endless Summer Bed', { Lavender:6, Leaves:6, 'Seed Down':5, Sailcloth:5, Rope:5, Rubber:8 }],
-  [101, 'Pocket Spring Pillow', { Springs:5 }], [103, 'Tick-Tock Bolster', { Buttons:4, Springs:6 }], [106, 'Chimney Cushion', { Springs:3, Velvet:5 }], [108, 'Rooftop Recliner', { Leather:5, Springs:4, Velvet:6 }], [111, 'Jingle Pillow', { Velvet:3, Bells:5 }], [113, 'Midnight Chime Duvet', { Beeswax:4, Velvet:4, Bells:6 }], [116, 'Silk Moth Pillow', { Springs:4, Bells:3, Silk:5 }], [118, 'Skylight Bed', { Paper:5, Velvet:5, Bells:4, Silk:6 }], [121, 'First Light Cushion', { Bells:3, Silk:4, Starthread:5 }], [123, 'The Morning Bed', { Rubber:6, Springs:6, Velvet:5, Bells:5, Silk:5, Starthread:8 }]].filter(r => r[0] <= WORLDS * 25);
+  [101, 'Pocket Spring Pillow', { Springs:5 }], [103, 'Tick-Tock Bolster', { Button:4, Springs:6 }], [106, 'Chimney Cushion', { Springs:3, Velvet:5 }], [108, 'Rooftop Recliner', { Leather:5, Springs:4, Velvet:6 }], [111, 'Jingle Pillow', { Velvet:3, Bells:5 }], [113, 'Midnight Chime Duvet', { Beeswax:4, Velvet:4, Bells:6 }], [116, 'Silk Moth Pillow', { Springs:4, Bells:3, Silk:5 }], [118, 'Skylight Bed', { Paper:5, Velvet:5, Bells:4, Silk:6 }], [121, 'First Light Cushion', { Bells:3, Silk:4, Starthread:5 }], [123, 'The Morning Bed', { Rubber:6, Springs:6, Velvet:5, Bells:5, Silk:5, Starthread:8 }]].filter(r => r[0] <= WORLDS * 25);
 export const recipePrice = ([f, , need]) => nice(M.val * M.priceG ** (f - 1) * Object.values(need).reduce((a, b) => a + b, 0));
 // Keepsakes: Chance je besiegtem Starken. Weicher Pechschutz ab dem Erwartungswert, sicher beim 2,5-fachen.
 export const RARITY = { 'Odd':60, 'Rare':400, 'Fabled':3000, 'Once in a Dream':20000 };

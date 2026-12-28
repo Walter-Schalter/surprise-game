@@ -1,6 +1,6 @@
 // Welt 4 (Ebene 76–100): Zwei große Schaukeln fegen im Takt durchs Zimmer. Dazu alles, was die neuen Frets, Kissen und
 // Flicken neben den Figuren tun: Schirmchen, Laubhaufen und -wirbel, Echos, Blasen. Feldnamen wie in tasks/welt-4.md.
-import { M, WORLDS } from '../core/data.js'; import { hurt, ARENA } from './hit.js';
+import { M, WORLDS } from '../core/data.js'; import { hurt, ARENA } from './hit.js'; import { set } from './late.js';
 export const swinging = floor => WORLDS > 3 && Math.floor((floor - 1) / 25) === 3;
 // u läuft je Schaukel in 6 s von 0 bis 1: erst liegt die Bahn sichtbar am Boden, ab warn fegt der Sitz hindurch, ab end Ruhe
 export const SWINGS = { cycle:6, warn:.25, end:.45, half:65, top:250, bottom:720, reach:40, dmg:.35, push:620, boost:620, ride:1.4, fast:1.35, side:430 };
@@ -77,7 +77,7 @@ export function bubbles(N, dt) {
   const L = N.bubbles; if (!L.length) return;
   for (const b of L) {
     b.t -= dt; b.x += b.vx * dt; if (b.x < ARENA.x0 || b.x > ARENA.x1) { b.vx = -b.vx; b.x = Math.max(ARENA.x0, Math.min(ARENA.x1, b.x)); }
-    if (b.held.length < BUBBLE.most) for (const e of N.foes) { if (e.bub || e.dead || e.strong || e.par || e.born < 1 || Math.abs(e.x - b.x) > b.r || Math.abs(e.y - b.y) > b.r * .8) continue; e.bub = true; const i = b.held.length; b.held.push({ e, ox:(i % 2 ? 1 : -1) * (10 + i * 3), oy:(i > 2 ? 10 : -8) }); if (b.held.length >= BUBBLE.most) break; }
+    if (b.held.length < BUBBLE.most) for (const e of N.foes) { if (e.bub || e.dead || e.strong || e.par || e.born < 1 || set(N, e) || Math.abs(e.x - b.x) > b.r || Math.abs(e.y - b.y) > b.r * .8) continue; e.bub = true; const i = b.held.length; b.held.push({ e, ox:(i % 2 ? 1 : -1) * (10 + i * 3), oy:(i > 2 ? 10 : -8) }); if (b.held.length >= BUBBLE.most) break; }
     for (const h of b.held) { const e = h.e; e.x = b.x + h.ox; e.y = Math.max(ARENA.y0, Math.min(ARENA.y1, b.y + h.oy)); e.stun = Math.max(e.stun, .1); e.st = 'walk'; e.c = e.turn = 0; e.vx = e.vy = e.kx = e.ky = 0; }
     if (b.t > 0) continue;
     N.ev.push({ k:'bubblepop', x:b.x, y:b.y - 20, r:BUBBLE.burst });

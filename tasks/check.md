@@ -281,3 +281,57 @@ Gesehen: Die Wahl bleibt über Nächte und Neuladen bestehen, im Nachtbild gibt 
 ### Nicht geprüft
 
 Echtes Handy, iPhone, Ton, Spielgefühl, Tempo in Welt 3. Die hohen Ebenen wurden zum Teil erreicht, indem die höchste Ebene eines Spielstands von Ebene 57 im Test angehoben wurde.
+
+## Runde 5
+
+Geprüft: Stand `194dbaf` mit `?worlds=5`, Chromium ohne Grafikchip, 915×412×2 und 740×360×2 mit Berührungen, Ebenen am Rechner auch 1280×720. Tests: 275 von 278 grün, 0 Fehler (3 übersprungen); mit `TTD_WORLDS=5` 277 von 277. Am Spiel wurde nichts geändert. Tempo und Schwierigkeit nicht bewertet.
+
+**Nichts blockiert, kein einziger Seitenfehler.**
+
+### Funde
+
+#### U1 – stört – home / core
+**Traumbestellung wird nirgends erklärt.**
+Schritte: Stand ab Ebene 126 mit zwei Kissen-Taschen, Werkstatt nach einer Nacht.
+Gesehen: Es entsteht eine Bestellung (`st.visions.open`), aber keine Karte und kein Satz. Nur zwei Stoffknöpfe tragen ein kleines Mondzeichen; der Text „Für die Traumbestellung“ steht nur im Tooltip, am Handy also unsichtbar. Erst nach dem Erfüllen erscheint eine Karte.
+
+#### U2 – stört – home
+**Flickenkarte schneidet Text rechts ab.**
+Schritte: Werkstatt → Decke, Karte „Showpiece Rack“ (915×412 und 740×360).
+Gesehen: „Zweites Prachtkissen: nein → verkaufen ode…“ läuft aus der Karte; bei 740×360 ragt auch der Preis am Knopf „Aufnähen“ über den Rand.
+
+#### U3 – stört – core
+**Regeltext in der Nacht liegt am kleinen Handy unter den Beute-Feldern.**
+Schritte: 740×360, Ebene 131 mit „Mirror Nod“, Nacht starten.
+Gesehen: Der Anfang des langen Satzes liegt hinter bzw. zwischen den Feldern links oben und ist schlecht lesbar. Auch bei 915×412 geht der kleine, einzeilige Text im Hintergrund fast unter.
+
+#### U4 – stört – fight / home
+**Mehrere Texte sagen nicht, was passiert** (von einem Helfer gemessen, die Ursachen 1–3 am Code nachgesehen).
+1. Pact „Full House“ („Mehr Frets auf einmal“): beschleunigt nur den Nachschub, die Höchstzahl bleibt. Mit Restless Night ausgebaut kein messbarer Unterschied, die +25 % Beute sind dann geschenkt (`fight/night.js:165`, Ebene 99: 158,1 gegen 158,8).
+2. „Tiny Frets“: Grenze 150; ohne Regel sind mit Restless Night mehr möglich (etwa 190). Mit Regel dann **weniger** Frets (215 → 176).
+3. „Restless Night“ verspricht „+12 % Frets“ und die Karte z. B. „861 % → 965 %“; wirksam ist höchstens das Doppelte (Ebene 99: V bringt nichts mehr).
+4. „Deeper Breath“ als Liebling: Karte zeigt „60 s → 62 s“, die Nacht bleibt bei 60 s (`core/stats.js:40`).
+5. „Keepsake Shelf“ nennt „+15 bis +60 %“; fallen können nur Odd und Rare, also +15 oder +25 % (nur gelesen).
+
+#### U5 – klein – core
+**Beute-Felder links laufen unten aus dem Bild.**
+Schritte: 740×360, Ebene ab 126 (zwei Welten, 9 bis 11 Materialien).
+Gesehen: Die Spalte reicht über die ganze Höhe, das unterste Feld ist halb abgeschnitten und liegt dort, wo der linke Daumen zieht.
+
+#### U6 – klein – fight
+**Weitere ungenaue Texte** (vom Helfer am Code gelesen, nicht im Spiel nachgestellt): „Backwards Day“ zieht nur bei Schlag und Rundumschlag heran; „Silent Night“: Frets wachen nach 10 s von selbst auf; „Hold the Alarm“ klingt wie ein Knopf, passiert von selbst; „False Morning“ füllt nur die Uhr, die Ebene beginnt nicht neu; „Bubble Pillow“ ist kein neues Kissen; „Unravel“ braucht ab Stufe 2 weniger als 100; bei Border Patrol, Backwards Day und Copycats machen Clockmoths nicht mit.
+
+#### U7 – klein – home
+**„Traum bauen“: Frets haben am Handy keine Namen.** Nur Bilder; der Name erscheint erst nach dem Antippen oben. Einschätzung.
+
+### Ohne Befund (Runde 5)
+
+- Ebenen 75–141 in Stichproben (75, 76, 80, 88, 95, 100, 101, 110, 113, 125, 126, 130, 131, 135, 136, 138, 140) mit den Übergängen 75→76, 100→101, 125→126 und dem Gruppenwechsel 130→131 mitten in der Nacht.
+- Werkstatt und Decke mit sehr großen Zahlen, Meisterstück, Wandteppich-Karte, Album mit neuen Seiten, Fenster mit Traumregel, Dream Twist, Pact und Traum bauen.
+- Traumbestellung erfüllen: Traumbild wird gespeichert, neue Bestellung folgt.
+- Ende: Hinlegen, Noch nicht, ganz durchgesehen, Snooze, Escape, „Weniger Bewegung“; Neuladen mittendrin (Kissen liegt danach noch im Regal und lässt sich erneut starten).
+- Alter Stand (Ebene 37, Code `8cc3020`) lädt; Code von Ebene 130 darüber geladen: Rückfrage, dann alle geprüften Felder gleich.
+
+### Nicht geprüft
+
+Echtes Handy, iPhone, Ton, Spielgefühl. Die hohen Ebenen wurden erreicht, indem ein Stand von Ebene 57 im Test angehoben wurde. First-Filling-Karten und Rezeptkarten der hohen Welten erschienen im Testlauf nicht. Der Wandteppich nach weiteren 25 echten Ebenen. Gruppenwechsel nur 130→131 und 140→141.
