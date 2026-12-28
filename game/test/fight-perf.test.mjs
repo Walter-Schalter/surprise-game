@@ -19,3 +19,13 @@ test('90 Frets, Snowball und Federn zugleich: Regel-Schritt unter 1 ms', () => {
 
 test('Welt 2: 90 neue Frets mit Pfützen, Popcorn, Cork und Beeswax unter 1 ms', () => {
   const r = crowded(3600, 40, ['Popcorn', 'Cork', 'Beeswax']); assert.ok(r.foes >= 90 && r.pops > 300, JSON.stringify(r)); assert.ok(r.mean < 1, `im Mittel ${r.mean.toFixed(3)} ms`); });
+
+// Abstand halten: beide Wege (jeder mit jedem und Raster) müssen bitgenau dasselbe liefern wie die schlichte Rechnung.
+test('Raster: gleiches Ergebnis wie der Vergleich jeder mit jedem, auch im dichtesten Gedränge', async () => {
+  const { separate, GRID } = await import('../fight/grid.js');
+  const plain = f => { for (let i = 0; i < f.length; i++) { const a = f[i]; if (a.st === 'rush' || a.par) continue; for (let j = i + 1; j < f.length; j++) { const b = f[j], dx = b.x - a.x; if (dx > 46 || dx < -46 || b.par || a.glue && a.glue === b.glue) continue; const dy = (b.y - a.y) * 1.5, d = dx * dx + dy * dy; if (d < 2000 && d > .01) { const q = Math.sqrt(d), s = (44.7 - q) * .05 / q; a.x -= dx * s; b.x += dx * s; a.y -= dy * s * .5; b.y += dy * s * .5; } } } };
+  let seed = 7; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (const n of [2, 40, GRID - 1, GRID, 180, 300]) for (const spread of [1, .3, .06]) {
+    let f = Array.from({ length:n }, () => ({ x:20 + R() * 1240 * spread, y:200 + R() * 520 * spread, par:R() < .08, st:R() < .1 ? 'rush' : 'walk', glue:R() < .1 ? 1 + (R() * 3 | 0) : 0 }));
+    const g = f.map(e => ({ ...e }));
+    for (let round = 0; round < 6; round++) { plain(f); separate(g); assert.deepEqual(g.map(e => [e.x, e.y]), f.map(e => [e.x, e.y]), `n ${n} Dichte ${spread} Runde ${round}`); } } });

@@ -14,7 +14,7 @@ export const METEOR = { after:.5, r:240, dmg:3, push:700 };          // w27 Mete
 export const SPLIT = { at:12, speed:260, size:.7 };                  // f17: ab so vielen Teilen teilt sich der Ball
 export const KITE = { time:4, r:16, stun:1.6, strong:.6 };           // Tangled Kite
 export const WHISTLE = .5;                                           // Half a Whistle: so viel später kommt das zweite Schaf
-const near = (o, x, y, r) => Math.hypot(o.x - x, (o.y - y) * 1.3) < r;
+const near = (o, x, y, r) => { const dx = o.x - x; return dx < r && dx > -r && Math.hypot(dx, (o.y - y) * 1.3) < r; }; // erst grob, dann genau
 const base = N => M.dmg * N.S.dmg;
 const shove = (e, x, y, v) => { const dx = e.x - x, dy = e.y - y, d = Math.hypot(dx, dy) || 1; e.kx += dx / d * v / (e.strong ? 2.6 : 1); e.ky += dy / d * v * .7 / (e.strong ? 2.6 : 1); };
 

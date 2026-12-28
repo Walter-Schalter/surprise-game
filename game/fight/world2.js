@@ -5,7 +5,7 @@ export const PUDDLE = { min:2, max:4, r:[56, 92], slow:.6 };
 export const CLOUD = { speed:230, fly:.6, r:76, life:2.6, slow:.6 };
 export const LAND = { r:60 };                                  // Popper: so weit reicht der Ring beim Landen
 export const WAX = { r:36, life:6, max:10 };
-const inside = (p, x, y) => Math.hypot(x - p.x, (y - p.y) * 1.3) < p.r;
+const inside = (p, x, y) => { const dx = x - p.x; return dx < p.r && dx > -p.r && Math.hypot(dx, (y - p.y) * 1.3) < p.r; };
 export const mired = (N, x, y) => N.puddles.some(p => inside(p, x, y));
 export const fogged = N => N.clouds.some(c => inside(c, N.nod.x, N.nod.y));
 

@@ -7,7 +7,7 @@ const { derive, BUILT } = await import('../core/stats.js');
 const { QUILT, MATERIALS, WORLDS } = await import('../core/data.js');
 const { hurt, kill, drop, HOLE } = await import('../fight/hit.js');
 const { INFO, KINDS, DUCK, SATCHEL, ATLAS } = await import('../fight/frets.js');
-const { TIDE, ISLES, SPONGE, CHALK, isles, level, wet, onChalk, flooded } = await import('../fight/world3.js');
+const { TIDE, ISLES, SPONGE, CHALK, isles, level, wet, chalk, onChalk, flooded } = await import('../fight/world3.js');
 const { PILLOW } = await import('../fight/pillow.js');
 const { size, spin, PUFF, CHOIR, BODY } = await import('../fight/moves.js');
 const { starts } = await import('../fight/starts.js');
@@ -50,7 +50,7 @@ test('Spongle saugt sich voll, wird dick und träge und spritzt beim Platzen', (
 
 test('Chalkie zieht Striche, auf denen alle schneller sind, und die verblassen', () => {
   const N = night(); N.nod.cd = 1e9; const e = free(N, 'chalkie', 300, 600); e.cd = 99; Object.assign(e, { ax:1, ay:0, turn:99 }); run(N, 1); assert.ok(N.chalk.length > 5); assert.ok(onChalk(N, N.chalk[3].x, N.chalk[3].y));
-  const walk = lines => { const M = night(); if (lines) for (let x = 600; x < 900; x += 20) M.chalk.push({ x, y:520, t:9 }); run(M, .5, { x:1, y:0 }); return M.nod.x - 640; }; assert.ok(walk(true) > walk(false) * 1.15);
+  const walk = lines => { const M = night(); if (lines) for (let x = 600; x < 900; x += 20) { chalk(M, x, 520); M.chalk.at(-1).t = 9; } run(M, .5, { x:1, y:0 }); return M.nod.x - 640; }; assert.ok(walk(true) > walk(false) * 1.15);
   N.foes = []; run(N, CHALK.life + .1); assert.equal(N.chalk.length, 0); });
 
 test('Paperduck klappt bei einem Treffer um und braucht kurz', () => {

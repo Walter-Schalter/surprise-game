@@ -25,17 +25,28 @@ export function tide(N, dt) {
   if (was < TIDE.up && u >= TIDE.up) N.ev.push({ k:'tide', up:true }); if (was < TIDE.fall && u >= TIDE.fall) N.ev.push({ k:'tide', up:false }); }
 // Steht (x, y) im Wasser? Inseln, Mauseloch und Truhe bleiben trocken.
 export function wet(N, x, y) {
-  if (!(N.tide > .5)) return false; if (Math.hypot(x - 640, (y - 250) * 1.3) < ISLES.hole) return false; if (N.chest && Math.hypot(x - N.chest.x, (y - N.chest.y) * 1.3) < ISLES.chest) return false;
-  return !N.isles.some(p => Math.hypot(x - p.x, (y - p.y) * 1.3) < p.r); }
+  if (!(N.tide > .5) || dry(x, y, 640, 250, ISLES.hole) || N.chest && dry(x, y, N.chest.x, N.chest.y, ISLES.chest)) return false;
+  for (let i = 0; i < N.isles.length; i++) { const p = N.isles[i]; if (dry(x, y, p.x, p.y, p.r)) return false; }
+  return true; }
+const dry = (x, y, px, py, r) => { const dx = x - px; return dx < r && dx > -r && Math.hypot(dx, (y - py) * 1.3) < r; };
 // Bei Flut treibt liegende Beute sachte zu Nod
 export function drift(N, dt) {
   if (!(N.tide > .5)) return; const n = N.nod;
   for (const l of N.loot) { if (l.fly || l.a < (l.dur || .36) || !wet(N, l.gx, l.gy)) continue; const dx = n.x - l.gx, dy = n.y - l.gy, d = Math.hypot(dx, dy) || 1; l.gx += dx / d * TIDE.drift * dt; l.gy += dy / d * TIDE.drift * dt; l.x = l.gx; l.y = l.gy; } }
 
 // Kreidestriche: verblassen nach einer Weile, auf ihnen geht alles schneller
-export function chalk(N, x, y) { N.chalk.push({ x, y, t:CHALK.life }); if (N.chalk.length > CHALK.max) N.chalk.shift(); }
-export function fade(N, dt) { if (!N.chalk.length) return; for (const c of N.chalk) c.t -= dt; if (N.chalk[0].t <= 0) N.chalk = N.chalk.filter(c => c.t > 0); }
-export const onChalk = (N, x, y) => N.chalk.some(c => Math.abs(c.x - x) < CHALK.near && Math.abs(c.y - y) < CHALK.near * .7);
+// Damit nicht jeder Fret jeden Strich prüft, merkt sich eine grobe Karte (32×24), wo überhaupt welche liegen können.
+const MW = 41, MH = 31, cx = x => { const c = x / 32 | 0; return c < 0 ? 0 : c >= MW ? MW - 1 : c; }, cy = y => { const r = y / 24 | 0; return r < 0 ? 0 : r >= MH ? MH - 1 : r; };
+function mark(map, c) { const x1 = cx(c.x + CHALK.near), y1 = cy(c.y + CHALK.near * .7); for (let y = cy(c.y - CHALK.near * .7); y <= y1; y++) for (let x = cx(c.x - CHALK.near); x <= x1; x++) map[y * MW + x] = 1; }
+export const chalkMap = () => new Uint8Array(MW * MH);
+export function chalk(N, x, y) { const c = { x, y, t:CHALK.life }; N.chalk.push(c); if (N.chalk.length > CHALK.max) N.chalk.shift(); mark(N.chalkMap, c); }
+export function fade(N, dt) {
+  const L = N.chalk; if (!L.length) return; let k = 0; for (let i = 0; i < L.length; i++) { const c = L[i]; c.t -= dt; if (c.t > 0) L[k++] = c; }
+  if (k < L.length) { L.length = k; N.chalkMap.fill(0); for (const c of L) mark(N.chalkMap, c); } }
+export function onChalk(N, x, y) {
+  const L = N.chalk; if (!L.length || !N.chalkMap[cy(y) * MW + cx(x)]) return false;
+  for (let i = 0; i < L.length; i++) { const c = L[i], dx = c.x - x, dy = c.y - y; if (dx < CHALK.near && dx > -CHALK.near && dy < CHALK.near * .7 && dy > -CHALK.near * .7) return true; }
+  return false; }
 
 // Eine volle Spongle spritzt beim Platzen: schiebt Frets weg und macht Nod kurz nass (langsam), ohne Schaden
 export function splash(N, e) {

@@ -70,7 +70,7 @@ function walk(N, e, dt, dx, dy, d) {
   e.cd -= dt; if (e.cd <= 0 && !e.rare && !e.gold && !(e.hide > 0) && d < I.near && (e.k !== 'atlas' || Math.abs(dy) < ATLAS.lane) && N.busy < N.maxBusy) { N.busy++; e.st = 'tell'; e.c = 0; e.f = Math.sign(dx) || 1; e.faceT = ARMOR.turn; N.ev.push({ k:'tell', x:e.x, y:e.y, id:e.id }); } }
 
 // Satchel Snail schiebt Kleinere vor sich her
-function shove(N, e, dt) { for (const o of N.foes) { if (o === e || o.dead || o.strong || o.par || o.k === 'satchel' || o.st === 'rush') continue; const ahead = (o.x - e.x) * e.f; if (ahead > 0 && ahead < SATCHEL.reach && Math.abs(o.y - e.y) < 26) { o.x += e.f * SATCHEL.push * dt; o.x = Math.max(48, Math.min(1232, o.x)); } } }
+function shove(N, e, dt) { for (const o of N.foes) { const ahead = (o.x - e.x) * e.f; if (!(ahead > 0 && ahead < SATCHEL.reach) || o === e || o.dead || o.strong || o.par || o.k === 'satchel' || o.st === 'rush') continue; if (Math.abs(o.y - e.y) < 26) { o.x += e.f * SATCHEL.push * dt; o.x = Math.max(48, Math.min(1232, o.x)); } } }
 
 function launch(N, e, d) {
   e.st = 'rush'; e.c = 0; e.lintT = 0; e.bounced = false;
