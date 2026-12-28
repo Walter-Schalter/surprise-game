@@ -2,8 +2,9 @@
 // Flicken neben den Figuren tun: Schirmchen, Laubhaufen und -wirbel, Echos, Blasen. Feldnamen wie in tasks/welt-4.md.
 import { M, WORLDS } from '../core/data.js'; import { hurt, ARENA } from './hit.js'; import { set } from './late.js';
 export const swinging = floor => WORLDS > 3 && Math.floor((floor - 1) / 25) === 3;
+// Die Schaukel nimmt dmg vom Leben, aber höchstens most Schläge: Sonst räumt sie jede Ebene frei, egal wie zäh die Frets sind
 // u läuft je Schaukel in 6 s von 0 bis 1: erst liegt die Bahn sichtbar am Boden, ab warn fegt der Sitz hindurch, ab end Ruhe
-export const SWINGS = { cycle:6, warn:.25, end:.45, half:65, top:250, bottom:720, reach:40, dmg:.35, push:620, boost:620, ride:1.4, fast:1.35, side:430 };
+export const SWINGS = { cycle:6, warn:.25, end:.45, half:65, top:250, bottom:720, reach:40, dmg:.35, most:6, push:620, boost:620, ride:1.4, fast:1.35, side:430 };
 export const CHUTE = { h:90, fall:34, r:22, low:30, max:30, regrow:5, seeds:5 };
 export const HEAP = { near:56, join:.9, full:.5, scatter:74, push:420 };
 export const ECHO = { wait:2, dmg:.25 };                                  // w33, Anteil je Stufe
@@ -24,7 +25,7 @@ export function sway(N, dt) {
     if (s.u < P.warn || was >= P.end) continue;
     const q = Math.min(1, (s.u - P.warn) / (P.end - P.warn)), prev = s.y; s.y = s.dir > 0 ? P.top + (P.bottom - P.top) * q : P.bottom - (P.bottom - P.top) * q;
     const lo = Math.min(prev, s.y) - P.reach, hi = Math.max(prev, s.y) + P.reach;
-    for (const e of N.foes) { if (e.dead || e.born < 1 || e.y < lo || e.y > hi || Math.abs(e.x - s.x) > P.half + 14 * e.z || s.seen.has(e.id)) continue; s.seen.add(e.id); hurt(N, e, e.max * P.dmg, { dx:(e.x < s.x ? -.6 : .6), dy:s.dir * .8, push:P.push, src:'seat' }); }
+    for (const e of N.foes) { if (e.dead || e.born < 1 || e.y < lo || e.y > hi || Math.abs(e.x - s.x) > P.half + 14 * e.z || s.seen.has(e.id)) continue; s.seen.add(e.id); hurt(N, e, Math.min(e.max * P.dmg, M.dmg * N.S.dmg * P.most), { dx:(e.x < s.x ? -.6 : .6), dy:s.dir * .8, push:P.push, src:'seat' }); }
     // Nod: wer mitläuft, bekommt Schwung; sonst schiebt die Schaukel nur zur Seite. Schaden gibt es nie.
     if (!s.nod && n.safe <= 0 && Math.abs(n.x - s.x) < P.half && n.y > lo && n.y < hi) { s.nod = true;
       if (n.vy * s.dir > 40) { n.ky += s.dir * P.boost; N.ride = P.ride; N.ev.push({ k:'swingride', x:n.x, y:n.y }); }

@@ -88,3 +88,4 @@ test('Night Terror Pact: nur so viele wie die Stufe, jede macht es schwerer und 
   const base = createNight({ stats:derive({ n14:5 }), seed:4, floor:80 }), hard = createNight({ stats:derive({ n14:5 }), seed:4, floor:80, pact:['thick', 'short', 'light'] });
   assert.equal(hard.hard.loot, PACT_LOOT ** 3); assert.equal(hard.left, base.left - 3); assert.ok(Math.abs(hard.foes[0].max / base.foes[0].max - 1.35) < 1e-9);
   const loot = pact => { const N = night({ n14:1 }, { pact }); kill(N, dummy(N, 500, 500, 1)); return N.loot.reduce((s, l) => s + l.n, 0); }; assert.ok(loot(['thick']) > loot(null) * 1.15); });
+test('Zu zähe Frets räumt die Schaukel nicht von allein weg', () => { const N = night(); lay(N, 400); const a = dummy(N, 400, 480, 1e12); run(N, 2); assert.ok(a.hp > a.max * .99, 'nur ein paar Schläge wert'); });
