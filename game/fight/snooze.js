@@ -1,6 +1,6 @@
 // Snooze Button: Klingelt der Wecker, darf man noch ein paar Sekunden dranhängen. Mehr Beute, aber ein Treffer weckt.
 // Five More Minutes (s2): bis zu 2/3/4-mal hintereinander, die Beute zählt dabei immer mehr.
-import { setClock } from './extras.js'; import { openHole } from './hit.js';
+import { FALSE } from './world5.js'; import { setClock } from './extras.js'; import { openHole } from './hit.js';
 export const RING = 3;         // so lange klingelt es, bevor die Nacht von selbst endet
 export const PENALTY = .25;    // so viel von der übrigen Nacht geht beim Aufschrecken zusätzlich verloren
 export const MULT = [1.5, 2, 2.5, 3]; // Beute beim 1., 2., 3., 4. Snooze
@@ -12,6 +12,8 @@ const done = N => N.snooze?.n || 0;
 // Der Wecker ist abgelaufen
 export function timeUp(N) {
   const n = N.nod; N.left = 0; N.pt = 0; N.clock = null;
+  // s10 False Morning: selten war der Wecker nur geträumt, die Nacht beginnt neu und die Beute bleibt (höchstens einmal)
+  if (N.S.falsemorn && !N.snooze && !N.woke && N.rnd() < FALSE.chance * N.S.falsemorn) { N.woke = true; N.left = N.total = N.S.night; N.ev.push({ k:'falsemorning', x:n.x, y:n.y - 60 }); return; }
   if (done(N) && done(N) >= most(N.S)) return won(N);
   n.hold = n.charge = n.dash = n.dashT = n.vx = n.vy = n.kx = n.ky = n.hurt = 0; n.away = null; n.sw = 9; n.done = true; N.stop = 0; N.ev.push({ k:'alarm' }); // Nod steht still, solange es klingelt
   if (!most(N.S)) { N.phase = 'over'; return; }

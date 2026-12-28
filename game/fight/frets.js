@@ -1,7 +1,7 @@
 // Verhalten der Frets. Jeder Fret ist ein kleiner Zustand mit Uhr: st = Zustand, c = Zeit darin.
 // Gemeinsam: warten → ausholen (sichtbare Warnung) → angreifen → verschnaufen. Rückgabe true = kann gerade treffen.
 // Jede Art läuft, zielt und greift auf ihre eigene Weise an.
-import { MATERIALS } from '../core/data.js'; import { LAND, puff, wax } from './world2.js'; import { CHALK, SPONGE, chalk, wet } from './world3.js'; import { blow, HEAP, CHUTE } from './world4.js';
+import { MATERIALS } from '../core/data.js'; import { LAND, puff, wax } from './world2.js'; import { CHALK, SPONGE, chalk, wet } from './world3.js'; import { blow, HEAP, CHUTE } from './world4.js'; import { cog, soot, toll, flit, glow, COG, MOTH } from './world5.js';
 export const KINDS = MATERIALS.map(m => m[3]); // nur die Frets der gebauten Welten
 export const INFO = { // hp Leben, v Tempo, r Körper, near Abstand für Angriff, tell Warnzeit, rush Tempo und Dauer, rest Pause, sit Verschnaufen, n Beute, light Rückstoß
   bunny: { mat:'Fluff', hp:1, v:46, r:22, near:125, tell:.6, rush:300, len:.34, rest:2.6, sit:.45, light:1.15, n:1, hop:1 },  // hüpft in kleinen Gruppen
@@ -26,7 +26,13 @@ export const INFO = { // hp Leben, v Tempo, r Körper, near Abstand für Angriff
   dandel: { mat:'Seed Down', hp:1.2, v:34, r:23, near:330, tell:.85, rush:0, len:.4, rest:4, sit:1, light:1, n:1 },         // pustet Schirmchen
   kitebat: { mat:'Sailcloth', hp:1.1, v:90, r:22, near:220, tell:.8, rush:450, len:.5, rest:2.8, sit:.9, light:1.1, n:1 }, // kreist an seiner Schnur, stürzt herab
   ropeworm: { mat:'Rope', hp:1.6, v:42, r:23, near:150, tell:.7, rush:360, len:.55, rest:2.8, sit:.8, light:.85, n:1 },     // hängt sich an Nachbarn und schwingt
-  balloony: { mat:'Rubber', hp:1.4, v:38, r:26, near:240, tell:.9, rush:0, len:.8, rest:3.2, sit:.9, light:1.25, n:1 } };   // bläst sich auf, plumpst, federt
+  balloony: { mat:'Rubber', hp:1.4, v:38, r:26, near:240, tell:.9, rush:0, len:.8, rest:3.2, sit:.9, light:1.25, n:1 },   // bläst sich auf, plumpst, federt
+  // Welt 5
+  cogling: { mat:'Springs', hp:1.35, v:62, r:22, near:155, tell:.7, rush:390, len:.48, rest:2.8, sit:.7, light:1, n:1 },   // rollt geradeaus, zu zweit schneller
+  sootpuff: { mat:'Velvet', hp:1.1, v:46, r:22, near:130, tell:.65, rush:310, len:.38, rest:2.6, sit:.6, light:1.2, n:1, hop:1 }, // hüpft, macht Rußwolken
+  bellbug: { mat:'Bells', hp:1.7, v:34, r:23, near:0, tell:.8, rush:0, len:.4, rest:3, sit:.8, light:.8, n:1 },             // läutet, greift nie selbst an
+  clockmoth: { mat:'Silk', hp:1, v:60, r:21, near:165, tell:.7, rush:400, len:.38, rest:2.8, sit:.8, light:1.25, n:1 },     // springt im Takt
+  dawnling: { mat:'Starthread', hp:1.5, v:82, r:22, near:0, tell:.8, rush:0, len:.4, rest:3, sit:.8, light:1.1, n:1 } };    // flieht und zieht Licht
 export const BALLOON = { high:110, hops:[[.8, 110, 70], [.4, 52, 52], [.28, 24, 40]] }; // je Sprung: Dauer, Höhe, Ring beim Aufprall
 export const ROPE = { near:100, hold:46, whirl:72, spin:13 };
 export const KITE_BAT = { radius:80, far:260, creep:45 };
@@ -53,7 +59,7 @@ function steer(N, e, dx, dy, d) {
   const near = d < I.near * 2.2 && R() < N.nerve, a = near || e.k === 'button' && R() < .7 ? Math.atan2(dy, dx) + (R() - .5) * (e.k === 'button' ? .6 : 1.2) : R() * 6.283; e.ax = Math.cos(a); e.ay = Math.sin(a) * .7; }
 
 function walk(N, e, dt, dx, dy, d) {
-  const I = INFO[e.k]; if (e.c > e.turn) steer(N, e, dx, dy, d);
+  const I = INFO[e.k]; if (e.c > e.turn && e.k !== 'cogling') steer(N, e, dx, dy, d);
   let ax = e.ax, ay = e.ay, pace = 1;
   if (e.k === 'bunny') pace = Math.max(0, Math.sin(e.p * 5)) * 1.7;                                        // Hüpfer
   else if (e.k === 'sock') { pace = .45 + Math.max(0, Math.sin(e.p * 3.2)) * 1.1; ay += Math.sin(e.p * 2.3) * .45; } // Kriechen in Schlangen
@@ -73,11 +79,16 @@ function walk(N, e, dt, dx, dy, d) {
     const a = e.p * 1.7 + e.id, tx = e.hx + Math.cos(a) * KITE_BAT.radius - e.x, ty = e.hy + Math.sin(a) * KITE_BAT.radius * .6 - e.y, q = Math.hypot(tx, ty) || 1; ax = tx / q; ay = ty / q; pace = Math.min(2.2, q / 40); }
   else if (e.k === 'ropeworm') { const m = mate(N, e, dt); if (m) { const a = e.p * 3.2 + e.id, tx = m.x + Math.cos(a) * ROPE.hold - e.x, ty = m.y + Math.sin(a) * ROPE.hold * .6 - e.y; e.vx += (tx * 7 - e.vx) * 8 * dt; e.vy += (ty * 7 - e.vy) * 8 * dt; ax = ay = 0; pace = 0; } }
   else if (e.k === 'balloony') pace = .7 + Math.abs(Math.sin(e.p * 2.4)) * .5;
+  else if (e.k === 'cogling') { pace = cog(N, e, dt); ax = e.ax; ay = e.ay; }
+  else if (e.k === 'sootpuff') pace = Math.max(0, Math.sin(e.p * 5)) * 1.7;
+  else if (e.k === 'bellbug') { if (toll(N, e, dt)) return; }                                               // steht zum Läuten still
+  else if (e.k === 'clockmoth') flit(N, e, dt, dx, dy, d);
+  else if (e.k === 'dawnling') { if (d < 340) { const w = Math.sin(e.p * 2.2) * .7; ax = -dx / d - dy / d * w + (e.x < 130 ? 1.2 : e.x > 1150 ? -1.2 : 0); ay = -dy / d + dx / d * w + (e.y < 300 ? 1 : e.y > 640 ? -1 : 0); } glow(N, e, dt); }
   // n11: seltene Frets laufen weg und verschwinden nach einer Weile wieder
   if (e.rare || e.gold) { if (d < 260) { ax = -dx / d; ay = -dy / d; } pace = 1.5; }
   // n8: Wachen eilen zur Truhe
   if (e.guard && N.chest?.on) { const cx = N.chest.x - e.x, cy = N.chest.y - e.y, q = Math.hypot(cx, cy); if (q > 150) { ax = cx / q; ay = cy / q; pace = 2.2; } else e.guard = false; }
-  if (!(e.k === 'ropeworm' && e.hold)) { e.vx += (ax * I.v * pace - e.vx) * 6 * dt; e.vy += (ay * I.v * pace - e.vy) * 6 * dt; }
+  if (!(e.k === 'ropeworm' && e.hold) && e.k !== 'clockmoth') { e.vx += (ax * I.v * pace - e.vx) * 6 * dt; e.vy += (ay * I.v * pace - e.vy) * 6 * dt; }
   if (e.k === 'button') { if (e.faceT <= 0 && Math.abs(dx) > 8 && Math.sign(dx) !== e.f) { e.f = Math.sign(dx); e.faceT = ARMOR.turn; } } // dreht sich träge
   else if (Math.abs(e.vx) > 6) e.f = Math.sign(e.vx);
   // Downling: weicht dem Ausholen aus
@@ -140,6 +151,9 @@ function bounce(N, e) {
 
 export function act(N, e, dt) {
   const I = INFO[e.k], nod = N.nod, dx = nod.x - e.x, dy = nod.y - e.y, d = Math.hypot(dx, dy) || 1; e.c += dt; e.dodge -= dt; e.faceT -= dt;
+  if (e.k === 'cogling') { if (e.whirr > 0) e.whirr -= dt; e.spin += dt * COG.spin * (e.whirr > 0 ? COG.fast * 1.6 : 1) * (e.id % 2 ? 1 : -1); }
+  else if (e.k === 'sootpuff') e.sootCd -= dt;
+  else if (e.k === 'clockmoth') { const t = N.t / MOTH.beat % 1; e.jump = t < e.tick; e.tick = t; }
   if (e.k === 'spongle') { e.soak = Math.min(1, e.soak + dt / SPONGE.fill * (wet(N, e.x, e.y) ? SPONGE.wet : 1)); e.z = (e.strong ? 1.4 : 1) * (1 + SPONGE.big * e.soak); }
   else if (e.k === 'satchel') { e.hide -= dt; e.hideCd -= dt; }
   else if (e.k === 'atlas') { e.map -= dt; e.mapCd -= dt; }
