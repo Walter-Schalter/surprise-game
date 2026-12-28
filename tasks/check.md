@@ -345,3 +345,63 @@ Stand: Hauptzweig, mit `?worlds=5` und `TTD_WORLDS=5`. Inhalte nur für Entwickl
 5. **Speichern:** Neuladen in der Nacht, in der Werkstatt, mitten im Verkauf. Nichts geht verloren, nichts wird doppelt gutgeschrieben.
 6. **Zahlen:** Kaufen, Auftrennen, Übertragen bei sehr großen Werten (über 1e40) auf Ebene 200 und 400: keine NaN, keine Unendlichkeit, lesbare Anzeige.
 Nur prüfen, nichts ändern. Bericht darunter als „Runde 6“, die fünf wichtigsten Funde melden.
+
+## Runde 6
+
+Geprüft: Stand `874f9eb` mit `?worlds=5`; danach `125e042` eingemischt (Daten und ein Test) und die Tests wiederholt: **295 von 295 grün**. Auf `874f9eb` war im Standardbau ein Test rot („Kein Sprung bei 125 → 126“), das ist mit `125e042` weg. Chromium ohne Grafikchip. Am Spiel wurde nichts geändert. Die Browserprüfungen liefen auf `874f9eb`.
+
+**Urteil: nichts blockiert, keine Seitenfehler.** Offen sind Kampf-Feinheiten rund um `e.doomed` und ein paar Texte.
+
+### Funde
+
+#### V1 – stört – fight
+**Der Warnpfeil kann viel kürzer sein als der echte Satz** (Helfer, headless gemessen).
+`fight/frets.js:122` (`launch`) rechnet die Länge beim Absprung neu, der Pfeil zeigt den Stand beim Festlegen der Richtung. Buttonbug, Ebene 90, Dash nach dem Festlegen: Pfeil 212 px, Satz 388 px, Nod bei 326 px wäre getroffen.
+
+#### V2 – stört – fight / art
+**Nach einem Rundumschlag verschwindet ab Ebene 41 die Warnung, der Angriff läuft weiter** (Helfer, gemessen).
+Die Druckwelle (`fight/air.js:52`) betäubt auch ausholende Frets; `art/crowd.js` zeichnet bei `stun > 0` weder Pfeil noch Licht. Ebene 90: 0,32 s Pfeil, 0,4 s nichts, dann Sprung.
+
+#### V3 – stört – fight
+**„WHUMP-Opfer platzen“ (Aftershock) wirkt ab Ebene 41 nicht bei Frets, die gerade ausholen oder stürmen** (Helfer, gemessen).
+Sie werden nur `doomed` und sterben später ohne `whump`. Normaler Fret: 1 Nachplatzer, doomed: 0.
+
+#### V4 – stört – core
+**Besondere Ansage überschreibt den Text der Traumregel** (Helfer, im Browser gesehen).
+Ebene 131: „Parade“ ersetzt „Mirror Nod“ sofort; die Regel liest man dann nicht.
+
+#### V5 – stört – home / core (Rest von U4 und U2)
+- „Deeper Breath“ als Liebling: Karte „60 s → 62 s“, die Nacht bleibt 60 s.
+- „Keepsake Shelf“: Text „+15 bis +60 %“, möglich sind höchstens +25 %.
+- „Restless Night II–V“: „Ist das Zimmer voll, bringt jeder mehr Fluff“ gilt erst über 200 % Andrang (`core/stats.js`); gemeint ist die ganze Beute, „Fluff“ ist auch ein Stoff.
+- „Overcrowded“: „Kein Nachschub-Limit mehr“, es gibt weiter eine Höchstzahl (höchstens 240).
+- „Showpiece Rack“ bei 740×360: Das Ende der Beschreibung ist weggeblendet.
+
+#### V6 – klein – art (Vermutung)
+`doomed` Frets sind blau mit Rissen und sehen eher besiegt als gefährlich aus, greifen aber noch an (nur am Code gelesen).
+
+#### V7 – klein – core / home
+**Neuladen mitten in der Nacht verwirft die ganze Nacht.** Ebene 52 → 54 gespielt, neu geladen: höchste Ebene 52, Münzen, Truhen, Nächte unverändert. Nichts wird doppelt gezählt. Falls so gewollt, erledigt; am Handy kann ein weggeräumter Tab die Nacht kosten.
+
+#### V8 – klein – fight
+Verknotete Nachbarn eines `doomed` Fret bekommen den Schaden zweimal (Helfer, gemessen: 25 + 25).
+
+#### Weitere Reste alter Funde – klein
+R1 (am Handy stehen „Maus“, „F“, „Leertaste“ weiter auf den Karten), S5 („aa“, „aj“; bewusst?), S4 („über Pause“, außerhalb der Nacht heißt das Fenster „Einstellungen“), S8 („Perlen“ statt „Mondperlen“), F18 („Mondperlen“ werden nirgends eingeführt), U4.2 („Tiny Frets“ bringt mit ausgebauter Restless Night nicht mehr Frets als ohne).
+
+### Alte Funde (Runden 1 bis 5)
+
+Von einem Helfer nachgeprüft, teils im Browser, teils nur am Code: F1–F8, F10–F17, F19, R2–R6, S1–S3, S6, S7, S9, T1–T6, U1, U3, U5–U7 behoben. F9 (Tempo): Automat (Können 0,6, drei Zufallswerte) erreicht nach 3 min Ebene 3–4, nach 10 min 8, nach 30 min 14–15; wie in Runde 2.
+
+### Ohne Befund (Runde 6)
+
+- **Neuer Spieler** 915×412: Erklärungen in der ersten Nacht und zu „Winks“ kommen, nichts Wichtiges verdeckt, 42 Nächte ohne Hänger (Automat, rund 29 Spielminuten; dieser einfache Automat kauft wenig und kam nur bis Ebene 12).
+- **PC** 1280×720: WASD, Pfeiltasten, Maus, Esc für Pause, Enter durch Werkstatt und Decke. **Hochformat:** „Bitte quer halten“ erscheint.
+- **Neue Flicken** ab 116: liegen ohne Überschneidung auf der Decke, Bild und Karte bei „Firmer Stuffing XI“ gesehen. **Traumbestellung-Zettel** in beiden Handygrößen gut lesbar.
+- **Dauerlauf** 20 min, Ebene 57–59, 16+ Nächte: keine Fehler, Speicher 8,2 → 10,5 MB (flacht ab), 57–60 Bilder/s ohne Abfall, Lauscher gleich.
+- **Speichern:** Neuladen in Werkstatt und mitten im Verkauf (0,05 / 0,9 / 3 / 9 s, je zweimal): nichts verloren, nichts doppelt.
+- **Zahlen:** Ebene 200 und 400 mit 1e48 Münzen (danach 9e57), Stoffe 3e44: Verkauf, Kauf, Auftrennen, Code, Neuladen ohne NaN oder Unendlich, Anzeige lesbar.
+
+### Nicht geprüft
+
+Echtes Handy, iPhone, Ton, Spielgefühl. Hohe Ebenen wurden durch Anheben eines Teststands erreicht. Bilder pro Sekunde ohne Grafikchip sagen nichts über ein echtes Gerät. Von den neuen Flicken wurde nur ein Teil angesehen.
