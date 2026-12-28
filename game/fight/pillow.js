@@ -1,6 +1,6 @@
 // Das getragene Kissen: sein Material bestimmt, was ein Treffer zusätzlich tut. N.wears kann mehrere nennen.
 // Stufe von First Filling (w3) macht jede Wirkung etwas stärker.
-import { hurt } from './hit.js'; import { wipe } from './world2.js'; import { seed, plain } from './world4.js';
+import { hurt } from './hit.js'; import { wipe } from './world2.js'; import { seed, plain } from './world4.js'; import { silk, knell, sparkle } from './world5.js';
 export const wears = w => Array.isArray(w) ? w.filter(Boolean) : w ? [w] : [];
 export const has = (N, m) => N.wears.includes(m);
 export const PILLOW = {
@@ -26,7 +26,13 @@ export const PILLOW = {
   'Seed Down':{ dmg:.5, more:.2 },                                // Besiegte lassen Schirmchen steigen, die auf Starke fallen
   Sailcloth:{ fill:1.6, wide:.35, more:.08 },                     // je länger Nod läuft, desto weiter der nächste Schlag
   Rope:{ wait:.16, dmg:.3, more:.08 },                            // zweiter leichter Treffer in Gegenrichtung
-  Rubber:{ time:.45, high:46, r:62, dmg:.22, more:.07 } };        // Weggestoßene hüpfen und treffen, wo sie landen
+  Rubber:{ time:.45, high:46, r:62, dmg:.22, more:.07 },          // Weggestoßene hüpfen und treffen, wo sie landen
+  // Welt 5
+  Springs:{ dmg:.8, more:.1 },                                    // jeder vierte Schlag trifft doppelt
+  Velvet:{ time:1.6, factor:.6, dmg:.12, more:.04 },              // gedämpft: langsamer und empfindlicher
+  Bells:{ dmg:.35, more:.1 },                                     // Besiegte läuten und treffen zwei
+  Silk:{ dmg:.4, more:.1 },                                       // ein Faden trägt den Schaden zu zwei weiteren
+  Starthread:{ dmg:1.4, more:.3 } };                              // fünf Sterne, eine Sternschnuppe
 export const AFTER = { wait:.12, r:70, more:15, dmg:.25, plus:.15 }; // w24 Aftershock, je Stufe
 export const level = N => Math.max(1, N.S.wear);
 
@@ -46,6 +52,8 @@ export function onHits(N, list, dmg, round = false) {
   if (has(N, 'Chalk')) { const P = PILLOW.Chalk; for (const e of list) if (!e.dead && ++e.strokes >= P.at) { e.strokes = 0; N.ev.push({ k:'chalkburst', x:e.x, y:e.y - 24 * e.z }); hurt(N, e, dmg * (P.dmg + P.more * L), { push:0, src:'chalk' }); } }
   if (has(N, 'Leaves')) whirl(N, list, dmg, L);
   if (has(N, 'Rubber')) { const P = PILLOW.Rubber; for (const e of list) if (!e.dead && !e.strong && !(e.hopT > 0)) { e.hopT = P.time; e.hopDmg = dmg * (P.dmg + P.more * L); } }
+  if (has(N, 'Velvet')) for (const e of list) e.hush = PILLOW.Velvet.time + .2 * L;
+  if (has(N, 'Silk')) silk(N, list, dmg, L);
   if (has(N, 'Wool')) knot(N, list, round);
   if (has(N, 'Button')) bounce(N, list, dmg, L); }
 
@@ -92,6 +100,8 @@ function stick(N, list, L) {
 export function burstAt(N, e, src, whump) {
   if (has(N, 'Paper') && src !== 'paper') plane(N, e);
   if (has(N, 'Seed Down') && src !== 'seed') { const P = PILLOW['Seed Down']; seed(N, e, plain(N) * (P.dmg + P.more * level(N))); }
+  if (has(N, 'Bells') && src !== 'bell') { const P = PILLOW.Bells; knell(N, e, plain(N) * (P.dmg + P.more * level(N))); }
+  if (has(N, 'Starthread') && src !== 'star') { const P = PILLOW.Starthread; sparkle(N, e, plain(N) * (P.dmg + P.more * level(N))); }
   if (src === 'popcorn' || src === 'after') return;
   if (has(N, 'Popcorn')) { const P = PILLOW.Popcorn; N.pops.push({ x:e.x, y:e.y, t:P.wait, r:P.r, dmg:e.max * (P.dmg + P.more * level(N)), src:'popcorn' }); }
   if (whump && N.S.after) N.pops.push({ x:e.x, y:e.y, t:AFTER.wait, r:AFTER.r + AFTER.more * N.S.after, dmg:e.max * (AFTER.dmg + AFTER.plus * N.S.after), src:'after' }); }

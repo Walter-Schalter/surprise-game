@@ -13,6 +13,7 @@ if (WORLDS > 2) 't19'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, Werkst
 if (WORLDS > 2) 'w25 w27 w29 w32 d15 d16 s8 s9 n12'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, erst wenn sie offen ist
 if (WORLDS > 3) 't21 t22 t24 f23'.split(' ').forEach(id => BUILT.add(id)); // Welt 4, Werkstatt
 if (WORLDS > 3) 'w33 w35 d21 n14'.split(' ').forEach(id => BUILT.add(id)); // Welt 4, Kampf
+if (WORLDS > 4) 'w39 n16 d22 w41 w42 s10'.split(' ').forEach(id => BUILT.add(id)); // Welt 5, Kampf
 // Volle Reihen (t22, t24): alle gebauten Flicken einer Reihe sind aufgenäht. rowsOf(q) = [{ ids, full }]
 let ROWS = null; export function rowsOf(q) { if (!ROWS) { const R = {}; for (const n of QUILT) { const r = LAYOUT[n.id].row; if (r && BUILT.has(n.id)) (R[r] ??= []).push(n.id); } ROWS = Object.values(R); } return ROWS.map(ids => ({ ids, full:ids.every(id => q[id]) })); }
 export const ROW = .02;
@@ -33,6 +34,7 @@ export function derive(q = {}) {
   s.body = q.w25 || 0; s.meteor = q.w27 || 0; s.puffer = q.w29 || 0; s.lining = q.w32 || 0; s.express = q.d15 || 0; s.mote = q.d16 || 0; s.deep = q.s8 || 0; s.choir = q.s9 || 0; s.crowd = q.n12 || 0;
   // Kampf-Flicken Welt 4
   s.echo = q.w33 || 0; s.bubble = q.w35 || 0; s.hold = q.d21 || 0; s.pact = q.n14 || 0;
+  s.third = q.w39 || 0; s.unravel = q.n16 || 0; s.architect = q.d22 || 0; s.fort = q.w41 || 0; s.forms = q.w42 || 0; s.falsemorn = q.s10 || 0;
   // Spielgefühl-Flicken: benannte Werte für Kampf und Werkstatt
   s.crit = .08 * (q.w2 || 0); s.wear = q.w3 || 0; s.safe = Math.min(.8, s.safe);
   s.night = Math.min(M.maxNight, M.sleep + s.time); s.over = Math.max(0, M.sleep + s.time - M.maxNight);
