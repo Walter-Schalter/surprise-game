@@ -1,12 +1,12 @@
 // Eine Nacht, nur Regeln, kein Bild. 60 feste Schritte je Sekunde. Alles Sichtbare und Hörbare erfährt es über N.ev.
 import { M, hpAt } from '../core/data.js'; import { rng } from '../core/rng.js'; import { INFO, act, mix, choose, lint, snagged, LINT } from './frets.js';
-import { ARENA, HOLE, CHEST, hurt, kill, drop, rain, BIG } from './hit.js'; import { SWING, WINDUP, strike, windup, dash } from './moves.js'; import { timeUp, ringing, wake } from './snooze.js'; import { wears, PILLOW } from './pillow.js';
+import { ARENA, HOLE, CHEST, hurt, kill, drop, rain, BIG } from './hit.js'; import { SWING, WINDUP, STOP, strike, windup, dash } from './moves.js'; import { timeUp, ringing, wake } from './snooze.js'; import { wears, PILLOW } from './pillow.js';
 export { ARENA, HOLE, CHEST, hurt, kill, drop };
 export const DT = 1 / 60;
 const BUNCH = { area:1.06, spawn:1.08 }; // n3: Gegner kommen zu 3, 4 oder 5
 
 export function createNight({ stats:S, floor = 1, seed = 1, best = 0, wear = null, ease = 0, chests = [] }) {
-  const N = { S, floor, best, first:floor, wear, wears:wears(wear), gustC:0, chests:[...chests], t:0, left:S.night, total:S.night, phase:'play', pt:0, ev:[], foes:[], loot:[], bag:{}, beads:0, kills:0, killsAll:0, quota:0, open:false, stop:0, ids:1, busy:0, rnd:rng(seed), soft:.96 ** ease, chest:null, combo:0, comboT:0,
+  const N = { S, floor, best, first:floor, wear, wears:wears(wear), gustC:0, chests:[...chests], t:0, left:S.night, total:S.night, phase:'play', pt:0, ev:[], foes:[], loot:[], bag:{}, beads:0, kills:0, killsAll:0, quota:0, open:false, stop:0, bank:STOP.bank, ids:1, busy:0, rnd:rng(seed), soft:.96 ** ease, chest:null, combo:0, comboT:0,
     lint:[], area:S.area * BUNCH.area ** (S.bunch || 0), snooze:null, storm:0, stormK:0, rainT:0, swings:0, want:{ dash:0, snooze:false },
     nod:{ x:640, y:520, px:640, py:520, vx:0, vy:0, f:1, sw:9, cd:0, inv:0, hurt:0, done:true, kx:0, ky:0, hold:0, charge:0, dash:0, dashT:0, dashCd:0, safe:0, ddx:1, ddy:0, again:false } };
   enter(N, true); return N; }
@@ -74,7 +74,7 @@ export function step(N, I) {
   if (I.snooze && N.phase === 'ring') N.want.snooze = true;
   // Trefferhalt: Gegner und Beute stehen kurz, Nod bleibt steuerbar
   if (N.stop > 0) { N.stop -= dt; if (N.phase === 'play') move(N, I, dt); return; }
-  N.t += dt; N.pt += dt;
+  N.t += dt; N.pt += dt; N.bank = Math.min(STOP.bank, N.bank + STOP.refill * dt);
   if (N.phase === 'over') return;
   if (N.phase === 'ring') { ringing(N); return; }
   if (N.phase === 'down') { n.x += (HOLE.x - n.x) * 9 * dt; n.y += (HOLE.y + 6 - n.y) * 9 * dt; collect(N, dt, true); if (N.pt > .75) { N.floor++; if (!N.snooze) { N.left = Math.min(Math.max(N.left, M.maxNight), N.left + 2 + N.S.ftime); N.total = Math.max(N.total, N.left); } N.phase = 'in'; N.pt = 0; enter(N, false); } return; }

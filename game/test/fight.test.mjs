@@ -126,3 +126,11 @@ test('Downling: weicht dem Ausholen aus', () => {
 test('Buttonbug: vorne gepanzert, hinten weich, WHUMP geht durch', () => {
   const N = night(); const e = fret(N, 'button', 700, 520, { f:-1 }); const took = o => { const h = e.hp; hurt(N, e, 100, o); e.born = 1; return Math.round(h - e.hp); };
   assert.equal(took({ dx:1 }), 45); assert.equal(of(N.ev, 'clank').length, 1); assert.equal(took({ dx:-1 }), 150); assert.equal(took({ dx:1, whump:true }), 100); assert.equal(took({ dx:1, src:'spin' }), 100); });
+
+test('Trefferhalt: schaukelt sich bei vielen Treffern nicht auf, Nod bleibt steuerbar', () => {
+  const N = night({ w1:5, w2:4, w4:4, w8:3, w6:1 }); let frozen = 0, moved = 0; const steps = 60 * 20;
+  for (let i = 0; i < steps; i++) { while (N.foes.length < 8) dummy(N, N.nod.x + 60, N.nod.y, 1); N.left = 20; N.open = false; N.quota = 1e9; const x = N.nod.x, stopped = N.stop > 0; step(N, { x:i % 120 < 60 ? 1 : -1, y:0 }); if (stopped) { frozen++; if (N.nod.x !== x) moved++; } N.ev.length = 0; }
+  assert.ok(frozen > 0, 'es gibt einen Halt'); assert.ok(frozen / steps < .15, 'Anteil ' + frozen / steps); assert.ok(moved > frozen * .8, `bewegt ${moved} von ${frozen}`); });
+
+test('Serie: Stufen werden gemeldet, ein Treffer auf Nod beendet sie', () => {
+  const N = night(); N.combo = 9; N.comboT = 9; dummy(N, 700, 520); const ev = run(N, .2); assert.equal(of(ev, 'combo')[0].n, 10); biter(N); run(N, .05); assert.equal(N.combo, 0); });

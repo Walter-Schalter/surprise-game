@@ -3,13 +3,15 @@ import { M } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; 
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
 export const WINDUP = { time:.7, hold:.15, radius:150, dmg:3, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
 export const DASH = { time:.18, speed:920, cd:1.4, safe:.3 };
+// Trefferhalt: kurz je Treffer, aber aus einem Vorrat, der nur langsam nachfüllt. So steht nie mehr als ein Achtel der Zeit still.
+export const STOP = { smack:.035, whump:.085, spin:.11, bank:.13, refill:.12, min:.02 };
 
 // Zählt Treffer zur Serie und hält das Bild ganz kurz an
 export function landed(N, c, stop) {
   if (!c) return;
   const was = N.combo; N.combo += c; N.comboT = 1.6; freeze(N, stop);
   for (const m of [10, 25, 50, 100, 200, 500]) if (was < m && N.combo >= m) N.ev.push({ k:'combo', n:m, x:N.nod.x, y:N.nod.y - 80 }); }
-export function freeze(N, s) { N.stop = Math.max(N.stop, s); }
+export function freeze(N, s) { const t = Math.min(s, N.bank); if (t >= STOP.min && t > N.stop) { N.bank -= t - Math.max(0, N.stop); N.stop = t; } }
 
 function damage(N, factor = 1) { const crit = N.rnd() < N.S.crit; return { crit, dmg:M.dmg * N.S.dmg * (crit ? N.S.whump : 1) * factor }; }
 
@@ -21,7 +23,7 @@ export function strike(N) {
     if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:n.f * .9, dy:dy / d * .5, push:crit ? 620 : has(N, 'Fluff') ? PILLOW.Fluff.push : 300, whump:crit })) { c++; got.push(e); } }
   onHits(N, got, dmg); onSwing(N, dmg);
   const b = N.chest; if (b?.on && Math.abs((b.x - n.x) * n.f - 40) < reach && (b.x - n.x) * n.f > -50 && Math.abs(b.y - n.y) < wide + 30 && hitChest(N)) c++;
-  if (c) { landed(N, c, crit ? .09 : .035); N.ev.push({ k:crit ? 'whump' : 'smack', x:n.x + n.f * 60, y:n.y - 30, n:c }); } else N.ev.push({ k:'miss', x:n.x + n.f * 60, y:n.y - 30 }); }
+  if (c) { landed(N, c, crit ? STOP.whump : STOP.smack); N.ev.push({ k:crit ? 'whump' : 'smack', x:n.x + n.f * 60, y:n.y - 30, n:c }); } else N.ev.push({ k:'miss', x:n.x + n.f * 60, y:n.y - 30 }); }
 
 // Big Windup: Taste halten lädt auf, Loslassen schlägt rundum
 export function windup(N, I, dt) {
@@ -41,7 +43,7 @@ export function spin(N) {
   onHits(N, got, dmg / WINDUP.dmg, true);
   const b = N.chest; if (b?.on && Math.hypot(b.x - n.x, (b.y - n.y) * 1.3) < r + 40 && hitChest(N, 3)) c++;
   n.sw = 0; n.done = true; n.cd = 1 / (M.aspd * N.S.aspd);
-  N.ev.push({ k:'spin', x:n.x, y:n.y, r, n:c }); landed(N, c, .11); }
+  N.ev.push({ k:'spin', x:n.x, y:n.y, r, n:c }); landed(N, c, STOP.spin); }
 
 // Blanket Dash: kurzer Rutscher durch Gegner hindurch, dabei nicht treffbar
 export function dash(N, I, dt) {

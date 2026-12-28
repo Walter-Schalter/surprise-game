@@ -3,12 +3,12 @@
 // Jede Art läuft, zielt und greift auf ihre eigene Weise an.
 import { MATERIALS } from '../core/data.js';
 export const KINDS = ['bunny', 'sock', 'wool', 'down', 'button'];
-export const INFO = { // hp Leben, v Tempo, r Körper, near Abstand für Angriff, tell Warnzeit, rush Tempo und Dauer, rest Pause, sit Verschnaufen, n Beute
-  bunny: { mat:'Fluff', hp:1, v:46, r:22, near:125, tell:.6, rush:300, len:.34, rest:2.6, sit:.45, n:1, hop:1 },  // hüpft in kleinen Gruppen
-  sock: { mat:'Sock', hp:1.25, v:34, r:22, near:215, tell:.7, rush:470, len:.42, rest:3, sit:.8, n:1 },          // kriecht, duckt sich, springt vor
-  wool: { mat:'Wool', hp:1.6, v:40, r:26, near:330, tell:.85, rush:330, len:1.15, rest:2.8, sit:.9, n:1 },       // rollt geradeaus, hinterlässt Faden
-  down: { mat:'Feather', hp:.85, v:78, r:21, near:150, tell:.6, rush:330, len:.4, rest:2.4, sit:1, n:1, hop:1 }, // flattert, weicht aus, landet kurz
-  button: { mat:'Button', hp:2.1, v:26, r:26, near:170, tell:.75, rush:360, len:.45, rest:3.2, sit:.9, n:1 } };  // vorne gepanzert, hinten weich
+export const INFO = { // hp Leben, v Tempo, r Körper, near Abstand für Angriff, tell Warnzeit, rush Tempo und Dauer, rest Pause, sit Verschnaufen, n Beute, light Rückstoß
+  bunny: { mat:'Fluff', hp:1, v:46, r:22, near:125, tell:.6, rush:300, len:.34, rest:2.6, sit:.45, light:1.15, n:1, hop:1 },  // hüpft in kleinen Gruppen
+  sock: { mat:'Sock', hp:1.25, v:34, r:22, near:215, tell:.7, rush:470, len:.42, rest:3, sit:.8, light:1, n:1 },          // kriecht, duckt sich, springt vor
+  wool: { mat:'Wool', hp:1.6, v:40, r:26, near:330, tell:.85, rush:330, len:1.15, rest:2.8, sit:.9, light:.8, n:1 },       // rollt geradeaus, hinterlässt Faden
+  down: { mat:'Feather', hp:.85, v:78, r:21, near:150, tell:.6, rush:330, len:.4, rest:2.4, sit:1, light:1.25, n:1, hop:1 }, // flattert, weicht aus, landet kurz
+  button: { mat:'Button', hp:2.1, v:26, r:26, near:170, tell:.75, rush:360, len:.45, rest:3.2, sit:.9, light:.65, n:1 } };  // vorne gepanzert, hinten weich
 export const ARMOR = { front:.45, back:1.5, turn:1.1 };  // Buttonbug
 export const DODGE = { range:135, chance:.5, cd:2.5, push:430 }; // Downling
 export const LINT = { every:.09, life:1.2, near:24, slow:.65 };  // Faden der Woolly

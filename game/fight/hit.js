@@ -15,7 +15,7 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   if (e.dead || e.born < .5) return false;
   // Buttonbug: von vorn prallt es ab, von hinten ist er weich. WHUMP und Rundumschlag gehen durch den Panzer.
   if (e.k === 'button' && !whump && dx && src !== 'spin' && src !== 'knot') { const front = dx * e.f < 0; dmg *= front ? ARMOR.front : ARMOR.back; if (front) { N.ev.push({ k:'clank', x:e.x + e.f * 16, y:e.y - 24 * e.z }); push *= .5; } }
-  e.hp -= dmg; e.hit = 1; const w = push / (e.strong ? 2.6 : 1); e.kx += dx * w; e.ky += dy * w;
+  e.hp -= dmg; e.hit = 1; const w = push * INFO[e.k].light / (e.strong ? 2.6 : 1); e.kx += dx * w; e.ky += dy * w;
   if (e.st !== 'rush' && !e.strong) { e.stun = Math.max(e.stun, stun || (whump ? .5 : .16)); if (e.st === 'tell') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
   N.ev.push({ k:'hit', x:e.x, y:e.y - 26 * e.z, dmg, whump, id:e.id, kind:e.k, src });
   if (src !== 'knot') share(N, e, dmg);
