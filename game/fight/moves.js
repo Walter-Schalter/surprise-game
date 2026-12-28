@@ -1,5 +1,5 @@
 // Nods Können: Schlag, Rundumschlag (Big Windup) und Rutscher (Blanket Dash).
-import { M } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, PILLOW } from './pillow.js'; import { hitProps, yawn, string, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe } from './world2.js';
+import { M, MATERIALS } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, level, PILLOW } from './pillow.js'; import { hitProps, yawn, string, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe } from './world2.js';
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
 export const WINDUP = { time:.7, hold:.15, radius:150, dmg:2.2, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
 export const DASH = { time:.18, speed:920, cd:1.4, safe:.3 };
@@ -7,6 +7,14 @@ export const DASH = { time:.18, speed:920, cd:1.4, safe:.3 };
 export const SLIDE = { r:50, dmg:1.2 };                 // d8
 export const TWIN = { speed:1.35 };                     // w17: das zweite Kissen schlägt im Wechsel mit
 export const INNER = { dmg:.35 };                       // w21: das innere Kissen stupst nach
+export const BODY = { reach:2.3, wide:1.7, dmg:1.8, slow:.55, push:1.4 };  // w25 Body Pillow: lang, langsam, fegt breit
+export const PUFF = { full:24, grow:.25, r:200, dmg:2.5, push:700 };       // w29 Pufferfish: so viele Treffer, dann platzt es
+export const CHOIR = { every:1.2, window:.15 };                            // s9 Snore Choir: Schläge im Takt sind WHUMPs
+// Wie groß der Schlag gerade ist (1 = gewöhnlich)
+export function size(N) {
+  const k = (1 + N.puff / PUFF.full * PUFF.grow) * (1 + N.grip * (PILLOW.Leather.wide + PILLOW.Leather.more * level(N))), body = N.S.body;
+  return { reach:(body ? BODY.reach : 1) * k, wide:(body ? BODY.wide : 1) * k }; }
+const onBeat = N => !!N.S.choir && (N.choirT < CHOIR.window || N.choirT > CHOIR.every - CHOIR.window);
 export const STOP = { smack:.035, whump:.085, spin:.11, bank:.13, refill:.12, min:.02 };
 export const HITS = { push:360, keep:2, beat:3, heavy:1.4, more:.02, miles:[5, 10, 25, 50, 100, 200, 500] }; // keep: so lange hält eine Serie; jeder dritte Treffer sitzt satter
 
@@ -18,7 +26,7 @@ export function landed(N, c, stop) {
   if (N.S.yawn && Math.floor(was / YAWN.every) < Math.floor(N.combo / YAWN.every)) yawn(N); }
 export function freeze(N, s) { const t = Math.min(s, N.bank); if (t >= STOP.min && t > N.stop) { N.bank -= t - Math.max(0, N.stop); N.stop = t; } }
 
-function damage(N, factor = 1) { const r = N.rnd(), crit = N.sure > 0 || r < N.S.crit; return { crit, dmg:M.dmg * N.S.dmg * (crit ? N.S.whump : 1) * factor }; }
+function damage(N, factor = 1) { const r = N.rnd(), crit = N.sure > 0 || r < N.S.crit || onBeat(N); return { crit, dmg:M.dmg * N.S.dmg * (crit ? N.S.whump : 1) * factor }; }
 
 // w21: das Kissen im Kissen trifft jeden noch einmal mit
 function inner(N, got, dmg) { if (!N.S.second || !N.wears.length || !got.length) return; for (const e of got) hurt(N, e, dmg * INNER.dmg, { push:0, src:'inner' }); N.ev.push({ k:'inner', x:N.nod.x, y:N.nod.y - 30, n:got.length }); }
@@ -28,14 +36,17 @@ export function strike(N) {
   const own = N.wears; if (N.S.twin && N.nod.hand && N.off) N.wears = [N.off];
   swung(N); N.wears = own; }
 function swung(N) {
-  const n = N.nod, reach = 112 * Math.sqrt(N.area), wide = 62 * Math.sqrt(N.area), { crit, dmg } = damage(N), got = []; let c = 0;
+  const n = N.nod, z = size(N), reach = 112 * Math.sqrt(N.area) * z.reach, wide = 62 * Math.sqrt(N.area) * z.wide, { crit, dmg } = damage(N, N.S.body ? BODY.dmg : 1), got = []; let c = 0;
   // Schlagrhythmus: in einer Serie landet jeder dritte Schlag schwerer (mehr Rückstoß und Trefferhalt, gleicher Schaden)
-  const heavy = N.comboT > 0 && (N.beat + 1) % HITS.beat === 0, kick = heavy ? HITS.heavy : 1;
+  const heavy = N.comboT > 0 && (N.beat + 1) % HITS.beat === 0, kick = (heavy ? HITS.heavy : 1) * (N.S.body ? BODY.push : 1);
   for (const e of N.foes) {
     const dx = (e.x - n.x) * n.f, dy = e.y - n.y; if (dx < -30 || dx > reach + e.z * 16 || Math.abs(dy) > wide + e.z * 8) continue;
     const d = Math.hypot(e.x - n.x, dy) || 1;
     if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:n.f * .9, dy:dy / d * .5, push:(crit ? 620 : has(N, 'Fluff') ? PILLOW.Fluff.push : has(N, 'Cork') ? 420 : HITS.push) * kick, whump:crit })) { c++; got.push(e); } }
   onHits(N, got, dmg); onSwing(N, dmg); inner(N, got, dmg);
+  if (has(N, 'Leather')) N.grip = got.length ? Math.min(PILLOW.Leather.most, N.grip + 1) : 0;
+  if (has(N, 'Canvas') && Math.hypot(n.vx, n.vy) > PILLOW.Canvas.min) wave(N, dmg);
+  inflate(N, got.length, dmg);
   if (has(N, 'Linen')) wipe(N, n.x + n.f * 60, n.y, 60); // Linen wischt auch ohne Treffer
   const b = N.chest; if (b?.on && Math.abs((b.x - n.x) * n.f - 40) < reach && (b.x - n.x) * n.f > -50 && Math.abs(b.y - n.y) < wide + 30 && hitChest(N)) c++;
   c += hitProps(N, o => { const dx = (o.x - n.x) * n.f; return dx > -40 && dx < reach + 20 && Math.abs(o.y - n.y) < wide + 24; });
@@ -43,7 +54,21 @@ function swung(N) {
   if (c) { N.beat = N.comboT > 0 ? N.beat + 1 : 1; landed(N, c, (crit ? STOP.whump : STOP.smack) + (heavy ? HITS.more : 0)); N.ev.push({ k:crit ? 'whump' : 'smack', x:n.x + n.f * 60, y:n.y - 30, n:heavy ? c + 2 : c, heavy }); } else N.ev.push({ k:'miss', x:n.x + n.f * 60, y:n.y - 30 }); }
 
 // Nach jedem gelandeten WHUMP: Cold Side verbraucht sich, Federn fliegen
-function whumped(N) { if (N.sure > 0) N.sure--; burst(N); }
+function whumped(N) { if (N.sure > 0) N.sure--; if (N.S.lining && N.wears.length) N.reline = true; burst(N); }
+// w32 Loose Lining: bei jedem WHUMP wechselt das Material im Kissen
+export function reline(N) {
+  if (!N.reline) return; N.reline = false; if (!N.wears.length) return;
+  const all = MATERIALS.filter(m => m[2] <= N.best + 1).map(m => m[0]); let i = all.indexOf(N.wears[0]), next; do next = all[++i % all.length]; while (all.length > N.wears.length && N.wears.includes(next));
+  N.wears = [next, ...N.wears.slice(1)]; N.grip = 0; N.ev.push({ k:'lining', m:next, x:N.nod.x, y:N.nod.y - 60 }); }
+// Canvas: eine Welle läuft vor Nod her
+function wave(N, dmg) {
+  const P = PILLOW.Canvas, n = N.nod; N.ev.push({ k:'wave', x:n.x, y:n.y, f:n.f, len:P.len });
+  for (const e of N.foes) { const dx = (e.x - n.x) * n.f; if (dx > 0 && dx < P.len && Math.abs(e.y - n.y) < P.half + e.z * 8) hurt(N, e, dmg * (P.dmg + P.more * level(N)), { dx:n.f, push:P.push, src:'wave' }); } }
+// w29 Pufferfish Pillow: bläht sich mit jedem Treffer auf und platzt dann
+function inflate(N, hits, dmg) {
+  if (!N.S.puffer || !hits) return; N.puff += hits; if (N.puff < PUFF.full) return;
+  N.puff = 0; const n = N.nod; N.ev.push({ k:'pufferburst', x:n.x, y:n.y - 30, r:PUFF.r });
+  for (const e of N.foes) { const dx = e.x - n.x, dy = e.y - n.y, d = Math.hypot(dx, dy) || 1; if (Math.hypot(dx, dy * 1.3) < PUFF.r) hurt(N, e, dmg * PUFF.dmg, { dx:dx / d, dy:dy / d * .7, push:PUFF.push, src:'puffer' }); } }
 
 // Big Windup: Taste halten lädt auf, Loslassen schlägt rundum
 export function windup(N, I, dt) {
@@ -60,7 +85,7 @@ export function spin(N) {
     const dx = e.x - n.x, dy = e.y - n.y; if (Math.hypot(dx, dy * 1.3) > r + e.z * 16) continue;
     const d = Math.hypot(dx, dy) || 1;
     if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:dx / d, dy:dy / d * .7, push:WINDUP.push, whump:crit, stun:.6, src:'spin' })) { c++; got.push(e); } }
-  onHits(N, got, dmg / WINDUP.dmg, true); inner(N, got, dmg);
+  onHits(N, got, dmg / WINDUP.dmg, true); inner(N, got, dmg); inflate(N, got.length, dmg / WINDUP.dmg);
   if (has(N, 'Linen')) wipe(N, n.x, n.y, r);
   const b = N.chest; if (b?.on && Math.hypot(b.x - n.x, (b.y - n.y) * 1.3) < r + 40 && hitChest(N, 3)) c++;
   c += hitProps(N, o => Math.hypot(o.x - n.x, (o.y - n.y) * 1.3) < r + 20);
