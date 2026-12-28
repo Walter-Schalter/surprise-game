@@ -1,5 +1,5 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
-import { M } from '../core/data.js'; import { INFO, choose } from './frets.js'; import { share } from './pillow.js';
+import { M } from '../core/data.js'; import { INFO, choose, ARMOR } from './frets.js'; import { share } from './pillow.js';
 export const ARENA = { x0:46, x1:1234, y0:238, y1:700 }, HOLE = { x:640, y:172 }, CHEST = { x:640, y:330 };
 const SNOOZE_LOOT = 1.5;
 export const LUCKY = { chance:.01, times:10 };          // f3, je Stufe 1 %
@@ -13,6 +13,8 @@ export const worth = (N, n) => n * M.lootG ** (N.floor - 1) * N.S.fluff * (1 + N
 // Schaden an einem Fret. dx, dy = Richtung des Rückstoßes (vom Angreifer weg)
 export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src = 'swing', stun = 0 } = {}) {
   if (e.dead || e.born < .5) return false;
+  // Buttonbug: von vorn prallt es ab, von hinten ist er weich. WHUMP und Rundumschlag gehen durch den Panzer.
+  if (e.k === 'button' && !whump && dx && src !== 'spin' && src !== 'knot') { const front = dx * e.f < 0; dmg *= front ? ARMOR.front : ARMOR.back; if (front) { N.ev.push({ k:'clank', x:e.x + e.f * 16, y:e.y - 24 * e.z }); push *= .5; } }
   e.hp -= dmg; e.hit = 1; const w = push / (e.strong ? 2.6 : 1); e.kx += dx * w; e.ky += dy * w;
   if (e.st !== 'rush' && !e.strong) { e.stun = Math.max(e.stun, stun || (whump ? .5 : .16)); if (e.st === 'tell') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
   N.ev.push({ k:'hit', x:e.x, y:e.y - 26 * e.z, dmg, whump, id:e.id, kind:e.k, src });

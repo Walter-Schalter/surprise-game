@@ -103,3 +103,26 @@ test('Kissen Button: ein Knopf springt von Gegner zu Gegner', () => {
 
 test('Kissen: mehrere Materialien wirken zugleich', () => {
   const N = night({ w3:1 }, { wear:['Sock', 'Wool'] }); dummy(N, 720, 480); dummy(N, 720, 560); const ev = swingOnce(N); assert.ok(of(ev, 'wrap').length && of(ev, 'thread').length); });
+
+// Frets: jede Art hat ihr eigenes Verhalten
+const fret = (N, k, x, y, o = {}) => { const e = add(N, k, x, y); Object.assign(e, { born:1, hp:1e9, max:1e9, cd:99, ...o }); return e; };
+const attack = (N, e) => { Object.assign(e, { cd:0, st:'walk', turn:99, ax:0, ay:0 }); const path = []; for (let i = 0; i < 200 && !(path.length && e.st === 'rest'); i++) { N.nod.inv = 9; step(N, still); N.ev.length = 0; if (e.st === 'rush') path.push([e.x, e.y]); } return path; };
+
+test('Dust Bunny: hüpft in kleinen Gruppen', () => {
+  const N = night(); const a = fret(N, 'bunny', 200, 300), b = fret(N, 'bunny', 380, 420), c = fret(N, 'bunny', 250, 500); N.nod.x = 1150; N.nod.y = 650; N.nod.cd = 1e9; run(N, 6);
+  assert.ok(b.pack === a.id || c.pack === a.id || c.pack === b.id, 'Gruppe'); const far = Math.max(Math.hypot(a.x - b.x, a.y - b.y), Math.hypot(a.x - c.x, a.y - c.y)); assert.ok(far < 160, 'Abstand ' + far); });
+
+test('Sockling: springt in einem Satz bis knapp hinter Nod', () => {
+  const N = night(); N.nod.cd = 1e9; const e = fret(N, 'sock', 440, 520); const path = attack(N, e); const [x] = path.at(-1); assert.ok(x > 660 && x < 720, 'Landung ' + x); });
+
+test('Woolly: rollt geradeaus, hinterlässt Faden, der Nod bremst', () => {
+  const N = night(); N.nod.cd = 1e9; const e = fret(N, 'wool', 330, 520); const path = attack(N, e); assert.ok(path.at(-1)[0] - path[0][0] > 200); assert.ok(path.every(p => Math.abs(p[1] - 520) < 2)); assert.ok(N.lint.length > 6);
+  const speed = lint => { const O = night(); if (lint) for (let x = 600; x < 900; x += 20) O.lint.push({ x, y:520, t:9 }); run(O, .5, { x:1, y:0 }); return O.nod.x - 640; }; assert.ok(speed(true) < speed(false) * .75); });
+
+test('Downling: weicht dem Ausholen aus', () => {
+  let n = 0; for (let s = 1; s <= 40; s++) { const N = night({}, { seed:s }); const e = fret(N, 'down', 720, 520, { turn:99, ax:0, ay:0 }); N.nod.sw = 0; step(N, still); if (of(N.ev, 'flutter').length) n++; assert.ok(e.dodge > 2); }
+  assert.ok(n > 10 && n < 32, String(n)); });
+
+test('Buttonbug: vorne gepanzert, hinten weich, WHUMP geht durch', () => {
+  const N = night(); const e = fret(N, 'button', 700, 520, { f:-1 }); const took = o => { const h = e.hp; hurt(N, e, 100, o); e.born = 1; return Math.round(h - e.hp); };
+  assert.equal(took({ dx:1 }), 45); assert.equal(of(N.ev, 'clank').length, 1); assert.equal(took({ dx:-1 }), 150); assert.equal(took({ dx:1, whump:true }), 100); assert.equal(took({ dx:1, src:'spin' }), 100); });
