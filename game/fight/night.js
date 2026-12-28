@@ -182,12 +182,12 @@ function alarmClock(N, dt) {
   N.alarmed = true; let x, y, i = 0; do { x = N.rnd.range(ARENA.x0 + 80, ARENA.x1 - 80); y = N.rnd.range(ARENA.y0 + 60, ARENA.y1 - 40); } while (++i < 20 && Math.hypot(x - N.nod.x, y - N.nod.y) < 220);
   N.clock = { x, y, bonus:BONUS.secs }; N.ev.push({ k:'clock', x, y }); }
 
-export const CROWD = 140; // n12 Overcrowded: kein Nachschub-Limit mehr, nur diese Grenze, damit es flüssig bleibt
-export const MOST = 220;  // mehr sind nie im Zimmer, damit es flüssig bleibt
+export const CROWD = 140; // n12 Overcrowded: kein Nachschub-Limit mehr, mindestens so viele, und immer mehr als ohne
+export const MOST = 240;  // mehr sind nie im Zimmer, damit es flüssig bleibt
 // Höchstzahl im Zimmer. Eine Regel, die Gewimmel verspricht, bringt nie weniger als ohne sie
 export function most(N) {
   const more = Math.min(2, N.S.spawn), plain = capAt(N.floor) * more;
-  const m = N.S.crowd ? CROWD : N.tw.swarm > 1 ? Math.max(plain, Math.min(SWARM, N.cap * more)) : plain;
+  const m = N.S.crowd ? Math.max(CROWD, plain * 1.08) : N.tw.swarm > 1 ? Math.max(plain, Math.min(SWARM, N.cap * more)) : plain;
   return Math.min(MOST, m * N.hard.crowd); } // Pact Full House
 const own = N => N.foes.reduce((s, e) => s + !e.par, 0); // Frets im Zug zählen nicht zum Nachschub
 // Loose Threads: immer ein Fret trägt den losen Faden

@@ -36,7 +36,11 @@ function teach(N) { const s = app.st.seen; if (app.hint || app.st.nights || N.ph
 // Das Zimmer der nächsten Nacht wird vorgemalt, damit sie ohne Halt beginnt
 let hope = ''; function ahead() { const st = app.st, L = derive(st.q).wear ? [].concat(st.wear || []) : [], key = st.start + L.join(); if (key !== hope) { hope = key; view.expect(Math.max(1, Math.min(st.start, st.best + 1)), L); } }
 // Läuft es ruckelig, wird das Bild etwas gröber gerechnet, bevor das Spiel langsam wird.
-function adapt() { if (document.hidden || app.mode !== 'night') return; if (app.fps < 48) slow++; else slow = Math.max(0, slow - 1); if (slow >= 3 && view.quality > .55) { view.quality = Math.max(.55, view.quality - .15); slow = 0; view.resize(); } }
+let tried = null;
+function adapt() { if (document.hidden || app.mode !== 'night' || app.adaptOff) return;
+  if (tried && ++tried.n > 3) { if (app.fps < tried.fps * 1.08) { view.quality = tried.q; view.resize(); app.adaptOff = true; } tried = null; return; } // Hat es nichts gebracht (Handy im Sparmodus), wieder scharf zeichnen
+  if (tried) return; if (app.fps < 48) slow++; else slow = Math.max(0, slow - 1);
+  if (slow >= 3 && view.quality > .55) { tried = { fps:app.fps, q:view.quality, n:0 }; view.quality = Math.max(.55, view.quality - (app.fps < 30 ? .3 : .15)); slow = 0; view.resize(); } }
 if (Q.has('bench')) import('./bench.js').then(m => m.bench(app)); else { title(); if (!Q.has('new')) createSync(app).then(y => { app.sync = y; }); } requestAnimationFrame(loop); document.body.dataset.ready = 1;
 
 { const v = document.createElement('canvas'); v.width = v.height = 128; drawIcon(v.getContext('2d'), 128); const l = document.createElement('link'); l.rel = 'icon'; l.href = v.toDataURL(); document.head.append(l); }
