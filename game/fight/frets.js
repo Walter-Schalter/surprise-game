@@ -24,7 +24,7 @@ export const INFO = { // hp Leben, v Tempo, r Körper, near Abstand für Angriff
   // Welt 4
   leafling: { mat:'Leaves', hp:1, v:52, r:21, near:140, tell:.65, rush:340, len:.38, rest:2.6, sit:.7, light:1.35, n:1 },   // Zickzack, sammelt sich zu Haufen
   dandel: { mat:'Seed Down', hp:1.2, v:34, r:23, near:330, tell:.85, rush:0, len:.4, rest:4, sit:1, light:1, n:1 },         // pustet Schirmchen
-  kitebat: { mat:'Sailcloth', hp:1.1, v:90, r:22, near:240, tell:.75, rush:520, len:.5, rest:2.8, sit:.9, light:1.1, n:1 }, // kreist an seiner Schnur, stürzt herab
+  kitebat: { mat:'Sailcloth', hp:1.1, v:90, r:22, near:220, tell:.8, rush:450, len:.5, rest:2.8, sit:.9, light:1.1, n:1 }, // kreist an seiner Schnur, stürzt herab
   ropeworm: { mat:'Rope', hp:1.6, v:42, r:23, near:150, tell:.7, rush:360, len:.55, rest:2.8, sit:.8, light:.85, n:1 },     // hängt sich an Nachbarn und schwingt
   balloony: { mat:'Rubber', hp:1.4, v:38, r:26, near:240, tell:.9, rush:0, len:.8, rest:3.2, sit:.9, light:1.25, n:1 } };   // bläst sich auf, plumpst, federt
 export const BALLOON = { high:110, hops:[[.8, 110, 70], [.4, 52, 52], [.28, 24, 40]] }; // je Sprung: Dauer, Höhe, Ring beim Aufprall
