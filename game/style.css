@@ -3,6 +3,7 @@
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--cream);font:600 16px/1.4 var(--text);touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 #stage,#hud,#screen{position:fixed;inset:0}
+#screen{pointer-events:none}#screen>*{pointer-events:auto} /* leere Ebene darf Finger nicht abfangen */
 #stage canvas{position:absolute;display:block}
 html[data-input=mouse] #stage.play{cursor:none}
 #hud{pointer-events:none;font-family:var(--head)}
@@ -48,7 +49,8 @@ button.big{font-size:21px;padding:14px 30px;min-height:56px}
 button.square{width:48px;min-width:48px;padding:0;display:grid;place-items:center}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.grow{flex:1}
 #title{display:grid;justify-items:center;gap:14px;text-align:center;align-content:end;padding-bottom:7vh;height:100%;background:linear-gradient(transparent 40%,rgba(14,9,15,.72))}
-#toast{position:fixed;left:50%;top:27%;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;pointer-events:none;z-index:9}
+#toast{position:fixed;left:50%;top:14%;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;pointer-events:none;z-index:9}
+html[data-mode=night] #toast{top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
 #toast div{background:rgba(44,31,40,.94);border:3px solid var(--gold);border-radius:16px;padding:8px 18px;font:800 18px/1.25 var(--head);text-align:center;animation:toast 2.6s both}
 #toast small{display:block;font:600 14px/1.3 var(--text);color:#d8c6bd}
 @keyframes toast{0%{transform:translateY(16px) scale(.9);opacity:0}8%,82%{transform:none;opacity:1}100%{transform:translateY(-12px);opacity:0}}

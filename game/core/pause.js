@@ -10,7 +10,7 @@ export function showPause(app) { installTextures(); const st = app.st, night = a
   const back = () => { if (night) app.pause(false); else { d.remove(); app.save(); before?.focus?.({ preventScroll:true }); } };
   // Tastatur bleibt im Fenster; außerhalb der Nacht schließt Escape
   d.onkeydown = e => { if (e.key === 'Escape' && !night) { e.stopPropagation(); back(); } if (e.key !== 'Tab') return; const f = [...d.querySelectorAll('button,input,textarea')], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f.at(e.shiftKey ? -1 : 0).focus(); } };
-  d.onclick = async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'go') back(); if (a === 'wake') { app.pause(false); app.N.left = 0; }
+  d.onclick = async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'go') back(); if (a === 'wake') { app.pause(false); app.wake(); }
     if (a === 'copy') { const c = await toCode(st); ta.value = c; ta.select(); try { await navigator.clipboard.writeText(c); msg('Kopiert.'); } catch { msg('Bitte den markierten Text kopieren.'); } }
     if (a === 'paste') { const s = await fromCode(ta.value); if (!s) return msg('Der Code ist unvollständig oder falsch.'); if (sure !== ta.value) { sure = ta.value; return msg(`Code: Ebene ${s.best}, ${s.nights} Nächte. Hier: Ebene ${st.best}, ${st.nights} Nächte. Zum Ersetzen noch einmal „Code laden“.`); } app.paused = false; app.sound.pause(false); d.remove(); app.load(s); app.toast('Spielstand geladen'); } };
   app.screen.append(d); $('[data-a=go]').focus({ preventScroll:true }); }
