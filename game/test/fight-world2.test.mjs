@@ -83,7 +83,7 @@ test('w17 Twin Pillows: im Wechsel mit eigener Füllung, schneller', () => {
 
 test('w21 Second Filling: ein zweites Material wirkt mit, und das innere Kissen stupst nach', () => {
   const N = night({ w3:1, w21:1 }, { wear:'Fluff', best:12 }); assert.equal(N.wears.length, 2); assert.notEqual(N.wears[1], 'Fluff'); const e = dummy(N, 720, 520); const ev = swing(N); const h = of(ev, 'hit').filter(x => x.id === e.id); assert.equal(h.length, 2); assert.equal(of(ev, 'inner').length, 1); assert.ok(Math.abs(h[1].dmg / h[0].dmg - .35) < .06);
-  const O = night({ w21:1 }); dummy(O, 720, 520); assert.equal(of(swing(O), 'inner').length, 0, 'ohne Kissen nichts'); assert.ok(!BUILT.has('w21'), 'w21 braucht t9 (Werkstatt)'); });
+  const O = night({ w21:1 }); dummy(O, 720, 520); assert.equal(of(swing(O), 'inner').length, 0, 'ohne Kissen nichts'); assert.ok(BUILT.has('w21')); });
 
 test('w24 Aftershock: WHUMP-Opfer platzen und treffen Nachbarn', () => {
   const N = night({ w24:2 }); N.nod.cd = 1e9; const a = dummy(N, 700, 500, 100), b = dummy(N, 760, 500, 1e9); hurt(N, a, 200, { whump:true }); const ev = run(N, .3); assert.equal(of(ev, 'aftershock').length, 1); assert.ok(Math.abs((1e9 - b.hp) - 55) < .01, '' + (1e9 - b.hp));
@@ -110,11 +110,11 @@ test('Odd: Chewed Pencil', () => { assert.equal(odd(['Chewed Pencil']).peek, 1);
 test('Odd: Warm Pebble', () => { assert.equal(night({}, { keep:['Warm Pebble'] }).left, night().left + 3); });
 test('Odd: Squeaky Duck', () => { const push = keep => { const N = night({}, { keep }); N.nod.cd = 1e9; const far = dummy(N, 900, 520); const e = free(N, 'bunny', N.nod.x, N.nod.y); Object.assign(e, { st:'rush', c:0, tx:0, ty:0 }); run(N, .5); return far.x - 900; }; assert.ok(push(['Squeaky Duck']) > 40); assert.equal(push([]), 0); });
 
-test('alle Kampf-Flicken der Zweige W, D, S, N bis Ebene 50 sind gebaut (w21 wartet auf t9)', () => {
-  assert.deepEqual(QUILT.filter(n => n.floor <= 50 && 'WDSN'.includes(n.br) && !BUILT.has(n.id)).map(n => n.id), ['w21']); });
+test('alle Kampf-Flicken der Zweige W, D, S, N bis Ebene 50 sind gebaut', () => {
+  assert.deepEqual(QUILT.filter(n => n.floor <= 50 && 'WDSN'.includes(n.br) && !BUILT.has(n.id)).map(n => n.id), []); });
 
 test('eine volle Nacht in Welt 2 mit allem läuft sauber und gleich bei gleichem Startwert', () => {
-  const play = () => { const q = {}; for (const n of QUILT) if (BUILT.has(n.id) && n.br !== 'T') q[n.id] = Math.min(n.max, 2); q.w21 = 1; q.f14 = 1;
+  const play = () => { const q = {}; for (const n of QUILT) if (BUILT.has(n.id) && n.br !== 'T') q[n.id] = Math.min(n.max, 2); q.f14 = 1;
     const N = createNight({ stats:derive(q), seed:21, floor:36, best:45, wear:['Popcorn', 'Cork', 'Beeswax'], keep:['Squeaky Duck'] }); N.S.dmg *= 2000; let i = 0; while (N.phase !== 'over' && i < 6000) { const a = i++ / 40; step(N, { x:Math.cos(a), y:Math.sin(a * 1.4), charge:i % 200 < 70, dash:i % 150 === 0, throw:i % 210 === 0, snooze:N.phase === 'ring' && N.pt > 2.2 }); N.ev.length = 0; assert.ok(Number.isFinite(N.nod.x + N.nod.y + N.left)); for (const e of N.foes) assert.ok(Number.isFinite(e.x + e.y + e.hp), e.k); }
     return [N.floor, N.killsAll, JSON.stringify(N.bag)]; };
   const a = play(); assert.ok(a[1] > 100, String(a)); assert.deepEqual(play(), a); });

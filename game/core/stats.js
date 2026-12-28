@@ -7,7 +7,7 @@ QUILT.forEach(n => { if (n.mark === 'Z' && /^(Firmer Stuffing|Quick Wrists|Long 
 't4 t7 t8 t9 t11 t13'.split(' ').forEach(id => BUILT.add(id)); // Werkstatt, Aufgabe 04 Teil 2
 // Kampf-Flicken (Aufgabe 03)
 'w6 d5 s1 s3 f3 n2 f5 n3 w8 w9 w10 d8 s2 d6 n5 d9 n7 f8 w13 s4 w16 s5 d10 f11 d11 d12 f7'.split(' ').forEach(id => BUILT.add(id));
-'n8 w18 n9 s6 s7 w17 w24 n11'.split(' ').forEach(id => BUILT.add(id)); // Welt 2; w21 erst, wenn t9 gebaut ist
+'n8 w18 n9 s6 s7 w17 w21 w24 n11'.split(' ').forEach(id => BUILT.add(id)); // Welt 2
 // Zahl-Flicken wirken wie in den Daten. Diese hier wirken im Spiel anders als im Modell:
 const REAL = { f1:(s, l) => { s.pick *= 1.22 ** l; }, s3:(s, l) => { s.snoozeTime += l; }, w18:(s, l) => { s.whump *= 1 + .6 * l; }, n4:(s, l) => { s.thin *= .91 ** l; } };
 export function derive(q = {}) {
