@@ -2,7 +2,7 @@
 import { QUILT, M, WORLDS, LAYOUT } from './data.js';
 export const PATCH = Object.fromEntries(QUILT.map(n => [n.id, n]));
 // Nur gebaute Flicken erscheinen auf der Decke. Wer einen Flicken baut, trägt ihn hier ein.
-export const BUILT = new Set('w1 w2 w3 w4 w5 d1 d2 d3 d4 t1 t2 f1 f2 f4 n1 n4 t3 t6'.split(' '));
+export const BUILT = new Set('w1 w2 w3 w4 w5 d1 d2 d3 d4 t1 t2 f1 f2 f4 n1 n4 t3 t6 n0 n30 n31'.split(' '));
 QUILT.forEach(n => { if (n.mark === 'Z' && /^(Firmer Stuffing|Quick Wrists|Long Pillowcase|Deeper Breath|Slipper Skates|Fluffier Frets|Neat Stitches|Restless Night)/.test(n.name)) BUILT.add(n.id); });
 't4 t7 t8 t9 t11 t13'.split(' ').forEach(id => BUILT.add(id)); // Werkstatt, Aufgabe 04 Teil 2
 't15 t17 f14 f16 f19'.split(' ').forEach(id => BUILT.add(id)); // Werkstatt, Aufgabe 04 Teil 3; f12, f13 und f17 erst mit ihrer Wirkung im Kampf
