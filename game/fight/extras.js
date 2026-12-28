@@ -1,5 +1,5 @@
 // Was sonst noch im Zimmer passiert: Schaf, Wecker, Parade, Gähnen, Schneeball, Schnarch-Schild, Schlafwandeln.
-import { M } from '../core/data.js'; import { hurt, ARENA, MARBLE } from './hit.js'; import { SPECIAL } from './special.js';
+import { M } from '../core/data.js'; import { hurt, ARENA, MARBLE } from './hit.js'; import { SPECIAL } from './special.js'; import { swat } from './world4.js';
 export const SHEEP = { after:1.5, speed:185, secs:.75 };            // d10: je Stufe 0,75 s, getroffen wird es meistens
 export const CLOCK = { radius:340, dmg:1.5, push:820, stun:1.2 };    // s4
 export const PARADE = { count:22, speed:95, loot:2, hp:.6, from:5, to:9 }; // n5
@@ -20,7 +20,7 @@ const shove = (e, x, y, v) => { const dx = e.x - x, dy = e.y - y, d = Math.hypot
 
 // Schaf und Wecker treffen: test(o) sagt, ob der Angriff sie erreicht
 export function hitProps(N, test) {
-  let c = 0; if (N.sheep && test(N.sheep)) { catchSheep(N); c++; } if (N.clock && test(N.clock)) { punch(N); c++; } return c; }
+  let c = 0; if (N.sheep && test(N.sheep)) { catchSheep(N); c++; } if (N.clock && test(N.clock)) { punch(N); c++; } if (N.chutes.length) c += swat(N, test); return c; }
 
 // Counting Sheep: einmal je Ebene hüpft ein Schaf durchs Bild
 export function sheep(N, dt) {

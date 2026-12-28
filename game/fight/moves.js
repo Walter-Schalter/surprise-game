@@ -1,5 +1,5 @@
 // Nods Können: Schlag, Rundumschlag (Big Windup) und Rutscher (Blanket Dash).
-import { M, MATERIALS } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, level, PILLOW } from './pillow.js'; import { hitProps, yawn, string, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe } from './world2.js';
+import { M, MATERIALS } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, level, PILLOW } from './pillow.js'; import { hitProps, yawn, string, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe } from './world2.js'; import { bubble, charged, BUBBLE, ECHO } from './world4.js';
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
 export const WINDUP = { time:.7, hold:.15, radius:150, dmg:2.2, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
 export const DASH = { time:.18, speed:920, cd:1.4, safe:.3 };
@@ -12,7 +12,7 @@ export const PUFF = { full:24, grow:.25, r:200, dmg:2.5, push:700 };       // w2
 export const CHOIR = { every:1.2, window:.15 };                            // s9 Snore Choir: Schläge im Takt sind WHUMPs
 // Wie groß der Schlag gerade ist (1 = gewöhnlich)
 export function size(N) {
-  const k = (1 + N.puff / PUFF.full * PUFF.grow) * (1 + N.grip * (PILLOW.Leather.wide + PILLOW.Leather.more * level(N))), body = N.S.body;
+  const k = (1 + N.puff / PUFF.full * PUFF.grow) * (1 + N.grip * (PILLOW.Leather.wide + PILLOW.Leather.more * level(N))) * (N.sail ? 1 + N.sail * (PILLOW.Sailcloth.wide + PILLOW.Sailcloth.more * level(N)) : 1), body = N.S.body;
   return { reach:(body ? BODY.reach : 1) * k, wide:(body ? BODY.wide : 1) * k }; }
 const onBeat = N => !!N.S.choir && (N.choirT < CHOIR.window || N.choirT > CHOIR.every - CHOIR.window);
 export const STOP = { smack:.035, whump:.085, spin:.11, bank:.13, refill:.12, min:.02 };
@@ -26,7 +26,7 @@ export function landed(N, c, stop) {
   if (N.S.yawn && Math.floor(was / YAWN.every) < Math.floor(N.combo / YAWN.every)) yawn(N); }
 export function freeze(N, s) { const t = Math.min(s, N.bank); if (t >= STOP.min && t > N.stop) { N.bank -= t - Math.max(0, N.stop); N.stop = t; } }
 
-function damage(N, factor = 1) { const r = N.rnd(), crit = N.sure > 0 || r < N.S.crit || onBeat(N); return { crit, dmg:M.dmg * N.S.dmg * (crit ? N.S.whump : 1) * factor }; }
+function damage(N, factor = 1) { const r = N.rnd(), crit = N.sure > 0 || r < N.S.crit || onBeat(N); return { crit, dmg:M.dmg * N.S.dmg * (crit ? N.S.whump : 1) * factor * charged(N) }; }
 
 // w21: das Kissen im Kissen trifft jeden noch einmal mit
 function inner(N, got, dmg) { if (!N.S.second || !N.wears.length || !got.length) return; for (const e of got) hurt(N, e, dmg * INNER.dmg, { push:0, src:'inner' }); N.ev.push({ k:'inner', x:N.nod.x, y:N.nod.y - 30, n:got.length }); }
@@ -47,6 +47,9 @@ function swung(N) {
   if (has(N, 'Leather')) N.grip = got.length ? Math.min(PILLOW.Leather.most, N.grip + 1) : 0;
   if (has(N, 'Canvas') && Math.hypot(n.vx, n.vy) > PILLOW.Canvas.min) wave(N, dmg);
   inflate(N, got.length, dmg);
+  if (N.S.echo) N.echoes.push({ t:ECHO.wait, x:n.x, y:n.y, f:n.f, reach, wide, dmg:dmg * ECHO.dmg * N.S.echo });
+  if (N.S.bubble && got.length && ++N.bubbleN % BUBBLE.every === 0) { const e = got.find(e => !e.dead && !e.strong && !e.bub && !e.par); if (e) bubble(N, e, n.f, dmg); }
+  if (got.length) N.sail = 0;
   if (has(N, 'Linen')) wipe(N, n.x + n.f * 60, n.y, 60); // Linen wischt auch ohne Treffer
   const b = N.chest; if (b?.on && Math.abs((b.x - n.x) * n.f - 40) < reach && (b.x - n.x) * n.f > -50 && Math.abs(b.y - n.y) < wide + 30 && hitChest(N)) c++;
   c += hitProps(N, o => { const dx = (o.x - n.x) * n.f; return dx > -40 && dx < reach + 20 && Math.abs(o.y - n.y) < wide + 24; });
