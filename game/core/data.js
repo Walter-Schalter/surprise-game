@@ -125,7 +125,7 @@ t23|Neat Stitches VIII|T|84|12|1.6|0|t20|xvalue:.15|Z|+15 % Verkaufspreis
 f22|Fluffier Frets VIII|F|88|12|1.6|0|f21|xfluff:.15|Z|+15 % Beute pro Fret
 w35|Bubble Pillow|W|85|1|1|17|w29|xaspd:0.4|S|Jeder vierte Treffer fängt einen Fret in einer Blase, die andere mitnimmt
 d19|Deeper Breath V|D|87|4|1.6|0|d18|+time:2|Z|+2 s Schlaf pro Nacht
-f23|Keepsake Shelf|F|88|3|1.7|0|f14|xvalue:0.25|S|Je Level steht ein Fundstück auf dem Nähtisch und lockt Kunden an: +15 bis +60 % Verkaufspreis, je seltener, desto mehr
+f23|Keepsake Shelf|F|88|3|1.7|0|f14|xvalue:0.25|S|Je Level steht ein Fundstück auf dem Nähtisch und lockt Kunden an: +15 % Verkaufspreis, für seltene +25 %
 t24|Reversible Quilt|T|91|1|1|15|t23|xvalue:0.4|S|Jede volle Reihe gibt +2 % mehr. Und du kannst die Decke umdrehen: Hinten geben die Reihen Schlagkraft statt Beute und Verkaufspreis
 w36|Quick Wrists V|W|92|4|1.6|0|w28|xaspd:.08|Z|+8 % Schlagtempo
 n14|Night Terror Pact|N|94|5|1.7|8|n13|xfluff:0.25|S|Freiwillige Erschwernisse wählen, jede erhöht die Beute

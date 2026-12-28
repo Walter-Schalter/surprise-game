@@ -41,7 +41,7 @@ export const visible = (st, n) => BUILT.has(n.id) && n.req.every(r => level(st, 
 export const OVER = 2;
 export const favs = st => (st.fav || []).filter(id => PATCH[id] && level(st, id) >= PATCH[id].max).slice(0, level(st, 't21'));
 export const cap = (st, n) => n.max + (favs(st).includes(n.id) ? OVER : 0);
-export const favable = (st, n) => n.mark === 'Z' && n.max < 99 && level(st, n.id) >= n.max && !favs(st).includes(n.id) && favs(st).length < level(st, 't21');
+export const favable = (st, n) => n.mark === 'Z' && !n.sim.every(e => e.key === 'time') && n.max < 99 && level(st, n.id) >= n.max && !favs(st).includes(n.id) && favs(st).length < level(st, 't21');
 export function love(st, id) { if (!favable(st, PATCH[id])) return false; st.fav = [...favs(st), id]; return true; }
 // Lösen gibt die Stufen über dem Maximum zum gezahlten Preis zurück
 export function unlove(st, id) { if (!st.fav?.includes(id)) return false; const n = PATCH[id], p = st.paid[id]; let sum = 0; for (let l = n.max; l < level(st, id); l++) sum += cost(n, l); if (level(st, id) > n.max) { st.q[id] = n.max; if (p) { sum = Math.min(sum, p[0]); p[0] -= sum; st.coins += sum; } } st.fav = st.fav.filter(x => x !== id); return true; }
