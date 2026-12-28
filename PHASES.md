@@ -1,160 +1,168 @@
-# PHASES – Bauplan in 84 Schritten
+# PHASES – Bauplan
 
-**Regeln für jede Phase:** Alle bisherigen Tests bleiben grün. Neues wird im echten Browser gespielt und per Screenshot geprüft. Neue Upgrades kommen nur aus `design/data.mjs`. Danach sichern und veröffentlichen. Kommt Feedback, geht es vor.
-**Kontrollpunkte ⛳:** Hier wird der Stand mit WISHES.md verglichen. Passt er nicht, wird erst verbessert.
-**Späte Inhalte** sind hier nur neutral benannt; Details in `design/SPOILERS.md`.
+**Regeln für jede Phase:** Alle bisherigen Tests bleiben grün. Neues wird im echten Browser gespielt und per Screenshot geprüft. Danach sichern und veröffentlichen. Feedback geht immer vor.
+**Kennungen** wie „w5“ verweisen auf Upgrades in `design/data.mjs`. `node design/check.mjs` prüft, dass jedes Upgrade genau einmal vorkommt und nie vor seiner Voraussetzung gebaut wird. Jedes Upgrade bekommt beim Bau seine echten Spielwerte und einen Test, der sie mit dem Text vergleicht. Die Modellwirkung in den Daten dient nur der Tempo-Rechnung.
+**Kontrollpunkte ⛳:** Stand gegen WISHES.md und Simulation prüfen, nur mit bereits gebauten Teilen. Ob es sich gut anfühlt, entscheidet hier das Feedback; ohne Feedback entscheidet ein eigener, kompletter Durchlauf mit Notizen.
+**Späte Inhalte** sind neutral benannt; Details in `design/SPOILERS.md`.
 
 ## Phase 1: Eine Nacht, die Spaß macht
-**Ziel:** Ein kleiner, vollständiger Kreislauf, den man freiwillig zehnmal spielt.
+**Ziel:** Ein kleiner, vollständiger Kreislauf mit dem Dreh des Spiels, den man freiwillig zehnmal spielt.
 
 **Aufgaben**
-1. Seite mit Spielfläche, fester 60er-Takt, Zufall mit Startwert, Eingabe als Absicht.
-2. Nod läuft zur Maus und schlägt selbst; Grumbun und Sockodile mit je einem klaren Angriff.
-3. Treffer: kurzer Halt, weißer Umriss, Zahl, Federwolke, Rückstoß, Quetschen. Beute fliegt zu Nod.
-4. 20 Sekunden Nacht mit Wecker, Loch in die nächste Ebene, Ebenen 1 bis 3.
-5. Einfache Werkstatt: Flausch wird zu Kissen, ein Kunde kauft.
-6. Decke mit sieben Flicken: Firmer Stuffing, Quick Wrists, Neat Stitches, Static Cling, Deeper Breath, Corner Hit, Long Pillowcase.
-7. Sechs Töne: Schlag, WHUMP, Platzen, Sammeln, Kasse, Wecker. Speichern nach jeder Nacht. Knopf für stumm.
+1. Spielfläche, fester 60er-Takt, Zufall mit Startwert, Eingabe als Absicht (Richtung, Aufladen, Rutschen, Wurf, Bestätigen).
+2. Figuren der Grafik-Probe werden beim Start einmal in Bilder vorgezeichnet (Posen × 3 Linienfassungen, dazu weißer Umriss). Im Spiel werden nur noch diese Bilder bewegt, gedreht und gequetscht.
+3. Nod läuft zur Maus und schlägt selbst; Grumbun und Sockodile mit je einem klaren Angriff.
+4. Treffer: kurzer Halt, weißer Umriss, Zahl, Federwolke, Rückstoß. Beute fliegt zu Nod.
+5. 20 Sekunden Nacht mit Wecker, Loch in die nächste Ebene, Ebenen 1 bis 3.
+6. Werkstatt mit einem Klick: alles stopfen, alles verkaufen, höchstens 6 Sekunden.
+7. Ab Nacht 3 die erste Wahl: das beste Kissen verkaufen **oder selbst tragen**.
+8. Decke mit den sieben Flicken von Ring 1: `w1`, `w2`, `w4`, `w5`, `d1`, `f1`, `t1`.
+9. Sechs Töne, Stummschalter, Speichern nach jeder Nacht mit Versionsnummer und Umwandlung alter Stände.
 
-**Tests:** Spielregeln ohne Bild (Schaden, Zeit, Kauf, Speichern und Laden). Ein automatischer Spieler schafft 10 Nächte ohne Fehler. Selbst durchgespielt mit Screenshots von Nacht, Werkstatt und Decke. 60 Bilder/s bei 60 Gegnern.
+**Tests:** Spielregeln ohne Bild (Schaden, Zeit, Kauf, Speichern, beschädigter Stand). Ein automatischer Spieler schafft 10 Nächte ohne Fehler. 200 Gegner und 250 Teilchen mit höchstens 8 ms Rechenzeit je Bild. Selbst gespielt mit Screenshots von Nacht, Werkstatt und Decke.
 
-**Fertig, wenn:** Vom Laden bis zum ersten Treffer vergehen unter 5 Sekunden, die erste Nacht braucht keinen Text, der erste Kauf kommt vor 45 Sekunden, Nacht 5 fühlt sich spürbar stärker an als Nacht 1, und nichts sieht nach Platzhalter aus.
+**Fertig, wenn:** Der erste Treffer kommt unter 5 Sekunden nach dem Laden, der erste Kauf vor Sekunde 45, der erste WHUMP vor Minute 2, Ebene 2 vor Minute 5. Nacht 12 besiegt mindestens 1,5-mal so viele Gegner wie Nacht 1. Kein Bildschirm enthält Platzhalter.
 
-## A · Das Spielgefühl festigen
-
-| Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
-|---|---|---|---|---|
-| 2 | **Schlag perfektionieren** | Ausholen, Treffer, Nachschwung; Halt und Wackeln einstellbar; Zielhilfe zum dichtesten Haufen | Treffer genau im sichtbaren Bogen; 100 Schläge ohne Aussetzer | Schläge ohne Zahlen und Ton trotzdem wuchtig wirken |
-| 3 | **Beute und Sammeln** | Flugkurven, Verklumpen ab 80, steigende Tonhöhe beim Sammeln | Kein Flausch geht verloren; 500 Stück ohne Ruckler | Sammeln allein schon Freude macht |
-| 4 | **Wecker und Zeitdruck** | Uhr als Mond am Bildrand, letzte 5 Sekunden mit Ton und Licht | Uhr stimmt auf 1/60 s; Pause hält alles an | man die Restzeit fühlt, ohne hinzusehen |
-| 5 | **Falling** | Loch, Sturz, Landung; +2 s Schlaf; Ebenen 1-5 | Übergang unter 1,1 s; kein Treffer im Sturz | der Sturz der beste Moment der Nacht ist |
-| 6 | **Werkstatt mit Tempo** | Stopfen, Kundenreihe, Klang je Verkauf, alles überspringbar | Erlös = Anzeige; 1 oder 1.000 Kissen brauchen gleich lang | die Werkstatt höchstens 13 s dauert und nicht nervt |
-| 7 | **Die Decke** | Zoom, Ziehen, Annähen, Kaufbares leuchtet, kostenlos auftrennen | Kauf und Auftrennen ergeben exakt denselben Stand; Ansicht bleibt | Kaufen sich wie Annähen anfühlt |
-| 8 | **⛳ Erste 10 Minuten** | Alle Flicken der Stufen 1-2, Nachtlicht, Tempo aus dem Modell | Echte Zeiten gegen Simulation, Abweichung höchstens 25 % | zwei Durchläufe hintereinander nicht langweilen |
-
-## B · Erste echte Entscheidungen
+## A · Das Gefühl festigen (Ring 1-2)
 
 | Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
 |---|---|---|---|---|
-| 9 | **Bounce Back** | Gegner als Geschosse, Kettentreffer | Keine Gegner außerhalb der Welt; Energie endet | man bewusst Gegner auf Gegner zielt |
-| 10 | **Snooze Button** | Wahl am Wecker, Beute sichern, Treffer halbiert nur Snooze-Beute | Grundbeute nie verringert; Tastatur und Maus | die Wahl fair und jedes Mal spannend ist |
-| 11 | **Erster Herrscher** | Arena auf Ebene 5, drei erkennbare Angriffe, sichere Mondperle | Automatischer Spieler gewinnt und verliert; keine Sackgasse | man nach einer Niederlage weiß, warum |
-| 12 | **Mondperlen** | Perlen-Flicken, Anzeige, Starke Frets | Rückgabe zu 100 %; nie negativ | Perlen sich wertvoll, aber nie blockierend anfühlen |
-| 13 | **Big Windup** | Halten lädt, Loslassen räumt den Kreis | Halten über Rundenende; Verlust des Fokus | beide Schlagarten ihren Platz haben |
-| 14 | **Blanket Dash** | Rutscher durch Gegner, kurzer Schutz | Nicht durch Wände; Abklingzeit sichtbar | Ausweichen und Angreifen eins werden |
-| 15 | **Knoten im Moment** | Perfect Knot mit klarem Zeitfenster | Fenster bei 30 und 144 Hz gleich | der Klick wie ein Trommelschlag sitzt |
-| 16 | **⛳ Erste 20 Minuten** | Alle Flicken bis Stufe 3 außer Farben | Neuling-Test ohne Hinweise; Kaufpausen unter 2 min | jede Minute etwas passiert |
+| 2 | **Schlag perfektionieren** `w3` | Ausholen, Treffer, Nachschwung; Halt und Wackeln einstellbar; Zielhilfe zum dichtesten Haufen | Treffer genau im sichtbaren Bogen | Bogen und Wirkung in 100 Schlägen übereinstimmen |
+| 3 | **Beute und Sammeln** `f2` | Flugkurven, Verklumpen ab 80, steigende Tonhöhe | Kein Flausch geht verloren; 500 Stück unter 8 ms | jedes Stück in unter 1,5 s ankommt |
+| 4 | **Wecker und Snooze** `s1` | Monduhr, letzte 5 s mit Ton und Licht, Wahl nur per neuem Tastendruck, Risiko in Zahlen gezeigt | Uhr stimmt auf 1/60 s; Erwartungswert bei 0-100 % Trefferrisiko berechnet | weder Immer-Snoozen noch Nie-Snoozen gewinnt |
+| 5 | **Falling** `d3` | Loch, Sturz, Landung, Ebenen 1-5 | Übergang höchstens 1,1 s; kein Treffer im Sturz | Sturz eigenen Ton, Wind und Landestoß hat |
+| 6 | **Werkstatt mit Tempo** `t2` | Ein-Klick-Verkauf, Kundenreihe, Klang je Verkauf | Erlös = Anzeige; 1 oder 1.000 Kissen gleich schnell | die Werkstatt höchstens 6 s dauert |
+| 7 | **Die Decke** `d2` `n1` | Zoom, Annähen, Kaufbares leuchtet, kostenlos auftrennen, alles per Klick nachnähen | Kauf und Auftrennen ergeben exakt denselben Stand; Ansicht bleibt | ein Neukauf höchstens 2 Klicks braucht |
+| 8 | **⛳ Erste 10 Minuten** | Ringe 1-2, Nachtlicht | Echte Zeiten gegen Simulation, Abweichung höchstens 25 % | alle vier Spielertypen Ebene 2 vor Minute 5 schaffen |
 
-## C · Farben, Füllungen, zweite Welt
-
-| Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
-|---|---|---|---|---|
-| 17 | **Midnight Pantry** | Boden, zwei Frets, Starker, klebrige Pfützen | Lesbarkeit in Graustufen; 60 Bilder/s | die Welt auf den ersten Blick anders ist |
-| 18 | **Farben mischen** | Zwei Taschen, Sorten, Preise, Rezeptbuch, das sich selbst füllt | Alle Mischungen haben einen Preis; keine doppelt | Ausprobieren belohnt wird |
-| 19 | **Eigene Füllung** | Rose und Honey als Waffe, Wechsel vor jeder Nacht | Wirkung je Farbe einzeln geprüft | beide Farben sich klar verschieden spielen |
-| 20 | **Stammkunden** | Wünsche über mehrere Nächte, sechs gezeichnete Kunden | Jeder Wunsch erfüllbar mit dem, was offen ist | man sich auf Kunden freut |
-| 21 | **Flauschregen und Knopf** | Fluff Storm, Lucky Button, eigene Töne | Häufigkeit über 10.000 Gegner geprüft | seltene Momente herausstechen |
-| 22 | **Knäuel und Paraden** | Bunched Up, Fret Parade | Gegnerzahl gedeckelt; faire Lücken | dichte Haufen wie ein Geschenk wirken |
-| 23 | **Zweiter Herrscher** | Neue Regel statt mehr Leben | Sieg mit jeder Füllung möglich | er sich anders spielt als der erste |
-| 24 | **⛳ Erste 35 Minuten** | Alle Flicken bis Stufe 4 | Kompletter eigener Durchlauf mit Notizen | man nach 35 Minuten weiterspielen will |
-
-## D · Dritte Welt und Automatik
+## B · Erste echte Entscheidungen (Ring 3)
 
 | Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
 |---|---|---|---|---|
-| 25 | **Flooded Classroom** | Inseln, Flut in zwei Ständen, zwei Frets | Nie gefangen; Wege immer frei | Flut Taktik statt Ärger bringt |
-| 26 | **Füllung Tide und Resonanz** | Welle, drei gleiche Farben | Schaden im Rahmen des Modells | man seine erste Lieblingsmischung hat |
-| 27 | **Helping Paws** | Helfer stopft, später verkauft | Gleicher Erlös wie von Hand ohne Knoten-Bonus | Automatik entlastet, ohne die Hand wertlos zu machen |
-| 28 | **Rag Mill** | Tausch 3:1, Vorschau | Kein Gewinn durch Hin- und Hertauschen | keine Farbe mehr übrig bleibt |
-| 29 | **Federn und Druckwelle** | Feather Burst, Thunderclap, Sliding Smack | Effekte halten das 250er-Limit | Upgrades sichtbar das Bild verändern |
-| 30 | **Third Pocket** | Drei Farben, erste vier Kombis | Alle Mischungen mit drei Farben gültig | Mischen zum Tüfteln einlädt |
-| 31 | **Dritter Herrscher** | Nutzt die Flut | Lesbar bei vollem Effekt-Chaos | er den ersten Bogen würdig abschließt |
-| 32 | **⛳ Erste Stunde** | Alle Flicken bis Stufe 6 | Echte Zeiten gegen Modell; Kaufpause unter 3 min | die Stunde sich wie 20 Minuten anfühlt |
+| 9 | **Erster Herrscher und Mondperlen** | Kampf auf Ebene 5 mit eigener Uhr, drei erkennbare Angriffe, 2 sichere Perlen | Automatischer Spieler gewinnt und verliert; Rückgabe zu 100 % | jeder Angriff mindestens 0,6 s vorher sichtbar ist |
+| 10 | **Midnight Pantry** | Zweite Welt, zwei Frets, klebrige Pfützen | In Graustufen lesbar; Rechenzeit unter 8 ms | beide Frets andere Bewegungen verlangen |
+| 11 | **Farben mischen** `t3` | Zwei Taschen, Sorten, Rezeptbuch füllt sich selbst, Füllung Honey | Alle Mischungen haben Preis und Wirkung | beide Farben im Testlauf andere Trefferbilder ergeben |
+| 12 | **Big Windup** `w6` | Halten lädt, Loslassen räumt den Kreis | Halten über Rundenende; Fenster verliert den Fokus | er ab 5 Gegnern besser ist als normale Schläge, darunter nicht |
+| 13 | **Blanket Dash** `d4` `d5` | Rutscher durch Gegner, kurzer Schutz | Nicht durch Wände; Abklingzeit sichtbar | man damit jedem Angriff ausweichen kann |
+| 14 | **Starke Frets** `n2` `f4` | Größere Frets mit Perlen, einer je Ebene ab Ebene 3 | Häufigkeit über 10.000 Ebenen | Perlen-Einnahmen zur Simulation passen |
+| 15 | **Knopf und Prachtkissen** `f3` `t4` | Seltener Fund; ein freiwilliger Knoten je Nacht | Zeitfenster bei 30 und 144 Hz gleich | Überspringen nie bestraft wird |
+| 16 | **⛳ Erste 20 Minuten** | Ringe 1-3 | Eigener Durchlauf; Kaufpausen unter 2,5 min | jede Minute ein Kauf oder etwas Neues kommt |
 
-## E · Klang, Klarheit, Sicherheit
-
-| Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
-|---|---|---|---|---|
-| 33 | **Musik in Schichten** | Ruhige Werkstatt, treibende Nacht, Kombo bringt Instrumente | Kein Knacken; Übergänge im Takt | man mit Ton besser spielt als ohne |
-| 34 | **Klangbild** | Varianten je Ton, Lautstärken, höchstens 12 zugleich | Pegel unter Übersteuerung bei 200 Treffern | nach 30 Minuten nichts nervt |
-| 35 | **Übersicht im Chaos** | Reihenfolge, Zahlen bündeln, Transparenz, Warnungen oben | Stresstest: Nod in jedem Bild erkennbar | man Nod in einem Standbild unter 1 s findet |
-| 36 | **Einstellungen** | Effekte, Wackeln, Blitze, Farbmuster, Tasten, Sprache Deutsch/Englisch | Alles mit Tastatur bedienbar; bleibt gespeichert | jeder störende Effekt abschaltbar ist |
-| 37 | **Sichere Spielstände** | Drei Sicherungen, Export, Umwandlung alter Stände | Beschädigte und alte Stände laden sauber | kein Absturz Fortschritt kostet |
-| 38 | **Große Zahlen** | Eigener Zahlentyp, kurze Schreibweise | Rechnen von 1 bis 10^10.000 | nichts überläuft |
-| 39 | **Leistung** | Bilder-Speicher, Objekte wiederverwenden, Gitter für Treffer | 200 Gegner, 250 Teilchen, 10 min ohne Anstieg des Speichers | 60 Bilder/s stabil sind |
-
-## F · Build-Stücke
+## C · Mehr Tempo (Ring 4)
 
 | Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
 |---|---|---|---|---|
-| 40 | **Pillow Throw** | Wurf mit Rückkehr | Kissen geht nie verloren | Werfen und Schlagen sich abwechseln |
-| 41 | **Snowball** | Beuteball wächst und überrollt | Wächst höchstens auf ein Fünftel des Bildes | man den Ball absichtlich lenkt |
-| 42 | **Loose Threads und Tangle** | Kettenplatzen, Schaden über Fäden | Ketten enden immer; höchstens 40 Sprünge | ein Schlag das halbe Bild leeren kann |
-| 43 | **Snooze-Zweig** | Five More Minutes bis Sweet Spot | Erwartungswert je Snooze berechnet | mutig und vorsichtig beide lohnen |
-| 44 | **Sleepwalk und Snore Shield** | Gleiten, Schutz, Mitziehen | Schutz sichtbar; keine Unverwundbarkeit | sauberes Spielen belohnt wird |
-| 45 | **Twin Pillows** | Zweite Hand mit eigener Füllung | Beide Füllungen lösen getrennt aus | das Spiel spürbar eine Stufe steigt |
-| 46 | **Werkstatt-Ausbau** | Display Window, Bulk Order, Night Market | Großaufträge verlangen nur Offenes | Verkaufen eigene Strategie bekommt |
-| 47 | **Shortcut Hole und Night Express** | Tiefer starten, Beute gutschreiben | Nie weniger Ertrag als zu Fuß | alte Ebenen nicht mehr aufhalten |
-| 48 | **⛳ Build-Vielfalt** | Fünf verschiedene Builds im Vergleich | Schwächster schafft mindestens 70 % des besten | zwei Freunde zwei Builds verteidigen könnten |
+| 17 | **Stammkunden** `t5` `f6` | Sechs gezeichnete Kunden, Wünsche über mehrere Nächte | Jeder Wunsch mit Offenem erfüllbar | kein Wunsch eine Pflicht ist |
+| 18 | **Flauschregen und Knäuel** `f5` `n3` | Beute-Regen, dichte Gruppen | Gegnerzahl gedeckelt; faire Lücken | Knäuel mit einem Schlag spürbar mehr geben |
+| 19 | **Doppelschlag und Schlussspurt** `w8` `d6` | Zweiter Schlag, schnelle letzte 5 s | Takt bei jedem Schlagtempo richtig | man beides ohne Text bemerkt |
+| 20 | **Mehrfach-Snooze** `s2` | ×1,5 bis ×3, Risiko sichtbar | Erwartungswert je Stufe | die beste Zahl vom Können abhängt |
+| 21 | **Werte von Ring 4** `w7` `n4` | Wachsende Flicken-Familien sichtbar größer nähen | Kosten und Wirkung laut Daten | aus II sichtbar mehr wird als aus I |
+| 22 | **Zweiter Herrscher** | Neue Regel statt mehr Leben | Sieg mit jeder Füllung | er eine andere Taktik verlangt als der erste |
+| 23 | **Klang und Musik** | Musik in Schichten, Varianten je Ton, höchstens 12 zugleich | Kein Übersteuern bei 200 Treffern | Musik auf Kombo und Restzeit reagiert |
+| 24 | **⛳ Erste 30 Minuten** | Ringe 1-4 | Zeiten gegen Simulation | 60 bis 170 Käufe gemessen sind |
 
-## G · Neustart
-
-| Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
-|---|---|---|---|---|
-| 49 | **Fall Deeper** | Ritual, Vorschau, Zurücksetzen | Es bleibt genau, was bleiben soll; 100 Neustarts am Stück | der erste Neustart ein Geschenk ist |
-| 50 | **Night Sky** | Sternkarte, kostenlose Umverteilung | Alle Sterne erreichbar und wirksam | man vor dem Neustart schon Pläne hat |
-| 51 | **Schneller Wiederaufstieg** | Pre-Stitched, Kaufhelfer, Familiar Dreams | Alte Tiefe im Modell in 20-35 min | Wiederholung sich wie Macht anfühlt |
-| 52 | **Dream Twists** | Zwölf Regeln, Wahl aus drei | Jede mit jedem Build schaffbar | jeder Durchlauf eine eigene Geschichte hat |
-| 53 | **Kissentypen** | Body Pillow und Pufferfish Pillow | Schaden je Typ im Rahmen; eigene Animation | ein Wechsel das ganze Spielen ändert |
-| 54 | **Mehrere Füllungen** | Second Filling, acht weitere Kombis | Alle Paare automatisch durchgetestet | Kombis überraschen |
-| 55 | **Reihen-Boni** | Fertige Reihen, Favourite Patch | Bonus stimmt nach Auftrennen | die Decke selbst zum Rätsel wird |
-| 56 | **⛳ Erste 4 Stunden** | Drei Neustarts komplett | Eigener Zeitraffer-Lauf plus gespielte Schlüsselstellen | nach jedem Neustart etwas Neues lockt |
-
-## H · Sammeln
+## D · Dritte Welt und Helfer (Ring 5)
 
 | Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
 |---|---|---|---|---|
-| 57 | **Keepsakes: Technik** | Chancen, Pechschutz, Stick-Fortschritt | 1 Mio. Würfe treffen die Tabelle; Garantie greift | die Regeln fair und sichtbar sind |
-| 58 | **Keepsakes: Odd und Rare** | Zwölf Fundstücke, Regal, Fund-Moment | Jede Wirkung einzeln geprüft | ein Fund den Puls hebt |
-| 59 | **Goldränder** | Doppelte Funde verstärken, Rest wird Perlen | Kein Fund je wertlos | Doppelte freuen statt nerven |
-| 60 | **Rare Breeds** | Seltene Frets mit eigenem Verhalten | Erscheinen auch bei voller Arena | man ihnen spontan nachjagt |
-| 61 | **Traum-Album** | Frets, Rezepte, Funde, Rekorde | Zählt richtig nach Neustart | Lücken zum Sammeln reizen |
-| 62 | **Erfolge** | 40 Ziele, die Spielweisen anstoßen | Alle erreichbar, keiner verpassbar | keiner bloß Warten verlangt |
+| 25 | **Flooded Classroom** | Dritte Welt, zwei Frets, Flut in zwei Ständen | Nie gefangen; Wege immer frei | die Flut 3 s vorher angekündigt wird |
+| 26 | **Füllung Tide und Resonanz** | Welle; drei gleiche Farben | Stärke jeder Füllung ±30 % | jede Farbe eine beste Lage hat |
+| 27 | **Federn, Druckwelle, Rutsch-Treffer** `w9` `w10` `d8` | Drei sichtbare Effekte | Effekt-Limit 250 | jeder Effekt im Standbild erkennbar ist |
+| 28 | **Fret Parade** `n5` | Zug durchs Bild, einmal je Nacht | Erscheint genau einmal | sie auf Handy und PC lesbar bleibt |
+| 29 | **Rag Mill** `t8` | Automatischer Tausch überschüssiger Farben, abschaltbar | Kein Gewinn durch Hin- und Hertauschen | keine Farbe über 1.000 ungenutzt bleibt |
+| 30 | **Helping Paws** `t7` | Helfer stopft, Level 2 verkauft; bleibt für immer | Erlös wie von Hand | ab hier kein Pflicht-Klick mehr nötig ist |
+| 31 | **Shortcut Hole** `d9` | Tiefer starten; bleibt für immer | Nie weniger Ertrag als zu Fuß | alte Ebenen nicht mehr aufhalten |
+| 32 | **Werte von Ring 5** `f7` `t6` `d7` `s3` | Familien II, längerer Snooze | Kosten und Wirkung laut Daten | Simulation im Rahmen bleibt |
+| 33 | **Dritter Herrscher** | Nutzt die Flut | Bei vollem Effekt lesbar | man in Graustufen jeden Angriff erkennt |
+| 34 | **⛳ Erste 35 Minuten** | Ringe 1-5, Ebenen bis 15 | Eigener Durchlauf mit Notizen | alle Notizen behoben oder bewusst verworfen sind |
 
-## I · Spätere Welten
-
-| Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
-|---|---|---|---|---|
-| 63 | **Vierte Welt** | Boden, zwei Frets, Regel, Farbe | Lesbarkeit; Modell | sie die ersten drei nicht kopiert |
-| 64 | **Vierter Herrscher und Kombis** | Herrscher, Mischungen mit vierter Farbe | Alle Dreier-Mischungen | die neue Farbe alte Builds aufmischt |
-| 65 | **Fünfte Welt** | Boden, zwei Frets, Regel, Farbe | Lesbarkeit; Modell | die Regel eigene Taktik braucht |
-| 66 | **Fünfter Herrscher und Kombis** | Herrscher, Mischungen mit fünfter Farbe | Alle Dreier-Mischungen | der Kampf in Erinnerung bleibt |
-| 67 | **Sechste Welt** | Boden, zwei Frets, Regel, Farbe | Lesbarkeit; Modell | sie wie ein Finale wirkt |
-| 68 | **Sechster Herrscher** | Finale des ersten großen Bogens | Mit jedem Kissentyp schaffbar | man danach erst recht weiterspielt |
-| 69 | **Endlose Tiefe** | Gemischte Welten, 24 Regeln | 1.000 zufällige Nächte ohne Fehler | Ebene 40 noch überrascht |
-| 70 | **⛳ Erste 10 Stunden** | Gesamte Kurve prüfen | Drei Spielertypen im Modell, Stichproben gespielt | keine Stunde ohne neues Ziel bleibt |
-
-## J · Langzeit
+## E · Build-Stücke (Ring 6)
 
 | Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
 |---|---|---|---|---|
-| 71 | **Späte Flicken I** | Erste Hälfte der Rückseite | Jede Wirkung einzeln; Effekt-Limit | sie wirklich anders spielen lassen |
-| 72 | **Späte Flicken II** | Zweite Hälfte der Rückseite | Zusammenspiel mit den fünf Builds | Eskalation sichtbar explodiert |
-| 73 | **Zweite Fortschritts-Ebene** | Ritual, Währung, Upgrades | Bleibt und verschwindet genau nach Plan | sie Regeln ändert, nicht nur Zahlen |
-| 74 | **Eigene Nächte** | Baukasten aus Welt, Regel, Starken | Keine unlösbare Nacht; keine Endlos-Ausbeute | man eigene Lieblingsnächte baut |
-| 75 | **Wochen-Traum** | Feste Regel je Kalenderwoche, ohne Server | Gleiche Woche = gleiche Nacht; nachholbar | er lockt, aber nichts Verpasstes bestraft |
-| 76 | **Fabled und Once in a Dream** | Neun späte Fundstücke | Extremfälle mit allen Builds | jeder Fund ein neues Build eröffnet |
-| 77 | **Weitere Welten und Geschichte** | Zusatzwelten, Kundenszenen, freiwilliges Ende | Überspringbar; Endlosspiel bleibt offen | die Geschichte berührt, ohne aufzuhalten |
-| 78 | **⛳ 100-Stunden-Prüfung** | Volle Simulation, Grenzen nachziehen | Kaufpause höchstens 6 min; Tiefe wächst stetig | auch Stunde 100 ein Ziel hat |
+| 35 | **Third Pocket** `t9` | Drei Farben, erste sechs Kombis als Rezepte | Alle Dreier-Mischungen gültig | jede Kombi eine eigene Animation hat |
+| 36 | **Pillow Throw** `w12` | Wurf mit Rückkehr | Kissen geht nie verloren | Werfen gegen Einzelne, Schlagen gegen Gruppen besser ist |
+| 37 | **Snowball** `f8` | Beuteball wächst und überrollt | Höchstens ein Fünftel des Bildes | man ihn lenken kann |
+| 38 | **Loose Threads** `n7` | Kettenplatzen | Ketten enden; höchstens 40 Sprünge | das Ziel vorher markiert ist |
+| 39 | **Snooze-Tricks** `s4` `s5` | Kissen umdrehen, Wecker schlagen | Zusammen mit Mehrfach-Snooze | ein Snooze-Build möglich ist |
+| 40 | **Kombo und Schaf** `w13` `d10` | Gähnen ab 15 Treffern, Schlaf-Schaf | Kombo endet fair | beides aktives Spielen belohnt |
+| 41 | **Endlose Flicken und Werte** `t10` `w11` `w18` `f14` `t15` `f9` `n6` | Sicherheitsnetz gegen Sackgassen, Schaufenster | Simulation: kein Spielertyp bleibt je hängen | `check.mjs` alles bestätigt |
+| 42 | **Übersicht im Chaos** | Reihenfolge, Zahlen bündeln, Transparenz, Warnungen oben | Stresstest mit 40 Screenshots | Nod in jedem unverdeckt ist |
+| 43 | **Einstellungen** | Effekte, Wackeln, Blitze, Farbmuster, Tasten, Deutsch/Englisch | Alles per Tastatur; bleibt gespeichert | jeder Effekt abschaltbar ist |
+| 44 | **Vierte Welt** | Ebenen 16-20, zwei Frets, Regel, Farbe | Lesbarkeit; Rechenzeit | ihre Regel in keiner anderen Welt vorkommt |
+| 45 | **Vierter Herrscher** | Kampf auf Ebene 20, öffnet Fall Deeper | Mit allen Builds schaffbar | sein Sieg klar einen Abschnitt beendet |
 
-## K · Handy und Abschluss
+## F · Der erste Neustart (Ring 7)
 
 | Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
 |---|---|---|---|---|
-| 79 | **Fingersteuerung** | Ziehen, Halten, Wischen; Daumen verdeckt Nod nicht | Emulierte Handys hochkant und quer | Handy-Spieler gleich weit kommen wie am PC |
-| 80 | **Kleine Bildschirme** | Decke, Werkstatt, Einstellungen fürs Handy | Ab 360 px Breite; Knöpfe ab 44 px | nichts gezoomt werden muss |
-| 81 | **Controller** | Alle Absichten, schnelle Decken-Navigation | Vollständige Runde ohne Maus | die Decke flott bedienbar ist |
-| 82 | **Installierbar und offline** | Startbild-Symbol, läuft ohne Netz | Offline-Start; Aktualisierung ohne Verlust | es sich wie eine App anfühlt |
-| 83 | **Feinschliff** | Titelbild, Übergänge, leere Zustände, Texte | Jeder Bildschirm als Screenshot geprüft | kein Bildschirm abfällt |
-| 84 | **Endprüfung** | Frischer Durchlauf, alte Stände, mehrere Browser | Alle Tests; Fehlerliste leer | ein Fremder ohne Hilfe eine Stunde spielt |
+| 46 | **Gleiten und Schnarch-Schutz** `d11` `d12` | Belohnung für sauberes Spiel | Schutz sichtbar; keine Unverwundbarkeit | trefferfreie Nächte messbar mehr bringen |
+| 47 | **Herrscher-Rückkampf** `n8` `f10` | Schwerere Varianten, sichere Perle | Belohnung höchstens einmal je Nacht | jede Variante einen neuen Angriff hat |
+| 48 | **Bulk Order** `t11` | Großaufträge mit alten Farben | Nur Offenes verlangt | jede Farbe regelmäßig gebraucht wird |
+| 49 | **Fall Deeper** | Ritual, Vorschau, Ziel-Ebene mit doppeltem Gewinn | 100 Neustarts am Stück; es bleibt genau die Liste im Plan | die Vorschau Gewinn und Verlust vollständig zeigt |
+| 50 | **Night Sky** `h1` `h2` `h3` `h8` | Sternkarte, kostenlose Umverteilung | Alle Sterne erreichbar und wirksam | mindestens zwei erste Käufe sinnvoll sind |
+| 51 | **Schneller Wiederaufstieg** `h4` `h5` `h7` | Alles nachnähen für 10 % der Kosten, tiefer starten | Alte Tiefe in höchstens 30 min laut Modell | Nachkaufen ein Klick ist |
+| 52 | **Dream Twists** | Zwölf Regeln, Wahl aus drei; später zwei zugleich | Jede mit jedem Build schaffbar | keine in über der Hälfte der Testläufe die beste ist |
+| 53 | **⛳ Erster Sturz** | Vom Start bis zum zweiten Neustart | Eigener Durchlauf; Zeiten gegen Simulation | nach dem Neustart in 5 min etwas Neues kommt |
+
+## G · Builds und Sammeln (Ring 8)
+
+| Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
+|---|---|---|---|---|
+| 54 | **Twin Pillows** `w14` | Zweite Hand mit eigener Füllung | Füllungen lösen getrennt aus | alle Farbpaare funktionieren |
+| 55 | **Tangle** `n9` | Schaden springt über Fäden | Höchstens 40 Sprünge | Fäden sichtbar vor dem Schlag sind |
+| 56 | **Golden Lint und starke WHUMPs** `f11` `w15` | Goldener Gegner flieht | Immer erreichbar | Ton und Farbe ihn sofort verraten |
+| 57 | **Werkstatt läuft mit** `t12` `t13` | Stopfen während der Nacht; bleibt für immer | Kein doppelter Erlös | zwischen zwei Nächten unter 4 s liegen |
+| 58 | **Snooze-Meister** `d13` `s6` `s7` | Starke im Snooze, Sweet Spot | Fenster fair bei 30 Hz | Aufwachen im richtigen Moment eine Kunst wird |
+| 59 | **Keepsakes: Technik** `f12` `f16` | Chancen, Pechschutz, Stick-Fortschritt, Moon Thread | 1 Mio. Würfe treffen die Tabelle | Perlen immer ein Ziel haben |
+| 60 | **Keepsakes: Odd und Rare** | Zwölf Fundstücke, Fund-Moment | Jede Wirkung einzeln | jedes das Spielen sichtbar ändert |
+| 61 | **Fünfte Welt** | Ebenen 21-25, zwei Frets, Regel, Farbe | Lesbarkeit; Rechenzeit | ihre Regel eigene Taktik verlangt |
+| 62 | **Fünfter Herrscher** | Kampf auf Ebene 25 | Mit allen Builds schaffbar | er zwei frühere Regeln verbindet |
+| 63 | **Kissentypen und zweite Füllung** `h6` `h9` `h10` | Body Pillow, Pufferfish Pillow, zwei Füllungen | Stärke je Typ ±30 % | jeder Typ eigene Bewegungen hat |
+| 64 | **⛳ Build-Vielfalt** | Fünf Builds im Vergleich | Automatischer Spieler mit je 50 Nächten | der schwächste 70 % des besten erreicht |
+
+## H · Eskalation (Ring 9-10)
+
+| Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
+|---|---|---|---|---|
+| 65 | **Lawine und Nachbeben** `f13` `w16` | Beutebälle teilen sich, WHUMP platzt weiter | Effekt-Limit hält | das Bild trotz 40 Treffern/s lesbar bleibt |
+| 66 | **Masterpiece** `t14` | Seltenes Meisterstück als dauerhafte Füllung | Wahl umkehrbar | Verkaufen und Behalten beide sinnvoll sind |
+| 67 | **Rare Breeds und volle Nächte** `n10` `n11` | Seltene Frets mit eigenem Verhalten | Erscheinen auch bei voller Arena | jede Art einen eigenen Trick hat |
+| 68 | **Zeit-Tricks** `d14` `d15` | Nachtzug, Uhr anhalten | Uhr nie über 60 s plus Snooze | keine endlose Nacht möglich ist |
+| 69 | **Sechste Welt** | Ebenen 26-30, zwei Frets, Regel, Farbe | Lesbarkeit; Rechenzeit | sie sich wie ein Finale steigert |
+| 70 | **Sechster Herrscher** | Finale des ersten Bogens | Mit jedem Kissentyp | danach sofort ein neues Ziel sichtbar ist |
+| 71 | **Meteor Nap und Overcrowded** `w17` `n12` | Einschlag nach dem Sturz, kein Nachschub-Limit | 200 Gegner unter 8 ms | die Gegnerdichte ohne Ruckeln steigt |
+| 72 | **Deep Snooze und Finder's Itch** `s8` `f15` | Fünfter Snooze öffnet ein Loch | Kein endloser Snooze | er selten und bewusst gelingt |
+| 73 | **Night Sky II** `h11` `h12` `h13` `h15` `h18` | Lieblings-Flicken, Reihen, mehr Plätze | Bonus stimmt nach Auftrennen | fertige Reihen sichtbar leuchten |
+| 74 | **Night Sky III** `h14` `h16` `h17` `h19` `h20` | Schnarch-Chor, Bubble Pillow, dritte Füllung | Alle Paare automatisch getestet | alle zwölf Kombis im Album stehen |
+| 75 | **Album, Goldränder, Erfolge** | Frets, Rezepte, Funde, 40 Ziele | Zählt richtig nach Neustart | nichts verpassbar ist und keiner bloß wartet |
+| 76 | **⛳ Erste 5 Stunden** | Alles bis hier | Zeitraffer in vier Spielertypen, Schlüsselstellen gespielt | nie mehr als 2,5 h ohne neue Mechanik vergehen |
+
+## I · Langzeit
+
+| Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
+|---|---|---|---|---|
+| 77 | **Endlose Tiefe** | Gemischte Welten, 24 Regeln | 1.000 zufällige Nächte ohne Fehler | keine Regel-Kombi unlösbar ist |
+| 78 | **Zweite Fortschritts-Ebene** `l1` `l2` `l3` | Ritual, Währung, Kaufhelfer | Bleibt und verschwindet genau nach Plan | sie mindestens eine Regel ändert |
+| 79 | **Späte Flicken I** `u1` `u2` | Rückseite der Decke | Effekt-Limit; alle Builds | beide im Standbild erkennbar sind |
+| 80 | **Späte Flicken II** `u3` `u4` | Freiwillige Erschwernisse, zweites Muster | Jede Erschwernis einzeln und paarweise | Belohnung und Risiko zusammenpassen |
+| 81 | **Späte Flicken III** `u5` `u6` `u7` | Die größten Eskalationen | Rechenzeit unter 8 ms | sie auch nach Stunde 15 Neues bringen |
+| 82 | **Eigene Nächte** `l4` `l6` | Baukasten aus Welt, Regel, Starken | Keine Endlos-Ausbeute | jede gebaute Nacht spielbar ist |
+| 83 | **Späte Meister** `l5` `l7` `l8` `l9` | Rest der zweiten Fortschritts-Ebene | Zusammenspiel mit fünf Builds | Tiefe im Modell weiter wächst |
+| 84 | **Wochen-Traum** | Feste Regel je Kalenderwoche, ohne Server | Gleiche Woche = gleiche Nacht; nachholbar | Verpassen nichts kostet |
+| 85 | **Fabled und Once in a Dream** | Neun späte Fundstücke | Extremfälle mit allen Builds | jeder Fund ein neues Build ermöglicht |
+| 86 | **Offline-Helfer** | Höchstens 2 h Vorrat mit 25 % | Uhr verstellen bringt nichts | aktives Spielen immer besser ist |
+| 87 | **Weitere Welten und Geschichte** | Zusatzwelten, Kundenszenen, freiwilliges Ende | Jede Szene überspringbar | das Endlosspiel offen bleibt |
+| 88 | **⛳ 100-Stunden-Prüfung** | Volle Simulation, Grenzen nachziehen | `check.mjs` mit gemessenen Werten | Tiefe zwischen Stunde 60 und 100 weiter wächst |
+
+## J · Handy und Abschluss
+
+| Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
+|---|---|---|---|---|
+| 89 | **Fingersteuerung** | Schwebender Stick links; Knöpfe für Aufladen, Rutschen, Wurf rechts | Emulierte Handys hochkant und quer; Loslassen löst nie versehentlich aus | ein kompletter Kreislauf ohne Maus klappt |
+| 90 | **Kleine Bildschirme** | Decke, Werkstatt, Einstellungen fürs Handy | Ab 360 px Breite; Knöpfe ab 44 px | kein Text unter 14 px bleibt |
+| 91 | **Controller** | Alle Absichten, Sprung zum nächsten kaufbaren Flicken | Vollständige Runde ohne Maus | jeder Flicken in höchstens 5 Eingaben erreichbar ist |
+| 92 | **Installierbar und offline** | Startbild-Symbol, läuft ohne Netz | Offline-Start; Aktualisierung ohne Verlust | der Spielstand jede Aktualisierung übersteht |
+| 93 | **Feinschliff** | Titelbild, Übergänge, leere Zustände, Texte | Jeder Bildschirm als Screenshot geprüft | ART_STYLE.md überall eingehalten ist |
+| 94 | **Endprüfung** | Frischer Durchlauf, alte Stände, mehrere Browser | Alle Tests | die Fehlerliste leer ist |
 
