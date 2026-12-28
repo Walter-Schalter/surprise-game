@@ -38,3 +38,17 @@ Dateien und Regeln wie in `tasks/04-home.md`, dazu erlaubt: eigene Zeilen für d
 2. Welt 2: Farbe und Bild eines Rezepts richten sich nach der letzten Zutat (`matOf` in `home/bits.js`, ebenso die Auswahl beim Großauftrag). In den neuen Rezepten steht das Hauptmaterial teils vorn, bitte in `RECIPES` ans Ende stellen.
 3. `bot.mjs` wählt weder Schaufenster noch Prachtkissen. Beim Eichen beachten.
 4. Fundstücke: Das Album zeigt die Wirkung als Text. Bitte erst fallen lassen, wenn sie wirklich wirkt.
+
+## Funde aus `tasks/check.md` (28.12.2026)
+- [x] **F3** Start-Ebene springt mit jedem neuen Kontrollpunkt mit. Eine bewusste Wahl danach bleibt bis zum nächsten. Wer ganz oben startet, wandert auch bei Shortcut Hole mit (`follow` in `home/trade.js`, Felder `st.mark`, `st.top`).
+- [x] **F4** First Filling zieht beim Kauf gleich Fluff an. Neben „Nächste Nacht“ liegt das gewählte Kissen als Knopf und öffnet die Auswahl. Jedes Material hat einen Satz, jede Stufe zeigt ihren Wert (gelesen aus `fight/pillow.js`).
+- [x] **F5** Werkstatt und Decke nehmen erst 350 ms nach ihrem ersten Bild Eingaben an (`guard` in `home/widgets.js`). Der Faden des Prachtkissens läuft erst nach 0,8 s los.
+- [x] **F7** war mit Teil 2 schon behoben.
+- [x] **F8** Perfect Knot verdoppelt den Preis der teuersten Kissen, je Stufe eins mehr. Faster Needle: je Stufe 8 % mehr Kissen, Bruchteile zählen in der nächsten Nacht weiter (`st.scrap`). Texte in `core/data.js`, `s.yield` in `core/stats.js`.
+- [x] **F17** Eingabe und Leertaste starten auf der Decke die nächste Nacht. Nur wer vorher mit den Pfeiltasten einen Flicken gewählt hat, näht damit auf. In den Einstellungen schließt Esc auch nach einem Klick daneben.
+- [x] **F18** „1 Wink“; auf den Karten steht „Stufe“ statt „Level“ (die Daten selbst sind unverändert).
+- [x] **F19** Hände hängen an Ärmeln, die unter dem Schal hervorkommen.
+
+**Geprüft:** 92 Tests; im Browser Doppeltippen, Kissenwahl und Knoten mit Berührung (915×412, Ansicht auch 740×360), Tastatur und Einstellungen am PC (1280×720).
+**Für die Eichung:** Perfect Knot bringt in großen Nächten jetzt deutlich weniger als vorher (Preis einzelner Kissen statt 8 % der Nacht), Faster Needle dafür bis zu 32 % mehr Kissen. In `design/sim.mjs` steckt beides noch mit den alten Werten.
+

@@ -27,4 +27,6 @@ export function deliver(st) { const o = st.bulk, R = recipes(st.best), add = o.i
 // Taschen (t4, t9): wie viele Materialien das getragene Kissen fasst. Mit einer Tasche bleibt st.wear ein einzelner Name.
 export const pockets = q => 1 + (q.t4 ? 1 : 0) + (q.t9 ? 1 : 0), worn = st => [].concat(st.wear || []).slice(0, pockets(st.q));
 export function toggleWear(st, m) { const max = pockets(st.q); let L = worn(st); L = !m ? [] : L.includes(m) ? L.filter(x => x !== m) : [...L, m].slice(-max); st.wear = !L.length ? null : max === 1 ? L[0] : L; return L; }
+// Start-Ebene: Ein neuer Kontrollpunkt (6, 11, 16 …) nimmt die Wahl mit nach oben, ebenso wandert mit, wer ganz oben startet. Eine bewusste Wahl danach bleibt.
+export function follow(st, list) { const top = list.at(-1), check = Math.floor(st.best / 5) * 5 + 1; if (check > (st.mark || 1) || st.start === st.top || !list.includes(st.start)) st.start = top; st.mark = check; st.top = top; return st.start; }
 export const nose = st => wearable(st.best).includes(st.nose) ? st.nose : wearable(st.best).at(-1);
