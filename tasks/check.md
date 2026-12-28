@@ -101,3 +101,57 @@ Code kopieren und laden (auch mit Zeilenumbrüchen; abgeschnittener Code wird ab
 
 ## Nicht geprüft
 Echtes Handy, echtes Tempo/Ruckeln (kein Grafikchip), Ton, Gamepad, Abgleich über claude.ai, Zwei-Finger-Zoom der Decke, Balance über Nacht 10 hinaus.
+
+## Runde 2
+
+Geprüft: Stand `8cc3020`, Chromium ohne Grafikchip, 915×412×2 nur mit echten Berührungen (ohne die Umgehung aus Runde 1) und 1280×720. Tests: 95 von 95 grün, `design/check.mjs` „Alles in Ordnung“. Am Spiel wurde nichts geändert.
+
+### Alte Funde nachgeprüft
+
+- **Weg:** F1 (Stick, Pause, die drei Kampfknöpfe, Laden beim Laufen, Weckerknopf), F2, F3, F4, F5, F6, F7, F10, F11, F12, F13, F14, F15, F16, F17, F19.
+- **F9 (Tempo):** deutlich besser. Automat (Können 0,6, drei Zufallswerte): nach 3 min Ebene 3, nach 5 min Ebene 4, nach 10 min Ebene 7–8, nach 20 min Ebene 12, nach 30 min Ebene 14. Bei zwei von drei Läufen steht er von Minute 10 bis 15 auf Ebene 8.
+- **F8:** nur zum Teil weg, siehe R1.
+- **F18:** „Wink/Winks“ stimmt. „als dauerhaft als“ steht noch im Text von „Masterpiece“ (`core/data.js`, Flicken noch nicht gebaut, im Spiel nicht zu sehen).
+
+### Neue Funde
+
+#### R1 – stört – home
+**Am Handy erklären Flicken die Bedienung mit Maus und Tastatur.**
+Schritte: Handy-Format, Spielstand mit diesen Flicken (z. B. `run()` bis Ebene 25), auf der Decke „Big Windup“, „Pillow Throw“ oder „Blanket Dash“ antippen.
+Gesehen: „Maus halten lädt einen Rundumschlag …“ und „Rechtsklick wirft das Kissen …“ (beide im Browser gesehen). „Blanket Dash“: „Leertaste: …“ (nur im Datentext gelesen, die Karte zeigt ihn unverändert). Am Handy gibt es dafür Knöpfe.
+
+#### R2 – stört – art / fight
+**Ab etwa Ebene 19 findet man Nod im Getümmel kaum.**
+Schritte: Spielstand mit `run()` bis Ebene 20 oder 23, eine Nacht spielen.
+Gesehen: Ringe, Sterne, Schadenszahlen und Frets liegen übereinander, Nod und die Warnzeichen sind darunter nur schwer zu erkennen (1280×720, Bildschirmfoto). Das ist eine Sicht-Einschätzung, gespielt hat der Automat.
+
+#### R3 – klein – home
+**„Auftrennen“ rutscht auf der First-Filling-Karte aus dem Bild.**
+Schritte: 915×412, First Filling zum ersten Mal aufnähen (noch kein Flicken dahinter).
+Gesehen: Von „Auftrennen“ sind 18 von 44 Bildpunkten Höhe sichtbar. Die Karte lässt sich schieben, nichts weist darauf hin.
+
+#### R4 – klein – home
+**Am Handy sieht man Wünsche und Großauftrag in der Werkstatt nicht.**
+Schritte: 915×412, Stand mit Ebene 25, Nacht spielen, in der Werkstatt die Abrechnung ansehen.
+Gesehen: Sichtbar sind 229 Bildpunkte, 596 weitere liegen darunter. Neue Wünsche und der Stand des Großauftrags stehen unten, ohne Hinweis zum Schieben.
+
+#### R5 – klein – home
+**Am Handy verdeckt die Auswahlleiste (Kissen, Fenster, Spürnase) den Werktisch.**
+Schritte: wie R4, nach den Prachtkissen.
+Gesehen: Die Leiste liegt über Nods Körper und den Werkstatt-Helfern; vom Traumhelfer schaut nur der Kopf hervor.
+
+#### R6 – klein – home
+**Jeder Besuch der Decke ohne Tastendruck lässt Reste im Speicher.**
+Schritte: am Handy mehrere Nächte nacheinander, nie eine Taste drücken; im Browser die Lauscher am Fenster zählen.
+Gesehen: je Nacht ein `keydown`-Lauscher mehr (4 → 28 nach 24 Nächten), dazu rund 52 Seitenelemente und 32 Lauscher; Speicher 6,0 statt 5,6 MB. Ein einziger Tastendruck räumt alles weg. Stelle: `home/quilt-ui.js`, `hot` wird nur beim nächsten `keydown` entfernt. Bei normaler Spieldauer nicht spürbar.
+
+### Ohne Befund (Runde 2)
+
+- Spielstände bis Ebene 5, 8, 12, 16, 19, 23, 25: Titelbild, Decke, Nacht, Werkstatt ohne Seitenfehler. In den Nächten ausgelöst u. a.: Rundumschlag, Rutscher, Wurf, Federn, Snooze, kalte Seite, Alarm Punch, Parade, Kettengähnen, Schäfchen, Schneeball, Schnarch-Schild, alle fünf Kissenmaterialien, Truhe.
+- Werkstatt: Traumhelfer, Lumpenmühle, Schaufenster, Spürnase, mehrere Taschen, Wünsche, neuer und laufender Großauftrag.
+- 17 Nächte Titel → Nacht → Werkstatt → Decke am Handy-Format mit Berührungen (in mehreren Läufen über denselben Spielstand; die Nacht steuerte der Automat).
+- 60 gespielte Nächte am Stück im Zeitraffer (1280×720, je Nacht ein Tastendruck, siehe R6): Speicher 6,1 → 6,3 MB ab Nacht 10, Seitenelemente 303 → 318, Lauscher gleich (115), Spielstand 4,7 → 5,0 Tsd. Zeichen, gleichbleibend 120 Bildaufrufe je Sekunde, keine Seitenfehler.
+
+### Nicht geprüft
+
+Echtes Handy (Daumen, Bildrate, Ton, Wärme), Safari/iPhone, Controller, Spielgefühl durch einen Menschen. Einmal brach mein Testskript beim Kaufen ab, weil der Kaufknopf keine Fläche hatte; nicht wiederholbar, daher kein Fund.
