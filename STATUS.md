@@ -10,7 +10,7 @@ Stand 28.12.2026
 - [x] Dream Twists (sechs freiwillige Regeln ab Ebene 30), im Link
 - [x] Späte Ebenen: mehr Gefahr, ruhigere Bilder, faire Warnungen
 - [x] Endabnahme durch den Prüfer (Runde 6), die fünf wichtigsten Funde behoben. Kleine Reste stehen in `tasks/check.md` (V6, V7 und „Weitere Reste“)
-- [ ] **Als Nächstes: Feedback des Besitzers abwarten und umsetzen**, danach die Frage, ob eine App zum Installieren nötig ist
+- [ ] **Als Nächstes: Umbau nach `REWORK.md`** (erstes Feedback ist da). Schritt 1 mit Ebene 1 bis 10, dann ausprobieren lassen, erst danach die späteren Welten nachziehen
 
 Stand im privaten Link: Commit `9e6fcbc` (alle fünf Welten und endlos)
 
