@@ -1,0 +1,45 @@
+// Welt 3 (Ebene 51–75): Die Flut hebt und senkt sich, außerhalb der Inseln steht man knöcheltief. Wasser schadet nie.
+// Dazu die Kreidestriche der Chalkie, die alle schneller machen, und der Spritzring der Spongle.
+import { WORLDS } from '../core/data.js';
+export const TIDE = { cycle:16, warn:6, up:8, rise:1.2, fall:14.8, slow:.7, drift:55 }; // Sekunden im Zyklus: ab warn Ansage, ab up steigt es, ab fall sinkt es
+export const ISLES = { min:3, max:4, r:[95, 135], hole:120, chest:105 };
+export const CHALK = { every:.09, life:3, near:22, fast:1.3, max:240 };
+export const SPONGE = { fill:6, wet:3, big:.3, slow:.45, r:110, push:420, soak:1.2 };
+export const flooded = floor => WORLDS > 2 && Math.floor((floor - 1) / 25) === 2;
+
+// Inseln der Ebene: verteilt, ohne einander zu verdecken. Die erste liegt unter Nods Startplatz (sx, sy).
+export function isles(N, floor, sx, sy) {
+  if (!flooded(floor)) return [];
+  const R = N.rnd, n = ISLES.min + (R() * (ISLES.max - ISLES.min + 1) | 0), out = [{ x:sx, y:sy, r:R.range(...ISLES.r) }];
+  for (let i = 0; i < 120 && out.length < n; i++) { const r = R.range(...ISLES.r), x = R.range(70 + r, 1210 - r), y = R.range(250 + r * .5, 700 - r * .4);
+    if (out.some(p => Math.hypot(p.x - x, (p.y - y) * 1.3) < p.r + r + 30)) continue; out.push({ x, y, r }); }
+  return out; }
+
+// Stand der Flut zur Zeit u im Zyklus, 0 = trocken, 1 = Hochwasser
+export function level(u) {
+  if (u < TIDE.up) return 0; if (u < TIDE.up + TIDE.rise) return (u - TIDE.up) / TIDE.rise; if (u < TIDE.fall) return 1; return Math.max(0, 1 - (u - TIDE.fall) / (TIDE.cycle - TIDE.fall)); }
+export function tide(N, dt) {
+  if (!N.isles.length) return;
+  const was = N.tideT % TIDE.cycle; N.tideT += dt; const u = N.tideT % TIDE.cycle; N.tide = level(u);
+  if (was < TIDE.warn && u >= TIDE.warn) N.ev.push({ k:'tidewarn', secs:TIDE.up - TIDE.warn });
+  if (was < TIDE.up && u >= TIDE.up) N.ev.push({ k:'tide', up:true }); if (was < TIDE.fall && u >= TIDE.fall) N.ev.push({ k:'tide', up:false }); }
+// Steht (x, y) im Wasser? Inseln, Mauseloch und Truhe bleiben trocken.
+export function wet(N, x, y) {
+  if (!(N.tide > .5)) return false; if (Math.hypot(x - 640, (y - 250) * 1.3) < ISLES.hole) return false; if (N.chest && Math.hypot(x - N.chest.x, (y - N.chest.y) * 1.3) < ISLES.chest) return false;
+  return !N.isles.some(p => Math.hypot(x - p.x, (y - p.y) * 1.3) < p.r); }
+// Bei Flut treibt liegende Beute sachte zu Nod
+export function drift(N, dt) {
+  if (!(N.tide > .5)) return; const n = N.nod;
+  for (const l of N.loot) { if (l.fly || l.a < (l.dur || .36) || !wet(N, l.gx, l.gy)) continue; const dx = n.x - l.gx, dy = n.y - l.gy, d = Math.hypot(dx, dy) || 1; l.gx += dx / d * TIDE.drift * dt; l.gy += dy / d * TIDE.drift * dt; l.x = l.gx; l.y = l.gy; } }
+
+// Kreidestriche: verblassen nach einer Weile, auf ihnen geht alles schneller
+export function chalk(N, x, y) { N.chalk.push({ x, y, t:CHALK.life }); if (N.chalk.length > CHALK.max) N.chalk.shift(); }
+export function fade(N, dt) { if (!N.chalk.length) return; for (const c of N.chalk) c.t -= dt; if (N.chalk[0].t <= 0) N.chalk = N.chalk.filter(c => c.t > 0); }
+export const onChalk = (N, x, y) => N.chalk.some(c => Math.abs(c.x - x) < CHALK.near && Math.abs(c.y - y) < CHALK.near * .7);
+
+// Eine volle Spongle spritzt beim Platzen: schiebt Frets weg und macht Nod kurz nass (langsam), ohne Schaden
+export function splash(N, e) {
+  const r = SPONGE.r * (.6 + .4 * e.soak), n = N.nod;
+  for (const o of N.foes) { if (o === e || o.dead) continue; const dx = o.x - e.x, dy = o.y - e.y, d = Math.hypot(dx, dy * 1.3); if (d > r) continue; o.kx += dx / (d || 1) * SPONGE.push; o.ky += dy / (d || 1) * SPONGE.push * .7; }
+  if (Math.hypot(n.x - e.x, (n.y - e.y) * 1.3) < r) N.soaked = SPONGE.soak;
+  N.ev.push({ k:'splash', x:e.x, y:e.y - 10, r }); }

@@ -3,6 +3,7 @@ import { M, hpAt, quotaAt, capAt, crowd } from '../core/data.js'; import { rng }
 import { ARENA, HOLE, CHEST, hurt, kill, drop, rain, BIG, GOLD } from './hit.js'; import { SWING, WINDUP, TWIN, STOP, strike, windup, dash } from './moves.js'; import { timeUp, ringing, wake } from './snooze.js'; import { wears, PILLOW } from './pillow.js';
 import { toss, shots, clap } from './air.js'; import { puddles, weather, mired, fogged, PUDDLE, CLOUD } from './world2.js'; import { odd as oddOf, rare as rareOf } from './keepsakes.js'; import { pops } from './pillow.js'; import { sheep, parade, column, march, feedBall, roll, shield, moods, speed, tangle, strings, marbles, SHEEP, PARADE } from './extras.js';
 import { MATERIALS } from '../core/data.js'; import { pick as pickSpecial, SPECIAL } from './special.js';
+import { isles, tide, wet, drift, fade, onChalk, TIDE, CHALK } from './world3.js'; import { size, reline, BODY, CHOIR } from './moves.js'; import { planes } from './pillow.js'; import { motes, meteor, METEOR } from './extras.js';
 export { ARENA, HOLE, CHEST, hurt, kill, drop };
 export const DT = 1 / 60;
 const BUNCH = { area:1.06, spawn:1.08 }; // n3: Gegner kommen zu 3, 4 oder 5
@@ -16,13 +17,21 @@ export const RARE = { chance:.015, hp:1.5, stay:9, loot:8, bead:.25 }; // n11, j
 export function createNight({ stats:S, floor = 1, seed = 1, best = 0, wear = null, ease = 0, chests = [], nose = null, off = null, keep = [], dry = {} }) {
   const N = { S, floor, best, first:floor, wear, wears:wears(wear), gustC:0, chests:[...chests], t:0, left:S.night, total:S.night, phase:'play', pt:0, ev:[], foes:[], loot:[], bag:{}, beads:0, kills:0, killsAll:0, quota:0, open:false, stop:0, bank:STOP.bank, ids:1, busy:0, rnd:rng(seed), soft:.96 ** ease, chest:null, combo:0, comboT:0, beat:0,
     shots:[], wave:null, sheep:null, sheepT:0, clock:null, ball:null, ballN:0, paraded:false, paradeAt:0, shieldT:0, calm:0, wind:false, sure:0, markT:1,
-    nose:S.keen ? nose || MATERIALS.filter(m => m[2] <= best + 1).at(-1)[0] : null, off:null, keep:[...keep], dry:{ ...dry }, found:[], odd:{ ...oddOf(keep), ...rareOf(keep) }, twin:null, special:null, file:null, strings:[], balls:[], strongs:0, puddles:[], clouds:[], pops:[], tangleT:2, sweet:0, lint:[], area:S.area * BUNCH.area ** (S.bunch || 0), snooze:null, storm:0, stormK:0, rainT:0, swings:0, want:{ dash:0, snooze:false, toss:0 },
+    nose:S.keen ? nose || MATERIALS.filter(m => m[2] <= best + 1).at(-1)[0] : null, off:null, keep:[...keep], dry:{ ...dry }, found:[], odd:{ ...oddOf(keep), ...rareOf(keep) }, twin:null, special:null, file:null, isles:[], tide:0, tideT:0, chalk:[], planes:[], maps:[], grip:0, puff:0, soaked:0, heat:0, motes:[], moteT:4, frozen:0, choirT:0, meteorT:0, reline:false, strings:[], balls:[], strongs:0, puddles:[], clouds:[], pops:[], tangleT:2, sweet:0, lint:[], area:S.area * BUNCH.area ** (S.bunch || 0), snooze:null, storm:0, stormK:0, rainT:0, swings:0, want:{ dash:0, snooze:false, toss:0 },
     nod:{ x:640, y:520, px:640, py:520, vx:0, vy:0, f:1, sw:9, cd:0, inv:0, hurt:0, done:true, kx:0, ky:0, hold:0, charge:0, dash:0, dashT:0, dashCd:0, safe:0, ddx:1, ddy:0, again:false, hand:0, away:null, tossCd:0, shield:false, glide:false, slid:null } };
   if (S.parade) N.paradeAt = N.rnd.range(PARADE.from, PARADE.to);
   const newest = () => MATERIALS.filter(m => m[2] <= best + 1).map(m => m[0]).reverse().find(m => !N.wears.includes(m)) || null;
   if (N.wears.length) { if (S.second) { const extra = newest(); if (extra) N.wears.push(extra); } if (S.twin) N.off = off || newest(); } // w21 und w17 bringen ihr eigenes Material mit
   if (N.odd.firstWhump) N.sure = 1; N.left += N.odd.pebble; N.total += N.odd.pebble;
-  enter(N, true); return N; }
+  enter(N, true); if (N.S.express) express(N); return N; }
+
+// Night Express (d15): wer zwischen zwei Kontrollpunkten einsteigt, bekommt die Ebenen davor zu 60 % gutgeschrieben
+export const EXPRESS = .6;
+function express(N) {
+  const from = Math.floor((N.floor - 1) / 5) * 5 + 1; if (N.floor <= from) return;
+  for (let f = from; f < N.floor; f++) { const kinds = mix(f, N.rnd), sum = kinds.reduce((a, k) => a + k[1], 0), total = quotaAt(f) * M.lootG ** (f - 1) * N.S.fluff * EXPRESS;
+    for (const [k, w] of kinds) N.bag[INFO[k].mat] = (N.bag[INFO[k].mat] || 0) + Math.round(total * w / sum); }
+  N.ev.push({ k:'express', floors:N.floor - from, bag:{ ...N.bag } }); }
 
 function enter(N, first) {
   const f = N.floor; N.quota = Math.ceil(quotaAt(f) * Math.max(.5, N.soft)); N.kills = 0; N.open = false; N.foes = []; N.loot = []; N.lint = []; N.clouds = []; N.pops = []; N.puddles = puddles(N, f, 640, first ? 520 : 600); N.mix = mix(f, N.rnd); N.spawnT = 0; N.strongAt = f >= 2 ? 2 + Math.floor(N.rnd() * Math.min(6, N.quota * .5)) : -1; N.spawned = 0;
@@ -31,6 +40,7 @@ function enter(N, first) {
   if (box && (royal || f > N.best && !N.chests.includes(f))) { const hp = Math.round(box.hp * (1 + ROYAL.hp * royal)); N.chest = { x:CHEST.x, y:CHEST.y, hp, max:hp, beads:box.beads + royal, rich:1 + ROYAL.rich * royal, small:box === BOX.small, rest:BOX.rest, on:false, hit:0 }; } else N.chest = null;
   N.special = pickSpecial(f, N.special, !box, N.rnd); N.file = N.special === 'Parade' ? { t:SPECIAL.parade.at, n:0, f:N.rnd() < .5 ? 1 : -1, y:N.rnd.range(ARENA.y0 + 90, ARENA.y1 - 90) } : null;
   if (N.special === 'Quiet Night') N.maxBusy = SPECIAL.quiet.busy;
+  N.isles = isles(N, f, 640, first ? 520 : 600); N.tide = N.tideT = 0; N.chalk = []; N.planes = []; N.maps = []; N.motes = []; N.soaked = 0; N.meteorT = N.S.meteor ? METEOR.after : 0;
   const n = N.nod; n.x = n.px = 640; n.y = n.py = first ? 520 : 600; n.vx = n.vy = n.kx = n.ky = 0; n.hold = n.charge = n.dash = n.dashT = 0; N.storm = 0;
   n.away = null; n.from = null; N.shots = []; N.wave = null; N.sheep = null; N.twin = null; N.strings = []; N.sheepT = SHEEP.after; for (const b of N.ball ? [N.ball, ...N.balls.slice(1)] : []) { b.x = b.px = n.x; b.y = b.py = n.y; }
   const start = Math.min(N.cap * .6, 6 + f * .6); for (let i = 0; i < start; i += group(N)) spawnGroup(N, true);
@@ -49,7 +59,7 @@ export function spawn(N, early) {
 
 export function add(N, k, x, y, strong = false) {
   const R = N.rnd, I = INFO[k], hp = hpAt(N.floor) * I.hp * N.S.thin * (N.floor > N.best - N.best % 5 ? N.soft : 1) * (strong ? 5 : 1);
-  const e = { id:N.ids++, k, x, y, px:x, py:y, vx:0, vy:0, ax:0, ay:0, f:R() < .5 ? -1 : 1, st:'walk', c:0, turn:0, cd:R.range(.8, 3), stun:0, p:R() * 6, hp, max:hp, hit:0, kx:0, ky:0, born:0, strong, z:strong ? 1.4 : 1, sleep:0, ballT:0, mark:false, par:false, slow:0, knot:0, knotT:0, shared:-1, tangle:false, drowsy:0, skid:0, cork:0, glue:0, glueT:0, air:0, sx:x, sy:y, jx:x, jy:y, boom:0, bounces:0, rare:false, rareT:0, guard:false, pack:0, dodge:0, faceT:0, curve:0, leap:0, lintT:0, bounced:false, tx:1, ty:0, fly:0, dead:false, seen:0 };
+  const e = { id:N.ids++, soak:0, strokes:0, sopped:0, hide:0, hideCd:2, map:0, mapCd:1, chalkT:0, flip:0, k, x, y, px:x, py:y, vx:0, vy:0, ax:0, ay:0, f:R() < .5 ? -1 : 1, st:'walk', c:0, turn:0, cd:R.range(.8, 3), stun:0, p:R() * 6, hp, max:hp, hit:0, kx:0, ky:0, born:0, strong, z:strong ? 1.4 : 1, sleep:0, ballT:0, mark:false, par:false, slow:0, knot:0, knotT:0, shared:-1, tangle:false, drowsy:0, skid:0, cork:0, glue:0, glueT:0, air:0, sx:x, sy:y, jx:x, jy:y, boom:0, bounces:0, rare:false, rareT:0, guard:false, pack:0, dodge:0, faceT:0, curve:0, leap:0, lintT:0, bounced:false, tx:1, ty:0, fly:0, dead:false, seen:0 };
   N.foes.push(e); N.ev.push({ k:'spawn', x, y, strong }); return e; }
 
 // Bunched Up: statt einzeln kommt gleich ein ganzes Knäuel an dieselbe Stelle
@@ -72,7 +82,7 @@ function hitNod(N, e) {
 function move(N, I, dt) {
   const n = N.nod;
   n.inv = Math.max(0, n.inv - dt); n.hurt = Math.max(0, n.hurt - dt * 2.5);
-  const v = 235 * N.S.move * (n.sw < .2 ? .72 : 1) * (n.hold > WINDUP.hold ? WINDUP.slow : 1) * (!n.dashT && snagged(N) ? LINT.slow : 1) * (!n.dashT && mired(N, n.x, n.y) ? PUDDLE.slow : 1) * (fogged(N) ? CLOUD.slow : 1) * speed(N);
+  const v = 235 * N.S.move * (n.sw < .2 ? .72 : 1) * (n.hold > WINDUP.hold ? WINDUP.slow : 1) * (!n.dashT && snagged(N) ? LINT.slow : 1) * (!n.dashT && mired(N, n.x, n.y) ? PUDDLE.slow : 1) * (fogged(N) ? CLOUD.slow : 1) * (!n.dashT && wet(N, n.x, n.y) ? TIDE.slow : 1) * (onChalk(N, n.x, n.y) ? CHALK.fast : 1) * (N.soaked > 0 ? .6 : 1) * speed(N);
   n.vx += (I.x * v - n.vx) * 13 * dt; n.vy += (I.y * v * .86 - n.vy) * 13 * dt;
   if (!n.dashT) { n.x += (n.vx + n.kx) * dt; n.y += (n.vy + n.ky) * dt; }
   n.kx *= .86; n.ky *= .86;
@@ -83,13 +93,13 @@ function move(N, I, dt) {
 // Von selbst schlagen, sobald etwas in Reichweite ist
 function autoSwing(N) {
   const n = N.nod; if (n.cd > 0 || N.phase !== 'play' || n.hold > WINDUP.hold || n.away) return; // ohne Kissen kein Schlag
-  const reach = 100 * Math.sqrt(N.area), wide = 56 * Math.sqrt(N.area); let T = null, bd = 1e9;
+  const z = size(N), reach = 100 * Math.sqrt(N.area) * z.reach, wide = 56 * Math.sqrt(N.area) * z.wide; let T = null, bd = 1e9;
   for (const e of N.foes) { const dx = Math.abs(e.x - n.x), dy = Math.abs(e.y - n.y); if (e.born > .6 && dx < reach && dy < wide) { const d = dx + dy * 1.4 - ((e.x - n.x) * n.f > 0 ? 26 : 0); if (d < bd) { bd = d; T = e; } } }
   const b = N.chest; if (!T && b?.on && Math.abs(b.x - n.x) < reach + 40 && Math.abs(b.y - n.y) < wide + 20) T = b;
   if (!T) T = [N.sheep, N.clock].find(o => o && Math.abs(o.x - n.x) < reach && Math.abs(o.y - n.y) < wide + 10);
   if (!T) return;
   if (Math.abs(T.x - n.x) > 6) n.f = Math.sign(T.x - n.x);
-  n.sw = 0; n.done = false; n.cd = 1 / (M.aspd * N.S.aspd * (N.S.twin ? TWIN.speed : 1)); if (N.S.twin) n.hand ^= 1; N.ev.push({ k:'swing', x:n.x, y:n.y, f:n.f, hand:n.hand });
+  n.sw = 0; n.done = false; n.cd = 1 / (M.aspd * N.S.aspd * (N.S.twin ? TWIN.speed : 1) * (N.S.body ? BODY.slow : 1)); if (N.S.twin) n.hand ^= 1; N.ev.push({ k:'swing', x:n.x, y:n.y, f:n.f, hand:n.hand });
   if (N.S.tap && ++N.swings % (6 - N.S.tap) === 0) n.again = true; } // Double Tap: jeder 5./4./3. Schlag
 
 export function step(N, I) {
@@ -113,20 +123,24 @@ export function step(N, I) {
   autoSwing(N);
   if (!n.done && n.sw >= SWING.hit) { n.done = true; strike(N); if (n.again) { n.again = false; n.done = false; n.sw = .05; N.ev.push({ k:'double', x:n.x, y:n.y - 30 }, { k:'swing', x:n.x, y:n.y, f:n.f, double:true }); } }
   if (N.comboT > 0 && (N.comboT -= dt) <= 0) N.combo = 0;
-  shots(N, dt); clap(N, dt);
+  shots(N, dt); clap(N, dt); reline(N);
+  if (N.S.choir && N.phase === 'play' && (N.choirT += dt) >= CHOIR.every) { N.choirT -= CHOIR.every; N.ev.push({ k:'choir', x:n.x, y:n.y - 70 }); }
+  if (N.phase === 'play') { tide(N, dt); meteor(N, dt); motes(N, dt); }
+  fade(N, dt); planes(N, dt); drift(N, dt); if (N.soaked > 0) N.soaked -= dt; if (N.heat > 0) N.heat *= Math.exp(-dt / 4);
   foes(N, dt); lint(N, dt); weather(N, dt); pops(N, dt);
   if (N.chest?.call) { N.chest.call = false; for (const e of N.foes) e.guard = true; for (let i = 0; i < ROYAL.guards + ROYAL.more * N.S.royal; i++) spawn(N).guard = true; N.ev.push({ k:'guard', x:N.chest.x, y:N.chest.y }); }
   if (N.phase === 'over') return; // beim Aufschrecken aus dem Snooze endet alles sofort
   const boxed = !!N.chest?.on; // Truhenzeit: kein Nachschub
-  if (N.phase === 'play' && !boxed) { const g = group(N); N.spawnT += dt * M.spawn * N.S.spawn * BUNCH.spawn ** (N.S.bunch || 0) * crowd(N.floor) * (N.snooze ? 1.3 : 1); while (N.spawnT >= g) { N.spawnT -= g; if (own(N) < N.cap * Math.min(2, N.S.spawn)) spawnGroup(N); } if (own(N) < 3) N.spawnT += dt * 3; }
+  if (N.phase === 'play' && !boxed) { const g = group(N); N.spawnT += dt * M.spawn * N.S.spawn * BUNCH.spawn ** (N.S.bunch || 0) * crowd(N.floor) * (N.snooze ? 1.3 : 1) * (N.S.crowd ? 1 + Math.min(1, N.heat / 30) : 1); while (N.spawnT >= g) { N.spawnT -= g; if (own(N) < (N.S.crowd ? CROWD : N.cap * Math.min(2, N.S.spawn))) spawnGroup(N); } if (own(N) < 3) N.spawnT += dt * 3; }
   if (N.phase === 'play') rain(N, dt);
   if (N.phase === 'play') { sheep(N, dt); if (!boxed) parade(N, add); if (!boxed) column(N, add, dt); mark(N, dt); tangle(N, dt); }
   roll(N, dt); moods(N, dt); strings(N, dt); marbles(N, dt);
   if (N.chest) N.chest.hit = Math.max(0, N.chest.hit - dt * 6);
   collect(N, dt, false);
   if (N.phase === 'play' && N.open && Math.abs(n.x - HOLE.x) < 46 && n.y < HOLE.y + 52) { N.phase = 'down'; N.pt = 0; n.hold = n.charge = n.dash = n.dashT = 0; if (N.floor > N.best) N.best = N.floor; N.ev.push({ k:'down', floor:N.floor }); return; }
-  if (N.phase === 'play') { const resting = boxed && !N.snooze && (N.chest?.rest ?? 0) > 0; if (resting) N.chest.rest -= dt; else N.left = Math.max(0, N.left - dt); if (N.snooze) N.snooze.left = N.left; if (N.left <= 0) timeUp(N); } }
+  if (N.phase === 'play') { const resting = boxed && !N.snooze && (N.chest?.rest ?? 0) > 0; if (resting) N.chest.rest -= dt; else if (N.frozen > 0) N.frozen -= dt; else N.left = Math.max(0, N.left - dt); if (N.snooze) N.snooze.left = N.left; if (N.left <= 0) timeUp(N); } }
 
+export const CROWD = 140; // n12 Overcrowded: kein Nachschub-Limit mehr, nur diese Grenze, damit es flüssig bleibt
 const own = N => N.foes.reduce((s, e) => s + !e.par, 0); // Frets im Zug zählen nicht zum Nachschub
 // Loose Threads: immer ein Fret trägt den losen Faden
 function mark(N, dt) {
@@ -138,13 +152,15 @@ function foes(N, dt) {
   const n = N.nod, wild = N.snooze ? 1.4 : 1, nerve = N.nerve, busy = N.maxBusy;
   N.nerve = nerve * wild; N.maxBusy = busy + (N.snooze ? 2 : 0);
   N.busy = 0; for (const e of N.foes) if (e.st === 'tell' || e.st === 'rush') N.busy++;
+  N.maps = N.foes.filter(e => e.k === 'atlas' && e.map > 0);
   for (const e of N.foes) {
     e.born = Math.min(1, e.born + dt * 3.2); e.hit = Math.max(0, e.hit - dt * 7.5); e.p += dt; if (e.born < 1 || e.dead) continue;
     if (e.sleep > 0) e.sleep -= dt; if (e.ballT > 0) e.ballT -= dt;
+    if (e.sopped > 0) e.sopped -= dt; if (e.flip > 0) e.flip -= dt;
     if (e.par) { if (!march(e, dt)) e.dead = true; continue; } // marschiert nur durch, greift nie an
     if (e.rare && (e.rareT -= dt) <= 0) { e.dead = true; N.ev.push({ k:'gone', x:e.x, y:e.y - 20 }); continue; }
     const s = (e.slow > 0 ? PILLOW.Sock.factor : 1) * (e.drowsy > 0 ? PILLOW.Lavender.factor : 1); if (e.slow > 0) e.slow -= dt; if (e.drowsy > 0) e.drowsy -= dt; if (e.knotT > 0) e.knotT -= dt; if (e.skid > 0) e.skid -= dt; if (e.cork > 0) e.cork -= dt; if (e.glueT > 0 && (e.glueT -= dt) <= 0) e.glue = 0;
-    const hot = act(N, e, dt * s), m = s * (mired(N, e.x, e.y) ? PUDDLE.slow : 1), fade = e.skid > 0 ? .975 : .86; e.x += (e.vx * m + e.kx) * dt; e.y += (e.vy * m + e.ky) * dt; e.kx *= fade; e.ky *= fade;
+    const hot = act(N, e, dt * s), m = s * (mired(N, e.x, e.y) ? PUDDLE.slow : 1) * (wet(N, e.x, e.y) ? TIDE.slow : 1) * (onChalk(N, e.x, e.y) ? CHALK.fast : 1), fade = e.skid > 0 ? .975 : .86; e.x += (e.vx * m + e.kx) * dt; e.y += (e.vy * m + e.ky) * dt; e.kx *= fade; e.ky *= fade;
     const boing = e.cork > 0 ? .95 : .6, wall = e.x < ARENA.x0 || e.x > ARENA.x1 || e.y < ARENA.y0 || e.y > ARENA.y1; // Cork: am Rand abprallen und weiter rammen
     if (e.x < ARENA.x0) { e.x = ARENA.x0; e.ax = Math.abs(e.ax); e.kx = Math.abs(e.kx) * boing; } if (e.x > ARENA.x1) { e.x = ARENA.x1; e.ax = -Math.abs(e.ax); e.kx = -Math.abs(e.kx) * boing; } if (e.y < ARENA.y0) { e.y = ARENA.y0; e.ay = Math.abs(e.ay); if (e.cork > 0) e.ky = Math.abs(e.ky) * boing; } if (e.y > ARENA.y1) { e.y = ARENA.y1; e.ay = -Math.abs(e.ay); if (e.cork > 0) e.ky = -Math.abs(e.ky) * boing; }
     if (wall && e.cork > 0 && e.flown) { e.fly = Math.max(e.fly, .3); e.flown = new Set([e.id]); N.ev.push({ k:'boing', x:e.x, y:e.y - 20 }); }

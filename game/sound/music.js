@@ -16,15 +16,22 @@ const TUNE2 = [[[9, 0, 1.5], [4, 1.5, .5], [0, 2, 1]], [[2, 0, 1], [6, 1, 1], [9
   [[0, 0, 1], [4, 1, 1], [7, 2, 1]], [[11, 0, 1.5], [9, 1.5, .5], [7, 2, 1]], [[9, 0, 1], [6, 1, 1], [2, 2, 1]], [[4, 0, 2], [-1, 2, 1]],
   [[0, 0, 1], [4, 1, 1], [9, 2, 1]], [[9, 0, 1], [11, 1, .5], [9, 1.5, .5], [6, 2, 1]], [[7, 0, 1], [2, 1, 1], [11, 2, 1]], [[7, 0, 2], [4, 2, 1]],
   [[9, 0, 1], [12, 1, 1], [11, 2, 1]], [[9, 0, 1.5], [2, 1.5, .5], [6, 2, 1]], [[7, 0, 1.5], [4, 1.5, 1.5]], [[9, 0, 3]]];
-const THEMES = [[SONG, TUNE], [SONG2, TUNE2]];
-// Alle Noten eines Takts für die gewünschte Schichtzahl: { t (Schläge), f, len, g, v (Klangfarbe) }. world: 0 oder 1
+// Welt 3: eine dritte Weise, schaukelnd und hell (B-lydisch über F), das Klassenzimmer steht unter Wasser
+const SONG3 = 'Bb C Bb C Dm C Gm C Bb C Am Dm Gm C F F'.split(' ');
+const TUNE3 = [[[5, 0, 1], [9, 1, 1], [11, 2, 1]], [[14, 0, 2], [11, 2, 1]], [[9, 0, 1], [5, 1, 1], [9, 2, 1]], [[7, 0, 3]],
+  [[4, 0, 1], [9, 1, 1], [12, 2, 1]], [[11, 0, 1.5], [7, 1.5, 1.5]], [[9, 0, 1], [5, 1, 1], [2, 2, 1]], [[2, 0, 2], [7, 2, 1]],
+  [[5, 0, 1], [9, 1, 1], [11, 2, 1]], [[14, 0, 1], [16, 1, 1], [14, 2, 1]], [[11, 0, 2], [7, 2, 1]], [[9, 0, 3]],
+  [[14, 0, 1], [9, 1, 1], [5, 2, 1]], [[7, 0, 1], [11, 1, 1], [2, 2, 1]], [[4, 0, 1.5], [7, 1.5, 1.5]], [[0, 0, 3]]];
+const THEMES = [[SONG, TUNE], [SONG2, TUNE2], [SONG3, TUNE3]];
+// Alle Noten eines Takts für die gewünschte Schichtzahl: { t (Schläge), f, len, g, v (Klangfarbe) }. world: 0, 1 oder 2
 export function bar(i, level, world = 0) {
   const [song, tune] = THEMES[world], c = CHORDS[song[i % BARS]], out = [], add = (v, f, t, len, g) => out.push({ v, f, t, len, g });
   for (const [n, t, len] of tune[i % BARS]) add('box', HZ(F4, n), t, len * 1.6, .2);
   add('bass', HZ(F2, c[0]), 0, 2.6, .17);
   if (level >= 2) for (const n of c) add('pad', HZ(F3, n), 0, 3.3, .045);
   if (level >= 3 && !world) [c[0], c[1], c[2], c[0] + 12, c[2], c[1]].forEach((n, k) => add('harp', HZ(F3, n), k * .5, 1.1, .075));
-  if (level >= 3 && world) for (const t of [1, 2]) for (const n of [c[1], c[2]]) add('harp', HZ(F3, n + 12), t, .45, .045); // gezupft: um-ta-ta
+  if (level >= 3 && world === 1) for (const t of [1, 2]) for (const n of [c[1], c[2]]) add('harp', HZ(F3, n + 12), t, .45, .045); // gezupft: um-ta-ta
+  if (level >= 3 && world === 2) [c[0], c[2], c[1] + 12, c[2] + 12, c[1] + 12, c[2]].forEach((n, k) => add('harp', HZ(F3, n), k * .5, .9, .05)); // Wellengang
   if (level >= 4) { add('choir', HZ(F4, c[2]), 0, 3.2, .035); add('choir', HZ(F4, c[1] + (i % 2 ? 12 : 0)), 0, 3.2, .025); }
   if (level >= 5) { add('brush', 0, 1, .5, .03); add('brush', 0, 2, .4, .022); if (i % 4 === 3) add('box', HZ(F4, c[0] + 24), 2.5, 1, .06); }
   return out; }

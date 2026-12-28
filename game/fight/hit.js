@@ -1,5 +1,5 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
-import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR } from './frets.js'; import { share, burstAt } from './pillow.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js'; import { SPECIAL } from './special.js';
+import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt } from './pillow.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js'; import { SPECIAL } from './special.js';
 export const ARENA = { x0:46, x1:1234, y0:238, y1:700 }, HOLE = { x:640, y:172 }, CHEST = { x:640, y:330 };
 export const LUCKY_MORE = .25;                          // f11: Knöpfe fallen je Stufe 25 % öfter
 export const NOSE = .25;                                // f7: das gewählte Material je Stufe 25 % öfter
@@ -23,11 +23,15 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   if (e.dead || e.born < .5) return false;
   // Buttonbug: von vorn prallt es ab, von hinten ist er weich. WHUMP und Rundumschlag gehen durch den Panzer.
   if (e.k === 'button' && !whump && dx && src !== 'spin' && src !== 'knot') { const front = dx * e.f < 0; dmg *= front ? ARMOR.front : ARMOR.back; if (front) { N.ev.push({ k:'clank', x:e.x + e.f * 16, y:e.y - 24 * e.z }); push *= .5; } }
+  // Satchel Snail: zurückgezogen von vorn geschützt. Atlas Crab: die aufgeklappte Karte schützt die Nachbarn
+  if (e.k === 'satchel' && e.hide > 0 && !whump && dx && src !== 'spin' && src !== 'knot' && dx * e.f < 0) { dmg *= SATCHEL.front; N.ev.push({ k:'clank', x:e.x + e.f * 18, y:e.y - 24 * e.z }); push *= .5; }
+  if (!whump && e.k !== 'atlas' && N.maps.some(a => !a.dead && Math.hypot(a.x - e.x, (a.y - e.y) * 1.3) < ATLAS.near)) { dmg *= ATLAS.ward; N.ev.push({ k:'ward', x:e.x, y:e.y - 30 * e.z }); }
   e.hp -= dmg; e.hit = 1; const w = push * INFO[e.k].light / (e.strong ? 2.6 : 1); e.kx += dx * w; e.ky += dy * w;
   if (e.st !== 'rush' && !e.strong) { e.stun = Math.max(e.stun, stun || (whump ? .5 : .16)); if (e.st === 'tell') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
   N.ev.push({ k:'hit', x:e.x, y:e.y - 26 * e.z, dmg, whump, id:e.id, kind:e.k, src });
   if (src !== 'knot') share(N, e, dmg);
   if (e.hp <= 0 && !e.dead) kill(N, e, dx, dy, src, whump);
+  else if (e.k === 'paperduck' && !e.strong && !(e.flip > 0)) { e.flip = DUCK.flip; e.stun = Math.max(e.stun, DUCK.flip); e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .8); N.ev.push({ k:'flip', x:e.x, y:e.y - 20, id:e.id }); }
   return true; }
 
 export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
@@ -46,6 +50,9 @@ export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
   // f14 Lost & Found: Starke verlieren ab und zu ein Fundstück
   if (e.strong && S.has.f14) { const k = roll(N.keep.concat(N.found), N.dry, N.rnd, S.keep * 1.05 ** (S.has.f16 || 0)); if (k) { N.found.push(k.name); N.ev.push({ k:'keepsake', name:k.name, rarity:k.rarity, x:e.x, y:e.y - 30 }); } }
   burstAt(N, e, src, whump);
+  if (e.k === 'spongle' && e.soak > .2) splash(N, e);
+  if (e.gold && S.mote) mote(N, e.x, e.y);
+  if (S.crowd) N.heat++;
   if (S.storm && ++N.stormK >= STORM.every) { N.stormK = 0; N.storm = STORM.time * (N.odd.umbrella ? 2 : 1); N.ev.push({ k:'storm', x:640, y:360, secs:N.storm }); }
   if (e.mark) rip(N, e);
   if (!N.open && N.kills >= N.quota) { if (N.chest) { if (!N.chest.on) { N.chest.on = true; N.chest.call = !!S.royal; N.ev.push({ k:'chestOn', x:N.chest.x, y:N.chest.y }); } } else openHole(N); } }
