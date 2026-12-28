@@ -4,55 +4,58 @@
 export const BRANCHES = { W:'Wallop (Schlag)', D:'Doze (Zeit & Bewegung)', F:'Fluff (Beute)', T:'Stitchery (Werkstatt)', N:'Frets (Gegner)', S:'Snooze (Risiko)' };
 const parse = s => s.trim().split('\n').map(l => { const [id,name,br,floor,max,g,beads,req,sim,mark,text] = l.split('|'); return { id,name,br,floor:+floor,max:+max,g:+g,beads:+beads,req:req === '-' ? [] : req.split(','),mark,text,moon:name === 'Moon Thread',sim:sim.split(',').map(e => { const [k,v] = e.split(':'); return { op:k[0], key:k.slice(1), v:+v }; }) }; });
 export const QUILT = parse(`
-w1|Firmer Stuffing|W|0|5|1.5|0|-|xdmg:.25|Z|+25 % Schlagkraft
-w2|Corner Hit|W|0|4|1.7|0|w1|xdmg:0.09|S|8 % Chance je Level auf „WHUMP“: dreifacher Schaden und Wölkchen
-w3|First Filling|W|0|3|1.7|0|w2|xarea:0.07|S|Ein Kissen pro Nacht selbst tragen statt verkaufen. Sein Material bestimmt den Schlag. Fluff: Frets fliegen weg und schaden allem, was sie rammen
-w4|Quick Wrists|W|0|4|1.6|0|w3|xaspd:.08|Z|+8 % Schlagtempo
-d1|Deeper Breath|D|0|4|1.6|0|w1|+time:2|Z|+2 s Schlaf pro Nacht
-t1|Neat Stitches|T|0|5|1.5|0|w1|xvalue:.15|Z|+15 % Verkaufspreis
-f1|Static Cling|F|0|4|1.6|0|w1|xfluff:0.1|Z|+22 % Sammelradius; weniger Beute bleibt liegen
-s1|Snooze Button|S|2|1|1|0|w1|xfluff:0.14|S|Klingelt der Wecker: noch 5 s dranhängen? Beute ×1,5. Aber ein Treffer weckt dich: Snooze-Beute weg, dazu ein Viertel der Nacht-Beute
-w5|Long Pillowcase|W|2|3|1.7|0|w4|xarea:.10|Z|+10 % Schlagfläche
-f2|Fluffier Frets|F|2|5|1.5|0|f1|xfluff:.15|Z|+15 % Beute pro Fret
-d2|Slipper Skates|D|3|3|1.6|0|d1|xmove:.08|Z|+8 % Lauftempo
-n1|Restless Night|N|3|4|1.6|0|w1|xspawn:.12|Z|+12 % Frets
-t2|Faster Needle|T|3|4|1.6|0|t1|xcraft:0.2|Z|+8 % Kissen aus derselben Beute
-d3|Soft Landing|D|3|3|1.6|0|d2|+ftime:0.7|Z|+0,7 s Schlaf bei jeder neuen Ebene
-f3|Lucky Button|F|4|3|1.7|0|f2|xfluff:0.09|S|Selten fällt ein Knopf: 10× Beute in einem Stück
-w6|Big Windup|W|4|1|1|1|w5|xdmg:0.18|S|Gedrückt halten (Maus, F oder Kringel-Knopf) lädt einen Rundumschlag; loslassen räumt den Kreis frei
-t3|Perfect Knot|T|5|3|1.7|0|t2|xvalue:0.08|S|Eins der teuersten Kissen wird zum Prachtkissen: im richtigen Moment tippen für doppelten Preis. Je Stufe ein Kissen mehr. Freiwillig
-n2|Big Frets|N|5|3|1.7|0|n1|xbead:0.2,xfluff:0.05|S|Starke Frets erscheinen öfter; sie tragen Mondperlen
-d4|Thick Pyjamas|D|5|4|1.6|0|d3|+safe:0.12|Z|Treffer kosten 12 % weniger Schlaf (Start: 1,5 s)
-d5|Blanket Dash|D|6|1|1|1|d4|xmove:0.12|S|Kurzer Rutscher durch Frets hindurch (Leertaste oder Schuh-Knopf)
-t4|Second Pocket|T|6|1|1|0|t3|xvalue:0.2|S|Das getragene Kissen wirkt mit zwei Materialien zugleich
+w1|Firmer Stuffing|W|0|5|1.5|0|-|xdmg:.25|Z|Du haust 25 % fester. Frets brauchen weniger Schläge
+w2|Corner Hit|W|0|4|1.7|0|w1|xdmg:0.09|S|Manche Schläge werden zum „WHUMP“: dreifacher Schaden. Chance +8 %
+w3|First Filling|W|0|3|1.7|0|w2|xarea:0.07|S|Trag nachts ein eigenes Kissen. Je nach Füllung kann dein Schlag etwas anderes. Mit Fluff fliegen Frets weg und rammen andere
+w4|Quick Wrists|W|0|4|1.6|0|w3|xaspd:.08|Z|Du schlägst 8 % schneller zu
+d1|Deeper Breath|D|0|4|1.6|0|w1|+time:2|Z|Jede Nacht dauert 2 s länger
+t1|Neat Stitches|T|0|5|1.5|0|w1|xvalue:.15|Z|Kunden zahlen 15 % mehr
+n0|Loose Hinges|N|1|5|1.7|0|w1|xquota:-.06|Z|Die Falltür geht früher auf: 6 % weniger Frets nötig
+f1|Static Cling|F|0|4|1.6|0|w1|xfluff:0.1|Z|Beute fliegt dir aus 22 % mehr Entfernung zu
+s1|Snooze Button|S|2|1|1|0|w1|xfluff:0.14|S|Wenn der Wecker klingelt, darfst du 5 s weiterschlafen. Beute zählt dann 1,5-fach. Wirst du getroffen, ist sie weg und ein Viertel der Nacht-Beute dazu
+w5|Long Pillowcase|W|2|3|1.7|0|w4|xarea:.10|Z|Dein Schlag reicht 10 % weiter
+f2|Fluffier Frets|F|2|5|1.5|0|f1|xfluff:.15|Z|Jeder Fret lässt 15 % mehr Beute fallen
+d2|Slipper Skates|D|3|3|1.6|0|d1|xmove:.08|Z|Du läufst 8 % schneller
+n1|Restless Night|N|3|4|1.6|0|w1|xspawn:.12|Z|Es kommen 12 % mehr Frets. Mehr Frets, mehr Beute
+t2|Faster Needle|T|3|4|1.6|0|t1|xcraft:0.2|Z|Aus derselben Beute werden 8 % mehr Kissen
+d3|Soft Landing|D|3|3|1.6|0|d2|+ftime:0.7|Z|Jede neue Ebene schenkt dir 0,7 s Schlaf
+f3|Lucky Button|F|4|3|1.7|0|f2|xfluff:0.09|S|Manchmal fällt ein Glücksknopf: zehnmal so viel Beute auf einmal
+w6|Big Windup|W|4|1|1|1|w5|xdmg:0.18|S|Halte gedrückt (Maus, F oder Kringel-Knopf) und lass los: ein Schlag rund um dich herum
+t3|Perfect Knot|T|5|3|1.7|0|t2|xvalue:0.08|S|Ein teures Kissen wird zum Prachtkissen. Tippe im richtigen Moment und es bringt doppelt so viel. Je Stufe eins mehr
+n2|Big Frets|N|5|3|1.7|0|n1|xbead:0.2,xfluff:0.05|S|Starke Frets kommen öfter. Nur sie tragen Mondperlen
+d4|Thick Pyjamas|D|5|4|1.6|0|d3|+safe:0.12|Z|Ein Treffer kostet 12 % weniger Schlaf (am Anfang 1,5 s)
+d5|Blanket Dash|D|6|1|1|1|d4|xmove:0.12|S|Rutsche ein Stück durch Frets hindurch (Leertaste oder Schuh-Knopf)
+t4|Second Pocket|T|6|1|1|0|t3|xvalue:0.2|S|Dein getragenes Kissen bekommt eine zweite Füllung. Beide wirken zugleich
 f4|Moonbead Eye|F|6|3|1.6|0|f3|xbead:0.25|Z|+25 % Mondperlen von starken Frets
-f5|Fluff Storm|F|7|3|1.7|0|f4|xfluff:0.1|S|Alle 40 Besiegten regnet es 3 s lang Beute
+f5|Fluff Storm|F|7|3|1.7|0|f4|xfluff:0.1|S|Nach je 40 besiegten Frets regnet es 3 s lang Beute
 w7|Firmer Stuffing II|W|7|5|1.5|0|w1|xdmg:.25|Z|+25 % Schlagkraft
-n3|Bunched Up|N|8|3|1.7|0|n2|xspawn:0.08,xarea:0.06|S|Frets kommen in Knäueln, ideal für breite Schläge
+n3|Bunched Up|N|8|3|1.7|0|n2|xspawn:0.08,xarea:0.06|S|Frets kommen in kleinen Gruppen. So triffst du viele mit einem Schlag
 t5|Neat Stitches II|T|8|5|1.5|0|t1|xvalue:.15|Z|+15 % Verkaufspreis
-t6|Regulars|T|9|4|1.7|0|t5|xvalue:0.1|S|Stammkunden mit Wünschen; erfüllte Wünsche zahlen 2×
+n30|Loose Hinges II|N|8|5|1.7|0|n0|xquota:-.06|Z|Die Falltür geht früher auf: 6 % weniger Frets nötig
+t6|Regulars|T|9|4|1.7|0|t5|xvalue:0.1|S|Stammkunden wünschen sich bestimmte Kissen und zahlen dafür doppelt
 f6|Fluffier Frets II|F|9|5|1.5|0|f2|xfluff:.15|Z|+15 % Beute pro Fret
-n4|Thin Seams|N|9|4|1.6|0|n3|xdmg:0.1|Z|Frets haben 9 % weniger Leben
+n4|Thin Seams|N|9|4|1.6|0|n3|xdmg:0.1|Z|Frets halten 9 % weniger aus
 w15|Firmer Stuffing ∞|W|9|999|2|0|w7|xdmg:.12|Z|+12 % Schlagkraft, ohne Obergrenze
 f10|Fluffier Frets ∞|F|9|999|2|0|f6|xfluff:.10|Z|+10 % Beute, ohne Obergrenze
 t12|Neat Stitches ∞|T|9|999|2|0|t5|xvalue:.10|Z|+10 % Verkaufspreis, ohne Obergrenze
-w8|Double Tap|W|10|3|1.7|0|w7|xaspd:0.1|S|Jeder 5./4./3. Schlag schlägt sofort ein zweites Mal zu
-f7|Keen Nose|F|11|3|1.7|0|f6|xvalue:0.08|S|Wähle ein Material: Es fällt 25 % öfter
-s2|Five More Minutes|S|11|3|1.7|0|s1|xfluff:0.06|S|Bis zu 2/3/4-mal hintereinander snoozen, Beute ×2, ×2,5, ×3
-d6|Second Wind|D|12|3|1.7|0|d5|xmove:0.05|S|Letzte 5 s: Nod wird schneller, die Musik auch
+w8|Double Tap|W|10|3|1.7|0|w7|xaspd:0.1|S|Jeder 5. Schlag trifft doppelt. Mit jeder Stufe öfter: 5., 4., 3.
+f7|Keen Nose|F|11|3|1.7|0|f6|xvalue:0.08|S|Such dir ein Material aus. Es fällt 25 % öfter
+s2|Five More Minutes|S|11|3|1.7|0|s1|xfluff:0.06|S|Du darfst öfter hintereinander weiterschlafen (2-, 3-, 4-mal). Die Beute zählt jedes Mal mehr: ×2, ×2,5, ×3
+d6|Second Wind|D|12|3|1.7|0|d5|xmove:0.05|S|In den letzten 5 Sekunden der Nacht läufst du schneller
 d7|Deeper Breath II|D|12|4|1.6|0|d1|+time:2|Z|+2 s Schlaf pro Nacht
-w9|Feather Burst|W|13|3|1.7|1|w2|xarea:0.12|S|WHUMP verschießt 4/6/8 Federn, die durch Frets fliegen
-w10|Thunderclap|W|13|3|1.7|0|w6|xarea:0.08|S|Rundumschlag hinterlässt eine Druckwelle, die Beute heranzieht und Frets wegstößt
-d8|Sliding Smack|D|14|1|1|2|d5|xarea:0.1|S|Der Rutscher trifft alles auf dem Weg
+w9|Feather Burst|W|13|3|1.7|1|w2|xarea:0.12|S|Ein WHUMP verschießt Federn (4, 6, 8), die weitere Frets treffen
+w10|Thunderclap|W|13|3|1.7|0|w6|xarea:0.08|S|Dein Rundumschlag zieht Beute heran und stößt Frets weg
+d8|Sliding Smack|D|14|1|1|2|d5|xarea:0.1|S|Beim Rutschen triffst du alles, was im Weg steht
 w11|Quick Wrists II|W|14|4|1.6|0|w4|xaspd:.08|Z|+8 % Schlagtempo
-s3|Warm Side|S|14|3|1.6|0|s2|xfluff:0.05|Z|Ein Snooze dauert +1 s
-n5|Fret Parade|N|15|1|1|2|n4|xspawn:0.12|S|Einmal pro Nacht zieht eine Parade durchs Bild: dicht, bunt, lohnend
-t7|Rag Mill|T|15|1|1|0|t6|xvalue:0.05|K|Macht überschüssiges Material von selbst 3:1 zu fehlendem. Nichts wird wertlos
-t8|Helping Paws|T|16|2|1.7|1|t7|xcraft:0.5|K|Ein Traumhelfer stopft allein; Level 2 verkauft auch
-d9|Shortcut Hole|D|16|2|1.7|2|d8|xvalue:.01|S|Du darfst näher an deiner Bestmarke starten: 4, dann 3 Ebenen davor
+s3|Warm Side|S|14|3|1.6|0|s2|xfluff:0.05|Z|Weiterschlafen dauert 1 s länger
+n5|Fret Parade|N|15|1|1|2|n4|xspawn:0.12|S|Einmal pro Nacht zieht eine lange Reihe bunter Frets vorbei. Viel Beute auf einen Haufen
+n31|Loose Hinges III|N|18|4|1.7|0|n30|xquota:-.06|Z|Die Falltür geht früher auf: 6 % weniger Frets nötig
+t7|Rag Mill|T|15|1|1|0|t6|xvalue:0.05|K|Zu viel von einem Material? 3 davon werden zu 1, das dir fehlt
+t8|Helping Paws|T|16|2|1.7|1|t7|xcraft:0.5|K|Ein Helfer näht für dich mit. Auf Stufe 2 verkauft er auch
+d9|Shortcut Hole|D|16|2|1.7|2|d8|xvalue:.01|S|Du darfst tiefer anfangen: 4 Ebenen vor deinem Rekord, auf Stufe 2 nur 3 davor
 t9|Third Pocket|T|17|1|1|3|t4|xvalue:0.18,xdmg:0.12|S|Das getragene Kissen wirkt mit drei Materialien zugleich
-n6|Restless Night II|N|17|4|1.6|0|n1|xspawn:.12|Z|+12 % Frets. Ab dem Doppelten lässt jeder mehr Beute fallen
-n7|Loose Threads|N|18|1|1|3|n6|xarea:0.15|S|Ein markierter Fret reißt beim Platzen seine Nachbarn mit auf
+n6|Restless Night II|N|17|4|1.6|0|n1|xspawn:.12|Z|Es kommen 12 % mehr Frets. Ist das Zimmer voll, lässt jeder mehr Beute fallen
+n7|Loose Threads|N|18|1|1|3|n6|xarea:0.15|S|Ein markierter Fret reißt alle neben sich mit, wenn er platzt
 f8|Snowball|F|18|1|1|3|f5|xfluff:0.15|S|Beute rollt als Ball hinter Nod her, wächst und überrollt Frets
 w12|Firmer Stuffing III|W|18|5|1.5|0|w7|xdmg:.25|Z|+25 % Schlagkraft
 w13|Pillow Throw|W|19|1|1|3|w3|xaspd:0.15|S|Wirft das Kissen (Rechtsklick oder Kissen-Knopf); es kommt zurück und trifft zweimal
