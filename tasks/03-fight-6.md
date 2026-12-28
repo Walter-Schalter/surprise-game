@@ -17,3 +17,34 @@ Regeln wie bisher, Hauptzweig zuerst einmischen.
   Vergleich schneller als jedes Raster, deshalb die Weiche; ein Test hält beide Wege bitgenau gleich;
   (3) grobe Vorprüfung vor jeder Abstandsrechnung, Karte für die Kreidestriche, weniger neue Listen je Schritt
 - Nicht gemessen: echtes Handy
+
+### 2. Dream Twists (erledigt)
+Sechs gebaut, Daten in `game/fight/twists.js`: Everything Bounces (ab 30), Tiny Frets (ab 30), One Huge Fret (ab 35),
+Double Alarm (ab 35), Magnet Moon (ab 40), Slow Hands, Hard Hits (ab 45). Übergabe: `createNight({ …, twist:'tiny' })`;
+ohne Angabe oder bei unbekannter Kennung rechnet die Nacht bitgenau wie vorher (Prüfsummen aus Punkt 1 unverändert).
+Neun Tests in `fight-twists.test.mjs`.
+
+**Gemessen** (Beute je Minute gegenüber normal, nach Materialstufe gewichtet, 40 Nächte je Feld, Spielstände aus dem Automaten):
+
+| Twist | E30 | E35 | E40 | E45 |
+|---|---|---|---|---|
+| Everything Bounces | 1,10 | 1,05 | 1,28 | 1,12 |
+| Tiny Frets | 0,92 | 0,92 | 1,21 | 1,02 |
+| One Huge Fret | (0,83) | 1,09 | 1,03 | 0,91 |
+| Double Alarm | (1,01) | 0,92 | 1,11 | 1,00 |
+| Magnet Moon | (0,85) | (0,92) | 0,93 | 1,29 |
+| Hard Hits | (1,16) | (1,09) | (1,12) | 1,25 |
+
+In Klammern: unterhalb der Ebene, ab der der Twist wählbar ist. Einschränkung: Für E40 und E45 kam der Automat mit seinen
+eigenen Käufen kaum weiter, dort sind die Spielstände mit doppeltem bzw. 2,5-fachem Schaden gemessen. Menschliches
+Spiel kann anders ausfallen. Im Browser angesehen (1280×720 und 915×412, keine Fehlermeldung an der Nacht).
+
+**Entscheidungen:** Die übrigen Twists aus der Liste bräuchten neue Bilder. Double Alarm ist ein Wecker im Zimmer statt
+eines zweiten Klingel-Bildschirms (der Text dort gehört in `core/`): treffen = 8 s Zugabe mit mehr Beute, ein Treffer
+auf Nod beendet sie. Ignorieren kostet nichts.
+
+**Wünsche an den Orchestrator**
+- Chat 04 / core: Auswahl in der Werkstatt (nur wenn `best >= floor`, jederzeit abschaltbar), gespeichert z. B. als
+  `st.twist`, und in `core/main.js` `twist:st.twist` an `createNight` geben. Bis dahin ist im Spiel nichts davon zu sehen.
+- HUD/Grafik: Ereignis `{ k:'bonus', on, secs, hit }` braucht eine Anzeige (Banner und Restzeit); der Wecker geht im
+  Gedränge unter und sollte davor gezeichnet werden oder leuchten. `{ k:'huge', x, y }` darf gern ein Bild bekommen.

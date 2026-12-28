@@ -1,5 +1,5 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
-import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt } from './pillow.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js'; import { SPECIAL } from './special.js';
+import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt } from './pillow.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js'; import { SPECIAL } from './special.js'; import { HUGE, FLING, BONUS } from './twists.js';
 export const ARENA = { x0:46, x1:1234, y0:238, y1:700 }, HOLE = { x:640, y:172 }, CHEST = { x:640, y:330 };
 export const LUCKY_MORE = .25;                          // f11: Knöpfe fallen je Stufe 25 % öfter
 export const NOSE = .25;                                // f7: das gewählte Material je Stufe 25 % öfter
@@ -26,7 +26,9 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   // Satchel Snail: zurückgezogen von vorn geschützt. Atlas Crab: die aufgeklappte Karte schützt die Nachbarn
   if (e.k === 'satchel' && e.hide > 0 && !whump && dx && src !== 'spin' && src !== 'knot' && dx * e.f < 0) { dmg *= SATCHEL.front; N.ev.push({ k:'clank', x:e.x + e.f * 18, y:e.y - 24 * e.z }); push *= .5; }
   if (!whump && e.k !== 'atlas' && N.maps.some(a => !a.dead && Math.hypot(a.x - e.x, (a.y - e.y) * 1.3) < ATLAS.near)) { dmg *= ATLAS.ward; N.ev.push({ k:'ward', x:e.x, y:e.y - 30 * e.z }); }
-  e.hp -= dmg; e.hit = 1; const w = push * INFO[e.k].light / (e.strong ? 2.6 : 1); e.kx += dx * w; e.ky += dy * w;
+  e.hp -= dmg; e.hit = 1; const w = push * N.tw.push * INFO[e.k].light / (e.strong ? 2.6 : 1); e.kx += dx * w; e.ky += dy * w;
+  // Everything Bounces: wer getroffen wird, fliegt los, prallt ab und rammt andere (Gerammte fliegen nicht weiter, sonst endet das nie)
+  if (N.tw.bounce && src !== 'fly' && push > 0) { e.cork = Math.max(e.cork, FLING.cork); e.fly = Math.max(e.fly, FLING.time); e.flyDmg = Math.max(e.flyDmg, dmg * FLING.dmg); e.flown = new Set([e.id]); }
   if (e.st !== 'rush' && !e.strong) { e.stun = Math.max(e.stun, stun || (whump ? .5 : .16)); if (e.st === 'tell') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
   N.ev.push({ k:'hit', x:e.x, y:e.y - 26 * e.z, dmg, whump, id:e.id, kind:e.k, src });
   if (src !== 'knot') share(N, e, dmg);
@@ -38,17 +40,18 @@ export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
   e.dead = true; const S = N.S, I = INFO[e.k]; N.kills++; N.killsAll++;
   // s6 Overslept: ab dem 3. Snooze tragen Starke mit Glück doppelt
   const heavy = e.strong && S.heavy && N.snooze?.n >= 3 && N.rnd() < S.heavy / 3 ? 2 : 1;
-  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.gold ? e.worth || GOLD.loot : 1) * (N.special === 'Quiet Night' ? SPECIAL.quiet.loot : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * heavy);
+  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.gold ? e.worth || GOLD.loot : 1) * (N.special === 'Quiet Night' ? SPECIAL.quiet.loot : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * heavy * N.tw.loot * (e.huge ? HUGE.loot / 6 : 1));
   N.ev.push({ k:'pop', x:e.x, y:e.y, kind:e.k, strong:e.strong, z:e.z, dx, dy });
   if (S.lucky && N.rnd() < LUCKY.chance * S.lucky * (1 + LUCKY_MORE * S.buttons)) { const l = drop(N, e.x, e.y, I.mat, n * LUCKY.times, dx, { lucky:true }); N.ev.push({ k:'lucky', x:e.x, y:e.y - 20, m:I.mat, n:l.n }); }
   else { const pieces = Math.min(n, e.gold ? GOLD.pieces : e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx); }
   if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead * BIG.bead ** S.big * N.odd.bead)) drop(N, e.x, e.y, 'bead', heavy, dx);
   if (e.rare && N.rnd() < .25 * N.odd.bead) drop(N, e.x, e.y, 'bead', 1, dx);
   if (e.gold) N.ev.push({ k:'goldpop', x:e.x, y:e.y - 20 });
+  if (e.huge) { if (N.rnd() < HUGE.bead * N.odd.bead) drop(N, e.x, e.y, 'bead', 1, dx); N.pops.push({ x:e.x, y:e.y, t:.1, r:HUGE.r, dmg:e.max * HUGE.dmg, src:'after' }); } // One Huge Fret: platzt mit Wucht
   // f12 Bead String: beim dritten Starken der Nacht sind so viele Perlen sicher wie die Stufe
   if (e.strong && ++N.strongs === STRING && S.string) { for (let i = 0; i < S.string; i++) drop(N, e.x, e.y, 'bead', 1, (i - (S.string - 1) / 2) * 1.5); N.ev.push({ k:'string', x:e.x, y:e.y - 30, n:S.string }); }
   // f14 Lost & Found: Starke verlieren ab und zu ein Fundstück
-  if (e.strong && S.has.f14) { const k = roll(N.keep.concat(N.found), N.dry, N.rnd, S.keep * 1.05 ** (S.has.f16 || 0)); if (k) { N.found.push(k.name); N.ev.push({ k:'keepsake', name:k.name, rarity:k.rarity, x:e.x, y:e.y - 30 }); } }
+  if (e.strong && !e.huge && S.has.f14) { const k = roll(N.keep.concat(N.found), N.dry, N.rnd, S.keep * 1.05 ** (S.has.f16 || 0)); if (k) { N.found.push(k.name); N.ev.push({ k:'keepsake', name:k.name, rarity:k.rarity, x:e.x, y:e.y - 30 }); } }
   burstAt(N, e, src, whump);
   if (e.k === 'spongle' && e.soak > .2) splash(N, e);
   if (e.gold && S.mote) mote(N, e.x, e.y);
@@ -72,15 +75,19 @@ export function rain(N, dt) {
     const l = drop(N, x, y, INFO[choose(N, N.mix)].mat, Math.max(1, chance(N, worth(N, 1))), 0, { rain:true, dur:STORM.fall });
     l.gx = l.sx = l.x = l.px = x; l.gy = y; l.sy = l.y = l.py = y - 420; } }
 
+const fold = (v, a, b) => v < a ? Math.min(b, 2 * a - v) : v > b ? Math.max(a, 2 * b - v) : v; // am Rand gespiegelt
 export function openHole(N) { N.open = true; N.ev.push({ k:'open', x:HOLE.x, y:HOLE.y }); }
 
 // Ein Beutestück fliegt aus (x, y) heraus und bleibt liegen. In der Snooze-Zeit zählt alles 1,5-fach und wird gemerkt.
 export function drop(N, x, y, m, n, dx = 0, extra) {
   const R = N.rnd, a = R() * 6.283, d = R.range(16, 52), snz = !!N.snooze;
   if (snz) n = chance(N, n * MULT[Math.min(MULT.length, N.snooze.n) - 1]);
+  if (N.bonus > 0 && m !== 'bead') n = chance(N, n * BONUS.loot); // Double Alarm: Zugabe
   if (m === N.nose) n = chance(N, n * (1 + NOSE * N.S.keen)); // Keen Nose
   if (N.sweet && m !== 'bead') n = chance(N, n * (1 + N.sweet)); // Sweet Spot
   const l = { m, n, x, y:y - 18, sx:x, sy:y - 18, gx:Math.max(ARENA.x0, Math.min(ARENA.x1, x + Math.cos(a) * d + dx * 26)), gy:Math.max(ARENA.y0, Math.min(ARENA.y1, y + Math.sin(a) * d * .6)), a:0, fly:0, r:R.range(-.5, .5), px:x, py:y - 18, snz, ...extra };
+  if (N.tw.magnet) l.pull = true;
+  if (N.tw.bounce) { l.gx = fold(x + Math.cos(a) * d * 2.4 + dx * 60, ARENA.x0, ARENA.x1); l.gy = fold(y + Math.sin(a) * d * 1.5, ARENA.y0, ARENA.y1); } // Beute springt weiter und prallt ab
   // Marble of Marbles: Knöpfe (auch der Glücksknopf) rollen nach der Landung weiter
   if (N.odd.marble && (m === 'Button' || l.lucky) && N.loot.reduce((c, o) => c + (o.vx !== undefined), 0) < MARBLE.max) { const b = R() * 6.283; l.vx = Math.cos(b) * MARBLE.speed; l.vy = Math.sin(b) * MARBLE.speed * .7; l.struck = new Set(); }
   N.loot.push(l); return l; }

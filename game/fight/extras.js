@@ -41,7 +41,9 @@ export function setClock(N) {
   if (!N.S.punch) return; let x, y, i = 0; do { x = N.rnd.range(ARENA.x0 + 80, ARENA.x1 - 80); y = N.rnd.range(ARENA.y0 + 60, ARENA.y1 - 40); } while (++i < 20 && Math.hypot(x - N.nod.x, y - N.nod.y) < 220);
   N.clock = { x, y }; N.ev.push({ k:'clock', x, y }); }
 function punch(N) {
-  const c = N.clock; N.clock = null; N.ev.push({ k:'punch', x:c.x, y:c.y - 20, r:CLOCK.radius });
+  const c = N.clock; N.clock = null;
+  if (c.bonus) { N.bonus = c.bonus; N.left += c.bonus; N.total = Math.max(N.total, N.left); N.ev.push({ k:'bonus', on:true, x:c.x, y:c.y - 20, secs:c.bonus }); return; } // Double Alarm
+  N.ev.push({ k:'punch', x:c.x, y:c.y - 20, r:CLOCK.radius });
   for (const e of N.foes) if (near(e, c.x, c.y, CLOCK.radius)) { if (e.st !== 'walk') { e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .9); } if (hurt(N, e, base(N) * CLOCK.dmg, { push:0, src:'punch', stun:CLOCK.stun })) shove(e, c.x, c.y, CLOCK.push); } }
 
 // Fret Parade: einmal je Nacht marschiert ein bunter Zug quer durchs Zimmer
