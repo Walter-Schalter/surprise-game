@@ -14,9 +14,15 @@ export const PILLOW = {
   Popcorn:{ wait:.18, r:86, dmg:.2, more:.1 },             // Besiegte springen auf und treffen Nachbarn
   Lavender:{ time:1.4, more:.4, factor:.6 },               // schläfrig: langsamer, holen später aus
   Cork:{ time:.7, fly:.45, dmg:.25, more:.1, push:1.3 },   // prallen ab und rammen weiter
-  Beeswax:{ time:1, more:.25 } };                          // kleben aneinander fest
+  Beeswax:{ time:1, more:.25 },                            // kleben aneinander fest
+  // Welt 3
+  Sponge:{ time:4, r:80, dmg:.4, more:.12 },               // saugen sich voll, der nächste Treffer spritzt auf Nachbarn
+  Chalk:{ at:3, dmg:1.2, more:.3 },                        // der dritte Strich platzt
+  Paper:{ speed:520, range:320, dmg:.3, more:.1 },         // Besiegte flattern als Flieger zum nächsten Fret
+  Leather:{ wide:.12, more:.03, most:3 },                  // jeder Treffer macht den nächsten Schlag breiter
+  Canvas:{ len:220, half:64, dmg:.3, more:.1, push:520, min:60 } }; // Schlag im Laufen schiebt eine Welle
 export const AFTER = { wait:.12, r:70, more:15, dmg:.25, plus:.15 }; // w24 Aftershock, je Stufe
-const level = N => Math.max(1, N.S.wear);
+export const level = N => Math.max(1, N.S.wear);
 
 // Nach einem Schlag oder Rundumschlag, list = die Getroffenen. round = rundum (dann wird niemand herangezogen)
 export function onHits(N, list, dmg, round = false) {
@@ -30,6 +36,8 @@ export function onHits(N, list, dmg, round = false) {
   if (has(N, 'Lavender')) for (const e of list) e.drowsy = PILLOW.Lavender.time + PILLOW.Lavender.more * L;
   if (has(N, 'Cork')) for (const e of list) { const P = PILLOW.Cork; e.cork = P.time; e.fly = Math.max(e.fly, P.fly); e.flyDmg = Math.max(e.flyDmg || 0, dmg * (P.dmg + P.more * L)); e.flown = new Set([e.id]); e.kx *= P.push; e.ky *= P.push; }
   if (has(N, 'Beeswax')) stick(N, list, L);
+  if (has(N, 'Sponge')) { const P = PILLOW.Sponge; for (const e of list) if (e.sopped > 0) { e.sopped = 0; N.pops.push({ x:e.x, y:e.y, t:0, r:P.r, dmg:dmg * (P.dmg + P.more * L), src:'sponge' }); } else e.sopped = P.time; }
+  if (has(N, 'Chalk')) { const P = PILLOW.Chalk; for (const e of list) if (!e.dead && ++e.strokes >= P.at) { e.strokes = 0; N.ev.push({ k:'chalkburst', x:e.x, y:e.y - 24 * e.z }); hurt(N, e, dmg * (P.dmg + P.more * L), { push:0, src:'chalk' }); } }
   if (has(N, 'Wool')) knot(N, list, round);
   if (has(N, 'Button')) bounce(N, list, dmg, L); }
 
@@ -73,11 +81,23 @@ function stick(N, list, L) {
 
 // Beim Besiegen: Popcorn springt auf, Aftershock platzt. Was dadurch stirbt, platzt nicht noch einmal.
 export function burstAt(N, e, src, whump) {
+  if (has(N, 'Paper') && src !== 'paper') plane(N, e);
   if (src === 'popcorn' || src === 'after') return;
   if (has(N, 'Popcorn')) { const P = PILLOW.Popcorn; N.pops.push({ x:e.x, y:e.y, t:P.wait, r:P.r, dmg:e.max * (P.dmg + P.more * level(N)), src:'popcorn' }); }
   if (whump && N.S.after) N.pops.push({ x:e.x, y:e.y, t:AFTER.wait, r:AFTER.r + AFTER.more * N.S.after, dmg:e.max * (AFTER.dmg + AFTER.plus * N.S.after), src:'after' }); }
 export function pops(N, dt) {
   if (!N.pops.length) return;
-  for (const p of N.pops) { if ((p.t -= dt) > 0) continue; p.done = true; N.ev.push({ k:p.src === 'after' ? 'aftershock' : 'popcorn', x:p.x, y:p.y - 20, r:p.r });
+  for (const p of N.pops) { if ((p.t -= dt) > 0) continue; p.done = true; N.ev.push({ k:{ after:'aftershock', popcorn:'popcorn', sponge:'squirt' }[p.src], x:p.x, y:p.y - 20, r:p.r });
     for (const o of N.foes) { if (o.dead || Math.hypot(o.x - p.x, (o.y - p.y) * 1.3) > p.r + o.z * 10) continue; const d = Math.hypot(o.x - p.x, o.y - p.y) || 1; hurt(N, o, p.dmg, { dx:(o.x - p.x) / d, dy:(o.y - p.y) / d * .6, push:260, src:p.src }); } }
   N.pops = N.pops.filter(p => !p.done); }
+
+// Paper: aus dem Besiegten wird ein Flieger zum nächsten Fret
+function plane(N, from) {
+  const P = PILLOW.Paper; let best = null, bd = P.range; for (const o of N.foes) { const d = Math.hypot(o.x - from.x, o.y - from.y); if (o !== from && !o.dead && o.born >= .5 && d < bd) { bd = d; best = o; } }
+  if (!best) return; N.planes.push({ x:from.x, y:from.y - 20, px:from.x, py:from.y - 20, to:best.id, tx:best.x, ty:best.y, dmg:from.max * (P.dmg + P.more * level(N)) }); N.ev.push({ k:'plane', x:from.x, y:from.y - 20 }); }
+export function planes(N, dt) {
+  if (!N.planes.length) return;
+  for (const p of N.planes) { const t = N.foes.find(o => o.id === p.to && !o.dead); if (t) { p.tx = t.x; p.ty = t.y - 20 * t.z; }
+    p.px = p.x; p.py = p.y; const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy) || 1, v = PILLOW.Paper.speed * dt;
+    if (d <= v) { p.done = true; if (t) hurt(N, t, p.dmg, { dx:dx / d, dy:dy / d * .5, push:240, src:'paper' }); } else { p.x += dx / d * v; p.y += dy / d * v; } }
+  N.planes = N.planes.filter(p => !p.done); }

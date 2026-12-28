@@ -55,7 +55,7 @@ n6|Restless Night II|N|17|4|1.6|0|n1|xspawn:.12|Z|+12 % Gegner
 n7|Loose Threads|N|18|1|1|3|n6|xarea:0.15|S|Ein markierter Gegner reißt beim Platzen seine Nachbarn mit auf
 f8|Snowball|F|18|1|1|3|f5|xfluff:0.15|S|Beute rollt als Ball hinter Nod her, wächst und überrollt Gegner
 w12|Firmer Stuffing III|W|18|5|1.5|0|w7|xdmg:.25|Z|+25 % Schlagkraft
-w13|Pillow Throw|W|19|1|1|3|w3|xaspd:0.15|S|Rechtsklick wirft das Kissen; es kommt zurück und trifft zweimal
+w13|Pillow Throw|W|19|1|1|3|w3|xaspd:0.15|S|Wirft das Kissen (Rechtsklick oder Kissen-Knopf); es kommt zurück und trifft zweimal
 t10|Neat Stitches III|T|19|5|1.5|0|t5|xvalue:.15|Z|+15 % Verkaufspreis
 t11|Display Window|T|20|4|1.7|0|t10|xvalue:0.09|S|Ein Kissen ausstellen: Diese Sorte zahlt mehr, solange du wechselst
 s4|Alarm Punch|S|20|1|1|3|s2|xarea:0.08|S|Wer den Wecker selbst trifft, löst einen Klingel-Stoß aus
