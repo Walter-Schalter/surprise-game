@@ -13,6 +13,7 @@ Quelle: Bildschirmaufnahme des YouTube-Videos „Chef Knight any% Full Game Spee
 **Skillkarte:** Name, ein klarer Satz, „alt → neu“, Stufe x/y, Preis (rot = zu teuer). Sichtbar sind nur gekaufte und unmittelbar offene Knoten.
 **Neues Rezept:** Schriftrolle fällt groß ins Bild, Lichtstrahlen hinter dem Gericht, „Unlocked!“, schrumpft dann in die Station.
 **Nach dem Lauf:** Karte „Ingredients Collected“ mit Stückzahlen und Auftragsbalken, ein Knopf. Nächster Lauf immer durchs Tor, wieder ab Ebene 1.
+**Aufträge („TASKS“, aus demselben Video):** Ein Zettel oben rechts in der Küche, immer nur einer. Gesehen: Gegner besiegen (14/20), Edelsteine sammeln (0/5, später 7,8K/15K und 478K/500K), 40 Gerichte kochen (13/40), 30 Gegner im Gebiet, 30 Stück eines bestimmten Gerichts (13/30). Lohn: roter Stein, der besondere Knoten im Skilltree bezahlt. Unser Gegenstück: `game/home/quests.js`, Lohn Mondperlen.
 **Nicht erkennbar:** offene Luke und Abstieg, genaue Zahl je Ebene, Reaktion auf einen Treffer, spätes Ende.
 
 

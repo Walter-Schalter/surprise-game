@@ -14,7 +14,7 @@ const TREATS = {
   parade:['Die Parade kommt!', 'Der bunte Zug hat volle Taschen.', c => { part(c, 'M0-22L17 16Q0 22-17 16Z', { f:'#6aa0d8', l:'#24304a', w:3 }); ink(c, 'M-8 1L10 6M-13 11L13 17', '#f3ead8', 3); part(c, el(0, -22, 6), { f:'#ffd35a', l:'#4a2c20', w:2.5 }); }] };
 function badge(root) {
   const b = document.createElement('div'); b.hidden = true; b.setAttribute('role', 'img');
-  b.style.cssText = 'position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 48px);width:54px;height:54px;border-radius:50%;padding:4px;box-shadow:0 3px 0 #2c1f28,0 0 14px rgba(255,210,120,.45);pointer-events:none';
+  b.style.cssText = 'position:absolute;right:max(8px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 48px);width:50px;height:50px;border-radius:50%;padding:4px;box-shadow:0 3px 0 #2c1f28,0 0 14px rgba(255,210,120,.45);pointer-events:none';
   const face = document.createElement('div'); face.style.cssText = 'width:100%;height:100%;border-radius:50%;background:#3a2a3c;display:grid;place-items:center'; b.append(face); root.append(b); let shown = '';
   return N => { const left = N && running(N); if (left === null || left === undefined) { b.hidden = true; shown = ''; return; }
     const kind = N.treat.kind; if (shown !== kind) { shown = kind; face.replaceChildren(icon(TREATS[kind][2], -26, -30, 52, 56, 40)); b.setAttribute('aria-label', TREATS[kind][0]); }

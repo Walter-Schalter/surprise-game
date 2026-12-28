@@ -89,7 +89,7 @@ export function createView(canvas, set) {
       if (e.treat === 'gold') for (let i = 0; i < TREAT.gold.hits; i++) { const q = i < e.hp; G.at(S.pip, x + (i - 1) * 17, y - 96 - Math.abs(Math.sin(t * 6 + i)) * 2, 1, 1, 0, q ? 1 : .45, 0, 0, q ? 0xffffff : 0x605058); }
       if (e.treat === 'giant' || e.treat === 'gold') offscreen(x, y - 30); }
     if (N.moon) offscreen(N.moon.x, N.moon.y); }
-  function offscreen(x, y) { const m = 34; if (x > V.x && x < V.x + V.w && y > V.y && y < V.y + V.h) return; const ax = cl(x, V.x + m, V.x + V.w - m), ay = cl(y, V.y + m, V.y + V.h - m), a = Math.atan2(y - ay, x - ax), b = Math.sin(t * 7) * 5; G.at(S.arrow, ax + Math.cos(a) * b, ay + Math.sin(a) * b, 1.2, 1.2, a - Math.PI / 2); }
+  function offscreen(x, y) { const m = 34; if (x > V.x && x < V.x + V.w && y > V.y && y < V.y + V.h) return; const ax = cl(x, V.x + m, V.x + V.w - m), ay = cl(y, V.y + 120, V.y + V.h - m) /* unter Leiste und Zetteln */, a = Math.atan2(y - ay, x - ax), b = Math.sin(t * 7) * 5; G.at(S.arrow, ax + Math.cos(a) * b, ay + Math.sin(a) * b, 1.2, 1.2, a - Math.PI / 2); }
 
   // Der Kegel: Die ganze Fläche ist immer blass zu sehen, mit klarem Rand. Ein hellerer Fächer wächst von Nod bis zum Bogen: die Ladung.
   // Ist er voll, blitzt er hell auf und das Laden beginnt von vorn

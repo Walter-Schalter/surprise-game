@@ -33,6 +33,15 @@ Der Besitzer hat eine Aufnahme geschickt (2-fache Geschwindigkeit, vorgespult) u
 - 28.12.2026: **Keine Bosskämpfe.** Das Grundprinzip soll dem Vorbild entsprechen: neue Ebene erreichen, neue Zutat und neues Rezept freischalten, mehr Geld verdienen, Skilltree ausbauen.
 - 28.12.2026: Etwas Neues **alle 5 Ebenen** reicht, dann hat man länger etwas davon. Dazwischen werden Gegner stärker und lassen mehr Beute fallen. Dafür mehr Mühe beim Design.
 
+- 28.12.2026, Auswahl aus den Ideen (eingearbeitet):
+  - **Der Dachboden wächst sichtbar mit** (großer Stand, zweite Nähmaschine, Helfer, der Kissen trägt).
+  - **Kunden mit Charakter**: Stammkunden mit besonderen Wünschen, sodass man überlegt, was man näht.
+  - **Überraschungen in der Nacht**, früher und deutlicher.
+  - **Kurze Bilanz am Morgen**, nach zwei Sekunden wegtippbar.
+  - **Frets adoptieren** und die **Fehlnaht** (Kissen mit Beinen), „aber wirklich nur selten“.
+  - **Quests, die mit dem Spielstand mitwachsen, wie in Chef Knight**: immer genau eine, oben rechts, Lohn sind Mondperlen.
+  - Nicht gewählt: Belohnung für perfektes Timing, wackliger Turm mit Risiko, Etwas unterm Bett, Nacht auf dem Dachboden, Kissenschlacht mit Kunden.
+
 ## Das Spiel
 - So fesselnd wie „Chef Knight“: Design, Tempo und Skilltree begeistern. Anders als das Vorbild soll es **sehr lange** motivieren.
 - Kein Kochspiel. Keine Kopie von Figuren, Bildern, Texten oder Skilltree.

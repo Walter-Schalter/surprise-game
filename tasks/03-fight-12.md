@@ -30,10 +30,12 @@
 ## Nicht geprüft
 - Klänge (nur, dass jedes Ereignis einen auslöst), Gefühl beim Spielen mit dem Daumen.
 
-## Wünsche an den Orchestrator (`main.js`, ohne das sieht man nichts davon)
-1. `createNight({ …, nights: st.nights + 1, lastTreat: st.lastTreat || null })`. `nights` ist die Nummer
-   dieser Nacht ab 1.
-2. Am Ende der Nacht: `if (N.treat?.shown) st.lastTreat = N.treat.kind;` und das Feld mit speichern.
-3. `N.treat` ist `null` oder `{ kind, shown, done, … }`. `done`: Gold/Riese besiegt, Mondstrahl/Parade
-   mindestens einer erwischt, Regen zu Ende.
-4. Ob Traum- oder Pakt-Nächte auch Überraschungen haben sollen, entscheidest du (ohne `nights` keine).
+## Nach dem Zusammenführen mit Chat 01
+- `main.js` gibt `nights` und `lastTreat` schon mit. Eine echte Nacht 3 im fertigen Spiel geprüft: Gold kommt
+  nach 5,4 s von selbst, das Bild am Rand sitzt neben den Zetteln.
+- 318 von 318 Tests, design/check.mjs „Alles in Ordnung“.
+
+## Wünsche an den Orchestrator
+1. In `main.js` `if (N.treat?.shown) st.treat = N.treat.kind;` statt `if (N.treat)`: Endet die Nacht vor der
+   Überraschung, soll ihre Art nicht als „zuletzt gesehen“ gelten.
+2. `N.treat.done`: Gold/Riese besiegt, Mondstrahl/Parade mindestens einer erwischt, Regen zu Ende.

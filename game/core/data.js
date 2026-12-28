@@ -19,7 +19,7 @@ n1|Restless Night|N|3|4|1.6|0|w1|xspawn:.12|Z|Es kommen 12 % mehr Frets. Mehr Fr
 t2|Faster Needle|T|3|4|1.6|0|t1|xcraft:0.2|Z|Aus derselben Beute werden 8 % mehr Kissen
 d3|Soft Landing|D|3|3|1.6|0|d2|+ftime:0.7|Z|Jede neue Ebene schenkt dir 0,7 s Schlaf
 f3|Lucky Button|F|4|3|1.7|0|f2|xfluff:0.09|S|Manchmal fällt ein Glücksknopf: zehnmal so viel Beute auf einmal
-w6|Big Windup|W|4|1|1|1|w5|xdmg:0.18|S|Halte gedrückt (Maus, F oder Kringel-Knopf) und lass los: ein Schlag rund um dich herum
+w6|Big Windup|W|3|1|1|1|w5|xdmg:0.18|S|Halte gedrückt (Maus, F oder Kringel-Knopf) und lass los: ein Schlag rund um dich herum
 t3|Perfect Knot|T|5|3|1.7|0|t2|xvalue:0.08|S|Ein teures Kissen wird zum Prachtkissen. Tippe im richtigen Moment und es bringt doppelt so viel. Je Stufe eins mehr
 n2|Big Frets|N|5|3|1.7|0|n1|xbead:0.2,xfluff:0.05|S|Starke Frets kommen öfter. Nur sie tragen Mondperlen
 d4|Thick Pyjamas|D|5|4|1.6|0|d3|+safe:0.12|Z|Ein Treffer kostet 12 % weniger Schlaf (am Anfang 1,5 s)
@@ -31,7 +31,7 @@ w7|Firmer Stuffing II|W|7|5|1.5|0|w1|xdmg:.25|Z|+25 % Schlagkraft
 n3|Bunched Up|N|8|3|1.7|0|n2|xspawn:0.08,xarea:0.06|S|Frets kommen in kleinen Gruppen. So triffst du viele mit einem Schlag
 t5|Neat Stitches II|T|8|5|1.5|0|t1|xvalue:.15|Z|+15 % Verkaufspreis
 n30|Loose Hinges II|N|8|5|1.7|0|n0|xquota:-.06|Z|Die Falltür geht früher auf: 6 % weniger Frets nötig
-t6|Regulars|T|9|4|1.7|0|t5|xvalue:0.1|S|Stammkunden wünschen sich bestimmte Kissen und zahlen dafür doppelt
+t6|Regulars|T|9|4|1.7|0|t5|xvalue:0.1|S|Ein Kunde mehr darf sich etwas wünschen. Wünsche zahlen viel besser als der normale Verkauf
 f6|Fluffier Frets II|F|9|5|1.5|0|f2|xfluff:.15|Z|+15 % Beute pro Fret
 n4|Thin Seams|N|9|4|1.6|0|n3|xdmg:0.1|Z|Frets halten 9 % weniger aus
 w15|Firmer Stuffing ∞|W|9|999|2|0|w7|xdmg:.12|Z|+12 % Schlagkraft, ohne Obergrenze
