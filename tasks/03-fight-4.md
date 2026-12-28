@@ -37,7 +37,7 @@ Kein Treffer ohne Warnung, keiner mit Warnung außerhalb des Bildes, kürzeste W
 Ausweichen mit dem Daumen ist nach dem Automaten machbar; am echten Handy ist es nicht probiert.
 
 ### Geprüft
-143 Tests grün, `design/check.mjs` „Alles in Ordnung“ (Ebene 5 nach 8 min, 10 nach 15, 15 nach 33, 20 nach 50, 25 nach 107; 10 % Nächte ohne Kauf). Bildfolgen 1280×720, Zug und Knäuel im Bild 915×412×2.
+143 Tests grün, `design/check.mjs` damals „Alles in Ordnung“ (Ebene 5 nach 8 min, 10 nach 15, 15 nach 33, 20 nach 50, 25 nach 107; 10 % Nächte ohne Kauf). Nach dem Einmischen des Hauptzweigs (neu geeichtes Tempo): 154 Tests grün, aber `check.mjs` meldet „Ebene 25 nach 75 min“ (Grenze 80). Der Hauptzweig allein meldet dasselbe (72 min). Bildfolgen 1280×720, Zug und Knäuel im Bild 915×412×2.
 
 ### Nicht geprüft
 Klänge nicht gehört. Gefühl nur an Standbildern beurteilt, nicht in Bewegung gespielt. Der „Bild für Bild“-Durchgang deckt die erste halbe Minute ab, nicht Nacht 1 bis 10.
