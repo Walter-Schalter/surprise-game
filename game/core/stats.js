@@ -4,11 +4,16 @@ export const PATCH = Object.fromEntries(QUILT.map(n => [n.id, n]));
 // Nur gebaute Flicken erscheinen auf der Decke. Wer einen Flicken baut, trägt ihn hier ein.
 export const BUILT = new Set('w1 w2 w3 w4 w5 d1 d2 d3 d4 t1 t2 f1 f2 f4 n1 n4 t3 t6'.split(' '));
 QUILT.forEach(n => { if (n.mark === 'Z' && /^(Firmer Stuffing|Quick Wrists|Long Pillowcase|Deeper Breath|Slipper Skates|Fluffier Frets|Neat Stitches|Restless Night)/.test(n.name)) BUILT.add(n.id); });
+// Kampf-Flicken (Aufgabe 03)
+'w6 d5 s1 s3 f3 n2 f5 n3 w8'.split(' ').forEach(id => BUILT.add(id));
 // Zahl-Flicken wirken wie in den Daten. Diese hier wirken im Spiel anders als im Modell:
 const REAL = { f1:(s, l) => { s.pick *= 1.22 ** l; }, s3:(s, l) => { s.snoozeTime += l; }, w18:(s, l) => { s.whump *= 1 + .6 * l; }, n4:(s, l) => { s.thin *= .91 ** l; } };
 export function derive(q = {}) {
   const s = { dmg:1, aspd:1, area:1, move:1, fluff:1, value:1, spawn:1, bead:1, craft:1, keep:1, time:0, ftime:0, safe:0, pick:1, whump:3, thin:1, snoozeTime:5, has:{} };
   for (const n of QUILT) { const l = q[n.id]; if (!l) continue; s.has[n.id] = l; if (REAL[n.id]) REAL[n.id](s, l); else if (n.mark === 'Z') for (const e of n.sim) e.op === 'x' ? s[e.key] *= (1 + e.v) ** l : s[e.key] += e.v * l; }
+  // Kampf-Flicken: neue Fähigkeiten
+  s.windup = q.w6 || 0; s.dash = q.d5 || 0; s.snooze = q.s1 || 0;
+  s.lucky = q.f3 || 0; s.big = q.n2 || 0; s.storm = q.f5 || 0; s.bunch = q.n3 || 0; s.tap = q.w8 || 0;
   // Spielgefühl-Flicken: benannte Werte für Kampf und Werkstatt
   s.crit = .08 * (q.w2 || 0); s.wear = q.w3 || 0; s.safe = Math.min(.8, s.safe);
   s.night = Math.min(M.maxNight, M.sleep + s.time); s.over = Math.max(0, M.sleep + s.time - M.maxNight);

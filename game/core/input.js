@@ -1,7 +1,7 @@
 // Eingabe als Absicht: Richtung und Tasten. Maus, Tastatur, Finger und Controller liefern dasselbe.
 export function createInput(stage, toWorld) {
   const I = { mode:matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse', x:0, y:0, held:{}, hit:{}, stick:null, enabled:true }, keys = new Set(); let ptr = null, touchId = null;
-  const MAP = { Space:'dash', ShiftLeft:'dash', KeyE:'throw', KeyQ:'snooze', Enter:'ok', Escape:'menu' };
+  const MAP = { Space:'dash', ShiftLeft:'dash', KeyE:'throw', KeyF:'charge', KeyQ:'snooze', Enter:'ok', Escape:'menu' };
   const setMode = m => { if (I.mode !== m) { I.mode = m; document.documentElement.dataset.input = m; } }; document.documentElement.dataset.input = I.mode;
   I.press = b => { if (!I.held[b]) I.hit[b] = true; I.held[b] = true; }; I.release = b => { I.held[b] = false; };
   addEventListener('keydown', e => { if (e.repeat || /INPUT|TEXTAREA/.test(e.target.tagName)) return; keys.add(e.code); if (/^(Key[WASD]|Arrow)/.test(e.code)) setMode('keys'); if (MAP[e.code]) I.press(MAP[e.code]); if (I.enabled && /^(Arrow|Space)/.test(e.code)) e.preventDefault(); });
