@@ -45,7 +45,7 @@ function walk(N, e, dt, dx, dy, d) {
   else if (e.k === 'lavendling' && d < 175) { ax = -dx / d; ay = -dy / d; }                                // hält Abstand
   else if (e.k === 'waxbee' && d < 330) { const s = e.id % 2 ? 1 : -1, pull = (d - 180) / 180; ax = -dy / d * s + dx / d * pull; ay = dx / d * s + dy / d * pull; } // kreist um Nod
   // n11: seltene Frets laufen weg und verschwinden nach einer Weile wieder
-  if (e.rare) { if (d < 260) { ax = -dx / d; ay = -dy / d; } pace = 1.5; }
+  if (e.rare || e.gold) { if (d < 260) { ax = -dx / d; ay = -dy / d; } pace = 1.5; }
   // n8: Wachen eilen zur Truhe
   if (e.guard && N.chest?.on) { const cx = N.chest.x - e.x, cy = N.chest.y - e.y, q = Math.hypot(cx, cy); if (q > 150) { ax = cx / q; ay = cy / q; pace = 2.2; } else e.guard = false; }
   e.vx += (ax * I.v * pace - e.vx) * 6 * dt; e.vy += (ay * I.v * pace - e.vy) * 6 * dt;
@@ -53,7 +53,7 @@ function walk(N, e, dt, dx, dy, d) {
   else if (Math.abs(e.vx) > 6) e.f = Math.sign(e.vx);
   // Downling: weicht dem Ausholen aus
   if (e.k === 'down' && e.dodge <= 0 && N.nod.sw < .05 && d < DODGE.range) { e.dodge = DODGE.cd; if (N.rnd() < DODGE.chance) { const s = N.rnd() < .5 ? -1 : 1; e.kx += (-dx / d * .6 - dy / d * s) * DODGE.push; e.ky += (-dy / d * .6 + dx / d * s) * DODGE.push * .7; N.ev.push({ k:'flutter', x:e.x, y:e.y - 20, id:e.id }); } }
-  e.cd -= dt; if (e.cd <= 0 && !e.rare && d < I.near && N.busy < N.maxBusy) { e.st = 'tell'; e.c = 0; e.f = Math.sign(dx) || 1; e.faceT = ARMOR.turn; N.ev.push({ k:'tell', x:e.x, y:e.y, id:e.id }); } }
+  e.cd -= dt; if (e.cd <= 0 && !e.rare && !e.gold && d < I.near && N.busy < N.maxBusy) { e.st = 'tell'; e.c = 0; e.f = Math.sign(dx) || 1; e.faceT = ARMOR.turn; N.ev.push({ k:'tell', x:e.x, y:e.y, id:e.id }); } }
 
 function launch(N, e, d) {
   e.st = 'rush'; e.c = 0; e.lintT = 0; e.bounced = false;

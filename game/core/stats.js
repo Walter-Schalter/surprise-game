@@ -7,7 +7,7 @@ QUILT.forEach(n => { if (n.mark === 'Z' && /^(Firmer Stuffing|Quick Wrists|Long 
 't4 t7 t8 t9 t11 t13'.split(' ').forEach(id => BUILT.add(id)); // Werkstatt, Aufgabe 04 Teil 2
 // Kampf-Flicken (Aufgabe 03)
 'w6 d5 s1 s3 f3 n2 f5 n3 w8 w9 w10 d8 s2 d6 n5 d9 n7 f8 w13 s4 w16 s5 d10 f11 d11 d12 f7'.split(' ').forEach(id => BUILT.add(id));
-'n8 w18 n9 s6 s7 w17 w21 w24 n11'.split(' ').forEach(id => BUILT.add(id)); // Welt 2
+'n8 w18 n9 s6 s7 w17 w21 w24 n11 f12 f13 f17'.split(' ').forEach(id => BUILT.add(id)); // Welt 2
 // Zahl-Flicken wirken wie in den Daten. Diese hier wirken im Spiel anders als im Modell:
 const REAL = { f1:(s, l) => { s.pick *= 1.22 ** l; }, s3:(s, l) => { s.snoozeTime += l; }, w18:(s, l) => { s.whump *= 1 + .6 * l; }, n4:(s, l) => { s.thin *= .91 ** l; } };
 export function derive(q = {}) {
@@ -20,6 +20,7 @@ export function derive(q = {}) {
   s.toss = q.w13 || 0; s.punch = q.s4 || 0; s.yawn = q.w16 || 0; s.cold = q.s5 || 0; s.sheep = q.d10 || 0; s.buttons = q.f11 || 0; s.glide = q.d11 || 0; s.shield = q.d12 || 0; s.keen = q.f7 || 0;
   // Kampf-Flicken Welt 2
   s.royal = q.n8 || 0; s.tangle = q.n9 || 0; s.heavy = q.s6 || 0; s.sweet = q.s7 || 0; s.twin = q.w17 || 0; s.second = q.w21 || 0; s.after = q.w24 || 0; s.rare = q.n11 || 0;
+  s.string = q.f12 || 0; s.gold = q.f13 || 0; s.split = q.f17 || 0; // f12, f13, f17 (gleiche Namen wie in der Werkstatt)
   // Spielgefühl-Flicken: benannte Werte für Kampf und Werkstatt
   s.crit = .08 * (q.w2 || 0); s.wear = q.w3 || 0; s.safe = Math.min(.8, s.safe);
   s.night = Math.min(M.maxNight, M.sleep + s.time); s.over = Math.max(0, M.sleep + s.time - M.maxNight);

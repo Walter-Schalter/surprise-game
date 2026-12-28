@@ -1,5 +1,5 @@
 // Nods Können: Schlag, Rundumschlag (Big Windup) und Rutscher (Blanket Dash).
-import { M } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, PILLOW } from './pillow.js'; import { hitProps, yawn, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe } from './world2.js';
+import { M } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, PILLOW } from './pillow.js'; import { hitProps, yawn, string, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe } from './world2.js';
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
 export const WINDUP = { time:.7, hold:.15, radius:150, dmg:2.2, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
 export const DASH = { time:.18, speed:920, cd:1.4, safe:.3 };
@@ -61,6 +61,7 @@ export function spin(N) {
   if (has(N, 'Linen')) wipe(N, n.x, n.y, r);
   const b = N.chest; if (b?.on && Math.hypot(b.x - n.x, (b.y - n.y) * 1.3) < r + 40 && hitChest(N, 3)) c++;
   c += hitProps(N, o => Math.hypot(o.x - n.x, (o.y - n.y) * 1.3) < r + 20);
+  if (N.odd.moon) for (const l of N.loot) l.pull = true; // Tin Moon: alle Beute kommt angeflogen
   n.sw = 0; n.done = true; n.cd = 1 / (M.aspd * N.S.aspd); clapLater(N); if (c && crit) whumped(N);
   N.ev.push({ k:'spin', x:n.x, y:n.y, r, n:c }); landed(N, c, STOP.spin); }
 
@@ -72,9 +73,10 @@ export function dash(N, I, dt) {
     let x = I.x, y = I.y; if (Math.hypot(x, y) < .15) { x = n.vx; y = n.vy; if (Math.hypot(x, y) < 20) { x = n.f; y = 0; } }
     const d = Math.hypot(x, y) || 1; n.ddx = x / d; n.ddy = y / d; n.dashT = DASH.time; n.dashCd = DASH.cd; n.safe = DASH.safe; N.want.dash = 0; n.slid = new Set();
     if (Math.abs(n.ddx) > .2) n.f = Math.sign(n.ddx);
+    if (N.odd.kite) n.from = { x:n.x, y:n.y };
     N.ev.push({ k:'dash', x:n.x, y:n.y, dx:n.ddx, dy:n.ddy }); }
   N.want.dash -= dt;
-  if (n.dashT > 0) { n.dashT = Math.max(0, n.dashT - dt); n.x += n.ddx * DASH.speed * dt; n.y += n.ddy * DASH.speed * .86 * dt; if (!n.dashT) { n.vx = n.ddx * 200; n.vy = n.ddy * 172; } }
+  if (n.dashT > 0) { n.dashT = Math.max(0, n.dashT - dt); n.x += n.ddx * DASH.speed * dt; n.y += n.ddy * DASH.speed * .86 * dt; if (!n.dashT) { n.vx = n.ddx * 200; n.vy = n.ddy * 172; if (n.from) { string(N, n.from.x, n.from.y, n.x, n.y); n.from = null; } } }
   if (n.dashT > 0 && N.S.slide) slide(N);
   n.dash = n.dashT / DASH.time; }
 
