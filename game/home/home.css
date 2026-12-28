@@ -101,3 +101,7 @@
 @media(max-height:380px){#card:has(.acts .wide) .change>div:nth-child(2){display:none}}
 .change b{white-space:nowrap}@media(max-width:800px){.change>div:has(i){font-size:14px;gap:5px}}
 @media(max-height:380px){#card .undo.heart{position:absolute;right:10px;top:16px;font-size:14px;padding:0 2px 0 12px}#card:has(.undo.heart) .tag span{display:none}}
+.twist:first-child{grid-column:1/-1;min-height:62px;justify-content:center}.twist:first-child canvas{width:46px!important;height:auto!important}
+@media(max-height:460px){.twist:first-child{min-height:50px;padding:3px 10px}.twist:first-child canvas{width:38px!important}}
+@media(max-height:380px){#twists .cover{padding:9px 14px 10px;gap:5px}#twists h2{display:flex;align-items:baseline;gap:12px}#twists h2 small{margin:0}#twists header button{min-height:44px}.twists{gap:5px;padding:3px 3px 5px}.twist{min-height:57px;padding:3px 9px 4px 6px}.twist b{font-size:15.5px}.twist small{margin-top:1px;line-height:1.15}.twist:first-child{min-height:44px;padding:1px 10px}}
+@media(max-height:380px){.twists{grid-template-columns:repeat(3,1fr)}.twist{gap:7px;padding-right:6px}.twist:not(:first-child) canvas{width:38px!important}.twist b{font-size:14.5px;letter-spacing:-.01em}.twist small{font-size:12.5px}}
