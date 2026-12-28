@@ -3,7 +3,7 @@
 export const TWISTS = [
   { id:'bounce', name:'Everything Bounces', floor:30, text:'Getroffene Frets fliegen, prallen ab und rammen andere. Auch Nod prallt vom Rand zurück.',
     v:{ bounce:1, push:1.7, loot:1 } },
-  { id:'tiny', name:'Tiny Frets', floor:30, text:'Doppelt so viele Frets, nur halb so zäh und kleiner.',
+  { id:'tiny', name:'Tiny Frets', floor:30, text:'Ein Gewimmel: viel mehr Frets, dafür klein und nur halb so zäh.',
     v:{ swarm:2, quota:1.5, hp:.5, size:.68, loot:.65 } },
   { id:'huge', name:'One Huge Fret', floor:35, text:'Ab und zu kommt statt einer Schar ein riesiger Fret. Er ist zäh, platzt mit Wucht und trägt Perlen.',
     v:{ huge:.05, loot:1 } },
