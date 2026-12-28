@@ -3,7 +3,8 @@
 Stand: 27.12.2026. Neues Feedback kommt nach oben und geht immer vor.
 
 ## Feedback
-(noch keins)
+- 28.12.2026: **Keine Bosskämpfe.** Das Grundprinzip soll dem Vorbild entsprechen: neue Ebene erreichen, neue Zutat und neues Rezept freischalten, mehr Geld verdienen, Skilltree ausbauen.
+- 28.12.2026: Etwas Neues **alle 5 Ebenen** reicht, dann hat man länger etwas davon. Dazwischen werden Gegner stärker und lassen mehr Beute fallen. Dafür mehr Mühe beim Design.
 
 ## Das Spiel
 - So fesselnd wie „Chef Knight“: Design, Tempo und Skilltree begeistern. Anders als das Vorbild soll es **sehr lange** motivieren.

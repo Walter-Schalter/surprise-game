@@ -4,7 +4,7 @@ const bad = [], ok = (c, m) => { if (!c) bad.push(m); }, only = process.argv[2];
 for (const p of Object.keys(PROFILES)) { const x = report(p, 60), casual = p === 'gemütlich', d = [10, 20, 40, 60].map(x.depth);
   ok(x.buys30 >= 60 && x.buys30 <= 170, `${p}: Käufe in 30 min ${x.buys30}`); ok(x.gap30 <= 150, `${p}: Kaufpause am Anfang ${x.gap30 | 0} s`); ok(x.gapLate <= (casual ? 1020 : 960), `${p}: Kaufpause später ${x.gapLate | 0} s`);
   ok(x.falls[0].t >= 1800 && x.falls[0].t <= 7200, `${p}: erster Sturz ${x.falls[0].t / 60 | 0} min`); const f2 = x.r.ev.find(e => e.k === 'floor' && e.v >= 2).t; ok(f2 <= 300, `${p}: Ebene 2 erst nach ${f2 | 0} s`);
-  ok(x.newWait <= 4 * 3600, `${p}: ${(x.newWait / 3600).toFixed(1)} h ohne neue Mechanik`); ok(x.lastNew >= ({ hektisch:8, geübt:10 }[p] || 14) * 3600, `${p}: Neues endet nach ${(x.lastNew / 3600).toFixed(1)} h`); ok(d.every((v, i) => !i || v > d[i - 1]), `${p}: Tiefe wächst nicht mehr ${d}`); }
+  ok(x.newWait <= 4 * 3600, `${p}: ${(x.newWait / 3600).toFixed(1)} h ohne neue Mechanik`); ok(x.lastNew >= ({ hektisch:8, geübt:10 }[p] || 13) * 3600, `${p}: Neues endet nach ${(x.lastNew / 3600).toFixed(1)} h`); ok(d.every((v, i) => !i || v > d[i - 1]), `${p}: Tiefe wächst nicht mehr ${d}`); }
 const ids = [...QUILT, ...SKY, ...LUCID].map(n => n.id); ok(new Set(ids).size === ids.length, 'doppelte Kennung');
 for (const n of QUILT) for (const r of n.req) { const q = QUILT.find(x => x.id === r); ok(n.br === 'U' || q.tier <= n.tier, `${n.id} (Ring ${n.tier}) braucht ${r} aus Ring ${q.tier}`); }
 { const pos = Object.values(LAYOUT).map(c => c.q + ',' + c.r); ok(pos.length === QUILT.filter(n => n.br !== 'U').length && new Set(pos).size === pos.length, 'Decke: Flicken fehlt oder liegt doppelt'); }

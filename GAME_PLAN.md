@@ -34,7 +34,15 @@ Du bist **Nod**, ein kleiner Nachtwächter mit viel zu langer Zipfelmütze und e
 | Decke | beliebig | Flicken aufnähen, sofort sichtbare Wirkung, weiter mit einem Klick |
 
 **Es gibt keine Lebenspunkte.** Treffer kosten Schlaf (1,5 s). Eine Leiste statt zwei.
-**Traumherrscher haben eine eigene Uhr.** Ihr Kampf kostet keinen Schlaf. Nach jedem besiegten Herrscher darfst du künftig direkt dahinter starten.
+**Keine Bosse.** Am Ende jeder Welt (alle 5 Ebenen) steht eine **große Truhe**. Du schlägst sie in etwa 6 Sekunden auf, die Uhr steht dabei still. Sie gibt Mondperlen, öffnet die nächste Welt und erlaubt dir, künftig direkt dahinter zu starten.
+
+### Neues alle 5 Ebenen, dazwischen mehr
+| Wo | Was sich ändert |
+|---|---|
+| Neue Welt (Ebene 1, 6, 11, 16 …) | zwei neue Frets, **ein neues Material** und sofort **das passende Kissen-Rezept** mit eigenem Bild und „Neu!“-Moment. Das neue Kissen ist rund 1,9-mal so viel wert |
+| Jede Ebene dazwischen | dieselben Frets, sichtbar kräftiger: etwa 1,5-mal so viel Leben, 1,2-mal so viel Beute, dichtere Gruppen |
+
+So bleibt der Antrieb klar: tiefer kommen → neues Material → wertvolleres Kissen → mehr Flicken → tiefer kommen. Wenige Welten, dafür jede mit viel Sorgfalt gestaltet.
 **In langen Nächten** kommt alle 10 bis 15 Sekunden etwas, auf das man reagiert: ein Starker, ein Knäuel, ein Loch, ein Angriff oder der Wecker.
 
 ### Der Dreh: Dein Produkt ist deine Waffe
@@ -48,7 +56,7 @@ Sobald First Filling genäht ist (etwa Minute 2), darfst du jede Nacht dein best
 | weitere | später | siehe Spoiler-Datei |
 
 **Begriffe:** Ein Kissen hat ein bis drei *Farben*. Trägt Nod es, ist es seine *Füllung*, und jede Farbe darin wirkt. Night-Sky-Sterne erlauben später zwei und drei Füllungen zugleich.
-**Preis:** 5 Flausch ergeben 1 Kissen, auf Ebene 1 für 4 Winks, je Ebene × 1,36. Rest-Flausch bleibt liegen. Das „beste“ Kissen ist das aus der tiefsten Ebene der Nacht; es zu tragen kostet genau seinen Verkaufspreis.
+**Preis:** 5 Flausch ergeben 1 Kissen, auf Ebene 1 für 4 Winks, je neue Welt × 1,87. Je Ebene fällt außerdem 1,2-mal so viel Flausch. Rest-Flausch bleibt liegen. Das „beste“ Kissen ist das aus der tiefsten Ebene der Nacht; es zu tragen kostet genau seinen Verkaufspreis.
 
 Ab Third Pocket passen drei Farben in ein Kissen. **Resonanz:** Drei gleiche verstärken ihre Farbe extrem. **Zwölf ausgearbeitete Kombis** stehen als Rezepte im Album und haben je eine eigene Wirkung. Alle anderen Mischungen heißen ehrlich „einfache Mischung“ und addieren sich nur. Beispiel: Rose + Honey + Tide = Der geklebte Klumpen surft auf der Welle durch alle anderen.
 
@@ -58,7 +66,7 @@ Ab Third Pocket passen drei Farben in ein Kissen. **Resonanz:** Drei gleiche ver
 |---|---|---|---|
 | Flausch (je Welt eine Farbe) | jeder Fret | Kissen, Füllungen, Großaufträge | Rag Mill macht Überschuss von selbst zu fehlenden Farben; Großaufträge verlangen immer eine alte Farbe |
 | Winks | Verkauf | Flicken | endlose Flicken nehmen immer etwas an |
-| Mondperlen | Starke Frets, Herrscher | Mechanik-Flicken | **Auftrennen ist jederzeit kostenlos** und gibt genau zurück, was wirklich bezahlt wurde; jeder Herrscher gibt beim ersten Sieg je Durchlauf sicher 2; Überschuss fließt in Moon Thread (bessere Fundstück-Chance, ohne Obergrenze) |
+| Mondperlen | Starke Frets, große Truhen | Mechanik-Flicken | **Auftrennen ist jederzeit kostenlos** und gibt genau zurück, was wirklich bezahlt wurde; jede große Truhe gibt beim ersten Öffnen je Durchlauf sicher 2; Überschuss fließt in Moon Thread (bessere Fundstück-Chance, ohne Obergrenze) |
 | Hush | Fall Deeper | Night Sky | Umverteilen kostenlos, Vorschau vor jedem Neustart |
 
 **Nachtlicht:** Bleibt jemand im ersten Durchlauf drei Nächte auf derselben Ebene, sinkt die nötige Zahl Gegner um 10 % je Nacht, höchstens um 30 %. Das wird nicht als Schwäche angezeigt, nur Nods Laterne leuchtet heller.
@@ -187,10 +195,10 @@ Kosten-Regel: Preis = Grundpreis × Kostenfaktor^Level. „Braucht“ bedeutet m
 | Fret Parade · R5 | Einmal pro Nacht zieht eine Parade durchs Bild: dicht, bunt, lohnend | 1 | 75K | 2 | Bunched Up | ★ Gefühl |
 | Restless Night II · R6 | +13 % Gegner | 4 | 1,2M → 5,9M | – | Fret Parade | Zahl |
 | Loose Threads · R6 | Ein markierter Gegner reißt beim Platzen seine Nachbarn mit auf | 1 | 1,2M | 3 | Thin Seams | ★ Gefühl |
-| Dream Bosses · R7 | Traumherrscher lassen sich erneut herausfordern, schwerer und reicher | 3 | 22M → 79M | 3 | Big Frets | ★ Gefühl |
+| Royal Chests · R7 | Große Truhen stehen jede Nacht wieder da: härter, reicher, und Frets eilen zur Verteidigung | 3 | 22M → 79M | 3 | Big Frets | ★ Gefühl |
 | Tangle · R8 | Gegner verknoten sich: Schaden springt über den Faden | 3 | 350M → 1,3B | – | Loose Threads | ★ Gefühl |
 | Restless Night III · R9 | +14 % Gegner | 4 | 6B → 35B | – | Restless Night II | Zahl |
-| Rare Breeds · R9 | Seltene Varianten mit eigenem Verhalten und eigener Beute | 3 | 6B → 22B | 4 | Dream Bosses | ★ Gefühl |
+| Rare Breeds · R9 | Seltene Varianten mit eigenem Verhalten und eigener Beute | 3 | 6B → 22B | 4 | Royal Chests | ★ Gefühl |
 | Overcrowded · R10 | Kein Nachschub-Limit mehr: Wer schnell genug ist, bekommt immer mehr | 1 | 120B | 10 | Restless Night III | ★ Gefühl |
 
 ### Snooze (Risiko)
@@ -208,9 +216,9 @@ Kosten-Regel: Preis = Grundpreis × Kostenfaktor^Level. „Braucht“ bedeutet m
 <!-- /QUILT -->
 
 ## 6. Fall Deeper (Rebirth) und Night Sky
-- Frei ab Ebene 20, im Modell nach 35 bis 55 Minuten. Vorschau zeigt immer Gewinn, Verlust und den nächsten Zielpunkt.
+- Frei ab Ebene 20, im Modell nach 40 bis 60 Minuten. Vorschau zeigt immer Gewinn, Verlust und den nächsten Zielpunkt.
 - Du legst dich **im Traum** schlafen. Die Decke wird zusammengefaltet, ihre Flicken steigen als Sterne auf.
-- Gewinn: 6 + (Ebene − 20)^1,45 + Ebene ÷ 10. **Auf der Ziel-Ebene verdoppelt er sich.** Das Ziel ist immer der nächste noch nicht erreichte Herrscher. Es zählt nur Tiefe, nie Wartezeit.
+- Gewinn: 6 + (Ebene − 20)^1,45 + Ebene ÷ 10. **Auf der Ziel-Ebene verdoppelt er sich.** Das Ziel ist immer die nächste noch nicht erreichte große Truhe. Es zählt nur Tiefe, nie Wartezeit.
 - Jedes Mal wählst du einen von drei **Dream Twists** (z. B. „Alles springt“, „Kissen wächst bis zum Klingeln“), später zwei zugleich.
 - **Tiefer starten:** Shortcut Hole, Night Express und Familiar Dreams addieren sich, aber nie weiter als bis zur zuletzt geschafften Ebene.
 - Was bleibt und was geht, steht in Abschnitt 4 und genauso im Spiel vor dem Bestätigen.
@@ -269,7 +277,7 @@ Starke Frets können ein Fundstück tragen. Weicher Pechschutz ab dem Erwartungs
 | 11-15 | **Flooded Classroom:** Pulte als Inseln, Kreideschrift | zwei neue | Flut hebt und senkt sich: mal weite Fläche, mal enge Inseln |
 | 16+ | siehe Spoiler-Datei | | |
 
-Jede Welt bringt zwei Frets, einen Starken, einen Herrscher, eine Farbe und **eine** eigene Regel. Herrscher warten auf jeder fünften Ebene. Der erste Kampf dauert etwa 12 s und lässt sich an einer Bewegung erkennen.
+Jede Welt bringt zwei Frets, eine starke Variante, ein Material mit eigenem Kissen-Rezept, eine große Truhe und **eine** eigene Regel. Bosse gibt es nicht.
 
 ## 9. Die ersten 30 Minuten
 
@@ -286,11 +294,11 @@ Grundlage ist der Modelllauf „normal“, von Hand geglättet. Der erste echte 
 | 3-4 | Beute springt von weiter weg heran, Sockodile taucht auf | Static Cling, Quick Wrists, Deeper Breath, Long Pillowcase | |
 | 5 | Ebene 3, der Wecker bekommt einen Knopf | **Snooze Button** | erste riskante Entscheidung |
 | 7-9 | Mehr Gegner, mehr Tempo, längere Stürze | Soft Landing, Restless Night, Faster Needle, Slipper Skates | |
-| 11-12 | Erster Herrscher auf Ebene 5, erste Mondperlen, zweite Welt, zweite Farbe | **Colour Blend** (Honey) | Höhepunkt der Viertelstunde |
+| 11-12 | Erste große Truhe auf Ebene 5, Mondperlen, zweite Welt, neues Material und neues Kissen-Rezept | **Colour Blend** (Honey) | Höhepunkt der Viertelstunde |
 | 13 | Aufladen und Kreis freiräumen | **Big Windup** | |
 | 14-17 | Seltener Knopf, freiwilliger Knoten, mehr Starke, durch Gegner rutschen | **Lucky Button, Perfect Knot, Big Frets, Blanket Dash** | |
-| 18-20 | Flauschregen, Knäuel, Stammkunden; zweiter Herrscher auf Ebene 10 | **Fluff Storm, Bunched Up, Regulars** | Ziele über mehrere Nächte |
-| 21-24 | Dritte Welt, Doppelschlag, Farbe wählen, mehrfach snoozen, Schlussspurt | **Double Tap, Colour Sense, Five More Minutes, Second Wind** | |
+| 18-20 | Flauschregen, Knäuel, Stammkunden | **Fluff Storm, Bunched Up, Regulars** | Ziele über mehrere Nächte |
+| 21-24 | Zweite große Truhe auf Ebene 10, dritte Welt mit neuem Kissen-Rezept, Doppelschlag, Farbe wählen, mehrfach snoozen, Schlussspurt | **Double Tap, Colour Sense, Five More Minutes, Second Wind** | |
 | 25-30 | Federn, Rutsch-Treffer, Druckwelle, Farbmühle, Parade | **Feather Burst, Sliding Smack, Thunderclap, Rag Mill, Fret Parade** | „Nur noch eine Nacht.“ |
 
 Danach etwa **ein** neuer Mechanik-Flicken pro Minute bis zum ersten Neustart, dann seltener, dafür größer.
@@ -299,12 +307,12 @@ Danach etwa **ein** neuer Mechanik-Flicken pro Minute bis zum ersten Neustart, d
 
 | Zeit | Tiefe (Modell „normal“) | Was trägt diese Phase |
 |---|---|---|
-| 0,5-0,7 h | 14 → 20 | vierte Welt, Helfer, Kissenwurf, Beuteball, drei Farben; Fall Deeper bei etwa 43 Minuten |
+| 0,5-0,7 h | 14 → 20 | vierte Welt, Helfer, Kissenwurf, Beuteball, drei Farben; Fall Deeper bei etwa 46 Minuten |
 | 0,7-1,5 h | 20 → 35 | drei weitere Stürze, jeder holt die alte Tiefe in rund 15 Minuten ein; zweites Kissen, Fundstücke, Beutelawine |
 | 1,5-3 h | 35 → 40 | erster spürbarer Widerstand; Kissentypen, zwei Füllungen, erste echte Builds; danach öffnet sich eine neue Ebene des Fortschritts (Spoiler-Datei) |
 | 3-10 h | 40 → 57 | neue Regeln für Nächte, Fundstück-Sammlung wird zum Ziel |
 | Woche 1 (10-20 h) | 57 → 82 | letzte neue Mechaniken, gemischte Welten, Wochen-Traum, erste Fabled-Funde |
-| Woche 2-4 (20-40 h) | 82 → 106 | Builds für eigene Traumregeln, Herrscher-Varianten, Goldränder |
+| Woche 2-4 (20-40 h) | 82 → 106 | Builds für eigene Traumregeln, schwierigere Truhen, Goldränder |
 | Endgame (40-100 h) | 106 → 118 | selbst gebaute Nächte, Once-in-a-Dream-Funde, persönliche Rekorde |
 
 **Schwachstelle:** Zwischen Stunde 40 und 100 wächst die Tiefe nur noch langsam. Diese Zeit müssen Fundstücke, eigene Nächte und Builds tragen; das kann kein Modell beweisen. Der erste Kandidat für neue Inhalte liegt genau dort.
@@ -318,22 +326,22 @@ Danach etwa **ein** neuer Mechanik-Flicken pro Minute bis zum ersten Neustart, d
 <!-- SIM -->
 | Spielertyp | gemütlich | normal | geübt | hektisch |
 |---|---|---|---|---|
-| Käufe in 30 min | 91 | 119 | 139 | 119 |
+| Käufe in 30 min | 85 | 108 | 123 | 108 |
 | Ebene 2 (erster tiefer Fall) | 3,2 min | 1,5 min | 0,5 min | 1,5 min |
-| Ebene 5 | 16,1 min | 11,5 min | 7,8 min | 11,5 min |
-| Ebene 10 | 30,1 min | 20,8 min | 16,0 min | 20,8 min |
-| Ebene 15 | 44,5 min | 34,2 min | 27,5 min | 34,2 min |
-| erstes Fall Deeper (Ebene 20) | 53,7 min | 42,9 min | 35,8 min | 42,9 min |
-| Zahl der Stürze in 60 h | 107 | 126 | 142 | 174 |
-| längste Kaufpause bis 30 min | 1,5 min | 1,8 min | 1,5 min | 1,8 min |
-| längste Kaufpause danach | 16,2 min | 12,4 min | 11,0 min | 5,8 min |
-| längste Zeit ohne neue Mechanik | 3,0 h | 2,4 h | 2,1 h | 1,6 h |
-| letzte neue Mechanik | 16,9 h | 14,3 h | 12,2 h | 10,2 h |
-| Tiefe nach 5 / 20 / 60 h | 41 / 70 / 107 | 45 / 82 / 113 | 46 / 91 / 118 | 48 / 94 / 117 |
+| Ebene 5 | 16,2 min | 10,8 min | 8,1 min | 10,8 min |
+| Ebene 10 | 32,0 min | 22,8 min | 17,8 min | 22,8 min |
+| Ebene 15 | 49,4 min | 37,3 min | 30,6 min | 37,3 min |
+| erstes Fall Deeper (Ebene 20) | 59,0 min | 45,7 min | 40,2 min | 45,7 min |
+| Zahl der Stürze in 60 h | 117 | 134 | 144 | 188 |
+| längste Kaufpause bis 30 min | 1,2 min | 1,2 min | 1,2 min | 1,2 min |
+| längste Kaufpause danach | 13,0 min | 12,2 min | 11,1 min | 5,5 min |
+| längste Zeit ohne neue Mechanik | 3,1 h | 2,2 h | 2,2 h | 83,2 min |
+| letzte neue Mechanik | 16,6 h | 13,8 h | 12,1 h | 9,7 h |
+| Tiefe nach 5 / 20 / 60 h | 41 / 70 / 108 | 45 / 82 / 116 | 46 / 91 / 118 | 48 / 96 / 117 |
 <!-- /SIM -->
 
 - **Was das Modell nicht weiß:** Mechaniken wie Snowball oder Snooze stehen mit geschätzten Faktoren darin. Fundstücke, Füllungen, Twists und Reihen-Boni fehlen; das echte Spiel wird dadurch schneller. Der simulierte Spieler kauft außerdem fast perfekt.
-- **Regel für den Bau:** Jede Balance-Änderung läuft durch `node design/check.mjs`. Grenzen für alle vier Spielertypen: 60 bis 170 Käufe in 30 Minuten; Kaufpause am Anfang höchstens 2,5 Minuten, später 16 (gemütlich 17); erster Neustart zwischen 30 Minuten und 2 Stunden; höchstens 4 Stunden ohne neue Mechanik; Neues mindestens bis Stunde 14 (geübt 10, hektisch 8); Tiefe wächst bis Stunde 60.
+- **Regel für den Bau:** Jede Balance-Änderung läuft durch `node design/check.mjs`. Grenzen für alle vier Spielertypen: 60 bis 170 Käufe in 30 Minuten; Kaufpause am Anfang höchstens 2,5 Minuten, später 16 (gemütlich 17); erster Neustart zwischen 30 Minuten und 2 Stunden; höchstens 4 Stunden ohne neue Mechanik; Neues mindestens bis Stunde 13 (geübt 10, hektisch 8); Tiefe wächst bis Stunde 60.
 - **Der automatische Spieler im echten Spiel** hat vier Profile: gemütlich (reagiert nach 0,45 s), normal (0,3 s), geübt (0,2 s), hektisch (0,3 s, stürzt früh). Er läuft zum dichtesten Haufen, weicht angekündigten Angriffen aus und kauft immer das Billigste.
 - **Die Grenzen sind nachträglich gesetzt.** Sie bewachen den heutigen Stand vor Verschlechterung. Sie beweisen nicht, dass das Spiel Spaß macht.
 

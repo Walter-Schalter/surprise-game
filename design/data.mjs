@@ -77,7 +77,7 @@ n4|Thin Seams|N|4|4|1.7|0|n2|xdmg:.10|Z|Gegner haben 9 % weniger Leben
 n5|Fret Parade|N|5|1|1|2|n3|xspawn:.12|S|Einmal pro Nacht zieht eine Parade durchs Bild: dicht, bunt, lohnend
 n6|Restless Night II|N|6|4|1.7|0|n5|xspawn:.13|Z|+13 % Gegner
 n7|Loose Threads|N|6|1|1|3|n4|xarea:.15|S|Ein markierter Gegner reißt beim Platzen seine Nachbarn mit auf
-n8|Dream Bosses|N|7|3|1.9|3|n2|xbead:.30|S|Traumherrscher lassen sich erneut herausfordern, schwerer und reicher
+n8|Royal Chests|N|7|3|1.9|3|n2|xbead:.30|S|Große Truhen stehen jede Nacht wieder da: härter, reicher, und Frets eilen zur Verteidigung
 n9|Tangle|N|8|3|1.9|0|n7|xarea:.13|S|Gegner verknoten sich: Schaden springt über den Faden
 n10|Restless Night III|N|9|4|1.8|0|n6|xspawn:.14|Z|+14 % Gegner
 n11|Rare Breeds|N|9|3|1.9|4|n8|xfluff:.12|S|Seltene Varianten mit eigenem Verhalten und eigener Beute
@@ -179,9 +179,9 @@ export const open = (n, st) => n.br === 'U' ? st.wakes >= LATE[n.id] : st.ever >
 export const beadCost = (n, lvl) => n.id === 'f16' ? Math.ceil(10 * 1.25 ** lvl) : n.beads;
 export const KEEPS = ['d9', 't3', 't7', 't8', 't13', 'f12', 's1']; // einmal gekauft, bleibt für immer (Level 1)
 
-// Grundwerte des Spiels: sleep = Schlaf in s, hp/hpG = Leben eines Frets und Wachstum je Ebene, val/valG = Winks je Flausch und Wachstum je Ebene,
+// Grundwerte des Spiels: sleep = Schlaf in s, hp/hpG = Leben eines Frets und Wachstum je Ebene, val = Winks je Flausch, lootG = mehr Beute je Ebene, worldG = teureres Kissen je Welt (alle 5 Ebenen),
 // spawn = Frets/s, dmg/aspd = Schlagkraft und Schläge/s, quota/quotaG = nötige Frets für das Loch (Ebene 1, + je weitere Ebene), craft = Werkstatt in s.
-export const M = { sleep:20, hp:7, hpG:1.52, val:.8, valG:1.36, spawn:2.6, reach:.95, dmg:4, aspd:2.2, craft:6, maxNight:60, quota:7, quotaG:3, fallFrom:20, wakeFrom:40, strong:.22 };
+export const M = { sleep:20, hp:7, hpG:1.52, val:.8, lootG:1.2, worldG:1.87, spawn:2.6, reach:.95, dmg:4, aspd:2.2, craft:6, maxNight:60, quota:7, quotaG:3, fallFrom:20, wakeFrom:40, strong:.22 };
 export const PILLOW = { fluff:5, price:4, tip:3 }; // 5 Flausch = 1 Kissen = 4 Winks auf Ebene 1; der allererste Kunde gibt 3 Winks Trinkgeld
 // Lage der Decke: w1 in der Mitte, jeder der sechs Bereiche füllt einen Sechstel-Fächer nach Ringen von innen nach außen. Je fünf Flicken eines Bereichs sind eine Reihe.
 export const LAYOUT = (() => { const dir = [[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]], out = { w1:{ q:0, r:0, row:null } };

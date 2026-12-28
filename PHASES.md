@@ -39,8 +39,8 @@
 
 | Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
 |---|---|---|---|---|
-| 9 | **Erster Herrscher und Mondperlen** | Kampf auf Ebene 5 mit eigener Uhr, drei erkennbare Angriffe, 2 sichere Perlen | Automatischer Spieler gewinnt und verliert; Rückgabe zu 100 % | jeder Angriff mindestens 0,6 s vorher sichtbar ist |
-| 10 | **Midnight Pantry** | Zweite Welt, zwei Frets, klebrige Pfützen | In Graustufen lesbar; Rechenzeit unter 8 ms | beide Frets andere Bewegungen verlangen |
+| 9 | **Große Truhe und Mondperlen** | Truhe auf Ebene 5 aufschlagen, Uhr steht, 2 sichere Perlen, Weg in die nächste Welt | Öffnen, Abbrechen, erneutes Öffnen; Rückgabe zu 100 % | das Öffnen höchstens 8 s dauert und einen eigenen Fund-Moment hat |
+| 10 | **Midnight Pantry** | Zweite Welt, zwei Frets, Material mit sofortigem Kissen-Rezept, klebrige Pfützen | In Graustufen lesbar; Rechenzeit unter 8 ms | beide Frets andere Bewegungen verlangen |
 | 11 | **Farben mischen** `t3` | Zwei Taschen, Sorten, Rezeptbuch füllt sich selbst, Füllung Honey | Alle Mischungen haben Preis und Wirkung | beide Farben im Testlauf andere Trefferbilder ergeben |
 | 12 | **Big Windup** `w6` | Halten lädt, Loslassen räumt den Kreis | Halten über Rundenende; Fenster verliert den Fokus | er ab 5 Gegnern besser ist als normale Schläge, darunter nicht |
 | 13 | **Blanket Dash** `d4` `d5` | Rutscher durch Gegner, kurzer Schutz | Nicht durch Wände; Abklingzeit sichtbar | man damit jedem Angriff ausweichen kann |
@@ -57,7 +57,7 @@
 | 19 | **Doppelschlag und Schlussspurt** `w8` `d6` | Zweiter Schlag, schnelle letzte 5 s | Takt bei jedem Schlagtempo richtig | jeder zweite Schlag ein eigenes Bild und einen eigenen Ton hat |
 | 20 | **Mehrfach-Snooze** `s2` | ×1,5 bis ×3, Risiko sichtbar | Erwartungswert je Stufe | die beste Zahl vom Können abhängt |
 | 21 | **Werte von Ring 4** `w7` `n4` | Wachsende Flicken-Familien sichtbar größer nähen | Kosten und Wirkung laut Daten | aus II sichtbar mehr wird als aus I |
-| 22 | **Zweiter Herrscher** | Neue Regel statt mehr Leben | Sieg mit jeder Füllung | er eine andere Taktik verlangt als der erste |
+| 22 | **Design-Runde Welt 1 und 2** | Jeder Fret bekommt mehr Posen, kräftigere Fassungen je Ebene, Boden und Deko reicher | Screenshots von Ebene 1 bis 10 nebeneinander | jede Ebene sichtbar kräftiger wirkt als die davor |
 | 23 | **Klang und Musik** | Musik in Schichten, Varianten je Ton, höchstens 12 zugleich | Kein Übersteuern bei 200 Treffern | Musik auf Kombo und Restzeit reagiert |
 | 24 | **⛳ Erste 30 Minuten** | Ringe 1-4 | Zeiten gegen Simulation | 60 bis 170 Käufe gemessen sind |
 
@@ -73,7 +73,7 @@
 | 30 | **Helping Paws** `t7` | Helfer stopft, Level 2 verkauft; bleibt für immer | Erlös wie von Hand | ab hier kein Pflicht-Klick mehr nötig ist |
 | 31 | **Shortcut Hole** `d9` | Tiefer starten; bleibt für immer | Nie weniger Ertrag als zu Fuß | alte Ebenen nicht mehr aufhalten |
 | 32 | **Werte von Ring 5** `f7` `t6` `d7` `s3` | Familien II, längerer Snooze | Kosten und Wirkung laut Daten | Simulation im Rahmen bleibt |
-| 33 | **Dritter Herrscher** | Nutzt die Flut | Bei vollem Effekt lesbar | man in Graustufen jeden Angriff erkennt |
+| 33 | **Design-Runde Welt 3** | Posen, Licht, Wasser, Material- und Kissenbild | In Graustufen und bei vollem Effekt lesbar | die Welt ohne Text sofort erkennbar ist |
 | 34 | **⛳ Erste 35 Minuten** | Ringe 1-5, Ebenen bis 15 | Eigener Durchlauf mit Notizen | alle Notizen behoben oder bewusst verworfen sind |
 
 ## E · Build-Stücke (Ring 6)
@@ -90,14 +90,14 @@
 | 42 | **Übersicht im Chaos** | Reihenfolge, Zahlen bündeln, Transparenz, Warnungen oben | Stresstest mit 40 Screenshots | Nod in jedem unverdeckt ist |
 | 43 | **Einstellungen** | Effekte, Wackeln, Blitze, Farbmuster, Tasten, Deutsch/Englisch | Alles per Tastatur; bleibt gespeichert | jeder Effekt abschaltbar ist |
 | 44 | **Vierte Welt** | Ebenen 16-20, zwei Frets, Regel, Farbe, Rezepte 7-8 | Lesbarkeit; Rechenzeit | ihre Regel in keiner anderen Welt vorkommt |
-| 45 | **Vierter Herrscher** | Kampf auf Ebene 20, öffnet Fall Deeper | Mit allen Builds schaffbar | sein Sieg klar einen Abschnitt beendet |
+| 45 | **Design-Runde Welt 4** | Posen, Licht, große Truhe als Schlussbild vor Fall Deeper | Screenshots, Graustufen | kein Teil nach Kopie einer früheren Welt aussieht |
 
 ## F · Der erste Neustart (Ring 7)
 
 | Nr. | Ziel | Aufgaben | Tests | Fertig, wenn … |
 |---|---|---|---|---|
 | 46 | **Gleiten und Schnarch-Schutz** `d11` `d12` | Belohnung für sauberes Spiel | Schutz sichtbar; keine Unverwundbarkeit | trefferfreie Nächte messbar mehr bringen |
-| 47 | **Herrscher-Rückkampf** `n8` `f10` | Schwerere Varianten, sichere Perle | Belohnung höchstens einmal je Nacht | jede Variante einen neuen Angriff hat |
+| 47 | **Royal Chests** `n8` `f10` | Truhen jede Nacht wieder da, Frets verteidigen sie; sichere Perle | Belohnung höchstens einmal je Nacht | drei Stufen klar verschieden aussehen |
 | 48 | **Bulk Order** `t11` | Großaufträge mit alten Farben | Nur Offenes verlangt | jede Farbe regelmäßig gebraucht wird |
 | 49 | **Fall Deeper** | Ritual, Vorschau, Ziel-Ebene mit doppeltem Gewinn | 100 Neustarts am Stück; es bleibt genau die Liste im Plan | die Vorschau Gewinn und Verlust vollständig zeigt |
 | 50 | **Night Sky** `h1` `h2` `h3` `h8` | Sternkarte, kostenlose Umverteilung | Alle Sterne erreichbar und wirksam | mindestens zwei erste Käufe sinnvoll sind |
@@ -117,7 +117,7 @@
 | 59 | **Keepsakes: Technik** `f12` `f16` | Chancen, Pechschutz, Stick-Fortschritt, Moon Thread | 1 Mio. Würfe treffen die Tabelle | Perlen immer ein Ziel haben |
 | 60 | **Keepsakes: Odd und Rare** | Zwölf Fundstücke, Fund-Moment | Jede Wirkung einzeln | jedes das Spielen sichtbar ändert |
 | 61 | **Fünfte Welt** | Ebenen 21-25, zwei Frets, Regel, Farbe, Rezepte 9-10 | Lesbarkeit; Rechenzeit | ihre Regel eigene Taktik verlangt |
-| 62 | **Fünfter Herrscher** | Kampf auf Ebene 25 | Mit allen Builds schaffbar | er zwei frühere Regeln verbindet |
+| 62 | **Design-Runde Welt 5** | Posen, Licht, Truhe, Material- und Kissenbild | Screenshots, Graustufen | die Welt ohne Text sofort erkennbar ist |
 | 63 | **Kissentypen und zweite Füllung** `h6` `h9` `h10` | Body Pillow, Pufferfish Pillow, zwei Füllungen | Stärke je Typ ±30 % | jeder Typ eigene Bewegungen hat |
 | 64 | **⛳ Build-Vielfalt** | Fünf Builds im Vergleich | Automatischer Spieler mit je 50 Nächten | der schwächste 70 % des besten erreicht |
 
@@ -130,7 +130,7 @@
 | 67 | **Rare Breeds und volle Nächte** `n10` `n11` | Seltene Frets mit eigenem Verhalten | Erscheinen auch bei voller Arena | jede Art einen eigenen Trick hat |
 | 68 | **Zeit-Tricks** `d14` `d15` | Nachtzug, Uhr anhalten | Uhr nie über 60 s plus Snooze | keine endlose Nacht möglich ist |
 | 69 | **Sechste Welt** | Ebenen 26-30, zwei Frets, Regel, Farbe, Rezepte 11-12 | Lesbarkeit; Rechenzeit | die Gegnerdichte messbar über jeder früheren Welt liegt |
-| 70 | **Sechster Herrscher** | Finale des ersten Bogens | Mit jedem Kissentyp | danach sofort ein neues Ziel sichtbar ist |
+| 70 | **Design-Runde Welt 6** | Posen, Licht, Truhe, Abschluss des ersten Bogens | Screenshots, Graustufen | nach der letzten Truhe sofort ein neues Ziel sichtbar ist |
 | 71 | **Meteor Nap und Overcrowded** `w17` `n12` | Einschlag nach dem Sturz, kein Nachschub-Limit | 200 Gegner unter 8 ms | die Gegnerdichte ohne Ruckeln steigt |
 | 72 | **Deep Snooze und Finder's Itch** `s8` `f15` | Vierter Snooze öffnet ein Loch | Kein endloser Snooze | er selten und bewusst gelingt |
 | 73 | **Night Sky II** `h11` `h12` `h13` `h15` `h18` | Lieblings-Flicken, Reihen, mehr Plätze | Bonus stimmt nach Auftrennen | fertige Reihen sichtbar leuchten |

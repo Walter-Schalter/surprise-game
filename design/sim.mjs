@@ -10,7 +10,7 @@ function stats(st) {
   return { ...m, ...a };
 }
 export function night(st, skill, s = stats(st), start = null) {
-  if (start === null) { // Startpunkte: nach jedem Herrscher, dazu Shortcut Hole
+  if (start === null) { // Startpunkte: nach jeder großen Truhe, dazu Shortcut Hole
     const top = st.best + 1, c = []; for (let f = Math.max(1, top - 14); f <= top; f++) if (f === 1 || (f - 1) % 5 === 0 || s.start && f === Math.max(1, top - Math.max(1, 5 - s.start))) c.push(night(st, skill, s, f));
     const b = c.reduce((a, r) => r.fluff / r.t > a.fluff / a.t ? r : a); return { ...b, deep: c.reduce((a, r) => r.end > a.end || r.end === a.end && r.t < a.t ? r : a) }; }
   const lose = Math.max(.02, .22 / skill * (1 - Math.min(.8, s.safe))), over = Math.max(0, M.sleep + s.time - M.maxNight);
@@ -18,10 +18,10 @@ export function night(st, skill, s = stats(st), start = null) {
   while (left > 0 && f < 900) {
     const hp = M.hp * M.hpG ** (f - 1), swings = Math.ceil(hp / (M.dmg * s.dmg)), targets = Math.min(45, 2 * s.area ** 1.5);
     const rate = Math.min(M.spawn * s.spawn * (1 + .02 * f), targets / (swings / (M.aspd * s.aspd) + 1 / (M.reach * s.move * 1.6 * s.area ** .5))) * skill;
-    const boss = f % 5 === 0 ? (f > st.best ? 11 : 4) / skill : 0;
+    const chest = f % 5 === 0 ? (f > st.best ? 6 : 2) / skill : 0;
     const quota = (M.quota + M.quotaG * Math.min(80, f - 1)) * (1 - .1 * Math.min(3, st.ease || 0)), fight = quota / rate, need = fight + 1.1, use = Math.min(left, need), k = rate * Math.min(use, fight);
-    kills += k; fl += k * M.val * M.valG ** (f - 1) * s.fluff * (1 + over * .015); t += use; left -= use; if (use < need) break; t += boss; // Herrscher kosten keinen Schlaf
-    if (f >= 3) { strong++; beads += M.strong * Math.min(3, s.bead); } if (f % 5 === 0 && f > st.best) beads += 2; // Herrscher: nur beim ersten Sieg je Sturz
+    kills += k; fl += k * M.val * M.lootG ** (f - 1) * M.worldG ** Math.floor((f - 1) / 5) * s.fluff * (1 + over * .015); t += use; left -= use; if (use < need) break; t += chest; // die Uhr steht, solange die große Truhe aufgeschlagen wird
+    if (f >= 3) { strong++; beads += M.strong * Math.min(3, s.bead); } if (f % 5 === 0 && f > st.best) beads += 2; // große Truhe: Perlen nur beim ersten Öffnen je Sturz
     if (f > best) best = f; f++; left = Math.min(Math.max(left, M.maxNight - t), left + 2 + s.ftime);
   }
   return { fluff: fl * s.value, t, kills, best, beads, strong, start, end: f, rate: kills / Math.max(1, t) };

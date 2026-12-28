@@ -12,7 +12,7 @@
 | ab 2. Erwachen | The Quiet House | das wirkliche Haus des Schläfers, fast ohne Farbe | keine Musik, wenige riesige Gegner | Hollow (weiß) |
 | ab 4. Erwachen | The Shared Dream | alle Schläfer träumen zusammen | Kunden aus der Werkstatt tauchen als Helfer auf | Prism |
 
-Traumherrscher: Laundromaw (5), The Pantry King (10), Professor Undertow (15), Swingmother (20), The Auditor (25), The Ringer (30).
+Keine Bosse: Am Ende jeder Welt steht eine große Truhe im Stil der Welt.
 
 ## Farben als Füllung
 | Farbe | Wirkung | Resonanz (dreimal dieselbe) |
