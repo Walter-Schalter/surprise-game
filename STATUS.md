@@ -6,8 +6,8 @@
 - Adoption (`fight/adopt.js`, `home/rare.js`): ab Ebene 5 selten, spätestens nach 45 Nächten. Im privaten Link. Damit ist die ganze Auswahl fertig, Feedback steht aus.
 - Tempo (Automat, mit Wünschen und Aufgaben): Ebene 5 nach 14, 10 nach 23, 25 nach 98 min, 4 % Nächte ohne Kauf.
 - Räume und Kampf aller Ebenen bis 125 sind umgebaut (höchstens 3, ab Ebene 51 höchstens 4 Angriffe gleichzeitig). Automat, Nächte ohne Kauf: Ebene 26 bis 125 je Welt 5 bis 19 %, einzelne Fünfergruppen (51 bis 55, 116 bis 120) noch zu zäh.
-- Offen: Minuten je Welt ab Ebene 51 (rund 95, 180, 112) sind kurz, mehr Flicken folgen nach Ebene 26 bis 50. Endlos-Ebenen ab 126 sind beim Automaten eine Wand (nie über 146), Preise und Flicken prüfen (Chat 04).
-- Entscheidung: Ebene 25 bis 50 dauert beim Automaten nur noch rund 140 statt 270 min. Länger wird es über mehr und kleinere Flicken (Chat 04, `claude/home-04`), nicht über zähere Gegner. Ziel 200 bis 230 min bei unter 20 % Nächten ohne Kauf.
+- Offen: Minuten je Welt ab Ebene 51 (rund 95, 180, 112) sind kurz, mehr Flicken für 51 bis 75 und 101 bis 125 baut Chat 04 gerade. Danach glättet Chat 03 die zähen Stellen (51 bis 55, 116 bis 120). Endlos-Ebenen ab 126 sind beim Automaten eine Wand (nie über 146), Preise und Flicken prüfen (Chat 04).
+- 19 neue Flicken (78 Stufen) für Ebene 26 bis 46 eingebaut (`home/attic.js`, `tasks/04-home-10.md`). Automat: Ebene 25 bis 50 in 202 bis 227 min, 11 bis 17 % Nächte ohne Kauf. Preise ab Ebene 25 neu geeicht.
 - **Öffentlich über GitHub Pages (Ja des Besitzers am 28.12.):** `pages/build.mjs` baut aus `game/` die App-Fassung (installierbar, offline, Schriften beim Bauen geholt), `.github/workflows/pages.yml` stellt sie bei jedem Push auf den Hauptzweig online. Adresse: https://walter-schalter.github.io/surprise-game/. Pages ist eingeschaltet (28.12.). Kein automatischer Abgleich dort, nur der Übertragungs-Code.
 - Offen: Restliche Extras der alten Werkstatt auf den Dachboden. Falltür als Ziel-Bild oben rechts.
 

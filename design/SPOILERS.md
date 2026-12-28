@@ -48,9 +48,9 @@ Nod sammelt Albträume für Kunden, die nicht schlafen können. Die Kunden erinn
 | Upside-Down Clock | Fabled | 1 : 3.000 | 7.500 | Die letzten 3 Sekunden jeder Nacht laufen doppelt so lang |
 | Grandmother's Thimble | Fabled | 1 : 3.000 | 7.500 | Ein Prachtkissen gelingt immer beim ersten Kissen |
 | Button of Everything | Fabled | 1 : 3.000 | 7.500 | Knöpfe zählen als jedes Material |
-| Snoring Seashell | Fabled | 1 : 3.000 | 7.500 | Alle 10 s zieht eine Welle Gegner zu einem Haufen |
+| Snoring Seashell | Fabled | 1 : 3.000 | 7.500 | Alle 10 s zieht eine Welle Frets zu einem Haufen |
 | Cloud on a String | Fabled | 1 : 3.000 | 7.500 | Eine Wolke folgt dir und wiederholt jeden fünften Schlag |
-| The Last Yawn | Once in a Dream | 1 : 20.000 | 50.000 | WHUMP gähnt durch das ganze Bild: Gegner schlafen ein, der nächste Schlag trifft alle |
+| The Last Yawn | Once in a Dream | 1 : 20.000 | 50.000 | WHUMP gähnt durch das ganze Bild: Frets schlafen ein, der nächste Schlag trifft alle |
 | Feather That Fell Up | Once in a Dream | 1 : 20.000 | 50.000 | Federn kehren um und treffen beliebig oft |
 | Patch from Nowhere | Once in a Dream | 1 : 20.000 | 50.000 | Ein Flicken auf der Decke zählt als jeder Nachbar |
 <!-- /KEEPLATE -->
