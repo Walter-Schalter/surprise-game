@@ -1,11 +1,11 @@
 // Zeichnet eine Nacht. Kennt die Regeln nicht, liest nur N und seine Ereignisse.
 // Reihenfolge: Raum → Licht am Boden → Figuren nach Tiefe → Wirkungen → Blende. Alles kommt aus einem Sammelbild, dadurch genügen zwei Zeichenaufrufe.
-import { createGL } from '../core/gl.js'; import { fillSheet } from './sprites.js'; import { createSheet } from './sheet.js'; import { createStage } from './stage.js'; import { EDGE, LIGHTS, roomOf } from './room.js'; import { createHero } from './hero.js'; import { createCrowd } from './crowd.js'; import { createFx } from './fx.js'; import { createTide } from './tide.js'; import { createProps } from './props.js'; import { createSwings } from './swings.js'; import { createGears } from './gears.js'; import { createChest, royal } from './chest.js'; import { HOLE } from '../fight/night.js'; import { MATERIALS } from '../core/data.js';
+import { cone, CONE } from '../fight/moves.js'; import { createGL } from '../core/gl.js'; import { fillSheet } from './sprites.js'; import { createSheet } from './sheet.js'; import { createStage } from './stage.js'; import { EDGE, LIGHTS, roomOf } from './room.js'; import { createHero } from './hero.js'; import { createCrowd } from './crowd.js'; import { createFx } from './fx.js'; import { createTide } from './tide.js'; import { createProps } from './props.js'; import { createSwings } from './swings.js'; import { createGears } from './gears.js'; import { createChest, royal } from './chest.js'; import { HOLE } from '../fight/night.js'; import { MATERIALS } from '../core/data.js';
 const TAU = 6.2832, cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, lerp = (a, b, k) => a + (b - a) * k, FRET = 0, LOOT = 1, NOD = 2, CHEST = 3, SHEEP = 4, BALL = 5, CLOCK = 6, AWAY = 7, OPENED = 8, SEAT = 9, FORT = 10;
 export function createView(canvas, set) {
   const G = createGL(canvas); if (!G) return null; let A, S, K = 0, q = 1, place = 0, more = 0, timer = 0, beat = 0, night = false, hope = { floor:1, wears:[] }, irisT = 1, lost = 0, t = 0, calm = 0, storm = 0, extra = 0; const V = { x:0, y:0, w:1280, h:720, G, quality:1 }, hero = createHero(G), sea = createTide(G), crowd = createCrowd(G, sea), things = createProps(G), yard = createSwings(G), loft = createGears(G), box = createChest(G), F = createFx(G, set, hero, things, loft), walls = createStage(G);
   // Neue Bildschärfe: nur vermessen. Gemalt wird in kleinen Häppchen, solange der Titel oder die Werkstatt zu sehen ist, sonst beim ersten Bild der Nacht
-  function build(k) { K = k; A?.free(); A = createSheet(G, k, more); fillSheet(A); A.open(); S = A.spr; sea.free(); kick(); }
+  function build(k) { K = k; A?.free(); A = createSheet(G, k, more); fillSheet(A); fightArt(A); A.open(); S = A.spr; sea.free(); kick(); }
   const kick = () => { timer ||= setTimeout(idle, 0); };
   function idle() { timer = 0; if (G.lost || !A.tex) return; if (!A.step(6) || !walls.step(96) || !ahead()) kick(); }
   // Von wo die nächste Nacht startet: Dann ist beim Losgehen schon alles gemalt. Darf jederzeit gerufen werden, kostet selbst nichts
@@ -18,7 +18,8 @@ export function createView(canvas, set) {
     const next = MATERIALS.find(m => m[2] === N.floor + 1); if (next) A.soon(next[3], N.floor % 5, Math.floor(N.floor / 25)); if (N.S.lining && N.wears?.length) { const i = MATERIALS.findIndex(m => m[0] === N.wears[0]), m = MATERIALS[(i + 1) % MATERIALS.length]; if (m[2] <= N.best + 1) A.soon('pillow-' + m[0]); }
     if (A.step(2)) { const p = roomOf(N.env && N.env !== N.floor ? w * 25 + N.floor % 25 + 1 : N.floor + 1); if (p !== place) { walls.soon(p); if (beat++ % 3 === 0) walls.step(40); } } }
   // Sichtbarer Ausschnitt: immer die ganze Spielfläche, dazu so viel Rand, wie der Bildschirm hergibt
-  V.resize = () => { const W = innerWidth, H = innerHeight, a = W / H, base = 1280 / 720; if (a > base) { V.h = 720; V.w = Math.min(EDGE.w, 720 * a); } else { V.w = 1280; V.h = Math.min(EDGE.h, 1280 / a); } V.x = 640 - V.w / 2; V.y = 360 - V.h / 2; if (V.h > 720) V.y = Math.min(EDGE.y + EDGE.h - V.h, Math.max(EDGE.y, 372 - V.h / 2)); const s = Math.min(W / V.w, H / V.h); V.scale = s; V.cssW = V.w * s; V.cssH = V.h * s; V.left = (W - V.cssW) / 2; V.top = (H - V.cssH) / 2; const px = s * Math.min(2, devicePixelRatio || 1) * V.quality; q = Math.min(px, 2.2); canvas.width = Math.round(V.w * q); canvas.height = Math.round(V.h * q); Object.assign(canvas.style, { width:V.cssW + 'px', height:V.cssH + 'px', left:V.left + 'px', top:V.top + 'px' }); const want = cl(Math.ceil(q * 4) / 4, .75, 2); if (!K || want > K + .2 || want < K - .2 && !night) build(want); /* Mitten in der Nacht nie kleiner neu malen: Das hielte ein schwaches Handy genau dann an, wenn es entlastet werden soll */ walls.fit(Math.min(K, 2), V, place); kick(); };
+  V.resize = () => { const W = innerWidth, H = innerHeight, a = W / H, base = 1280 / 720; if (a > base) { V.h = 720; V.w = Math.min(EDGE.w, 720 * a); } else { V.w = 1280; V.h = Math.min(EDGE.h, 1280 / a); } V.x = 640 - V.w / 2; V.y = 360 - V.h / 2; if (V.h > 720) V.y = Math.min(EDGE.y + EDGE.h - V.h, Math.max(EDGE.y, 372 - V.h / 2)); V.w /= ZOOM; V.h /= ZOOM; V.x = 640 - V.w / 2; V.y = FOCUS - V.h / 2; // Kampf: näher heran, die Kamera steht
+    const s = Math.min(W / V.w, H / V.h); V.scale = s; V.cssW = V.w * s; V.cssH = V.h * s; V.left = (W - V.cssW) / 2; V.top = (H - V.cssH) / 2; const px = s * Math.min(2, devicePixelRatio || 1) * V.quality; q = Math.min(px, 2.2); canvas.width = Math.round(V.w * q); canvas.height = Math.round(V.h * q); Object.assign(canvas.style, { width:V.cssW + 'px', height:V.cssH + 'px', left:V.left + 'px', top:V.top + 'px' }); const want = cl(Math.ceil(q * 4) / 4, .75, 2); if (!K || want > K + .2 || want < K - .2 && !night) build(want); /* Mitten in der Nacht nie kleiner neu malen: Das hielte ein schwaches Handy genau dann an, wenn es entlastet werden soll */ walls.fit(Math.min(K, 2), V, place); kick(); };
   V.toWorld = (x, y) => ({ x:V.x + (x - V.left) / V.scale, y:V.y + (y - V.top) / V.scale }); V.toScreen = (x, y) => ({ x:V.left + (x - V.x) * V.scale, y:V.top + (y - V.y) * V.scale });
   G.onRestore = () => { build(K); walls.lost(); };
   V.reset = () => { F.reset(); irisT = 0; calm = storm = lost = extra = 0; hero.reset(); things.reset(); box.reset(); sea.reset(); loft.reset(); };
@@ -40,12 +41,12 @@ export function createView(canvas, set) {
       if (calm > .02) full(S.dusk, calm, 0x63301b); }
     lights();
     if (N) { if (calm > .02) { const b = 1 + Math.sin(t * 2) * .04; G.at(S.halo, n.x, n.y + 2, 3.6 * b, 1.7 * b, 0, .34 * calm, 0, .55, 0xffe0c8); } // Snooze: der Raum wird blau und still, Nod steht im Mondlicht
-      if (N.open || N.phase === 'down') { G.at(S.holeGlow, HOLE.x, HOLE.y - 2, 1, 1); G.at(S.spill, HOLE.x, HOLE.y, 1.25, 1.3 + Math.sin(t * 5) * .06, 0, .9, 0, .75); G.at(S.glow, HOLE.x, HOLE.y - 16, 3, 2.5, 0, .4 + Math.sin(t * 5) * .08, 0, 1); }
+      hatch(N, dt);
       G.at(S.glow, n.x, n.y - 14, 3, 2.1, 0, .15, 0, 1); if (n.charge > .12) { const r = 1.5 * Math.sqrt(N.area || N.S.area), a = cl(n.charge); G.push(n.x, n.y, r, r * .77); G.pop(); F.hoop(S, n.x, n.y, r, r * .77, .25 + a * .5); G.push(n.x, n.y, r, r * .77); G.at(S.disc, 0, 0, a, a, 0, a < 1 ? .35 : .5 + Math.sin(t * 22) * .15, 0, .4); G.pop(); }
       if (N.gears?.length) loft.floor(N, S, t); if (N.trails?.length) loft.trails(N, S, t); if (N.soots?.length) loft.soots(N, S, t);
       if (N.puddles) things.puddles(N, S, t); things.garland(N, S, t); if (N.strings?.length) things.strings(N, S, t);
-      const seats = yard.list(N); if (seats.length) yard.lanes(seats, S, t); if (N.whirls?.length) yard.whirls(N, S, t); if (N.echoes?.length) yard.echoes(N, S, t); crowd.under(N, S, t); hero.heat = crowd.heat = F.heat; F.ground(S); used = order.length = 0; heap = N.loot.length > 70; for (const e of N.foes) put(e.y, FRET, e); for (const l of N.loot) put(l.fly ? 2000 : l.gy - 4, LOOT, l); put(n.y, NOD, n); if (N.chest) put(N.chest.y, CHEST, N.chest); if (N.fort) put(N.fort.y, FORT, N.fort); if (box.open) put(box.open.y, OPENED, box.open); if (N.sheep) put(N.sheep.y, SHEEP, N.sheep); if (N.ball) put(N.ball.y, BALL, N.ball); if (N.balls) for (const b of N.balls) if (b !== N.ball) put(b.y, BALL, b); if (N.clock) put(1999, CLOCK, N.clock); if (n.away) put(n.away.y + 6, AWAY, n.away); for (const s of seats) if (yard.moving(s)) put(yard.seat(s).y, SEAT, s); order.sort(byY); hero.ghosts(S);
-      for (const { w, o } of order) { if (w === FRET) crowd.fret(o, k, S, stage, t, world); else if (w === LOOT) loot(o, k); else if (w === NOD) { hero.draw(N, k, S); if (sea.level) sea.wade(S, lerp(n.px, n.x, k), lerp(n.py, n.y, k), 1.05, 3, cl(Math.hypot(n.vx, n.vy) / 160)); if (N.soaked > 0) for (let i = 0; i < 3; i++) { const u = (t * 1.4 + i / 3) % 1; G.at(S.drop || S.dot, n.x + (i - 1) * 17, n.y - 66 + u * 50, 1.1, undefined, 0, Math.sin(u * 3.1416) * cl(N.soaked * 3)); } } else if (w === CHEST) box.draw(o, S, t); else if (w === FORT) loft.fort(N, S, t); else if (w === OPENED) box.drawOpen(o, S, t); else if (w === SHEEP) things.sheep(o, k, S); else if (w === BALL) things.ball(o, k, S); else if (w === CLOCK) things.clock(o, S); else if (w === SEAT) yard.draw(o, S, t); else things.away(o, S, hero.pillow(N, S)); }
+      const seats = yard.list(N); if (seats.length) yard.lanes(seats, S, t); if (N.whirls?.length) yard.whirls(N, S, t); if (N.echoes?.length) yard.echoes(N, S, t); crowd.under(N, S, t); wedge(N); hero.heat = crowd.heat = F.heat; F.ground(S); used = order.length = 0; heap = N.loot.length > 70; for (const e of N.foes) put(e.y, FRET, e); for (const l of N.loot) put(l.fly ? 2000 : l.gy - 4, LOOT, l); put(n.y, NOD, n); if (N.chest) put(N.chest.y, CHEST, N.chest); if (N.fort) put(N.fort.y, FORT, N.fort); if (box.open) put(box.open.y, OPENED, box.open); if (N.sheep) put(N.sheep.y, SHEEP, N.sheep); if (N.ball) put(N.ball.y, BALL, N.ball); if (N.balls) for (const b of N.balls) if (b !== N.ball) put(b.y, BALL, b); if (N.clock) put(1999, CLOCK, N.clock); if (n.away) put(n.away.y + 6, AWAY, n.away); for (const s of seats) if (yard.moving(s)) put(yard.seat(s).y, SEAT, s); order.sort(byY); hero.ghosts(S);
+      for (const { w, o } of order) { if (w === FRET) { if (o.aim && N.phase === 'play') rim(o, k, stage, world); crowd.fret(o, k, S, stage, t, world); } else if (w === LOOT) loot(o, k); else if (w === NOD) { hero.draw(N, k, S); if (sea.level) sea.wade(S, lerp(n.px, n.x, k), lerp(n.py, n.y, k), 1.05, 3, cl(Math.hypot(n.vx, n.vy) / 160)); if (N.soaked > 0) for (let i = 0; i < 3; i++) { const u = (t * 1.4 + i / 3) % 1; G.at(S.drop || S.dot, n.x + (i - 1) * 17, n.y - 66 + u * 50, 1.1, undefined, 0, Math.sin(u * 3.1416) * cl(N.soaked * 3)); } } else if (w === CHEST) box.draw(o, S, t); else if (w === FORT) loft.fort(N, S, t); else if (w === OPENED) box.drawOpen(o, S, t); else if (w === SHEEP) things.sheep(o, k, S); else if (w === BALL) things.ball(o, k, S); else if (w === CLOCK) things.clock(o, S); else if (w === SEAT) yard.draw(o, S, t); else things.away(o, S, hero.pillow(N, S)); }
       // Wie verdeckt ist Nod? Zählt, was vor ihm steht, wie eng es ringsum ist und wie viel dort gerade blitzt und staubt
       let hide = 0; for (const e of N.foes) { const dx = Math.abs(e.x - n.x), dy = e.y - n.y; if (dy > 0 && dy < 96 && dx < 52) hide += .45; else if (dx < 130 && dy > -100 && dy < 120) hide += .08; } for (const f of F.list) if (f.a > 0 && Math.abs(f.x - n.x) < 70 && Math.abs(f.y - n.y + 36) < 80) hide += .07; lost += (cl(hide) - lost) * Math.min(1, dt * 9);
       if (N.pops?.length) things.pops(N, S, t); if (N.clouds?.length) things.clouds(N, S, t);
@@ -55,4 +56,59 @@ export function createView(canvas, set) {
     extra += ((N?.bonus > 0 && N.phase === 'play' ? cl(N.bonus / 1.5, .35) : 0) - extra) * Math.min(1, dt * 3); if (extra > .02) { full(S.tide, extra * (.27 + Math.sin(t * 2.6) * .05), 0x1280e8, .9); for (let i = 0; i < 12; i++) { const u = (t * .22 + i * .381) % 1, sd = i % 2 ? 1 : -1; G.at(S.spark, 640 + sd * (V.w / 2 - 22 - i * 37 % 54), V.y + V.h * (1 - u), .9 + i % 3 * .3, undefined, t + i, Math.sin(u * 3.1416) * extra * .8, 0, .5, 0x90dcff); } } // Double Alarm: solange die Zugabe läuft, schimmert der Rand golden
     iris(N, n); G.flush(); };
   function iris(N, n) { let cx = 640, cy = 380, r = 1; if (N?.phase === 'down') { r = 1 - cl((N.pt - .3) / .42); cx = HOLE.x; cy = HOLE.y - 20; } else if (irisT < 1) { r = irisT ** 1.6; cx = n?.x ?? 640; cy = (n?.y ?? 420) - 30; } if (r >= 1) return; const z = Math.max(.001, r * 6.2), W = 256 * z; if (z > .02) G.at(S.iris, cx, cy, z * 2, z * 2); for (const [x, y, w, h] of [[V.x - 40, V.y - 40, V.w + 80, cy - W - V.y + 41], [V.x - 40, cy + W - 1, V.w + 80, V.h + 80], [V.x - 40, V.y - 40, cx - W - V.x + 41, V.h + 80], [cx + W - 1, V.y - 40, V.w + 80, V.h + 80]]) if (w > 0 && h > 0) G.at(S.white, x, y, w / 8, h / 8, 0, 1, 0, 0, 0x0f090e); }
+  // Luke im Boden: zu mit Eisenbändern, beim Öffnen klappt der Deckel mit Schwung nach hinten, unten brennt warmes Licht
+  let lid = 0, swing = 0;
+  function hatch(N, dt) {
+    const open = N.open || N.phase === 'down', x = HOLE.x, y = HOLE.y; if (!open) lid = swing = 0;
+    else { swing += (1 - lid) * 260 * dt; swing *= Math.exp(-dt * 11); lid = Math.min(1.18, lid + swing * dt); } // federt kurz nach
+    if (open) { G.at(S.glow, x, y - 4, 3.4, 2.4, 0, .34 + Math.sin(t * 5) * .07, 0, 1); G.at(S.hatchPit, x, y, 1, 1); } else G.at(S.hatchRim, x, y, 1, 1);
+    const a = Math.min(1.18, lid) * 2.05, sy = Math.cos(a); // um die hintere Kante
+    G.at(S.hatchLid, x, y - 26, 1, open ? sy || .02 : 1, 0, 1, 0, 0, sy < 0 ? 0xa8a0a0 : 0xffffff);
+    if (!open) return;
+    G.at(S.spill, x, y - 6, 1, .75 + Math.sin(t * 5) * .05, 0, .5 * cl(lid), 0, .8);
+    const n = N.nod; if (n.hatch > 0) { const u = cl(n.hatch / HOLE.stand); G.at(S.hoop, x, y, .62 - u * .2, (.62 - u * .2) * .72, 0, .5 + u * .5, 0, .6, 0xfff0c0); } }
+
+  // Der Kegel: blass immer da, füllt sich von der Spitze her, blitzt beim Schlag
+  function wedge(N) {
+    const n = N.nod; if (N.phase !== 'play' || n.away) return;
+    const c = cone(N), i = BASES.reduce((b, v, j) => Math.abs(v - c.half) < Math.abs(BASES[b] - c.half) ? j : b, 0), a0 = BASES[i], sx = c.r / 100 * Math.cos(c.half) / Math.cos(a0), sy = c.r / 100 * Math.sin(c.half) / Math.sin(a0), ang = Math.atan2(c.uy, c.ux);
+    const fill = n.done ? cl(1 - n.cd / n.per) : 1, flash = n.done ? cl(1 - (n.per - n.cd) / .14) : 0, X = n.x, Y = n.y;
+    G.push(X, Y, 1, 1 / CONE.flat); G.push(0, 0, 1, 1, ang);
+    G.at(S['wedge' + i], 0, 0, sx, sy, 0, .2, 0, 0, 0xfff2da);
+    if (fill > .02) G.at(S['wedge' + i], 0, 0, sx * fill, sy * fill, 0, .2 + fill * fill * .22, 0, 0, 0xfff2da);
+    G.at(S['edge' + i], 0, 0, sx, sy, 0, .5 + fill * .4, 0, 0, 0xfff2da);
+    if (flash > 0) { G.at(S['wedge' + i], 0, 0, sx, sy, 0, .6 * flash, 1); G.at(S['edge' + i], 0, 0, sx * 1.04, sy * 1.04, 0, flash, 1); }
+    G.pop(); G.pop(); }
+
+  // Weißer Rand um alles, was der nächste Schlag trifft: dieselbe Figur, rundum versetzt und ganz weiß darunter
+  function rim(e, k, stage, world) {
+    const spr = G.spr; G.spr = (s, al) => spr(s, al, 1, 0, 0xffffff);
+    for (const [dx, dy] of RIM) { G.push(dx, dy); crowd.fret(e, k, S, stage, t, world, true); G.pop(); }
+    G.spr = spr; }
   V.fxCount = () => F.list.length; return V; }
+
+const ZOOM = 1.2, FOCUS = 462, BASES = [.6, .8, 1.05, 1.4], RIM = [[-2.6, 0], [2.6, 0], [0, -2.6], [0, 2.4]];
+// Eigene Bilder für den Kampf: Kegel in einigen Öffnungen, die Luke, das Ausrufezeichen
+function fightArt(A) {
+  BASES.forEach((a, i) => {
+    const sector = c => { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 100, -a, a); c.closePath(); };
+    A.add('wedge' + i, -4, -104, 108, 208, c => { const g = c.createRadialGradient(0, 0, 6, 0, 0, 100); g.addColorStop(0, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,1)'); c.fillStyle = g; sector(c); c.fill(); });
+    A.add('edge' + i, -4, -104, 110, 208, c => { c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 1.3; sector(c); c.stroke(); c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 100, -a, a); c.stroke(); });
+  });
+  const oval = (c, rx, ry, x = 0, y = 0) => { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); };
+  const slab = (c, x, y, w, h, r, fill, line = '#3a2226', lw = 2.5) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = fill; c.fill(); if (lw) { c.strokeStyle = line; c.lineWidth = lw; c.stroke(); } };
+  // Falltür im Boden: ein Kranz ungleicher Steine, darin Bretter mit Querstrebe und Eisenring
+  const STONES = [[-58, -36, 30, 14], [-27, -39, 34, 13], [9, -38, 25, 14], [35, -36, 24, 13], [-61, -20, 14, 26], [47, -21, 15, 22], [-60, 8, 13, 24], [48, 3, 13, 28], [-57, 33, 26, 13], [-30, 34, 33, 12], [5, 35, 29, 12], [36, 32, 22, 13]];
+  const frame = c => { c.fillStyle = 'rgba(14,8,12,.45)'; oval(c, 70, 52, 0, 3); c.fill(); slab(c, -48, -26, 96, 60, 4, '#1c1018', '#2a181c', 2);
+    STONES.forEach(([x, y, w, h], i) => { slab(c, x, y, w, h, 5, ['#8a7a78', '#7a6a6c', '#968480'][i % 3], '#3c2a30', 2); c.fillStyle = 'rgba(255,240,225,.28)'; c.fillRect(x + 3, y + 2, w - 8, 2.5); }); };
+  A.add('hatchRim', -72, -52, 144, 108, frame);
+  A.add('hatchPit', -72, -52, 144, 108, c => { frame(c);
+    for (const [y, w, col] of [[-17, 76, '#4a3030'], [-2, 68, '#7a4e34'], [14, 58, '#c08a48']]) { slab(c, -w / 2, y, w, 11, 2, col, '#2f1a1e', 1.5); c.fillStyle = 'rgba(255,226,160,.4)'; c.fillRect(-w / 2 + 4, y + 1.5, w - 8, 2); }
+    const g = c.createLinearGradient(0, 33, 0, -8); g.addColorStop(0, 'rgba(255,196,96,.9)'); g.addColorStop(1, 'rgba(255,170,80,0)'); c.fillStyle = g; c.fillRect(-46, -8, 92, 41); });
+  A.add('hatchLid', -52, -3, 104, 66, c => { const tone = ['#a8744e', '#b9845a', '#9d6b49', '#b27c53', '#a36f4b'];
+    for (let i = 0; i < 5; i++) { slab(c, -46 + i * 18.4, 0, 18.4, 58 - (i % 2) * 1.5, 2.5, tone[i], '#4a2c28', 1.6); c.strokeStyle = 'rgba(74,44,40,.5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(-38 + i * 18.4, 6 + i % 3 * 5); c.quadraticCurveTo(-36 + i * 18.4, 22, -39 + i * 18.4, 34 + i % 2 * 9); c.stroke(); }
+    for (const y of [8, 42]) slab(c, -44, y, 88, 8, 2, '#8a5c40', '#4a2c28', 1.6); c.save(); c.translate(0, 29); c.rotate(.36); slab(c, -42, -3.5, 84, 7, 2, '#8a5c40', '#4a2c28', 1.4); c.restore();
+    for (const x of [-38, 38]) for (const y of [12, 46]) { oval(c, 2, 2, x, y); c.fillStyle = '#d9b98a'; c.fill(); }
+    c.strokeStyle = '#2e2328'; c.lineWidth = 6.5; oval(c, 9, 7, 24, 29); c.stroke(); c.strokeStyle = '#b9b0b8'; c.lineWidth = 3; oval(c, 9, 7, 24, 29); c.stroke(); slab(c, 19, 17, 10, 7, 2, '#8d848c', '#2e2328', 1.6); });
+  A.add('bang', -22, -46, 44, 52, c => { c.lineJoin = 'round'; c.beginPath(); c.moveTo(-18, -38); c.quadraticCurveTo(-18, -43, -12, -43); c.lineTo(12, -43); c.quadraticCurveTo(18, -43, 18, -38); c.lineTo(18, -10); c.quadraticCurveTo(18, -5, 12, -5); c.lineTo(6, -5); c.lineTo(0, 3); c.lineTo(-6, -5); c.lineTo(-12, -5); c.quadraticCurveTo(-18, -5, -18, -10); c.closePath();
+    c.fillStyle = '#d9362c'; c.fill(); c.strokeStyle = '#fff3dc'; c.lineWidth = 3.5; c.stroke(); c.fillStyle = '#fff8e8'; c.beginPath(); c.moveTo(-5, -36); c.quadraticCurveTo(0, -39, 5, -36); c.lineTo(2.5, -18); c.lineTo(-2.5, -18); c.closePath(); c.fill(); oval(c, 4, 4, 0, -11.5); c.fill(); }); }

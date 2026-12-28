@@ -8,7 +8,7 @@ export { ARENA, HOLE, CHEST, hurt, kill, drop };
 export const DT = 1 / 60;
 const BUNCH = { area:1.06, spawn:1.08 }; // n3: Gegner kommen zu 3, 4 oder 5
 // Große Truhe auf jeder 5. Ebene, dazu eine kleine zum Kennenlernen. Solange sie steht, kommen keine neuen Frets, und die Uhr ruht höchstens so lange.
-export const BOX = { rest:12, big:{ hp:14, beads:3 }, small:{ floor:3, hp:8, beads:1 } };
+export const BOX = { rest:12, big:{ hp:8, beads:3 }, small:{ floor:3, hp:4, beads:1 } };
 export const ROYAL = { hp:.5, rich:.5, guards:4, more:2 };      // n8, je Stufe
 export const RARE = { chance:.015, hp:1.5, stay:9, loot:8, bead:.25 }; // n11, je Stufe 1,5 %
 
