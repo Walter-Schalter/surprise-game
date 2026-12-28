@@ -1,6 +1,6 @@
 # RESEARCH – Recherche
 
-Stand: 27.12.2026. **Wichtig:** Steam, YouTube und die Fan-Guides waren aus dieser Arbeitsumgebung nicht direkt abrufbar. Alles hier stammt aus Auszügen der Websuche, nicht aus ganz gelesenen Seiten. Bilder und Videos wurden **nicht** gesehen. „nicht gefunden“ und „Schätzung“ sind wörtlich gemeint.
+Stand: 28.12.2026. Steam-Seite, Steam-Bilder und die Fanseite Walkthrough Forge wurden nachträglich **direkt** gelesen (Abschnitt „Nachtrag“). Er geht vor, wo die Teile A und B etwas anderes sagen. Alles Übrige stammt weiter nur aus Auszügen der Websuche. Videos wurden **nicht** gesehen. „nicht gefunden“ und „Schätzung“ sind wörtlich gemeint.
 
 ## Kurzfassung
 
@@ -8,10 +8,10 @@ Stand: 27.12.2026. **Wichtig:** Steam, YouTube und die Fan-Guides waren aus dies
 |---|---|
 | Kurze Runde, Beute, verarbeiten, verkaufen, skillen | bestätigt |
 | 4 Gebiete mit je 4 Ebenen, 3-4 Stunden | bestätigt; 100 % je nach Quelle 2,6 bis 4 Stunden |
-| 86 Skills in 9 Gruppen | nicht bestätigt; rund 75 Skills namentlich gefunden, 8 Gruppen sichtbar |
+| 86 Skills in 9 Gruppen | **bestätigt**: 86 gezählt, 9 Gruppen (Nachtrag) |
 | Baum mit 4 Ästen; Gold, grüne und rote Edelsteine | bestätigt; rote kommen nur aus Quests |
-| Weißer Umriss, Zahl, Wölkchen, fliegende Beute | in Textquellen nicht belegt; gilt weiter als Beobachtung aus dem Auftrag |
-| Handgezeichnet, ruhiger Boden | bestätigt; Konturen, Palette und Heldendesign nicht belegt |
+| Weißer Umriss, Zahl, Wölkchen, fliegende Beute | weißer Umriss, weiße Funken und fliegende Beute auf Steam-Bildern sichtbar; Zahlen dort nur als Leben im Balken, keine Schadenszahl erkennbar |
+| Handgezeichnet, ruhiger Boden | bestätigt, auch auf den Bildern |
 | Zu kurz, spät unübersichtlich, zäher Start, Edelstein-Sackgasse | alle vier belegt |
 | Übrige Zutaten nutzlos | nicht belegt; wir vermeiden es trotzdem |
 | Kosten, Stufen pro Skill, Rundenlänge | **nicht gefunden** |
@@ -23,6 +23,29 @@ Stand: 27.12.2026. **Wichtig:** Steam, YouTube und die Fan-Guides waren aus dies
 4. Nach einem Neustart geht das Alte viel schneller, und es kommt etwas Neues dazu.
 5. Held und Gefahr liegen immer über allen Effekten. Zahlen werden gebündelt, Effekte gedeckelt.
 6. Seltene Funde haben Pechschutz. Alte Beute hat immer einen Abnehmer.
+
+---
+
+# Nachtrag vom 28.12.2026: direkt gelesen
+
+**Skills** ([Quelle](https://walkthroughforge.com/chef-knight/skills-and-upgrades/), selbst gezählt): Permanent Unlocks 5, Player Stats 4, Weapon Upgrades 31, Kitchen and Selling 12, Dungeon Progression 12, Spice Bags 9, Adrenaline 9, Treasure Chests 2, Damage Buffs 2. Zusammen **86 in 9 Gruppen**. Kosten und Stufen nennt die Seite nicht.
+
+**Gebiete** ([Quelle](https://walkthroughforge.com/chef-knight/biomes-and-enemies/)):
+
+| Gebiet | Ebenen | Leben der Gegner, erste → letzte Ebene | Tür-Anforderung je Ebene | Truhe am Ende |
+|---|---|---|---|---|
+| Fungal Foyer | 4 | 5 → 50-200 | 15 / 100 / 300 / 600 | 1.500 |
+| Seafood Sewers | 4 | 1.000 → 5.000-20.000 | 60 / 225 / 1.000 / 1.500 | 200.000 |
+| Juicy Jungle | 4 | 35.000 → 200.000-600.000 | 650 / 4.000 / 10.000 / 40.000 | 10.000.000 |
+| Candy Caverns | 4 | 2.000.000 → 10.000.000-30.000.000 | 3.000 / 20.000 / 100.000 / 250.000 | 1.500.000.000 |
+
+„Hunger Drain“ steigt mit 1×, 2×, 6×, 18× je Gebiet. Die Einheit der Tür-Anforderung erklärt die Seite nicht.
+**Folgerung (eigene Rechnung):** Das schwächste Leben wächst von 5 auf 10 Millionen über 15 Ebenen-Schritte, also im Schnitt etwa ×2,6 je Ebene, mit großen Sprüngen zwischen Gebieten. Unser Plan nutzt sanftere ×1,52, damit die Tiefe viel länger reicht.
+
+**Steam** ([Seite](https://store.steampowered.com/app/4304930/Chef_Knight/)): erschienen 1. Juni 2026, 5,99 $ (gerade 4,79 $), 95 % von 1.729 englischen Bewertungen positiv, 97 % von 148 aus den letzten 30 Tagen.
+**Auf den sechs Bildern zu sehen:** sehr dunkle, matte Böden; kleine Figuren mit dunkler Kontur; Lebensbalken mit Zahl unter jedem Gegner; Zeit- und Türbalken außerhalb der Spielfläche; goldene Linien für gekaufte, grüne für offene Skills im Baum auf Pergament; Aufgabenzettel mit rotem Edelstein als Lohn.
+**Namensprüfung:** Die Steam-Suche nach „Thump Till Dawn“ liefert 0 Treffer. Das ersetzt keine Markenprüfung.
+**Weiter nicht gefunden:** Kosten und Stufen je Skill, Rundenlänge in Sekunden. Steam-Bewertungen als Datensatz und das YouTube-Video ließen sich nicht laden.
 
 ---
 

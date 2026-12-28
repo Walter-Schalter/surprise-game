@@ -7,6 +7,6 @@
 
 **Wartet auf:** „Los“ für Phase 1 (PHASES.md). Vorher wird nichts am Spiel gebaut.
 
-**Offen:** Vergleich der Grafik-Probe mit den Steam-Bildern von Chef Knight und genaue Upgrade-Kosten des Vorbilds. Die Seiten waren aus dieser Umgebung gesperrt.
+**Offen:** Kosten und Stufen der Skills im Vorbild sowie seine Rundenlänge (nirgends gefunden). Der Bildvergleich ist erledigt (ART_STYLE.md, Abschnitt 8).
 
 **Werkzeuge:** `node design/check.mjs` prüft alles, `node design/docs.mjs` schreibt die Tabellen neu, `node design/sim.mjs 40 normal` zeigt das Tempo.

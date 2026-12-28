@@ -10,7 +10,7 @@
 
 **Aufgaben**
 1. Spielfläche, fester 60er-Takt, Zufall mit Startwert, Eingabe als Absicht (Richtung, Aufladen, Rutschen, Wurf, Bestätigen).
-2. Figuren der Grafik-Probe werden beim Start einmal in Bilder vorgezeichnet (Posen × 3 Linienfassungen, dazu weißer Umriss). Im Spiel werden nur noch diese Bilder bewegt, gedreht und gequetscht.
+2. Figurengröße und Boden wie in `art-probe/crowd.html`. Figuren der Grafik-Probe werden beim Start einmal in Bilder vorgezeichnet (Posen × 3 Linienfassungen, dazu weißer Umriss). Im Spiel werden nur noch diese Bilder bewegt, gedreht und gequetscht.
 3. Nod läuft zur Maus und schlägt selbst; Grumbun und Sockodile mit je einem klaren Angriff.
 4. Treffer: kurzer Halt, weißer Umriss, Zahl, Federwolke, Rückstoß. Beute fliegt zu Nod.
 5. 20 Sekunden Nacht mit Wecker, Loch in die nächste Ebene, Ebenen 1 bis 3.

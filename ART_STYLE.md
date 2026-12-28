@@ -9,7 +9,7 @@ Probe ansehen: `art-probe/index.html` über einen lokalen Server öffnen (`pytho
 | Rolle | Farbe | Regel |
 |---|---|---|
 | Tinte (alle Konturen) | `#1e1630` | dunkles Violett, nie reines Schwarz |
-| Boden | `#6b6588`, `#655f83`, `#6f6489`, `#696690` | matt, wenig Kontrast, höchstens 25 % Sättigung |
+| Boden | `#6b6588`, `#655f83`, `#6f6489`, `#696690`, im Spiel 30 % Tinte darüber | matt, wenig Kontrast, höchstens 25 % Sättigung |
 | Mütze / Mond | `#ffbe2e`, Streifen `#f0832e`, Mond `#fff3a8` | Senfgelb gehört **nur** Nod, der Uhr und großen Zahlen |
 | Mantel / Schal | `#4a63c4` / `#e8574e` | |
 | Kissen | `#fff6e2`, Streifen `#6fa8d8` | hellste Fläche im Bild |
@@ -57,7 +57,11 @@ Verläufe als Lückenfüller, Emojis als Bilder, gleichmäßig dicke Linien, gra
 - **Reicht für das Spiel:** Figuren, Treffer, Beute, Boden und Anzeigen funktionieren als Code-Grafik und bleiben auf jeder Auflösung scharf. Für den Bau sind keine Bilddateien nötig.
 - **Stärker als erwartet:** Silhouetten, Federwolke, Stoffwelt.
 - **Schwächer als von Hand gemalt:** Kunden-Porträts, große Herrscher und das Titelbild. Dort hilft ein gemaltes Bild am meisten. Prompts stehen unten; sie sind freiwillig.
-- **Vergleich mit Chef Knight:** Die Steam-Bilder waren hier nicht abrufbar. Ein direkter Bildvergleich steht noch aus; geprüft wurde nur gegen die Beschreibung aus dem Auftrag und Textquellen.
+- **Vergleich mit Chef Knight:** Am 28.12.2026 mit allen sechs [Steam-Bildern](https://store.steampowered.com/app/4304930/Chef_Knight/) verglichen.
+  - **Mindestens gleichauf:** Konturen, Silhouetten, Farbkontrast, Treffer-Wucht, eigener Charakter der Figuren.
+  - **Das Vorbild war besser:** Der dunklere Boden lässt Gegner stärker leuchten. Die Figuren sind viel kleiner (Held rund 9 % der Bildhöhe), dadurch passt eine Menge ins Bild. Die Küche ist reich eingerichtet; unsere Werkstatt gibt es noch gar nicht.
+  - **Daraus gemacht:** `art-probe/crowd.html` zeigt Nod mit 24 Gegnern in echter Spielgröße (Körper und Mütze rund 16 % der Bildhöhe) auf dunklerem Boden. Alles bleibt gut lesbar. **Diese Größe und dieser Boden gelten für das Spiel**, die große Szene nur für Nahaufnahmen.
+  - **Noch nicht bewiesen:** viele Gegner in Bewegung mit allen Effekten sowie Werkstatt und Decke als Bild. Verglichen wurden Standbilder, kein Video.
 
 ## 9. Gemini-Prompts (freiwillig, nur für diese vier Bildarten)
 
