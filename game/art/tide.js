@@ -28,7 +28,7 @@ export function createTide(G) {
   T.wet = (x, y) => { if (lvl < .5 || !on) return 0; if (inside(x, y, HOLE, HOLE.r) || chest && inside(x, y, chest, CHEST)) return 0; for (const o of isles) if (inside(x, y, o, o.r)) return 0; return lvl; };
   T.reset = () => { warn = 0; };
   T.warn = secs => { warn = secs || 2; };
-  T.free = () => { key = ''; if (tex) G.free(tex); tex = null; };
+  T.free = () => { key = ''; if (tex && G.gl.isTexture(tex)) G.free(tex); tex = null; };
   // Neue Ebene: einmal malen. Verschwindet die Truhe, wird erst bei der nächsten Ebbe neu gemalt
   T.update = (N, dt) => { t += dt; warn = Math.max(0, warn - dt); on = !!N?.isles?.length; if (!on) { lvl = 0; T.level = 0; if (tex) T.free(); return; } lvl = N.tide || 0; T.level = lvl; const place = N.floor + ':' + N.isles[0].x + ':' + N.isles[0].y + ':' + N.isles.length, k = place + (N.chest ? 'c' : ''); if (k !== key && (place !== mark || !tex || lvl === 0)) { if (tex) G.free(tex); isles = N.isles; chest = N.chest ? { x:N.chest.x, y:N.chest.y } : null; const v = paint(isles, chest); sw = v.width; sh = v.height; tex = G.texture(v); key = k; mark = place; } };
   // Unter allen Figuren. Danach muss wieder das Sammelbild gewählt werden
