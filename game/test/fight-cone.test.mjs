@@ -37,7 +37,7 @@ test('Berühren schadet nicht: nur ein angekündigter Angriff kostet Zeit', () =
   Object.assign(e, { st:'rush', c:0, tx:0, ty:0 }); N.nod.inv = 0; const hit = run(N, .05).find(v => v.k === 'ouch'); assert.ok(hit && hit.from, 'Verursacher'); assert.ok(e.blink > 0, 'blinkt'); });
 
 test('Menge: locker gefüllt, erste Nacht gemächlich, nötige Besiegte nach Festlegung', () => {
-  const at = (floor, o = {}) => createNight({ stats:derive({}), seed:3, floor, best:floor - 1, ...o }); for (const f of [1, 2, 4, 10, 30]) assert.ok(at(f).foes.length >= 11 && at(f).foes.length <= 36, f + ': ' + at(f).foes.length); assert.equal(at(1, { first:true }).foes.length, 10);
+  const at = (floor, o = {}) => createNight({ stats:derive({}), seed:3, floor, best:floor - 1, ...o }); for (const f of [1, 2, 4, 10, 30]) assert.ok(at(f).foes.length >= 11 && at(f).foes.length <= 36, f + ': ' + at(f).foes.length); const n = at(1, { first:true }).foes.length; assert.ok(n >= 12 && n <= 14, String(n));
   assert.deepEqual([1, 2, 3, 4, 5, 6, 30].map(f => at(f).quota), [16, 24, 30, 36, 42, 45, 60]); const s = derive({}); s.quota = .5; assert.ok(createNight({ stats:s, floor:5, best:4 }).quota < at(5).quota * .6); });
 
 test('Erste Nacht: die Uhr wartet auf den ersten Besiegten, Ebene 1 und 2 greifen nicht an, drei Schläge je Fret', () => {
@@ -48,3 +48,7 @@ test('Erste Nacht: die Uhr wartet auf den ersten Besiegten, Ebene 1 und 2 greife
 
 test('Zielen: I.ax und I.ay drehen den Kegel unabhängig von der Laufrichtung', () => {
   const N = night(); run(N, .5, { x:1, y:0, ax:0, ay:-1 }); assert.ok(N.nod.uy < -.99 && N.nod.x > 640); run(N, .5, { x:-1, y:0, ax:0, ay:0 }); assert.ok(N.nod.ux < -.99, 'ohne Ziel gilt die Laufrichtung'); });
+
+test('Verteilung: die Frets bleiben locker im Raum, nicht in Haufen am Rand', () => {
+  let edge = 0, all = 0; for (let seed = 1; seed <= 8; seed++) { const N = createNight({ stats:derive({}), seed, floor:4, best:3 }); N.nod.cd = 1e9; run(N, 12); for (const e of N.foes) { all++; if (e.x < ARENA.x0 + 30 || e.x > ARENA.x1 - 30 || e.y < ARENA.y0 + 22 || e.y > ARENA.y1 - 22) edge++; } }
+  assert.ok(edge / all < .04, (edge / all).toFixed(3)); }); // vorher 7 %

@@ -2,12 +2,15 @@
 
 ## Stand 2: Vorgaben aus dem Laufvideo (gilt vor allem Folgenden)
 - Kegel 55°, Reichweite 220, Schlagtakt 1,3 s. Heller Bogen immer da, dunkler Fächer lädt bis zum Bogen, voll = heller Blitz (0,2 s).
-- Erste Nacht: 10 Frets (höchstens 12), schwacher Nachschub, 3 Schläge je Fret, Uhr läuft ab dem ersten Besiegten.
+- Erste Nacht: 13 Frets (höchstens 15), schwacher Nachschub, 3 Schläge je Fret, Uhr läuft ab dem ersten Besiegten.
 - Ebene 1 und 2 ohne Angriffe. Später: mindestens 1 s Ansage, Richtung steht ab dem „!“ fest.
 - Nötige Besiegte 16/24/30/36/42, dann +3 je Ebene bis 60. Frets im Bild `capAt` = min(36, 13 + 1,4 f).
 - `I.ax`/`I.ay` richten den Kegel, ohne sie gilt die Laufrichtung.
 
-**Geprüft:** 311 von 313 Tests grün im Gesamtlauf; rot bleibt `core.test.mjs` „Tempo: der Automat schafft Welt-1-Anfang“. Der Rechenzeit-Test
+- Beim Bummeln halten sich Frets vom Rand weg (ganz am Rand vorher 7 %, jetzt 1 % auf Ebene 4). Mehr Abstand untereinander habe
+  ich verworfen: ein Schlag trifft dann weniger, 10 bis 20 % weniger Besiegte je Nacht.
+
+**Geprüft:** 312 von 314 Tests grün im Gesamtlauf; rot bleibt `core.test.mjs` „Tempo: der Automat schafft Welt-1-Anfang“. Der Rechenzeit-Test
 „90 Frets … unter 1 ms“ schlägt nur unter Last manchmal an (einzeln 0,31 bis 0,59 ms, auf dem Hauptzweig gleich).
 
 **Offen, braucht euer Eichen (Preise, HP, ggf. `M.val`):** Weniger Frets und langsamerer Takt heißen weniger Einnahmen.
