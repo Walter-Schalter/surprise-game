@@ -1,7 +1,7 @@
 // Spät im Spiel: die vier Verbesserungen aus der Durchsicht und die Gefahr auf hohen Ebenen. node --test game/test/fight-late.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
 process.env.TTD_WORLDS = '5';
-const { createNight, step, add } = await import('../fight/night.js');
+const { createNight, step, add, TAME } = await import('../fight/night.js');
 const { derive } = await import('../core/stats.js');
 const { hurt } = await import('../fight/hit.js');
 
@@ -34,7 +34,7 @@ const free = (N, x, y, k = 'bunny', hp = 1e14) => { const e = dummy(N, x, y, k, 
 
 test('Gefahr: bis Ebene 40 nichts, danach wächst sie bis Ebene 90', () => {
   for (let f = 1; f <= 40; f++) assert.equal(press(f), 0); assert.ok(press(41) > 0 && press(60) < 1); assert.equal(press(90), 1); assert.equal(press(400), 1);
-  const early = night(null, 30), late = night(null, 100); assert.equal(late.maxBusy, early.maxBusy + LATE.busy);
+  const early = night(null, 30), late = night(null, 100); assert.equal(early.maxBusy, TAME.busy); assert.equal(late.maxBusy, TAME.more); // nie mehr Ansagen, als man lesen kann
   const tells = (N, d) => { N.nod.x = 200; N.nod.y = 500; free(N, 200 + d, 500); run(N, .05); return N.foes[0].st === 'tell'; }; assert.equal(tells(night(null, 30), 270), false); assert.equal(tells(night(null, 100), 270), true); });
 
 test('Gefahr: wer ausholt, ist entschlossen – kein Schieben, kein Abbruch; ein tödlicher Treffer wirkt nach dem Anlauf', () => {

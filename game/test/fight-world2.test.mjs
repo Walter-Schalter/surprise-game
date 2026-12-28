@@ -16,9 +16,9 @@ test('Welt 2 ist gebaut: zehn Frets mit Werten, höchstens die sechs neuesten pl
   assert.equal(mix(1).length, 1); assert.equal(mix(26).length, 6); const a = mix(46, () => 0), b = mix(46, () => .99);
   assert.equal(a.length, 7); assert.equal(a.at(-1)[0], 'waxbee'); assert.equal(a[0][0], 'bunny'); assert.equal(b[0][0], 'down'); assert.deepEqual(a.slice(1).map(x => x[0]), ['down', 'button', 'towelin', 'popper', 'lavendling', 'corky', 'waxbee'].slice(-6)); });
 
-test('Pfützen: 2 bis 4 ab Ebene 26, nie vor dem Loch oder unter Nod, bremsen Nod und Frets', () => {
-  for (let seed = 1; seed <= 60; seed++) { const N = createNight({ stats:derive({}), seed, floor:30 }); assert.ok(N.puddles.length >= 2 && N.puddles.length <= 4, 'Anzahl ' + N.puddles.length);
-    for (const p of N.puddles) { assert.ok(!(Math.abs(p.x - 640) < 140 && p.y < 320), 'vor dem Loch'); assert.ok(Math.hypot(p.x - N.nod.x, (p.y - N.nod.y) * 1.3) > p.r + 40, 'unter Nod'); } }
+test('Pfützen: 2 bis 3 ab Ebene 26, nie vor dem Loch oder unter Nod, bremsen Nod und Frets', () => {
+  for (let seed = 1; seed <= 60; seed++) { const N = createNight({ stats:derive({}), seed, floor:30 }); assert.ok(N.puddles.length >= 2 && N.puddles.length <= 3, 'Anzahl ' + N.puddles.length);
+    for (const p of N.puddles) { assert.ok(Math.hypot(p.x - 640, (p.y - 455) * 1.3) >= p.r + 60, 'vor dem Loch'); assert.ok(Math.hypot(p.x - N.nod.x, (p.y - N.nod.y) * 1.3) > p.r + 40, 'unter Nod'); } }
   assert.equal(createNight({ stats:derive({}), seed:1, floor:25 }).puddles.length, 0); assert.equal(puddles(night(), 51, 640, 520).length, 0); assert.equal(worldOf(50), 1);
   const walk = wet => { const N = night(); if (wet) N.puddles = [{ x:700, y:520, r:400 }]; run(N, .6, { x:1, y:0 }); return N.nod.x - 640; }; assert.ok(walk(true) < walk(false) * .7);
   const creep = wet => { const N = night(); const e = free(N, 'towelin', 200, 690); e.cd = 99; if (wet) N.puddles = [{ x:200, y:690, r:400 }]; const at = [e.x, e.y]; run(N, .7); return Math.hypot(e.x - at[0], e.y - at[1]); }; assert.ok(creep(true) < creep(false) * .8); });
@@ -33,7 +33,7 @@ test('Lavendling hält Abstand und bläst eine Wolke, die bremst, aber keinen Sc
   const { N, ev } = attack('lavendling', 220); assert.equal(of(ev, 'puff').length, 1); assert.equal(of(ev, 'ouch').length, 0); assert.ok(N.clouds.length === 1 && Math.abs(N.clouds[0].x - N.nod.x) < 120, JSON.stringify(N.clouds));
   const slow = night(); slow.clouds = [{ x:700, y:520, vx:0, vy:0, r:400, t:9 }]; run(slow, .6, { x:1, y:0 }); const fast = night(); run(fast, .6, { x:1, y:0 }); assert.ok(slow.nod.x - 640 < (fast.nod.x - 640) * .7);
   const near = night(); near.nod.cd = 1e9; const e = free(near, 'lavendling', near.nod.x + 90, near.nod.y); e.cd = 99; run(near, 1); assert.ok(Math.hypot(e.x - near.nod.x, e.y - near.nod.y) > 120); run(night(), 3); });
-test('Corky saust gerade los und prallt höchstens zweimal ab', () => {
+test('Corky saust gerade los und prallt an höchstens einer weiteren Wand ab', () => {
   const N = night({}, { floor:41 }); N.nod.cd = 1e9; const e = free(N, 'corky', 150, 520); Object.assign(e, { st:'rush', c:0, tx:-1, ty:0, bounces:0 }); run(N, .4); assert.equal(e.bounces, 1); assert.ok(e.tx > 0); Object.assign(e, { c:0, x:1225, bounces:2, tx:1 }); run(N, .1); assert.equal(e.bounces, 2); assert.ok(e.tx > 0, 'kein drittes Mal'); });
 test('Waxbee kreist, sticht und hinterlässt einen Klecks, der wieder trocknet', () => {
   const { N, ev } = attack('waxbee', 140, 2); assert.ok(of(ev, 'rush').length); assert.ok(of(ev, 'wax').length >= 1); assert.ok(N.puddles.length >= 1 && N.puddles[0].t > 0); N.foes = []; run(N, 7); assert.equal(N.puddles.length, 0); });
@@ -113,3 +113,8 @@ test('eine volle Nacht in Welt 2 mit allem läuft sauber und gleich bei gleichem
     const N = createNight({ stats:derive(q), seed:21, floor:36, best:45, wear:['Popcorn', 'Cork', 'Beeswax'], keep:['Squeaky Duck'] }); N.S.dmg *= 2000; let i = 0; while (N.phase !== 'over' && i < 6000) { const a = i++ / 40; step(N, { x:Math.cos(a), y:Math.sin(a * 1.4), charge:i % 200 < 70, dash:i % 150 === 0, throw:i % 210 === 0 }); N.ev.length = 0; assert.ok(Number.isFinite(N.nod.x + N.nod.y + N.left)); for (const e of N.foes) assert.ok(Number.isFinite(e.x + e.y + e.hp), e.k); }
     return [N.floor, N.killsAll, JSON.stringify(N.bag)]; };
   const a = play(); assert.ok(a[1] > 100, String(a)); assert.deepEqual(play(), a); });
+
+test('Welt 2: höchstens 3 Ansagen zugleich, etwas weniger Leben – Welt 1 bleibt wie sie war', async () => {
+  const { tough, TAME } = await import('../fight/night.js'); for (let f = 1; f <= TAME.from; f++) assert.equal(tough(f), 1); assert.equal(tough(26), TAME.hp);
+  for (const floor of [26, 41, 50]) { const N = night({}, { floor }); assert.ok(N.maxBusy <= TAME.busy);
+    for (let i = 0; i < 900; i++) { N.left = 30; run(N, 1 / 60, { x:Math.cos(i / 90), y:Math.sin(i / 70) }); assert.ok(N.foes.filter(e => e.st === 'tell').length <= TAME.busy); } } });

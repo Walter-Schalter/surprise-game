@@ -1,10 +1,10 @@
 // Welt 2 (Ebene 26–50): klebrige Pfützen bremsen alle, auch die Frets. Dazu Duftwolken (Lavendling) und Wachskleckse (Waxbee).
 import { ARENA, HOLE } from './hit.js'; import { WORLDS } from '../core/data.js';
 export const worldOf = floor => Math.floor((floor - 1) / 25); // 0 = Welt 1
-export const PUDDLE = { min:2, max:4, r:[56, 92], slow:.6 };
-export const CLOUD = { speed:230, fly:.6, r:76, life:2.6, slow:.6 };
+export const PUDDLE = { min:2, max:3, r:[44, 66], slow:.6 }; // im kleinen Zimmer bleibt genug trockener Boden
+export const CLOUD = { speed:200, fly:.55, r:60, life:2.2, slow:.6 };
 export const LAND = { r:60 };                                  // Popper: so weit reicht der Ring beim Landen
-export const WAX = { r:36, life:6, max:10 };
+export const WAX = { r:30, life:5, max:6 };
 const inside = (p, x, y) => { const dx = x - p.x; return dx < p.r && dx > -p.r && Math.hypot(dx, (y - p.y) * 1.3) < p.r; };
 export const mired = (N, x, y) => N.puddles.some(p => inside(p, x, y));
 export const fogged = N => N.clouds.some(c => inside(c, N.nod.x, N.nod.y));

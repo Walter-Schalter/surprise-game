@@ -45,13 +45,13 @@ export const LINT = { every:.09, life:1.2, near:24, slow:.65 };  // Faden der Wo
 // Auf den ersten Ebenen dauert das Ausholen länger (Ebene 1 rund 1,5-fach, ab Ebene 5 normal), damit man das Ausweichen lernt
 export const LEARN = { until:5, more:.12 };
 // Gemütliche Menge: Die Frets trippeln langsam, die meisten haben es nicht auf Nod abgesehen
-export const CALM = { pace:.65, hunt:.4, kinds:new Set(['bunny', 'sock', 'wool', 'down', 'button']) };
+export const CALM = { pace:.65, hunt:.4, kinds:new Set(['bunny', 'sock', 'wool', 'down', 'button', 'towelin', 'popper', 'lavendling', 'corky', 'waxbee']) };
 const calm = (N, e) => CALM.kinds.has(e.k) && !e.rare && !e.gold && !e.guard && !N.tw.border && !N.tw.copycat && !N.tw.backwards;
 // Beim Bummeln halten sie sich vom Rand weg, sonst sammeln sie sich an den Wänden
 function inward(e, a) { const x = Math.cos(a) + (e.x < ARENA.x0 + 60 ? 1 : e.x > ARENA.x1 - 60 ? -1 : 0), y = Math.sin(a) + (e.y < ARENA.y0 + 45 ? 1 : e.y > ARENA.y1 - 45 ? -1 : 0); return Math.atan2(y, x); }
 // Bis Ebene 10 dauert jedes Ausholen mindestens so lange, damit man jeden Angriff kommen sieht
-export const WARN = { min:1, until:10 };
-export const tellSlow = (floor, tell) => Math.max(floor <= WARN.until ? WARN.min / tell : 1, 1 + LEARN.more * Math.max(0, LEARN.until - floor));
+export const WARN = { min:1, until:10, late:.8, from:25 };
+export const tellSlow = (floor, tell) => Math.max(floor <= WARN.until ? WARN.min / tell : floor > WARN.from ? WARN.late / tell : 1, 1 + LEARN.more * Math.max(0, LEARN.until - floor));
 // Der neueste Fret ist am häufigsten, alte bleiben dabei.
 // Ab der siebten Art mischen nur die sechs neuesten, dazu je Ebene eine zufällige alte.
 export function mix(floor, rnd) { if (deep(floor)) return deepMix(floor); const all = KINDS.filter((_, i) => MATERIALS[i][2] <= floor), k = all.length > 6 ? [all[rnd() * (all.length - 6) | 0], ...all.slice(-6)] : all; return k.map((id, i) => [id, i === k.length - 1 ? 3 : i === k.length - 2 ? 2 : 1.4]); }
@@ -74,7 +74,7 @@ function walk(N, e, dt, dx, dy, d) {
   else if (e.k === 'down') { const w = Math.sin(e.p * 9) * .9 + Math.sin(e.p * 4.1) * .5; ax += -e.ay * w; ay += e.ax * w; } // Flattern
   else if (e.k === 'towelin') pace = .6 + Math.abs(Math.sin(e.p * 4)) * .7;                                // Watscheln
   else if (e.k === 'popper') pace = Math.max(0, Math.sin(e.p * 6)) * 1.6;
-  else if (e.k === 'lavendling' && d < 175) { ax = -dx / d; ay = -dy / d; }                                // hält Abstand
+  else if (e.k === 'lavendling' && d < 175) { ax = -dx / d; ay = -dy / d; pace = 1.5; }                                // hält Abstand
   else if (e.k === 'waxbee' && d < 330) { const s = e.id % 2 ? 1 : -1, pull = (d - 180) / 180; ax = -dy / d * s + dx / d * pull; ay = dx / d * s + dy / d * pull; } // kreist um Nod
   else if (e.k === 'spongle') pace = (.8 + Math.abs(Math.sin(e.p * 3)) * .4) * (1 - SPONGE.slow * e.soak);
   else if (e.k === 'paperduck') { const w = Math.sin(e.p * 2.2) * .7; ax += -e.ay * w; ay += e.ax * w; }         // weiter Gleitflug
@@ -153,7 +153,7 @@ function rush(N, e, dt) {
     if ((e.lintT -= dt) <= 0) { e.lintT = LINT.every; N.lint.push({ x:e.x, y:e.y, t:LINT.life }); N.ev.push({ k:'dust', x:e.x, y:e.y - 2 }); } }
   else if (e.k === 'paperduck') { const a = Math.cos(e.c * 8) * 2.6 * dt, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } // Schlängelflug
   else if (e.k === 'spongle') v *= 1 - SPONGE.slow * e.soak * .6;
-  else if (e.k === 'corky' && e.bounces < 2) { if (e.x <= ARENA.x0 + 2 && e.tx < 0 || e.x >= ARENA.x1 - 2 && e.tx > 0) { e.tx = -e.tx; e.f = -e.f; e.bounces++; N.ev.push({ k:'dust', x:e.x, y:e.y }); } else if (e.y <= ARENA.y0 + 2 && e.ty < 0 || e.y >= ARENA.y1 - 2 && e.ty > 0) { e.ty = -e.ty; e.bounces++; N.ev.push({ k:'dust', x:e.x, y:e.y }); } }
+  else if (e.k === 'corky' && e.bounces < 1) { if (e.x <= ARENA.x0 + 2 && e.tx < 0 || e.x >= ARENA.x1 - 2 && e.tx > 0) { e.tx = -e.tx; e.f = -e.f; e.bounces++; N.ev.push({ k:'dust', x:e.x, y:e.y }); } else if (e.y <= ARENA.y0 + 2 && e.ty < 0 || e.y >= ARENA.y1 - 2 && e.ty > 0) { e.ty = -e.ty; e.bounces++; N.ev.push({ k:'dust', x:e.x, y:e.y }); } }
   e.vx = e.tx * v; e.vy = e.ty * v;
   if (e.c >= len) { e.st = 'rest'; e.c = 0; if (e.k === 'sock') { e.vx = e.vy = 0; N.ev.push({ k:'dust', x:e.x, y:e.y }); } else if (e.k === 'waxbee') wax(N, e.x, e.y); }
   return true; }

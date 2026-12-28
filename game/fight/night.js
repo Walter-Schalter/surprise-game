@@ -50,7 +50,7 @@ function enter(N, first) {
   const f = N.floor, id = ruleFor(N.choices, f); if (id !== N.rule) { retune(N, id); N.told = false; }
   if (N.rule && !N.told) { N.told = true; N.ev.push({ k:'rule', id:N.rule, x:640, y:200 }); } N.goldT = 2; N.quota = Math.ceil(quotaAt(f) * Math.max(.5, N.soft) * N.tw.quota * (N.S.quota ?? 1)); N.kills = 0; N.open = false; if (N.pet?.state === 'sleep') N.pet.state = 'left'; const carry = N.foes.filter(e => e.treat === 'gold' || e.treat === 'giant'); N.foes = []; N.loot = []; N.lint = []; N.clouds = []; N.pops = []; const env = N.env = N.plan?.world ? envAt(f, N.plan.world) : envAt(f); // Zimmer und Weltregel: d22 wählt selbst, ab 126 die erste der beiden Welten
   N.puddles = puddles(N, env, 640, 580); N.mix = N.plan?.frets.length ? N.plan.frets.map(k => [k, 1]) : mix(f, N.rnd); N.spawnT = 0; N.strongAt = f >= 2 ? 2 + Math.floor(N.rnd() * Math.min(6, N.quota * .5)) : -1; N.spawned = 0;
-  N.press = press(f); N.nerve = Math.min(1.5, .45 + f * .06); N.maxBusy = Math.min(f <= 10 ? 3 : 7, 1 + Math.floor(f / 3)) + Math.round(LATE.busy * N.press); N.cap = N.tw.swarm > 1 ? Math.min(SWARM, capAt(f) * N.tw.swarm) : capAt(f);
+  N.press = press(f); N.nerve = Math.min(1.5, .45 + f * .06); N.maxBusy = Math.min(f <= 10 ? 3 : 7, 1 + Math.floor(f / 3)) + Math.round(LATE.busy * N.press); if (f > TAME.from) N.maxBusy = Math.min(N.maxBusy, f <= 50 ? TAME.busy : TAME.more); N.cap = N.tw.swarm > 1 ? Math.min(SWARM, capAt(f) * N.tw.swarm) : capAt(f);
   const box = f === BOX.small.floor ? BOX.small : f % 5 === 0 ? BOX.big : null, royal = N.S.royal || 0; // Royal Chests: jede Nacht wieder, härter und reicher
   if (box && (royal || f > N.best && !N.chests.includes(f))) { const hp = Math.round(box.hp * (1 + ROYAL.hp * royal)); N.chest = { x:CHEST.x, y:CHEST.y, hp, max:hp, beads:box.beads + royal, rich:1 + ROYAL.rich * royal, small:box === BOX.small, rest:BOX.rest, on:false, hit:0 }; } else N.chest = null;
   N.special = pickSpecial(f, N.special, !box, N.rnd); N.file = N.special === 'Parade' ? { t:SPECIAL.parade.at, n:0, f:N.rnd() < .5 ? 1 : -1, y:N.rnd.range(ARENA.y0 + 90, ARENA.y1 - 90) } : null;
@@ -61,7 +61,7 @@ function enter(N, first) {
   const start = N.debut ? FIRST.start : Math.min(N.cap, Math.round(N.cap * .9 * N.tw.swarm)); for (let i = 0; i < start; i += group(N)) spawnGroup(N, true);
   N.ev.push({ k:'floor', floor:f, first, chest:!!N.chest });
   for (const e of carry) { const x = e.x < 640 ? ARENA.x0 + 140 : ARENA.x1 - 140, y = ARENA.y0 + 90; Object.assign(e, { x, y, px:x, py:y, kx:0, ky:0, born:0, stomp:0, life:e.treat === 'giant' ? TREAT.giant.every : e.life }); N.foes.push(e); } // die Überraschung kommt mit nach unten
-  if (N.special === 'Golden Lint') { const e = spawn(N, true); Object.assign(e, { gold:true, rare:false, strong:false, z:1, worth:SPECIAL.gold.loot }); e.hp = e.max = hpAt(f) * INFO[e.k].hp * N.S.thin * GOLD.hp; N.ev.push({ k:'gold', x:e.x, y:e.y - 30, id:e.id }); }
+  if (N.special === 'Golden Lint') { const e = spawn(N, true); Object.assign(e, { gold:true, rare:false, strong:false, z:1, worth:SPECIAL.gold.loot }); e.hp = e.max = hpAt(f) * tough(f) * INFO[e.k].hp * N.S.thin * GOLD.hp; N.ev.push({ k:'gold', x:e.x, y:e.y - 30, id:e.id }); }
   if (N.special) N.ev.push({ k:'special', name:N.special, x:640, y:200 }); }
 
 export function spawn(N, early) {
@@ -74,8 +74,9 @@ export function spawn(N, early) {
   else if (N.S.gold && !strong && R() < GOLD.chance * N.S.gold / N.tw.swarm) { e.gold = true; e.hp = e.max = e.max * GOLD.hp; N.ev.push({ k:'gold', x, y:y - 30, id:e.id }); }
   return e; }
 
-// Der engere Raum bringt mehr Treffer je Schlag: in den Ebenen 11 bis 49 halten die Frets dafür mehr aus, damit das Tempo bleibt
-export const tough = () => 1; // Leben je Ebene steht allein in HP, geeicht mit design/tune-real.mjs
+// Leben je Ebene steht in HP (core/data.js). Ab Welt 2 halten die Frets davon nur einen Teil aus: so gibt es
+// fast jede Nacht einen Flicken zu kaufen (gemessen mit test/bot.mjs, Ebene 26 bis 50)
+export const tough = f => f > TAME.from ? TAME.hp : 1;
 
 export function add(N, k, x, y, strong = false) {
   const R = N.rnd, I = INFO[k], hp = hpAt(N.floor) * tough(N.floor) * I.hp * N.tw.hp * N.hard.hp * N.S.thin * (N.floor > N.best - N.best % 5 ? N.soft : 1) * (strong ? 5 : 1);
@@ -191,6 +192,7 @@ function alarmClock(N, dt) {
   N.clock = { x, y, bonus:BONUS.secs }; N.ev.push({ k:'clock', x, y }); }
 
 // Die allererste Nacht: wenige Frets, gemächlicher Nachschub, die Uhr wartet auf den ersten Erfolg
+export const TAME = { from:25, busy:3, more:4, hp:.55 }; // ab Welt 2 holen höchstens so viele zugleich aus, der Rest wartet
 export const FIRST = { start:13, cap:15, refill:.8, never:8 }, PEACE = 2;
 export const CROWD = 60; // n12 Overcrowded: kein Nachschub-Limit mehr, mindestens so viele, und immer mehr als ohne
 export const MOST = 240;  // mehr sind nie im Zimmer, damit es flüssig bleibt

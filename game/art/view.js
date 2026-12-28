@@ -18,7 +18,7 @@ export function createView(canvas, set) {
     const next = MATERIALS.find(m => m[2] === N.floor + 1); if (next) A.soon(next[3], N.floor % 5, Math.floor(N.floor / 25)); if (N.S.lining && N.wears?.length) { const i = MATERIALS.findIndex(m => m[0] === N.wears[0]), m = MATERIALS[(i + 1) % MATERIALS.length]; if (m[2] <= N.best + 1) A.soon('pillow-' + m[0]); }
     if (A.step(2)) { const p = roomOf(N.env && N.env !== N.floor ? w * 25 + N.floor % 25 + 1 : N.floor + 1); if (p !== place) { walls.soon(p); if (beat++ % 3 === 0) walls.step(40); } } }
   // Sichtbarer Ausschnitt: immer die ganze Spielfläche, dazu so viel Rand, wie der Bildschirm hergibt
-  V.resize = () => { const W = innerWidth, H = innerHeight, a = W / H, base = 1280 / 720; if (a > base) { V.h = 720; V.w = Math.min(EDGE.w, 720 * a); } else { V.w = 1280; V.h = Math.min(EDGE.h, 1280 / a); } V.x = 640 - V.w / 2; V.y = 360 - V.h / 2; if (V.h > 720) V.y = Math.min(EDGE.y + EDGE.h - V.h, Math.max(EDGE.y, 372 - V.h / 2)); V.w /= ZOOM; V.h /= ZOOM; V.x = 640 - V.w / 2; V.y = FOCUS - V.h / 2; // Kampf: näher heran, die Kamera steht
+  V.resize = () => { const W = innerWidth, H = innerHeight, a = W / H, base = 1280 / 720; if (a > base) { V.h = 720; V.w = Math.min(EDGE.w, 720 * a); } else { V.w = 1280; V.h = Math.min(EDGE.h, 1280 / a); } V.x = 640 - V.w / 2; V.y = 360 - V.h / 2; if (V.h > 720) V.y = Math.min(EDGE.y + EDGE.h - V.h, Math.max(EDGE.y, 372 - V.h / 2)); V.w /= ZOOM; V.h /= ZOOM; V.x = 640 - V.w / 2; V.y = Math.min(EDGE.y + EDGE.h - V.h, FOCUS - V.h / 2); /* nie unter den gemalten Raum, sonst bleibt auf Tablets ein schwarzer Streifen */ // Kampf: näher heran, die Kamera steht
     const s = Math.min(W / V.w, H / V.h); V.scale = s; V.cssW = V.w * s; V.cssH = V.h * s; V.left = (W - V.cssW) / 2; V.top = (H - V.cssH) / 2; const px = s * Math.min(2, devicePixelRatio || 1) * V.quality; q = Math.min(px, 2.2); canvas.width = Math.round(V.w * q); canvas.height = Math.round(V.h * q); Object.assign(canvas.style, { width:V.cssW + 'px', height:V.cssH + 'px', left:V.left + 'px', top:V.top + 'px' }); const want = cl(Math.ceil(q * 4) / 4, .75, 2); if (!K || want > K + .2 || want < K - .2 && !night) build(want); /* Mitten in der Nacht nie kleiner neu malen: Das hielte ein schwaches Handy genau dann an, wenn es entlastet werden soll */ walls.fit(Math.min(K, 2), V, place); kick(); };
   V.toWorld = (x, y) => ({ x:V.x + (x - V.left) / V.scale, y:V.y + (y - V.top) / V.scale }); V.toScreen = (x, y) => ({ x:V.left + (x - V.x) * V.scale, y:V.top + (y - V.y) * V.scale });
   G.onRestore = () => { build(K); walls.lost(); };
@@ -58,11 +58,11 @@ export function createView(canvas, set) {
   // Luke im Boden: zu mit Eisenbändern, beim Öffnen klappt der Deckel mit Schwung nach hinten, unten brennt warmes Licht
   let lid = 0, swing = 0;
   function hatch(N, dt) {
-    const open = N.open || N.phase === 'down', x = HOLE.x, y = HOLE.y; if (!open) lid = swing = 0;
+    const open = N.open || N.phase === 'down', x = HOLE.x, y = HOLE.y, [stone, wood, under] = HATCH[Math.floor(((N.env || N.floor) - 1) / 25) % HATCH.length]; if (!open) lid = swing = 0;
     else { swing += (1 - lid) * 260 * dt; swing *= Math.exp(-dt * 11); lid = Math.min(1.18, lid + swing * dt); } // federt kurz nach
-    if (open) { G.at(S.glow, x, y - 4, 3.4, 2.4, 0, .34 + Math.sin(t * 5) * .07, 0, 1); G.at(S.hatchPit, x, y, 1, 1); } else G.at(S.hatchRim, x, y, 1, 1);
+    if (open) { G.at(S.glow, x, y - 4, 3.4, 2.4, 0, .34 + Math.sin(t * 5) * .07, 0, 1); G.at(S.hatchPit, x, y, 1, 1, 0, 1, 0, 0, stone); } else G.at(S.hatchRim, x, y, 1, 1, 0, 1, 0, 0, stone);
     const a = Math.min(1.18, lid) * 2.05, sy = Math.cos(a); // um die hintere Kante
-    G.at(S.hatchLid, x, y - 26, 1, open ? sy || .02 : 1, 0, 1, 0, 0, sy < 0 ? 0xa8a0a0 : 0xffffff);
+    G.at(S.hatchLid, x, y - 26, 1, open ? sy || .02 : 1, 0, 1, 0, 0, sy < 0 ? under : wood);
     if (!open) return;
     G.at(S.spill, x, y - 6, 1, .75 + Math.sin(t * 5) * .05, 0, .5 * cl(lid), 0, .8);
     const n = N.nod; if (n.hatch > 0) { const u = cl(n.hatch / HOLE.stand); G.at(S.hoop, x, y, .62 - u * .2, (.62 - u * .2) * .72, 0, .5 + u * .5, 0, .6, 0xfff0c0); } }
@@ -122,6 +122,8 @@ export function createView(canvas, set) {
     G.spr = spr; }
   V.fxCount = () => F.list.length; return V; }
 
+// Falltür je Welt eingefärbt: [Steinrand, Deckel, Deckel von unten], Werte als 0xBBGGRR
+const HATCH = [[0xffffff, 0xffffff, 0xa8a0a0], [0xbee0ff, 0xc4e6ff, 0x7a92a8], [0xffd2c6, 0xe6d4e4, 0x988894], [0xe2ecac, 0xccead2, 0x80988a], [0xffcae0, 0xb8e2ff, 0x788ea8]];
 const ZOOM = 1.2, FOCUS = 462, BASES = [.48, .65, .85, 1.1, 1.4], RIM = [[-2.6, 0], [2.6, 0], [0, -2.6], [0, 2.4]];
 // Eigene Bilder für den Kampf: Kegel in einigen Öffnungen, die Luke, das Ausrufezeichen
 function fightArt(A) {
