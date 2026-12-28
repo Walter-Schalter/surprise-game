@@ -6,8 +6,8 @@
 - Adoption (`fight/adopt.js`, `home/rare.js`): ab Ebene 5 selten, spätestens nach 45 Nächten. Im privaten Link. Damit ist die ganze Auswahl fertig, Feedback steht aus.
 - Tempo (Automat, mit Wünschen und Aufgaben): Ebene 5 nach 14, 10 nach 23, 25 nach 98 min, 4 % Nächte ohne Kauf.
 - Räume und Kampf aller Ebenen bis 125 sind umgebaut (höchstens 3, ab Ebene 51 höchstens 4 Angriffe gleichzeitig). Automat, Nächte ohne Kauf: Ebene 26 bis 125 je Welt 5 bis 19 %.
-- Offen: Minuten je Welt ab Ebene 51 (rund 95, 180, 112) sind kurz, mehr Flicken für 51 bis 75 und 101 bis 125 baut Chat 04 gerade. Zähe Stellen (51 bis 55, 111 bis 120) sind geglättet, rund 22 % Nächte ohne Kauf. Endlos-Ebenen ab 126 sind beim Automaten eine Wand (nie über 146), Preise und Flicken prüfen (Chat 04).
 - 19 neue Flicken (78 Stufen) für Ebene 26 bis 46 eingebaut (`home/attic.js`, `tasks/04-home-10.md`). Automat: Ebene 25 bis 50 in 202 bis 227 min, 11 bis 17 % Nächte ohne Kauf. Preise ab Ebene 25 neu geeicht.
+- 30 weitere Flicken (Ebene 51 bis 73 und 101 bis 122) und Endlos-Preise ohne Mauer eingebaut (`tasks/04-home-11.md`). Automat je Welt ab 26: rund 210, 200, 150, 220 min, 11 bis 23 % Nächte ohne Kauf, endlos rund 7 Ebenen je Stunde. Alle großen Umbau-Aufträge sind damit fertig, Feedback vom echten Handy steht aus. **Nach jeder Änderung am Leben der Frets neu messen.**
 - **Öffentlich über GitHub Pages (Ja des Besitzers am 28.12.):** `pages/build.mjs` baut aus `game/` die App-Fassung (installierbar, offline, Schriften beim Bauen geholt), `.github/workflows/pages.yml` stellt sie bei jedem Push auf den Hauptzweig online. Adresse: https://walter-schalter.github.io/surprise-game/. Pages ist eingeschaltet (28.12.). Kein automatischer Abgleich dort, nur der Übertragungs-Code.
 - Offen: Restliche Extras der alten Werkstatt auf den Dachboden. Falltür als Ziel-Bild oben rechts.
 
