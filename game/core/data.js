@@ -19,11 +19,11 @@ n1|Restless Night|N|3|4|1.6|0|w1|xspawn:.12|Z|+12 % Gegner
 t2|Faster Needle|T|3|4|1.6|0|t1|xcraft:0.2|Z|+8 % Kissen aus derselben Beute
 d3|Soft Landing|D|3|3|1.6|0|d2|+ftime:0.7|Z|+0,7 s Schlaf bei jeder neuen Ebene
 f3|Lucky Button|F|4|3|1.7|0|f2|xfluff:0.09|S|Selten fällt ein Knopf: 10× Beute in einem Stück
-w6|Big Windup|W|4|1|1|1|w5|xdmg:0.18|S|Maus halten lädt einen Rundumschlag; loslassen räumt den Kreis frei
+w6|Big Windup|W|4|1|1|1|w5|xdmg:0.18|S|Gedrückt halten (Maus, F oder Kringel-Knopf) lädt einen Rundumschlag; loslassen räumt den Kreis frei
 t3|Perfect Knot|T|5|3|1.7|0|t2|xvalue:0.08|S|Eins der teuersten Kissen wird zum Prachtkissen: im richtigen Moment tippen für doppelten Preis. Je Stufe ein Kissen mehr. Freiwillig
 n2|Big Frets|N|5|3|1.7|0|n1|xbead:0.2,xfluff:0.05|S|Starke Gegner erscheinen öfter; sie tragen Mondperlen
 d4|Thick Pyjamas|D|5|4|1.6|0|d3|+safe:0.12|Z|Treffer kosten 12 % weniger Schlaf (Start: 1,5 s)
-d5|Blanket Dash|D|6|1|1|1|d4|xmove:0.12|S|Leertaste: kurzer Rutscher durch Gegner hindurch
+d5|Blanket Dash|D|6|1|1|1|d4|xmove:0.12|S|Kurzer Rutscher durch Gegner hindurch (Leertaste oder Schuh-Knopf)
 t4|Second Pocket|T|6|1|1|0|t3|xvalue:0.2|S|Das getragene Kissen wirkt mit zwei Materialien zugleich
 f4|Moonbead Eye|F|6|3|1.6|0|f3|xbead:0.25|Z|+25 % Mondperlen von Starken Gegnern
 f5|Fluff Storm|F|7|3|1.7|0|f4|xfluff:0.1|S|Alle 40 Besiegten regnet es 3 s lang Beute
