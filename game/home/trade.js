@@ -1,5 +1,5 @@
 // Werkstatt-Regeln der späteren Flicken: Rag Mill, Display Window, Bulk Order, Taschen, Spürnase, Second Machine, Masterpiece, Fundstücke. Ohne Bild, getestet in test/home2 und home3.
-import { MATERIALS, KEEPSAKES, nice } from '../core/data.js'; import { recipes, sew, wearable, wearCost } from './workshop.js'; import { derive } from '../core/stats.js';
+import { MATERIALS, KEEPSAKES, nice } from '../core/data.js'; import { PET } from './rare.js'; import { recipes, sew, wearable, wearCost } from './workshop.js'; import { derive } from '../core/stats.js';
 const ALL = MATERIALS.map(m => m[0]), worth = (made, boost) => made.reduce((a, m) => a + m.n * m.price * (boost[m.name] || 1), 0);
 // Rag Mill (t7): 3 überzählige Stücke werden 1 fehlendes. Gemahlen wird nur, wenn die Nacht dadurch mehr einbringt, zuerst das älteste Material. Was entsteht, wird nicht wieder gemahlen.
 export const MILL = 3;
@@ -59,4 +59,6 @@ export function shelf(st) { const n = st.q.f23 || 0, own = KEEPSAKES.filter(k =>
 export function place(st, name) { if (!st.q.f23 || !(st.keep?.[name] > 0)) return false; st.shelf = [...shelf(st).filter(x => x !== name), name].slice(-st.q.f23); return true; }
 export const lure = st => shelf(st).reduce((a, x) => a + LURE[KEEPSAKES.find(k => k.name === x).rarity], 0);
 // Die Werte für Werkstatt und Decke: wie derive, dazu was am Spielstand hängt
-export function tuned(st) { const S = derive(st.q); S.value *= 1 + lure(st); return S; }
+export function tuned(st) { const S = derive(st.q); S.value *= (1 + lure(st)) * (1 + PET * (st.pets?.length || 0)); if (st.best >= WISHES) S.regulars++; return S; }
+// Ab dieser Ebene fragt immer ein Stammkunde etwas. Regulars (t6) macht mehr Platz auf dem Zettel
+export const WISHES = 2;
