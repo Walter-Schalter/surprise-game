@@ -1,6 +1,6 @@
 # STATUS
 
-**Umbau, Stand 28.12. mittags: Schritt 1 ist im privaten Link und wartet auf Feedback.** Dachboden (`game/home/loft*.js`), Kegel mit Automatik-Schlag, kleiner Raum mit Falltür, 16 Frets und mehr je Ebene, neue Preise für Ebene 1 bis 25 (Automat: Ebene 5 nach 13, 10 nach 27, 25 nach 131 min). Mit simulierten Fingern geprüft, nicht auf echtem Handy. Danach: Extras der alten Werkstatt (Wünsche, Geschenke, Schaufenster) auf den Dachboden, Falltür als Ziel-Bild oben rechts, HP/PRICE ab Ebene 26 mit `design/tune-real.mjs` eichen (bisher nur hochgerechnet).
+**Umbau, Stand 28.12. mittags: Schritt 1 ist im privaten Link und wartet auf Feedback.** Dachboden (`game/home/loft*.js`), Kegel mit Automatik-Schlag, kleiner Raum mit Falltür, 16 Frets und mehr je Ebene, neue Preise für Ebene 1 bis 25 (Automat: Ebene 5 nach 13, 10 nach 24, 25 nach 114 min). Mit simulierten Fingern geprüft, nicht auf echtem Handy. Danach: Extras der alten Werkstatt (Wünsche, Geschenke, Schaufenster) auf den Dachboden, Falltür als Ziel-Bild oben rechts, HP/PRICE ab Ebene 26 mit `design/tune-real.mjs` eichen (bisher nur hochgerechnet).
 
 Stand 28.12.2026
 - [x] Recherche, Plan, Grafikstil, Figuren abgenommen
@@ -15,7 +15,7 @@ Stand 28.12.2026
 - [x] Endabnahme durch den Prüfer (Runde 6), die fünf wichtigsten Funde behoben. Kleine Reste stehen in `tasks/check.md` (V6, V7 und „Weitere Reste“)
 - [ ] **Als Nächstes: Umbau nach `REWORK.md`** (erstes Feedback ist da). Schritt 1 mit Ebene 1 bis 10, dann ausprobieren lassen, erst danach die späteren Welten nachziehen
 
-Stand im privaten Link: Commit `c84af0d`
+Stand im privaten Link: Commit `4d9be1e`
 
 **Regeln für alle Bau-Chats:** `game/README.md` und `tasks/README.md`.
 
