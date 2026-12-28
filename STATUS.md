@@ -6,7 +6,7 @@
 - Adoption (`fight/adopt.js`, `home/rare.js`): ab Ebene 5 selten, spätestens nach 45 Nächten. Im privaten Link. Damit ist die ganze Auswahl fertig, Feedback steht aus.
 - In Arbeit im Kampf-Chat (`claude/fight-03`): Der Riese soll sich auch auf Ebene 16 lohnen (Automat −7 %).
 - Tempo (Automat, mit Wünschen und Aufgaben): Ebene 5 nach 14, 10 nach 23, 25 nach 98 min, 4 % Nächte ohne Kauf.
-- Vergeben (28.12. abends): spätere Welten auf den neuen Kampf bringen. Räume bei Chat 02 (`claude/art-02`), Kampf und Tempo bei Chat 03 (`claude/fight-03`), ein Push je Welt, ab Ebene 26.
+- Räume der Ebenen 26 bis 125 sind umgebaut (Chat 02). Kampf und Tempo dort laufen bei Chat 03 (`claude/fight-03`), ein Push je Welt. Chat 02 zieht die Randeinrichtung in den ersten 25 Ebenen nach.
 - **Öffentlich über GitHub Pages (Ja des Besitzers am 28.12.):** `pages/build.mjs` baut aus `game/` die App-Fassung (installierbar, offline, Schriften beim Bauen geholt), `.github/workflows/pages.yml` stellt sie bei jedem Push auf den Hauptzweig online. Adresse: https://walter-schalter.github.io/surprise-game/. Der Besitzer muss Pages einmal in den Einstellungen einschalten (Source: GitHub Actions), danach löst der nächste Push die erste Fassung aus. Kein automatischer Abgleich dort, nur der Übertragungs-Code.
 - Offen: Restliche Extras der alten Werkstatt auf den Dachboden. Falltür als Ziel-Bild oben rechts.
 
@@ -23,7 +23,7 @@ Stand 28.12.2026
 - [x] Endabnahme durch den Prüfer (Runde 6), die fünf wichtigsten Funde behoben. Kleine Reste stehen in `tasks/check.md` (V6, V7 und „Weitere Reste“)
 - [ ] **Als Nächstes: Umbau nach `REWORK.md`** (erstes Feedback ist da). Schritt 1 mit Ebene 1 bis 10, dann ausprobieren lassen, erst danach die späteren Welten nachziehen
 
-Stand im privaten Link: Commit `e794c40`
+Stand im privaten Link: Commit `ec6ce14`
 
 **Regeln für alle Bau-Chats:** `game/README.md` und `tasks/README.md`.
 
