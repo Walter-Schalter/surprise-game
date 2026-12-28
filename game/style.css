@@ -48,7 +48,8 @@ button:disabled{filter:grayscale(.5) brightness(.72);cursor:default}
 button.big{font-size:21px;padding:14px 30px;min-height:56px}
 button.square{width:48px;min-width:48px;padding:0;display:grid;place-items:center}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.grow{flex:1}
-#title{display:grid;justify-items:center;gap:14px;text-align:center;align-content:end;padding-bottom:7vh;height:100%;background:linear-gradient(transparent 40%,rgba(14,9,15,.72))}
+#title{position:absolute;inset:0;background:#1b1730;animation:fade .4s}#title canvas{position:absolute;inset:0;width:100%;height:100%}#title button{position:absolute;transform:translate(-50%,-50%)}#title button:active{transform:translate(-50%,calc(-50% + 3px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #toast{position:fixed;left:50%;top:14%;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;pointer-events:none;z-index:9}
 html[data-mode=night] #toast{top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
 #toast div{background:rgba(44,31,40,.94);border:3px solid var(--gold);border-radius:16px;padding:8px 18px;font:800 18px/1.25 var(--head);text-align:center;animation:toast 2.6s both}
