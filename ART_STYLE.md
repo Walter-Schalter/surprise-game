@@ -1,45 +1,31 @@
 # ART STYLE – Thump Till Dawn
 
-**Leitsatz:** Ein handgenähtes Bilderbuch bei Nacht. Der Boden schläft, die Figuren sind wach.
+**Leitsatz:** Ein altes Bilderbuch bei Kerzenlicht. Runde, ruhige Figuren aus einem Guss, jede mit genau einer Idee.
 
-Probe ansehen: `art-probe/index.html` über einen lokalen Server öffnen (`python3 -m http.server` im Ordner). `?t=5.1&still` hält ein Bild an.
+Probe: `art-probe/index.html`, `art-probe/nod.html` über einen lokalen Server öffnen. Bilder: `figures.png`, `preview.png`, `nod.png`. Verworfen wurde am 28.12.2026 der frühere Stil: zu kantig, zu bunt, zu zusammengewürfelt.
 
 ## 1. Farben
+| Rolle | Regel |
+|---|---|
+| Figuren | 2-3 gedämpfte Farben, nie Neon |
+| Konturen | dunkler Ton der **eigenen** Farbe, nie Schwarz, nie eine Farbe für alles |
+| Boden und Wände | dunkles, warmes Holz, wenig Kontrast; Figuren sind immer heller als ihr Untergrund |
+| Licht | Kerzengelb `#ffdf8e`. So hell leuchten nur Nods Augen, Kerzen und der Ausgang |
+| Nod | Mütze `#74608a`, Mantel `#7f7091`, Schal `#d08f45`, Rand `#cdbba3`, Gesicht `#2a2236` |
 
-| Rolle | Farbe | Regel |
-|---|---|---|
-| Tinte (alle Konturen) | `#1e1630` | dunkles Violett, nie reines Schwarz |
-| Boden | `#6b6588`, `#655f83`, `#6f6489`, `#696690`, im Spiel 30 % Tinte darüber | matt, wenig Kontrast, höchstens 25 % Sättigung |
-| Mütze / Mond | `#ffbe2e`, Streifen `#f0832e`, Mond `#fff3a8` | Senfgelb gehört **nur** Nod, der Uhr und großen Zahlen |
-| Mantel / Schal | `#4a63c4` / `#e8574e` | |
-| Kissen | `#fff6e2`, Streifen `#6fa8d8` | hellste Fläche im Bild |
-| Sockodile | `#ff5f4a` mit `#fff0cf`, Bund `#1fb5a8` | |
-| Grumbun | `#25c9bd`, Ohren `#ff8fb0` | |
-| Beute Rose | `#ff7fa6`, Schatten `#d0628f` | jede Welt genau eine Beutefarbe plus eigenes Muster |
-| Schatten auf Figuren | Violett oder Rosa, multipliziert | nie Grau oder Schwarz |
+## 2. Formen
+- Aufgebaut aus runden, einfachen Körpern. Gleichmäßige, dünne Kontur von etwa 3 px bei Spielgröße.
+- **Ein Umriss, eine Idee.** Teile, die zusammengehören, sind eine Form. Ein Mützenzipfel wächst aus der Mütze und wird nicht angesetzt.
+- Genau eine Schattenfläche unten rechts, genau ein Glanzpunkt oben links.
+- Gegner haben kleine Punktaugen und höchstens einen kleinen Mund. Sie sind niedlich, nicht gruselig.
 
-Gegner nutzen kräftige Farben ab 70 % Sättigung, der Boden nie. Probe: In Graustufen muss jede Figur noch vom Boden abstehen.
+## 3. Nod, der müde Wanderer
+Gesicht im Schatten der Mütze, schwere Lider, leuchtende Augen, geflickte violette Zipfelmütze, orange gestreifter Schal, der nach hinten weht, Streifenkissen. **Mütze 6a gilt** („okay“), der Feinschliff folgt im Design-Chat. In `figures.png` und `preview.png` ist noch der alte Held zu sehen. Zipfel und Schal hinken jeder Bewegung nach. Müde schaut er immer; bei WHUMP reißt er kurz die Augen auf.
 
-## 2. Konturen
-- Pinselstrich mit wechselnder Stärke: oben links dünn, unten rechts dick. Bei Figuren 5-6 px, innen 2,5-4 px (bei 1280 × 720).
-- Die Linie „atmet“: Alle 1/7 s wechselt sie zwischen drei leicht verschiedenen Fassungen. Abschaltbar.
-- Boden und Deko haben dünnere, blassere Linien. Vordergrund bekommt 9 px und bleibt dunkel.
+## 4. Frets
+Dust Bunny, Sockling, Woolly, Downling, Buttonbug sind abgenommen („süß“) und bleiben. Stärkere Fassungen behalten Umriss und Farbe und bekommen kleine Zusätze: Flicken, Mützchen, Schramme, dunklerer Ton, bis 15 % größer. Neue Frets müssen neben diesen fünf aussehen wie Geschwister.
 
-## 3. Formen
-- Ein Umriss, ein Gedanke. Jede Figur muss als schwarzer Fleck erkennbar sein.
-- **Nod:** kleiner Körper, viel zu lange Zipfelmütze mit Mond, Kissen größer als er. Der Zipfel hinkt jeder Bewegung nach.
-- **Frets** sind Alltagsdinge, die schlecht geträumt haben: Strumpf mit Knopfaugen und Wäscheklammer-Beinen, Staubknäuel mit Hasenohren. Nie allgemeine Schleime, Pilze oder Skelette.
-- Kein reiner Kreis, kein gerades Rechteck. Alles wirkt genäht, gestopft oder geschnitzt.
-
-## 4. Licht
-- Zwei harte Stufen: Grundfarbe und Schattenkante unten rechts, dazu ein schmales Licht oben links. Keine weichen Verläufe auf Figuren.
-- Warmer Lichtkreis um Nod, dunkelvioletter Bildrand. Jeder Körper hat einen Bodenschatten mit ein paar Schraffuren.
-
-## 5. Schrift
-- Eigene, aus Strichen gezeichnete Buchstaben: runde Enden, leicht verdreht, dicke Tintenkontur, zwei Farbstufen. Zahlen weiß, WHUMP gelb-orange.
-- Längere Texte in einer gut lesbaren Systemschrift, mindestens 16 px.
-
-## 6. Bewegung
+## 5. Bewegung
 
 | Moment | Zeit | Regel |
 |---|---|---|
@@ -50,25 +36,21 @@ Gegner nutzen kräftige Farben ab 70 % Sättigung, der Boden nie. Probe: In Grau
 | Beute | Bogen 0,34 s, liegen, dann Flug 0,42 s zu Nod | nacheinander im Abstand von 0,055 s, Zähler hüpft |
 | Bildwackeln | 6 px, WHUMP 15 px | klingt in 0,2 s ab, abschaltbar |
 
+## 6. Schrift
+Runde, dicke Zahlen mit dunkler Kontur. Längere Texte in einer gut lesbaren Schrift, mindestens 16 px.
+
 ## 7. Verboten
-Verläufe als Lückenfüller, Emojis als Bilder, gleichmäßig dicke Linien, graue Schatten, halb durchsichtige Figuren, Effekte über Nods Gesicht, mehr als zwei knallige Farben pro Gegner.
+Zackige Formen, Neonfarben, weiche Verläufe auf Figuren, Emojis als Bilder, zusammengesteckte Einzelteile, mehr als eine Idee pro Figur, Effekte über Nods Gesicht.
 
-## 8. Ehrliches Urteil zur Probe
-- **Reicht für das Spiel:** Figuren, Treffer, Beute, Boden und Anzeigen funktionieren als Code-Grafik und bleiben auf jeder Auflösung scharf. Für den Bau sind keine Bilddateien nötig.
-- **Stärker als erwartet:** Silhouetten, Federwolke, Stoffwelt.
-- **Schwächer als von Hand gemalt:** Kunden-Porträts, große Truhen und das Titelbild. Dort hilft ein gemaltes Bild am meisten. Prompts stehen unten; sie sind freiwillig.
-- **Vergleich mit Chef Knight:** Am 28.12.2026 mit allen sechs [Steam-Bildern](https://store.steampowered.com/app/4304930/Chef_Knight/) verglichen.
-  - **Mindestens gleichauf:** Konturen, Silhouetten, Farbkontrast, Treffer-Wucht, eigener Charakter der Figuren.
-  - **Das Vorbild war besser:** Der dunklere Boden lässt Gegner stärker leuchten. Die Figuren sind viel kleiner (Held rund 9 % der Bildhöhe), dadurch passt eine Menge ins Bild. Die Küche ist reich eingerichtet; unsere Werkstatt gibt es noch gar nicht.
-  - **Daraus gemacht:** `art-probe/crowd.html` zeigt Nod mit 24 Gegnern in echter Spielgröße (Körper und Mütze rund 16 % der Bildhöhe) auf dunklerem Boden. Alles bleibt gut lesbar. **Diese Größe und dieser Boden gelten für das Spiel**, die große Szene nur für Nahaufnahmen.
-  - **Noch nicht bewiesen:** viele Gegner in Bewegung mit allen Effekten sowie Werkstatt und Decke als Bild. Verglichen wurden Standbilder, kein Video.
+## 8. Ehrliches Urteil
+- **Gut:** Figuren wirken wie aus einer Hand, bleiben auch bei 70 Gegnern lesbar, sind auf jeder Auflösung scharf.
+- **Offen:** Bisher sind es Standbilder und eine einfache Szene. Lauf- und Schlagbewegungen des neuen Nod, Werkstatt und Decke gibt es noch nicht als Bild.
+- **Eigenständigkeit:** Dunkles Gesicht mit leuchtenden Augen gibt es auch bei anderen Spielfiguren. Schwere Lider, Zipfelmütze, Schal und Kissen halten Abstand; ein spitzer Zauberhut ist deshalb tabu.
 
-## 9. Gemini-Prompts (freiwillig, nur für diese vier Bildarten)
-
+## 9. Gemini-Prompts (freiwillig)
 Vor jeden Prompt setzen:
-> Hand-drawn 2D game art, storybook night mood, bold dark-violet brush outlines (#1e1630) with varying thickness, thicker on the lower right. Flat colors with exactly one hard shadow step in violet and a thin highlight on the upper left. Everything looks sewn, stuffed or carved. No gradients on characters, no text, no logos, original characters only.
+> 2D game art, old storybook by candlelight, round simple shapes, thin even outline in a darker tone of each object's own color, muted palette with 2-3 colors per character, exactly one flat shadow shape on the lower right and one small highlight on the upper left. No gradients on characters, no neon, no text, no logos, original characters only.
 
-1. **Titelbild (16:9):** „A tiny night watchman with a round peach face, a far too long mustard-yellow striped nightcap ending in a small crescent moon, a cobalt-blue coat and red scarf, leaps from the left swinging a huge cream pillow with light-blue stripes. Facing him: an angry coral-and-cream striped sock monster whose teal cuff is a toothy mouth, with two mismatched button eyes and clothespin legs. White feathers burst between them. Matte dusty-violet patchwork cloth floor, giant sock drawer in the background. Empty calm area in the upper third for a title.“
-2. **Kunden-Porträts (1:1, einfarbiger Hintergrund #ff00ff):** „Bust portrait of a sleepless night-market customer: [an elderly owl lady with curlers and a teacup / a lanky baker with flour on his nightshirt / a small ghost child hugging a lamp]. Tired heavy eyelids, kind expression, three-quarter view, isolated on flat magenta background #ff00ff, full silhouette visible, no cropping.“
-3. **Große Truhe von Welt 1 (1:1, Hintergrund #ff00ff):** „A big closed treasure chest built like a giant sewing box, top-down three-quarter view, padded striped fabric lid, one huge brass button as a lock, socks peeking out of the gap, coral and teal accents, isolated on flat magenta background #ff00ff, full silhouette, readable when small.“
-4. **Werkstatt-Hintergrund (16:9):** „Cozy night workshop inside an opened sewing box, seen from slightly above. Wooden counter across the lower third, shelves with fabric rolls and thread spools, one warm lantern, crescent moon through a round window, muted violet and brown palette, empty counter and calm center, no characters.“
+1. **Titelbild (16:9):** „A tiny sleepy wanderer, face hidden in dark shadow with two half-closed glowing yellow eyes, slouchy patched purple nightcap with a pale pompom, orange striped scarf blowing behind him, holding a big cream pillow with light-blue stripes. Around him small cute dust bunnies, a sock creature and a yarn ball creature. Dark wooden bedroom floor seen from mouse height, warm candles, glowing mousehole in the skirting board. Calm empty area in the upper third for a title.“
+2. **Kunden-Porträts (1:1):** „Bust portrait of a sleepless night customer: [an elderly owl lady with curlers and a teacup / a lanky baker in a nightshirt / a small child hugging a lamp]. Tired kind eyes, isolated on flat magenta background #ff00ff, full silhouette visible.“
+3. **Werkstatt (16:9):** „Cozy night workshop inside an opened sewing box, wooden counter across the lower third, shelves with fabric rolls and thread spools, one warm candle, muted browns and purples, empty counter, no characters.“

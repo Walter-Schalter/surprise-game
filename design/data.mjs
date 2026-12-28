@@ -18,7 +18,7 @@ d2|Slipper Skates|D|3|3|1.6|0|d1|xmove:.08|Z|+8 % Lauftempo
 n1|Restless Night|N|3|4|1.6|0|w1|xspawn:.12|Z|+12 % Gegner
 t2|Faster Needle|T|3|4|1.6|0|t1|xcraft:0.2|Z|Kissen stopfen 20 % schneller
 d3|Soft Landing|D|3|3|1.6|0|d2|+ftime:0.7|Z|+0,7 s Schlaf bei jeder neuen Ebene
-f3|Lucky Button|F|4|3|1.7|0|f2|xfluff:0.09|S|Selten fällt ein Knopf: 10× Flausch in einem Stück
+f3|Lucky Button|F|4|3|1.7|0|f2|xfluff:0.09|S|Selten fällt ein Knopf: 10× Beute in einem Stück
 w6|Big Windup|W|4|1|1|1|w5|xdmg:0.18|S|Maus halten lädt einen Rundumschlag; loslassen räumt den Kreis frei
 t3|Perfect Knot|T|5|3|1.7|0|t2|xvalue:0.08|S|Ein Prachtkissen pro Nacht: im richtigen Moment klicken für doppelten Preis. Freiwillig
 n2|Big Frets|N|5|3|1.7|0|n1|xbead:0.2,xfluff:0.05|S|Starke Gegner erscheinen öfter; sie tragen Mondperlen
@@ -26,7 +26,7 @@ d4|Thick Pyjamas|D|5|4|1.6|0|d3|+safe:0.12|Z|Treffer kosten 12 % weniger Schlaf 
 d5|Blanket Dash|D|6|1|1|1|d4|xmove:0.12|S|Leertaste: kurzer Rutscher durch Gegner hindurch
 t4|Second Pocket|T|6|1|1|0|t3|xvalue:0.2|S|Das getragene Kissen wirkt mit zwei Materialien zugleich
 f4|Moonbead Eye|F|6|3|1.6|0|f3|xbead:0.25|Z|+25 % Mondperlen von Starken Gegnern
-f5|Fluff Storm|F|7|3|1.7|0|f4|xfluff:0.1|S|Alle 40 Besiegten regnet es 3 s lang Flausch
+f5|Fluff Storm|F|7|3|1.7|0|f4|xfluff:0.1|S|Alle 40 Besiegten regnet es 3 s lang Beute
 w7|Firmer Stuffing II|W|7|5|1.5|0|w1|xdmg:.25|Z|+25 % Schlagkraft
 n3|Bunched Up|N|8|3|1.7|0|n2|xspawn:0.08,xarea:0.06|S|Gegner kommen in Knäueln, ideal für breite Schläge
 t5|Neat Stitches II|T|8|5|1.5|0|t1|xvalue:.15|Z|+15 % Verkaufspreis
@@ -71,11 +71,11 @@ d12|Snore Shield|D|24|3|1.7|0|d11|+safe:0.1|S|Alle 12/10/8 s verpufft ein Treffe
 f12|Bead String|F|25|3|1.7|0|f4|xbead:0.25|S|Drei Starke in einer Nacht: eine Perle ist sicher
 n8|Royal Chests|N|25|3|1.7|3|n2|xbead:0.3|S|Truhen stehen jede Nacht wieder da: härter, reicher, und Frets eilen zur Verteidigung
 d13|Slipper Skates II|D|26|3|1.6|0|d2|xmove:.08|Z|+8 % Lauftempo
-w17|Twin Pillows|W|27|1|1|6|w13|xaspd:0.35|S|Zweites Kissen in der anderen Hand, eigene Füllung
+w17|Twin Pillows|W|27|1|1|6|w13|xaspd:0.35|S|Zweites Kissen in der anderen Hand, aus eigenem Material, eigene Füllung
 w18|Critical Fluff|W|28|4|1.6|0|w9|xdmg:0.16|Z|WHUMP macht +60 % Schaden
 n9|Tangle|N|29|3|1.7|0|n7|xarea:0.13|S|Gegner verknoten sich: Schaden springt über den Faden
 w19|Firmer Stuffing IV|W|30|5|1.5|0|w12|xdmg:.25|Z|+25 % Schlagkraft
-f13|Golden Lint|F|31|3|1.7|0|f12|xfluff:0.14|S|1 von 200 Gegnern ist golden, flieht und platzt in Flausch
+f13|Golden Lint|F|31|3|1.7|0|f12|xfluff:0.14|S|1 von 200 Gegnern ist golden, flieht und platzt in viel Beute
 t14|Neat Stitches IV|T|31|5|1.5|0|t10|xvalue:.15|Z|+15 % Verkaufspreis
 f14|Lost & Found|F|32|1|1|6|f12|xvalue:0.1|S|Schaltet Keepsakes frei: sehr seltene Fundstücke mit eigener Wirkung
 f15|Fluffier Frets IV|F|32|5|1.5|0|f9|xfluff:.15|Z|+15 % Beute pro Gegner
@@ -90,7 +90,7 @@ n10|Restless Night III|N|40|4|1.6|0|n6|xspawn:.12|Z|+12 % Gegner
 f17|Avalanche|F|42|3|1.7|3|f8|xfluff:0.16|S|Der Beuteball teilt sich und rollt eigene Bahnen
 w22|Firmer Stuffing V|W|42|5|1.5|0|w19|xdmg:.25|Z|+25 % Schlagkraft
 t16|Neat Stitches V|T|43|5|1.5|0|t14|xvalue:.15|Z|+15 % Verkaufspreis
-t17|Masterpiece|T|44|3|1.7|4|t16|xvalue:0.12|S|Sehr selten gelingt ein Meisterstück: verkaufen oder als dauerhafte Füllung behalten
+t17|Masterpiece|T|44|3|1.7|4|t16|xvalue:0.12|S|Sehr selten gelingt ein Meisterstück: verkaufen oder als dauerhaft als Waffe behalten
 f18|Fluffier Frets V|F|44|5|1.5|0|f15|xfluff:.15|Z|+15 % Beute pro Gegner
 w23|Long Pillowcase III|W|45|3|1.7|0|w14|xarea:.10|Z|+10 % Schlagbreite und Reichweite
 n11|Rare Breeds|N|46|3|1.7|4|n2|xfluff:0.12|S|Seltene Varianten mit eigenem Verhalten und eigener Beute
@@ -147,9 +147,9 @@ w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kis
 s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten ist der Wecker selbst nur geträumt: Die Nacht beginnt neu, Beute bleibt
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
-export const PRICE = {"0":15,"5":940,"10":40000,"15":4600000,"20":120000000,"25":19000000000,"35":4800000000000,"45":4700000000000000,"55":2100000000000000000,"65":910000000000000000000,"75":2.6e+23,"85":1.3000000000000002e+26,"95":3e+29,"105":3.1e+32,"115":4.1000000000000006e+35,"125":3.5999999999999995e+37};
+export const PRICE = {"0":15,"5":780,"10":29000,"15":3900000,"20":150000000,"25":3200000000,"35":15000000000000,"45":3400000000000000,"55":2100000000000000000,"65":1.2e+21,"75":2.5e+23,"85":1e+26,"95":2.8e+29,"105":3.9999999999999995e+32,"115":3.0000000000000003e+35,"125":3.7999999999999994e+37};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
-export const HP = {"1":7,"5":22,"10":280,"15":2600,"20":26000,"25":370000,"35":3500000,"45":170000000,"55":590000000,"65":11000000000,"75":40000000000,"85":3700000000000,"95":24000000000000,"105":1100000000000000,"115":3600000000000000,"125":53000000000000000};
+export const HP = {"1":7,"5":25,"10":130,"15":1300,"20":14000,"25":140000,"35":16000000,"45":140000000,"55":980000000,"65":8400000000,"75":79000000000,"85":2000000000000,"95":76000000000000,"105":590000000000000,"115":8600000000000000,"125":85000000000000000};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 export const nice = x => { if (x < 10) return Math.max(1, Math.round(x)); const p = 10 ** (Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };

@@ -1,31 +1,19 @@
-// node design/docs.mjs  -> schreibt die Upgrade-Tabellen in GAME_PLAN.md und design/SPOILERS.md
-import fs from 'node:fs';
-import { QUILT, SKY, LUCID, BRANCHES, KEEPSAKES, RARITY, RING, cost, open } from './data.mjs';
-import { report, mm, PROFILES } from './sim.mjs';
-const U = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi'], f = x => { let i = 0; while (x >= 1000 && i < U.length - 1) { x /= 1000; i++; } return (i ? +x.toPrecision(3) : x).toString().replace('.', ',') + U[i]; };
-const M = { S:'★ Gefühl', Z:'Zahl', K:'Komfort', X:'★ Gefühl' };
-const all = [...QUILT, ...SKY, ...LUCID], nm = id => all.find(n => n.id === id).name;
-const ring = n => n.br === 'H' || n.br === 'L' || n.br === 'U' ? '' : `R${n.tier}`;
-const row = n => `| ${n.name}${ring(n) ? ' · ' + ring(n) : ''} | ${n.text} | ${n.max > 99 ? '∞' : n.max} | ${n.id === 'f16' ? '–' : f(cost(n, 0))}${n.id === 'f16' ? '' : n.max > 99 ? ' … ×' + String(n.g).replace('.', ',') : n.max > 1 ? ' → ' + f(cost(n, n.max - 1)) : ''} | ${n.id === 'f16' ? '10 … ×1,25' : n.beads || '–'} | ${n.req.map(nm).join(' + ') || 'Start'} | ${M[n.mark]} |`;
-const head = cur => `| Upgrade | Wirkung | Level | ${cur} (erstes → letztes Level) | Perlen je Level | Braucht | Art |\n|---|---|---|---|---|---|---|\n`;
+// node design/docs.mjs  -> schreibt die Tabellen in GAME_PLAN.md und design/SPOILERS.md
+import fs from 'node:fs'; import { QUILT, BRANCHES, KEEPSAKES, RARITY, RECIPES, recipePrice, cost, beadCost, M } from './data.mjs'; import { report, mm, PROFILES } from './sim.mjs';
+const U = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'], f = x => { let i = 0; while (x >= 1000 && i < U.length - 1) { x /= 1000; i++; } return (x >= 1000 ? x.toExponential(1) : i ? +x.toPrecision(3) : x).toString().replace('.', ',') + U[i]; };
+const K = { S:'★ Gefühl', Z:'Zahl', K:'Komfort' }, nm = id => QUILT.find(n => n.id === id).name;
+const row = n => `| ${n.name} | ${n.floor || 'Start'} | ${n.text} | ${n.max > 99 ? '∞' : n.max} | ${n.moon ? '–' : f(cost(n, 0)) + (n.max > 99 ? ' … ×' + String(n.g).replace('.', ',') : n.max > 1 ? ' → ' + f(cost(n, n.max - 1)) : '')} | ${n.moon ? beadCost(n, 0) + ' … ×1,25' : n.beads || '–'} | ${n.req.map(nm).join(' + ') || '–'} | ${K[n.mark]} |`;
 const put = (file, tag, text) => { const s = fs.readFileSync(file, 'utf8'), a = `<!-- ${tag} -->`, b = `<!-- /${tag} -->`, i = s.indexOf(a), j = s.indexOf(b); if (i < 0 || j < 0) throw Error(tag); fs.writeFileSync(file, s.slice(0, i + a.length) + '\n' + text + '\n' + s.slice(j)); };
 const root = new URL('..', import.meta.url).pathname, plan = root + 'GAME_PLAN.md', sp = root + 'design/SPOILERS.md';
-const q = QUILT.filter(n => n.br !== 'U');
-put(plan, 'QUILT', Object.entries(BRANCHES).filter(([k]) => k !== 'U').map(([k, v]) => `### ${v}\n\n` + head('Winks') + q.filter(n => n.br === k).map(row).join('\n')).join('\n\n'));
-put(plan, 'SKY', head('Hush') + SKY.map(row).join('\n'));
+put(plan, 'QUILT', Object.entries(BRANCHES).map(([k, v]) => `### ${v}\n\n| Flicken | Ab | Wirkung | Level | Winks (erstes → letztes Level) | Perlen je Level | Braucht | Art |\n|---|---|---|---|---|---|---|---|\n` + QUILT.filter(n => n.br === k).map(row).join('\n')).join('\n\n'));
+const lv = QUILT.reduce((a, n) => a + (n.max > 99 ? 0 : n.max), 0), w = [0, 25, 50, 75, 100].map(a => QUILT.filter(n => n.mark !== 'Z' && n.floor >= a && n.floor < a + 25).length);
+put(plan, 'COUNT', `**${QUILT.length} Flicken mit zusammen ${lv} Stufen**, dazu ${QUILT.filter(n => n.max > 99).length} endlose. **${QUILT.filter(n => n.mark === 'S').length}** davon ändern das Spielgefühl (★). Neue Mechaniken je Welt: ${w.join(', ')}. Zum Vergleich: Im Vorbild sind 86 Skills belegt (RESEARCH.md).`);
 const keep = `| Fundstück | Seltenheit | Chance je Starkem | sicher nach | Wirkung |\n|---|---|---|---|---|\n`, kr = k => `| ${k.name} | ${k.rarity} | 1 : ${RARITY[k.rarity].toLocaleString('de')} | ${(RARITY[k.rarity] * 2.5).toLocaleString('de')} | ${k.text} |`;
-put(plan, 'KEEP', keep + KEEPSAKES.filter(k => RARITY[k.rarity] < 3000).map(kr).join('\n'));
-put(sp, 'LATE', head('Winks') + QUILT.filter(n => n.br === 'U').map(row).join('\n'));
-put(sp, 'LUCID', head('Lucidity') + LUCID.map(row).join('\n'));
-put(sp, 'KEEPLATE', keep + KEEPSAKES.filter(k => RARITY[k.rarity] >= 3000).map(kr).join('\n'));
-const st = q.concat(SKY), s = st.filter(n => n.mark === 'S').length;
-put(plan, 'COUNT', `**${q.length}** Flicken auf der Decke und **${SKY.length}** Sterne im Himmel, davon **${s}** mit verändertem Spielgefühl (★). Dazu ${KEEPSAKES.length} Fundstücke und spätere Upgrades in der Spoiler-Datei.`);
-
-// Ringe und Tempo-Tabelle
-put(plan, 'RING', '| Ring | öffnet sich | Flicken |\n|---|---|---|\n' + Object.entries(RING).map(([k, r]) => `| ${k} | ${r.falls ? `nach ${r.falls}× Fall Deeper` : r.floor ? `Ebene ${r.floor} geschafft` : 'sofort'} | ${q.filter(n => n.tier === +k).length} |`).join('\n'));
-const h = 60, runs = Object.keys(PROFILES).map(p => [p, report(p, h)]), firstWake = x => x.wakes[0] ? mm(x.wakes[0].t) : '–';
-const T = [['Käufe in 30 min', x => x.buys30], ['Ebene 2 (erster tiefer Fall)', x => x.at(2)], ['Ebene 5', x => x.at(5)], ['Ebene 10', x => x.at(10)], ['Ebene 15', x => x.at(15)], ['erstes Fall Deeper (Ebene 20)', x => mm(x.falls[0].t)], ['Zahl der Stürze in 60 h', x => x.falls.length], ['längste Kaufpause bis 30 min', x => mm(x.gap30)], ['längste Kaufpause danach', x => mm(x.gapLate)], ['längste Zeit ohne neue Mechanik', x => mm(x.newWait)], ['letzte neue Mechanik', x => mm(x.lastNew)], ['Tiefe nach 5 / 20 / 60 h', x => [5, 20, 60].map(x.depth).join(' / ')]];
-put(plan, 'SIM', `| Spielertyp | ${runs.map(r => r[0]).join(' | ')} |\n|---|${'---|'.repeat(runs.length)}\n` + T.map(([n, fn]) => `| ${n} | ${runs.map(([, x]) => fn(x)).join(' | ')} |`).join('\n'));
-// Pechschutz nachrechnen
-let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
-for (const [k, N] of Object.entries(RARITY)) { let sum = 0, max = 0; for (let i = 0; i < 300; i++) { let n = 0; for (;;) { n++; const p = n < N ? 1 / N : 1 / N + (n - N) / (1.5 * N) * (12 / N); if (n >= 2.5 * N || rnd() < p) break; } sum += n; max = Math.max(max, n); } console.log(k, 'Schnitt', Math.round(sum / 300), 'schlechtester', max, 'Stunden im Schnitt', (sum / 300 / (runs[1][1].r.strong / h)).toFixed(1)); }
+put(plan, 'KEEP', keep + KEEPSAKES.filter(k => RARITY[k.rarity] < 3000).map(kr).join('\n')); put(sp, 'KEEPLATE', keep + KEEPSAKES.filter(k => RARITY[k.rarity] >= 3000).map(kr).join('\n'));
+put(plan, 'RECIPES', '| Ab Ebene | Rezept | Zutaten | Preis | je Material |\n|---|---|---|---|---|\n' + RECIPES.map(r => { const n = Object.values(r[2]).reduce((a, b) => a + b, 0); return `| ${r[0]} | ${r[1]} | ${Object.entries(r[2]).map(([k, v]) => v + ' ' + k).join(' + ')} | ${f(recipePrice(r))} | ${(recipePrice(r) / n).toFixed(1).replace('.', ',')} |`; }).join('\n'));
+const runs = Object.keys(PROFILES).map(p => [p, report(p, 60)]), N = runs.find(r => r[0] === 'normal')[1];
+const T = [['Käufe in 30 min', x => x.buys30], ...[2, 6, 11, 16, 21].map(k => [`Ebene ${k} geschafft`, x => x.at(k)]), ...[1, 2, 3, 4, 5].map(k => [`Welt ${k} geschafft (Ebene ${k * 25})`, x => x.at(k * 25)]), ['längste Kaufpause bis 30 min', x => mm(x.gap30)], ['längste Kaufpause bis Ebene 125', x => mm(x.gapLate)], ['längste Zeit auf einer Ebene', x => mm(x.stuck)], ['längste Zeit ohne neue Mechanik', x => mm(x.newWait)], ['letzte neue Mechanik', x => mm(x.lastNew)]];
+put(plan, 'SIM', `Reine Spielzeit je Spielertyp:\n\n| | ${runs.map(r => r[0]).join(' | ')} |\n|---|${'---|'.repeat(runs.length)}\n` + T.map(([n, fn]) => `| ${n} | ${runs.map(([, x]) => fn(x)).join(' | ')} |`).join('\n'));
+const span = [[0, 2], [2, 5], [5, 10], [10, 15], [15, 20], [20, 25], [25, 30]]; put(plan, 'START', '| Minute | Ebene geschafft | Neue Rezepte | Neue Mechaniken |\n|---|---|---|---|\n' + span.map(([a, b]) => { const e = N.r.ev.filter(e => e.t >= a * 60 && e.t < b * 60), fl = Math.max(0, ...N.r.ev.filter(e => e.k === 'floor' && e.t < b * 60).map(e => e.v)), prev = a ? Math.max(0, ...N.r.ev.filter(e => e.k === 'floor' && e.t < a * 60).map(e => e.v)) : -1; return `| ${a}-${b} | ${fl} | ${RECIPES.filter(r => r[0] - 1 <= fl && r[0] - 1 > prev).map(r => r[1]).join(', ') || '–'} | ${e.filter(x => x.k === 'neu' && x.mark !== 'Z').map(x => x.v).join(', ') || '–'} |`; }).join('\n'));
+let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647; // Pechschutz nachrechnen
+for (const [k, R] of Object.entries(RARITY)) { let sum = 0; for (let i = 0; i < 300; i++) { let n = 0; for (;;) { n++; const p = n < R ? 1 / R : 1 / R + (n - R) / (1.5 * R) * (12 / R); if (n >= 2.5 * R || rnd() < p) break; } sum += n; } console.log(k, 'Stunden je Fund', (sum / 300 / (N.r.strong / 60)).toFixed(1)); }
