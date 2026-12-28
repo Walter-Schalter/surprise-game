@@ -60,5 +60,7 @@ const ROOMS = [
     warm(c, 408, 201, .95); warm(c, 930, 201, .95); moon(c, 470, 270, 1.05, .9); }
 ];
 ROOMS.push(...PANTRY_ROOMS);
-export function room(K, index = 0) { const v = document.createElement('canvas'); v.width = Math.round(EDGE.w * K); v.height = Math.round(EDGE.h * K); const c = v.getContext('2d', { alpha:false }); c.scale(K, K); c.translate(-X0, -Y0); ROOMS[index % ROOMS.length](c, rnd(77 + index)); finish(c, K); return v; }
+export function room(K, index = 0) { const v = document.createElement('canvas'); v.width = Math.round(EDGE.w * K); v.height = Math.round(EDGE.h * K); const c = v.getContext('2d', { alpha:false }); c.scale(K, K); c.translate(-X0, -Y0); ROOMS[index % ROOMS.length](c, rnd(77 + index)); finish(c, K); for (const [x, y, z] of LIGHTS[index]?.flames || []) { shine(c, x, y - 12, 2.2 * z, 2.1 * z, .2); shine(c, x, y + 66, 3 * z, 1.1 * z, .1); } return v; }
+// Ruhiger Teil des Kerzenscheins, fest im Raum; nur das Flackern kommt im Spiel dazu
+function shine(c, x, y, sx, sy, a) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = a; c.translate(x, y); c.scale(sx, sy); const g = c.createRadialGradient(0, 0, 0, 0, 0, 62); g.addColorStop(0, 'rgba(255,176,92,1)'); g.addColorStop(.35, 'rgba(240,140,70,.45)'); g.addColorStop(1, 'rgba(220,110,50,0)'); c.fillStyle = g; c.fillRect(-64, -64, 128, 128); c.restore(); }
 export const roomOf = floor => Math.floor((floor - 1) / 5) % (WORLDS * 5);

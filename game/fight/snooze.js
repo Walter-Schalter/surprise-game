@@ -1,9 +1,10 @@
 // Snooze Button: Klingelt der Wecker, darf man noch ein paar Sekunden dranhängen. Mehr Beute, aber ein Treffer weckt.
 // Five More Minutes (s2): bis zu 2/3/4-mal hintereinander, die Beute zählt dabei immer mehr.
-import { setClock } from './extras.js';
+import { setClock } from './extras.js'; import { openHole } from './hit.js';
 export const RING = 3;         // so lange klingelt es, bevor die Nacht von selbst endet
 export const PENALTY = .25;    // so viel von der übrigen Nacht geht beim Aufschrecken zusätzlich verloren
 export const MULT = [1.5, 2, 2.5, 3]; // Beute beim 1., 2., 3., 4. Snooze
+export const DEEP = 4;          // s8: beim vierten Snooze
 export const SWEET = { from:2, to:2.9, bonus:[0, .15, .2, .25] }; // s7: beim dritten, letzten Klingeln drücken
 export const most = S => S.snooze ? 1 + Math.min(3, S.more) : 0;
 const done = N => N.snooze?.n || 0;
@@ -27,7 +28,8 @@ export function ringing(N) {
     for (const e of N.foes) if (e.st !== 'walk') { e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .9); } // fair: keiner springt schon beim Aufwachen
     N.ev.push({ k:'snooze', x:n.x, y:n.y - 60, n:N.snooze.n, secs:N.left });
     if (N.S.cold) { N.sure = N.S.cold; N.ev.push({ k:'cold', x:n.x, y:n.y - 60, n:N.sure }); } // Cold Side
-    setClock(N); }
+    setClock(N);
+    if (N.S.deep && N.snooze.n >= DEEP && !N.open) openHole(N); } // s8 Deep Snooze: statt aufzuwecken geht das Mauseloch auf
   else if (N.pt >= RING) { N.ev.push({ k:'alarm', late:true }); if (N.snooze) won(N); else { N.phase = 'over'; N.pt = 0; } } } // late: nur die Anzeige räumt auf
 
 // Treffer in der Snooze-Zeit: deren Beute ist weg, dazu ein Viertel vom Rest der Nacht

@@ -9,6 +9,8 @@ export const SHIELD = { every:[0, 12, 10, 8], radius:160, push:620, stun:.8 };  
 export const GLIDE = { after:3, move:1.25, pull:150, range:210 };    // d11
 export const WIND = { last:5, move:.12 };                            // d6
 export const TANGLE = { every:[0, 3, 2.5, 2], near:150, time:6 };    // n9: je Stufe öfter und mit einem Fret mehr
+export const MOTE = { every:[0, 9, 7.5, 6], life:6, reach:42, stop:1 }; // d16 Time Lint
+export const METEOR = { after:.5, r:240, dmg:3, push:700 };          // w27 Meteor Nap
 export const SPLIT = { at:12, speed:260, size:.7 };                  // f17: ab so vielen Teilen teilt sich der Ball
 export const KITE = { time:4, r:16, stun:1.6, strong:.6 };           // Tangled Kite
 export const WHISTLE = .5;                                           // Half a Whistle: so viel später kommt das zweite Schaf
@@ -134,3 +136,17 @@ export function tangle(N, dt) {
   if (group.length < 2) return;
   const id = N.ids++; for (const e of group) { e.knot = id; e.knotT = TANGLE.time; e.tangle = true; }
   N.ev.push({ k:'thread', id, pts:group.map(e => [e.x, e.y - 20 * e.z]) }); }
+
+// Time Lint: ab und zu liegt eine goldene Fluse da. Wer sie holt, hält die Uhr kurz an.
+export function mote(N, x, y) { N.motes.push({ x, y, t:MOTE.life }); N.ev.push({ k:'mote', x, y }); }
+export function motes(N, dt) {
+  const L = N.S.mote; if (!L) return; const n = N.nod;
+  if (N.phase === 'play' && (N.moteT -= dt) <= 0) { N.moteT = MOTE.every[L]; mote(N, N.rnd.range(ARENA.x0 + 60, ARENA.x1 - 60), N.rnd.range(ARENA.y0 + 40, ARENA.y1 - 30)); }
+  for (const m of N.motes) { m.t -= dt; if (m.t > 0 && near(m, n.x, n.y, MOTE.reach)) { m.t = 0; N.frozen += MOTE.stop; N.ev.push({ k:'freeze', x:m.x, y:m.y - 20, secs:MOTE.stop }); } }
+  if (N.motes.some(m => m.t <= 0)) N.motes = N.motes.filter(m => m.t > 0); }
+
+// Meteor Nap: kurz nach Beginn jeder Ebene schlägt Nod ein
+export function meteor(N, dt) {
+  if (!(N.meteorT > 0) || (N.meteorT -= dt) > 0) return;
+  const n = N.nod; N.ev.push({ k:'meteor', x:n.x, y:n.y, r:METEOR.r });
+  for (const e of N.foes) { const dx = e.x - n.x, dy = e.y - n.y, d = Math.hypot(dx, dy) || 1; if (Math.hypot(dx, dy * 1.3) < METEOR.r) hurt(N, e, base(N) * METEOR.dmg, { dx:dx / d, dy:dy / d * .7, push:METEOR.push, src:'meteor' }); } }
