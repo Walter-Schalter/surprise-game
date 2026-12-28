@@ -16,11 +16,11 @@ w5|Long Pillowcase|W|2|3|1.7|0|w4|xarea:.10|Z|+10 % Schlagbreite und Reichweite
 f2|Fluffier Frets|F|2|5|1.5|0|f1|xfluff:.15|Z|+15 % Beute pro Gegner
 d2|Slipper Skates|D|3|3|1.6|0|d1|xmove:.08|Z|+8 % Lauftempo
 n1|Restless Night|N|3|4|1.6|0|w1|xspawn:.12|Z|+12 % Gegner
-t2|Faster Needle|T|3|4|1.6|0|t1|xcraft:0.2|Z|Kissen stopfen 20 % schneller
+t2|Faster Needle|T|3|4|1.6|0|t1|xcraft:0.2|Z|+8 % Kissen aus derselben Beute
 d3|Soft Landing|D|3|3|1.6|0|d2|+ftime:0.7|Z|+0,7 s Schlaf bei jeder neuen Ebene
 f3|Lucky Button|F|4|3|1.7|0|f2|xfluff:0.09|S|Selten fällt ein Knopf: 10× Beute in einem Stück
 w6|Big Windup|W|4|1|1|1|w5|xdmg:0.18|S|Maus halten lädt einen Rundumschlag; loslassen räumt den Kreis frei
-t3|Perfect Knot|T|5|3|1.7|0|t2|xvalue:0.08|S|Ein Prachtkissen pro Nacht: im richtigen Moment klicken für doppelten Preis. Freiwillig
+t3|Perfect Knot|T|5|3|1.7|0|t2|xvalue:0.08|S|Eins der teuersten Kissen wird zum Prachtkissen: im richtigen Moment tippen für doppelten Preis. Je Stufe ein Kissen mehr. Freiwillig
 n2|Big Frets|N|5|3|1.7|0|n1|xbead:0.2,xfluff:0.05|S|Starke Gegner erscheinen öfter; sie tragen Mondperlen
 d4|Thick Pyjamas|D|5|4|1.6|0|d3|+safe:0.12|Z|Treffer kosten 12 % weniger Schlaf (Start: 1,5 s)
 d5|Blanket Dash|D|6|1|1|1|d4|xmove:0.12|S|Leertaste: kurzer Rutscher durch Gegner hindurch

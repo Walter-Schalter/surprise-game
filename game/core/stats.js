@@ -20,6 +20,6 @@ export function derive(q = {}) {
   // Spielgefühl-Flicken: benannte Werte für Kampf und Werkstatt
   s.crit = .08 * (q.w2 || 0); s.wear = q.w3 || 0; s.safe = Math.min(.8, s.safe);
   s.night = Math.min(M.maxNight, M.sleep + s.time); s.over = Math.max(0, M.sleep + s.time - M.maxNight);
-  s.knot = q.t3 || 0; s.regulars = q.t6 || 0; // Werkstatt
+  s.knot = q.t3 || 0; s.regulars = q.t6 || 0; s.yield = 1 + .08 * (q.t2 || 0); // Werkstatt
   s.pockets = 1 + (q.t4 ? 1 : 0) + (q.t9 ? 1 : 0); s.mill = q.t7 || 0; s.paws = q.t8 || 0; s.window = q.t11 || 0; s.bulk = q.t13 || 0;
   return s; }
