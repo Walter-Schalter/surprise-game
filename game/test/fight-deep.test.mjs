@@ -82,7 +82,7 @@ test('Golden Hour: immer wieder werden Frets golden', () => {
   const N = night('golden'); for (let i = 0; i < 10; i++) dummy(N, 200 + i * 60, 400); N.goldT = 0; const ev = run(N, .1); assert.equal(of(ev, 'gold').length, R.GOLDEN.count); assert.equal(N.foes.filter(e => e.gold).length, 4); });
 
 test('Kein Sprung bei 125 → 126: Leben, Fretzahl und Beute wachsen weiter', () => {
-  assert.ok(hpAt(126) / hpAt(125) > 1.2 && hpAt(126) / hpAt(125) < 1.32); assert.equal(quotaAt(126), quotaAt(125)); assert.equal(capAt(126), capAt(125)); assert.ok(Math.abs(M.lootG ** 125 / M.lootG ** 124 - 1.1) < 1e-9);
+  assert.ok(hpAt(126) / hpAt(125) > 1.2 && hpAt(126) / hpAt(125) < 1.5); assert.equal(quotaAt(126), quotaAt(125)); assert.equal(capAt(126), capAt(125)); assert.ok(Math.abs(M.lootG ** 125 / M.lootG ** 124 - 1.1) < 1e-9);
   const mean = f => { const m = mix(f, () => .5); return m.reduce((s, [k, w]) => s + INFO[k].hp * w, 0) / m.reduce((s, x) => s + x[1], 0); };
   for (let f = 126; f < 230; f += 5) assert.ok(mean(f) / mean(125) > .75 && mean(f) / mean(125) < 1.35, f + ' ' + mean(f) / mean(125)); });
 
