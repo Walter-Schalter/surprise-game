@@ -1,12 +1,105 @@
 // Alle Töne entstehen im Code. play(name, stärke) – unbekannte Namen sind einfach still.
-export function createSound(set) { let ac, out, noise, last = {}, pitch = 0, pitchT = 0; const S = { ready:false };
-  S.start = () => { if (ac) { ac.resume?.(); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createDynamicsCompressor(); S.vol = ac.createGain(); out.connect(S.vol); S.vol.connect(ac.destination); S.volume(); noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; S.ready = true; } catch {} };
-  S.volume = () => { if (S.vol) S.vol.gain.value = set.sound * .8; }; S.pause = p => { if (ac) p ? ac.suspend() : ac.resume(); };
-  const tone = (f0, f1, len, g, type = 'sine', at = 0) => { const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + len); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + .006); v.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(v); v.connect(out); o.start(t); o.stop(t + len + .02); };
-  const hiss = (f, len, g, q = 1, type = 'bandpass', at = 0) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), v = ac.createGain(), t = ac.currentTime + at; s.buffer = noise; b.type = type; b.frequency.value = f; b.Q.value = q; v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + len); s.connect(b); b.connect(v); v.connect(out); s.start(t, Math.random() * .5, len + .05); };
-  const T = { swing:() => hiss(900, .12, .10, .8), smack:() => { tone(170, 62, .13, .5); hiss(1400, .06, .20, .7); }, whump:() => { tone(120, 34, .34, .9); tone(240, 70, .16, .35, 'triangle'); hiss(500, .22, .34, .5); }, pop:() => { tone(330 + Math.random() * 90, 120, .1, .18, 'triangle'); hiss(2400, .07, .10, .6); },
-    pick:() => { const n = ac.currentTime; pitch = n - pitchT < .5 ? Math.min(14, pitch + 1) : 0; pitchT = n; const f = 520 * 2 ** ([0, 2, 4, 7, 9][pitch % 5] / 12 + Math.floor(pitch / 5)); tone(f, f * 1.01, .09, .13, 'triangle'); }, ouch:() => { tone(300, 90, .22, .35, 'sawtooth'); hiss(700, .12, .20); }, tell:() => tone(620, 700, .06, .06, 'square'), open:() => [0, 4, 7, 12].forEach((s, i) => tone(392 * 2 ** (s / 12), 392 * 2 ** (s / 12), .32, .16, 'triangle', i * .07)), down:() => { tone(520, 130, .5, .28, 'sine'); hiss(600, .4, .12, .6); },
-    alarm:() => { for (let i = 0; i < 9; i++) { tone(1320, 1300, .07, .13, 'square', i * .085); tone(1760, 1740, .05, .09, 'square', i * .085 + .04); } }, chestHit:() => { tone(210, 120, .1, .35, 'triangle'); hiss(2600, .05, .22, 2); }, chestOpen:() => [0, 4, 7, 12, 16].forEach((s, i) => tone(330 * 2 ** (s / 12), 330 * 2 ** (s / 12), .5, .18, 'triangle', i * .06)),
-    coin:() => { tone(1180, 1190, .07, .11, 'triangle'); tone(1570, 1580, .14, .10, 'triangle', .05); }, sew:() => hiss(3200, .04, .12, 3), buy:() => { tone(440, 445, .12, .20, 'triangle'); tone(660, 665, .20, .18, 'triangle', .07); hiss(1800, .1, .08); }, no:() => tone(180, 140, .14, .16, 'triangle'), tap:() => tone(560, 480, .05, .09, 'triangle') };
-  const GAP = { pop:.03, pick:.03, smack:.03, tell:.08, swing:.05 }; S.play = k => { if (!S.ready || !T[k] || !(set.sound > 0) || ac.state !== 'running') return; const n = ac.currentTime; if (n - (last[k] ?? -9) < (GAP[k] || 0)) return; last[k] = n; T[k](); };
-  S.events = ev => { for (const e of ev) S.play(e.k); }; return S; }
+// Weich und satt statt piepsig: gedämpfte Wellen, etwas Raumhall, jede Wiederholung klingt leicht anders.
+import { bar, BPM, BEATS, LAYERS } from './music.js';
+export function createSound(set) {
+  let ac, fx, verb, noise, music, musicBus, bell, timer, last = {}, pitch = 0, pitchT = 0, level = 1, barNo = 0, barT = 0;
+  const S = { ready:false }, R = Math.random, vary = (x, p = .05) => x * (1 + (R() - .5) * 2 * p);
+  const gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; if (to) g.connect(to); return g; };
+  const filter = (type, f, to, q = .7) => { const b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
+
+  S.start = () => {
+    if (ac) { ac.resume?.(); return; }
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .18; comp.connect(ac.destination);
+      S.vol = gain(0, comp); S.mvol = gain(0, comp); fx = filter('lowpass', 6500, S.vol);
+      noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = R() * 2 - 1;
+      // kleines Zimmer: abklingendes Rauschen als Hall
+      const len = Math.floor(ac.sampleRate * 1.3), ir = ac.createBuffer(2, len, ac.sampleRate); for (let c = 0; c < 2; c++) { const b = ir.getChannelData(c); for (let i = 0; i < len; i++) b[i] = (R() * 2 - 1) * (1 - i / len) ** 3.2; }
+      const room = ac.createConvolver(); room.buffer = ir; const wet = gain(.55, S.vol); room.connect(wet); verb = filter('lowpass', 2600, room);
+      const mroom = ac.createConvolver(); mroom.buffer = ir; const mwet = gain(.7, S.mvol); mroom.connect(mwet);
+      musicBus = gain(1); music = filter('lowpass', 3200, musicBus); musicBus.connect(S.mvol); musicBus.connect(mroom);
+      bell = null; S.ready = true; S.volume(); barT = ac.currentTime + .3; timer = setInterval(() => S.tick(), 200); S.tick();
+    } catch {} };
+  S.volume = () => { if (S.vol) { S.vol.gain.value = (set.sound ?? .7) * .8; S.mvol.gain.value = (set.music ?? .6) * .55; } };
+  S.pause = p => { if (ac) p ? ac.suspend() : ac.resume(); };
+  S.music = l => { level = Math.max(1, Math.min(LAYERS, l | 0)); };
+
+  // Ein Ton: Tonhöhe gleitet von f0 nach f1, weicher Einsatz, weiches Ausklingen
+  const tone = (f0, f1, len, g, { type = 'sine', at = 0, atk = .008, wet = 0, to = fx } = {}) => {
+    const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + len);
+    v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + atk); v.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(v); v.connect(to); if (wet) v.connect(gain(wet, verb)); o.start(t); o.stop(t + len + .03); };
+  // Gefiltertes Rauschen: Stoff, Luft, Staub
+  const hush = (f0, f1, len, g, { type = 'lowpass', q = .7, at = 0, atk = .006, wet = 0, to = fx } = {}) => {
+    const s = ac.createBufferSource(), b = ac.createBiquadFilter(), v = ac.createGain(), t = ac.currentTime + at; s.buffer = noise; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f0, t); b.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + len);
+    v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + atk); v.gain.exponentialRampToValueAtTime(.0001, t + len);
+    s.connect(b); b.connect(v); v.connect(to); if (wet) v.connect(gain(wet, verb)); s.start(t, R() * .5, len + .05); };
+  // Weiches Glöckchen (Grundton mit zwei leisen Obertönen)
+  const chime = (f, g, len, at = 0, wet = .5, to = fx) => { tone(f, f, len, g, { at, wet, to }); tone(f * 2.004, f * 2, len * .6, g * .28, { at, to }); tone(f * 2.76, f * 2.75, len * .25, g * .14, { at, to }); };
+  const chord = (base, steps, gap, g, len) => steps.forEach((s, i) => chime(base * 2 ** (s / 12), g, len, i * gap));
+  const PENTA = [0, 2, 4, 7, 9];
+
+  const T = {
+    swing:k => { hush(vary(500, .2), vary(1500, .2), .13, .2 * k, { type:'bandpass', q:.9, atk:.05 }); },
+    smack:k => { tone(vary(150), 55, .16, .5 * k, { atk:.004 }); hush(vary(1100, .2), 200, .09, .26 * k); tone(vary(290, .1), 180, .06, .1 * k, { type:'triangle' }); },
+    whump:k => { tone(vary(110), 32, .42, .85 * k, { wet:.25 }); tone(vary(220), 60, .2, .28 * k, { type:'triangle' }); hush(900, 90, .32, .42 * k, { wet:.3 }); },
+    pop:k => { const f = vary(300, .18); tone(f, f * .45, .12, .2 * k, { type:'triangle', atk:.004 }); hush(vary(2400, .25), 500, .11, .11 * k, { type:'bandpass', q:.6 }); },
+    pick:k => { const n = ac.currentTime; pitch = n - pitchT < .5 ? Math.min(14, pitch + 1) : 0; pitchT = n; chime(392 * 2 ** (PENTA[pitch % 5] / 12 + Math.floor(pitch / 5)), .11 * k, .16, 0, .15); },
+    ouch:k => { tone(vary(190), 62, .3, .5 * k, { type:'triangle', atk:.012, wet:.2 }); hush(600, 120, .22, .28 * k); tone(vary(330), 240, .28, .09 * k, { at:.05, atk:.05 }); },
+    tell:k => { hush(vary(380, .15), vary(900, .15), .2, .12 * k, { type:'bandpass', q:2.2, atk:.12 }); },
+    rush:k => { hush(vary(1200, .2), 300, .18, .09 * k, { type:'bandpass', q:1.1, atk:.02 }); },
+    flutter:k => { for (let i = 0; i < 3; i++) hush(vary(1800, .2), 900, .06, .07 * k, { type:'bandpass', q:1.4, at:i * .045 }); },
+    clank:k => { tone(vary(240, .08), 190, .09, .2 * k, { type:'triangle', atk:.002 }); tone(vary(610, .08), 560, .07, .07 * k, { atk:.002 }); hush(2600, 900, .04, .09 * k, { type:'bandpass', q:2 }); },
+    charge:k => { tone(130, 390, .72, .12 * k, { type:'triangle', atk:.3 }); hush(250, 1600, .72, .09 * k, { type:'bandpass', q:1.6, atk:.5 }); },
+    chargeFull:k => { chord(523, [0, 7], .05, .1 * k, .35); },
+    spin:k => { hush(300, 2600, .2, .34 * k, { type:'bandpass', q:.8, atk:.09, wet:.25 }); hush(2400, 200, .28, .26 * k, { type:'bandpass', q:.8, at:.14 }); tone(120, 38, .4, .6 * k, { at:.08, wet:.2 }); },
+    dash:k => { hush(vary(350, .15), vary(2100, .15), .22, .26 * k, { type:'bandpass', q:.9, atk:.07 }); tone(180, 320, .14, .06 * k, { atk:.03 }); },
+    wrap:k => { hush(vary(800, .2), 300, .14, .2 * k, { type:'bandpass', q:1.8, atk:.04 }); },
+    thread:k => { const f = vary(330, .06); tone(f, f * 1.01, .28, .11 * k, { type:'triangle', atk:.004, wet:.35 }); tone(f * 1.5, f * 1.52, .2, .05 * k, { at:.03 }); },
+    gust:k => { hush(500, 1800, .32, .22 * k, { type:'bandpass', q:.6, atk:.1, wet:.3 }); },
+    bounce:k => { for (let i = 0; i < 3; i++) chime(vary(440 * 2 ** (PENTA[i] / 12), .02), .09 * k, .14, i * .055, .2); },
+    combo:k => { chord(392 * k, [0, 4, 7], .06, .1, .4); },
+    lucky:k => { chord(587, [0, 4, 7, 12, 16], .07, .13 * k, .7); },
+    storm:k => { for (let i = 0; i < 14; i++) chime(523 * 2 ** (PENTA[R() * 5 | 0] / 12 + (R() < .4 ? 1 : 0)), .055 * k, .3, i * .19 + R() * .05); hush(5000, 2500, 2.8, .035 * k, { type:'highpass', atk:.6 }); },
+    open:k => { chord(349, [0, 4, 7, 12], .09, .14 * k, .8); },
+    down:k => { tone(440, 130, .55, .24 * k, { wet:.4 }); hush(1600, 150, .5, .18 * k, { wet:.3 }); },
+    floor:() => {},
+    alarm:() => { for (let i = 0; i < 6; i++) { chime(vary(i % 2 ? 784 : 988, .006), .14, .5, i * .12, .4); hush(3000, 1500, .03, .05, { at:i * .12 }); } },
+    // Es klingelt 3 s lang leise weiter, bis man sich entscheidet
+    ring:() => { bell = gain(1, fx); for (let k = 0; k < 3; k++) for (let i = 0; i < 4; i++) chime(i % 2 ? 784 : 988, .09, .35, .75 + k * .8 + i * .11, .3, bell); },
+    snooze:() => { tone(330, 165, .7, .2, { type:'triangle', atk:.12, wet:.4 }); hush(900, 200, .6, .12, { atk:.2 }); chord(262, [7, 4, 0], .14, .1, .8); },
+    snoozeWon:() => { chord(392, [0, 4, 7, 12, 16, 19], .085, .13, .9); },
+    snoozeLost:() => { tone(520, 98, .65, .32, { type:'triangle', wet:.35 }); hush(2000, 150, .5, .22); chord(330, [3, 0, -4], .16, .1, .5); },
+    chestOn:() => { chord(294, [0, 7, 12], .1, .12, .7); },
+    chestHit:k => { tone(vary(190), 110, .12, .42 * k, { type:'triangle' }); hush(vary(2200, .15), 700, .07, .2 * k, { type:'bandpass', q:2 }); },
+    chestOpen:() => { chord(330, [0, 4, 7, 12, 16], .08, .15, 1.1); tone(100, 50, .5, .4); },
+    coin:k => { const f = vary(1046, .015); chime(f, .08 * k, .18, 0, .15); chime(f * 1.335, .07 * k, .3, .06, .2); },
+    sew:k => { hush(vary(2400, .2), 1200, .05, .24 * k, { type:'bandpass', q:2.5 }); },
+    buy:k => { chord(349, [0, 7, 12], .07, .14 * k, .45); hush(1400, 400, .12, .08 * k); },
+    no:k => { tone(175, 140, .18, .16 * k, { type:'triangle', atk:.02 }); },
+    tap:k => { tone(vary(480, .04), 360, .06, .18 * k, { type:'triangle', atk:.003 }); } };
+  const GAP = { pop:.035, pick:.035, smack:.04, tell:.12, swing:.06, rush:.1, wrap:.08, clank:.08, thread:.12, bounce:.1, flutter:.12, coin:.04, dust:.1 };
+  S.names = Object.keys(T);
+  S.play = (k, v = 1) => { if (!S.ready || !T[k] || !(set.sound > 0) || ac.state !== 'running') return; const n = ac.currentTime; if (n - (last[k] ?? -9) < (GAP[k] || 0)) return; last[k] = n; T[k](v); };
+
+  // Klangfarben der Musik
+  const VOICE = {
+    box:(n, at, len) => { tone(n.f, n.f, len, n.g, { at, to:music }); tone(n.f * 3, n.f * 3, len * .25, n.g * .08, { at, to:music }); tone(n.f * 2.005, n.f * 2, len * .5, n.g * .16, { at, to:music }); },
+    bass:(n, at, len) => { tone(n.f, n.f, len, n.g, { at, atk:.05, to:music }); tone(n.f * 2, n.f * 2, len * .7, n.g * .2, { at, atk:.05, type:'triangle', to:music }); },
+    pad:(n, at, len) => { for (const d of [.997, 1.003]) tone(n.f * d, n.f * d, len, n.g * .7, { at, atk:len * .4, type:'triangle', to:music }); },
+    harp:(n, at, len) => { tone(n.f, n.f, len, n.g, { at, atk:.004, type:'triangle', to:music }); },
+    choir:(n, at, len) => { for (const d of [.994, 1, 1.006]) tone(n.f * d, n.f * d, len, n.g * .6, { at, atk:len * .45, to:music }); },
+    brush:(n, at, len) => { hush(3500, 1800, len, n.g, { at, atk:len * .4, type:'highpass', to:music }); } };
+  // Plant die Musik immer ein Stück im Voraus
+  S.tick = (ahead = 1.4) => { // ahead: so weit im Voraus
+    if (!ac || ac.state !== 'running') return;
+    const beat = 60 / BPM, now = ac.currentTime; if (barT < now) barT = now + .1;
+    while (barT < now + ahead) { if (set.music > 0) for (const n of bar(barNo, level)) VOICE[n.v](n, barT - now + n.t * beat, n.len * beat); barNo++; barT += BEATS * beat; } };
+
+  S.events = ev => { for (const e of ev) {
+    if (e.k === 'floor') S.music(1 + Math.floor((e.floor - 1) / 5));
+    else if (e.k === 'charge') S.play(e.full ? 'chargeFull' : 'charge');
+    else if (e.k === 'combo') S.play('combo', e.n >= 50 ? 1.5 : e.n >= 25 ? 1.25 : 1);
+    else { if (e.k === 'alarm' && e.late) continue; if (bell && (e.k === 'snooze' || e.k === 'alarm')) { bell.gain.value = 0; bell = null; } S.play(e.k); } } };
+  return S; }

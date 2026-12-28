@@ -1,0 +1,22 @@
+// Schlaflied, eigens für das Spiel geschrieben: 16 Takte im Dreivierteltakt, F-Dur. Mit der Tiefe kommen Schichten dazu.
+// 1 Spieluhr und Bass · 2 warme Fläche · 3 Harfe · 4 ferne Stimmen · 5 leiser Besen
+export const BPM = 69, BARS = 16, BEATS = 3, LAYERS = 5;
+// Akkorde je Takt als Halbtöne über F3
+const CHORDS = { F:[0, 4, 7], Dm:[-3, 0, 4], Bb:[-7, -3, 0], C:[-5, -1, 2], Am:[4, 7, 11], Gm:[2, 5, 9] };
+const SONG = 'F Dm Bb C F Am Bb C Dm Bb F C Gm C F F'.split(' ');
+// Melodie: je Takt [Halbton über F4, Schlag, Länge in Schlägen]
+const TUNE = [[[4, 0, 1], [7, 1, 1], [12, 2, 1]], [[9, 0, 2], [4, 2, 1]], [[5, 0, 1], [9, 1, 1], [7, 2, 1]], [[7, 0, 1.5], [2, 2, 1]],
+  [[4, 0, 1], [7, 1, 1], [16, 2, 1]], [[14, 0, 2], [11, 2, 1]], [[12, 0, 1], [9, 1, 1], [5, 2, 1]], [[7, 0, 3]],
+  [[9, 0, 1], [12, 1, 1], [16, 2, 1]], [[14, 0, 1.5], [12, 1.5, .5], [9, 2, 1]], [[7, 0, 1], [12, 1, 1], [9, 2, 1]], [[7, 0, 2], [2, 2, 1]],
+  [[5, 0, 1], [9, 1, 1], [14, 2, 1]], [[11, 0, 1], [7, 1, 1], [2, 2, 1]], [[4, 0, 1.5], [0, 1.5, 1.5]], [[0, 0, 3]]];
+const HZ = (base, n) => base * 2 ** (n / 12), F2 = 87.31, F3 = 174.61, F4 = 349.23;
+// Alle Noten eines Takts für die gewünschte Schichtzahl: { t (Schläge), f, len, g, v (Klangfarbe) }
+export function bar(i, level) {
+  const c = CHORDS[SONG[i % BARS]], out = [], add = (v, f, t, len, g) => out.push({ v, f, t, len, g });
+  for (const [n, t, len] of TUNE[i % BARS]) add('box', HZ(F4, n), t, len * 1.6, .2);
+  add('bass', HZ(F2, c[0]), 0, 2.6, .17);
+  if (level >= 2) for (const n of c) add('pad', HZ(F3, n), 0, 3.3, .045);
+  if (level >= 3) [c[0], c[1], c[2], c[0] + 12, c[2], c[1]].forEach((n, k) => add('harp', HZ(F3, n), k * .5, 1.1, .075));
+  if (level >= 4) { add('choir', HZ(F4, c[2]), 0, 3.2, .035); add('choir', HZ(F4, c[1] + (i % 2 ? 12 : 0)), 0, 3.2, .025); }
+  if (level >= 5) { add('brush', 0, 1, .5, .03); add('brush', 0, 2, .4, .022); if (i % 4 === 3) add('box', HZ(F4, c[0] + 24), 2.5, 1, .06); }
+  return out; }
