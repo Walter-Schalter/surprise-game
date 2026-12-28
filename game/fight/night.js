@@ -77,7 +77,7 @@ export function spawn(N, early) {
 // Leben je Ebene steht in HP (core/data.js). In Welt 2 und 5 (und tiefer) halten die Frets davon nur einen Teil aus,
 // sonst gibt es zu viele Nächte ohne neuen Flicken. In Welt 3 wächst der Anteil wieder auf voll, Welt 4 braucht
 // keinen Nachlass. Gemessen mit test/bot.mjs
-export const tough = f => f <= TAME.from ? 1 : f > TAME.ease[1] ? TAME.hp : TAME.hp + (1 - TAME.hp) * Math.max(0, (f - TAME.ease[0]) / (TAME.ease[1] - TAME.ease[0]));
+export const tough = f => f <= TAME.from || f > TAME.ease[1] && f <= TAME.again ? 1 : f > TAME.again ? TAME.hp : TAME.hp + (1 - TAME.hp) * Math.max(0, (f - TAME.ease[0]) / (TAME.ease[1] - TAME.ease[0]));
 
 export function add(N, k, x, y, strong = false) {
   const R = N.rnd, I = INFO[k], hp = hpAt(N.floor) * tough(N.floor) * I.hp * N.tw.hp * N.hard.hp * N.S.thin * (N.floor > N.best - N.best % 5 ? N.soft : 1) * (strong ? 5 : 1);
@@ -193,7 +193,7 @@ function alarmClock(N, dt) {
   N.clock = { x, y, bonus:BONUS.secs }; N.ev.push({ k:'clock', x, y }); }
 
 // Die allererste Nacht: wenige Frets, gemächlicher Nachschub, die Uhr wartet auf den ersten Erfolg
-export const TAME = { from:25, busy:3, more:4, hp:.55, ease:[55, 75] }; // ab Welt 2 holen höchstens so viele zugleich aus, der Rest wartet
+export const TAME = { from:25, busy:3, more:4, hp:.55, ease:[55, 75], again:100 }; // ab Welt 2 holen höchstens so viele zugleich aus, der Rest wartet
 export const FIRST = { start:13, cap:15, refill:.8, never:8 }, PEACE = 2;
 export const CROWD = 60; // n12 Overcrowded: kein Nachschub-Limit mehr, mindestens so viele, und immer mehr als ohne
 export const MOST = 240;  // mehr sind nie im Zimmer, damit es flüssig bleibt
