@@ -12,6 +12,8 @@ export const INFO = { // hp Leben, v Tempo, r Körper, near Abstand für Angriff
 export const ARMOR = { front:.45, back:1.5, turn:1.1 };  // Buttonbug
 export const DODGE = { range:135, chance:.5, cd:2.5, push:430 }; // Downling
 export const LINT = { every:.09, life:1.2, near:24, slow:.65 };  // Faden der Woolly
+// Auf den ersten Ebenen dauert das Ausholen länger (Ebene 1 rund 1,5-fach, ab Ebene 5 normal), damit man das Ausweichen lernt
+export const LEARN = { until:5, more:.12 };
 // Der neueste Fret ist am häufigsten, alte bleiben dabei.
 export function mix(floor) { const k = KINDS.filter((_, i) => MATERIALS[i][2] <= floor); return k.map((id, i) => [id, i === k.length - 1 ? 3 : i === k.length - 2 ? 2 : 1.4]); }
 export const choose = (N, w) => { let s = 0; for (const x of w) s += x[1]; let r = N.rnd() * s; for (const [id, p] of w) if ((r -= p) <= 0) return id; return w[0][0]; };
@@ -57,7 +59,7 @@ export function act(N, e, dt) {
   const I = INFO[e.k], nod = N.nod, dx = nod.x - e.x, dy = nod.y - e.y, d = Math.hypot(dx, dy) || 1; e.c += dt; e.dodge -= dt; e.faceT -= dt;
   if (e.stun > 0) { e.stun -= dt; e.vx *= .86; e.vy *= .86; return false; }
   if (e.st === 'walk') { walk(N, e, dt, dx, dy, d); return false; }
-  if (e.st === 'tell') { e.vx *= .8; e.vy *= .8; if (e.c < I.tell * .75) { e.tx = dx / d; e.ty = dy / d; e.f = Math.sign(dx) || 1; e.curve = (N.rnd() < .5 ? -1 : 1) * 2.4; if (e.k === 'down') { const a = -e.curve * I.len * .45, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } } if (e.c >= I.tell) launch(N, e, d); return false; }
+  if (e.st === 'tell') { e.c -= dt * (1 - 1 / (1 + LEARN.more * Math.max(0, LEARN.until - N.floor))); e.vx *= .8; e.vy *= .8; if (e.c < I.tell * .75) { e.tx = dx / d; e.ty = dy / d; e.f = Math.sign(dx) || 1; e.curve = (N.rnd() < .5 ? -1 : 1) * 2.4; if (e.k === 'down') { const a = -e.curve * I.len * .45, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } } if (e.c >= I.tell) launch(N, e, d); return false; }
   if (e.st === 'rush') { rush(N, e, dt); return true; }
   e.vx *= .85; e.vy *= .85; if (e.c > I.sit) { e.st = 'walk'; e.c = e.turn = 0; e.cd = I.rest * (.7 + N.rnd() * .6) / N.nerve; } return false; }
 

@@ -68,5 +68,5 @@ export function hitChest(N, power = 1) {
   const b = N.chest; if (!b?.on) return false;
   b.hp -= power; b.hit = 1; N.ev.push({ k:'chestHit', x:b.x, y:b.y - 40, left:Math.max(0, b.hp) / b.max });
   drop(N, b.x, b.y, INFO[N.mix[N.mix.length - 1][0]].mat, Math.max(1, Math.round(M.lootG ** (N.floor - 1) * fluff(N.S))), N.nod.f);
-  if (b.hp <= 0) { N.ev.push({ k:'chestOpen', x:b.x, y:b.y }); for (let i = 0; i < 3; i++) drop(N, b.x, b.y, 'bead', 1, (i - 1) * 1.5); N.chests.push(N.floor); N.chest = null; openHole(N); }
+  if (b.hp <= 0) { N.ev.push({ k:'chestOpen', x:b.x, y:b.y }); for (let i = 0; i < b.beads; i++) drop(N, b.x, b.y, 'bead', 1, (i - (b.beads - 1) / 2) * 1.5); N.chests.push(N.floor); N.chest = null; openHole(N); }
   return true; }

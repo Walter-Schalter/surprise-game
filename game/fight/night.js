@@ -6,6 +6,8 @@ import { MATERIALS } from '../core/data.js';
 export { ARENA, HOLE, CHEST, hurt, kill, drop };
 export const DT = 1 / 60;
 const BUNCH = { area:1.06, spawn:1.08 }; // n3: Gegner kommen zu 3, 4 oder 5
+// Große Truhe auf jeder 5. Ebene, dazu eine kleine zum Kennenlernen. Solange sie steht, kommen keine neuen Frets, und die Uhr ruht höchstens so lange.
+export const BOX = { rest:12, big:{ hp:14, beads:3 }, small:{ floor:3, hp:8, beads:1 } };
 
 // nose = Material für Keen Nose; ohne Wahl das neueste, das es schon gibt
 export function createNight({ stats:S, floor = 1, seed = 1, best = 0, wear = null, ease = 0, chests = [], nose = null }) {
@@ -17,9 +19,10 @@ export function createNight({ stats:S, floor = 1, seed = 1, best = 0, wear = nul
   enter(N, true); return N; }
 
 function enter(N, first) {
-  const f = N.floor; N.quota = Math.ceil(Math.min(M.quotaMax, M.quota + M.quotaG * (f - 1)) * Math.max(.5, N.soft)); N.kills = 0; N.open = false; N.foes = []; N.loot = []; N.lint = []; N.mix = mix(f); N.spawnT = 0; N.strongAt = f >= 3 ? 2 + Math.floor(N.rnd() * Math.min(6, N.quota * .5)) : -1; N.spawned = 0;
+  const f = N.floor; N.quota = Math.ceil(Math.min(M.quotaMax, M.quota + M.quotaG * (f - 1)) * Math.max(.5, N.soft)); N.kills = 0; N.open = false; N.foes = []; N.loot = []; N.lint = []; N.mix = mix(f); N.spawnT = 0; N.strongAt = f >= 2 ? 2 + Math.floor(N.rnd() * Math.min(6, N.quota * .5)) : -1; N.spawned = 0;
   N.nerve = Math.min(1.5, .45 + f * .06); N.maxBusy = Math.min(7, 1 + Math.floor(f / 3)); N.cap = Math.min(90, 11 + f * 1.3);
-  N.chest = f % 5 === 0 && f > N.best && !N.chests.includes(f) ? { x:CHEST.x, y:CHEST.y, hp:14, max:14, on:false, hit:0 } : null;
+  const box = f === BOX.small.floor ? BOX.small : f % 5 === 0 ? BOX.big : null;
+  N.chest = box && f > N.best && !N.chests.includes(f) ? { x:CHEST.x, y:CHEST.y, hp:box.hp, max:box.hp, beads:box.beads, small:box === BOX.small, rest:BOX.rest, on:false, hit:0 } : null;
   const n = N.nod; n.x = n.px = 640; n.y = n.py = first ? 520 : 600; n.vx = n.vy = n.kx = n.ky = 0; n.hold = n.charge = n.dash = n.dashT = 0; N.storm = 0;
   n.away = null; N.shots = []; N.wave = null; N.sheep = null; N.sheepT = SHEEP.after; if (N.ball) { N.ball.x = N.ball.px = n.x; N.ball.y = N.ball.py = n.y; }
   const start = Math.min(N.cap * .6, 6 + f * .6); for (let i = 0; i < start; i += group(N)) spawnGroup(N, true);
@@ -47,7 +50,7 @@ export function spawnGroup(N, early) {
 function hitNod(N, e) {
   const n = N.nod; if (n.inv > 0 || n.safe > 0 || N.phase !== 'play') return;
   if (shield(N)) return;
-  N.calm = 0; const loss = 1.5 * (1 - N.S.safe); N.left -= loss; n.inv = 1.1; n.hurt = 1; const d = Math.hypot(n.x - e.x, n.y - e.y) || 1; n.kx = (n.x - e.x) / d * 330; n.ky = (n.y - e.y) / d * 240; N.combo = 0;
+  N.calm = 0; const loss = 1.5 * (1 - N.S.safe); N.left = Math.max(0, N.left - loss); n.inv = 1.1; n.hurt = 1; const d = Math.hypot(n.x - e.x, n.y - e.y) || 1; n.kx = (n.x - e.x) / d * 330; n.ky = (n.y - e.y) / d * 240; N.combo = 0;
   N.ev.push({ k:'ouch', x:n.x, y:n.y - 60, loss });
   if (N.snooze) wake(N); }
 
@@ -99,13 +102,15 @@ export function step(N, I) {
   shots(N, dt); clap(N, dt);
   foes(N, dt); lint(N, dt);
   if (N.phase === 'over') return; // beim Aufschrecken aus dem Snooze endet alles sofort
-  if (N.phase === 'play') { const g = group(N); N.spawnT += dt * M.spawn * N.S.spawn * BUNCH.spawn ** (N.S.bunch || 0) * (1 + .01 * N.floor) * (N.snooze ? 1.3 : 1); while (N.spawnT >= g) { N.spawnT -= g; if (own(N) < N.cap * Math.min(2, N.S.spawn)) spawnGroup(N); } if (own(N) < 3) N.spawnT += dt * 3; rain(N, dt); }
-  if (N.phase === 'play') { sheep(N, dt); parade(N, add); mark(N, dt); }
+  const boxed = !!N.chest?.on; // Truhenzeit: kein Nachschub
+  if (N.phase === 'play' && !boxed) { const g = group(N); N.spawnT += dt * M.spawn * N.S.spawn * BUNCH.spawn ** (N.S.bunch || 0) * (1 + .01 * N.floor) * (N.snooze ? 1.3 : 1); while (N.spawnT >= g) { N.spawnT -= g; if (own(N) < N.cap * Math.min(2, N.S.spawn)) spawnGroup(N); } if (own(N) < 3) N.spawnT += dt * 3; }
+  if (N.phase === 'play') rain(N, dt);
+  if (N.phase === 'play') { sheep(N, dt); if (!boxed) parade(N, add); mark(N, dt); }
   roll(N, dt); moods(N, dt);
   if (N.chest) N.chest.hit = Math.max(0, N.chest.hit - dt * 6);
   collect(N, dt, false);
   if (N.phase === 'play' && N.open && Math.abs(n.x - HOLE.x) < 46 && n.y < HOLE.y + 52) { N.phase = 'down'; N.pt = 0; n.hold = n.charge = n.dash = n.dashT = 0; if (N.floor > N.best) N.best = N.floor; N.ev.push({ k:'down', floor:N.floor }); return; }
-  if (N.phase === 'play' && (N.snooze || !N.chest?.on)) { N.left -= dt; if (N.snooze) N.snooze.left = Math.max(0, N.left); if (N.left <= 0) timeUp(N); } }
+  if (N.phase === 'play') { const resting = boxed && !N.snooze && (N.chest?.rest ?? 0) > 0; if (resting) N.chest.rest -= dt; else N.left = Math.max(0, N.left - dt); if (N.snooze) N.snooze.left = N.left; if (N.left <= 0) timeUp(N); } }
 
 const own = N => N.parade || N.paraded ? N.foes.reduce((s, e) => s + !e.par, 0) : N.foes.length;
 // Loose Threads: immer ein Fret trägt den losen Faden
