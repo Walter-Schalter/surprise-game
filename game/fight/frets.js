@@ -53,7 +53,7 @@ function walk(N, e, dt, dx, dy, d) {
   else if (Math.abs(e.vx) > 6) e.f = Math.sign(e.vx);
   // Downling: weicht dem Ausholen aus
   if (e.k === 'down' && e.dodge <= 0 && N.nod.sw < .05 && d < DODGE.range) { e.dodge = DODGE.cd; if (N.rnd() < DODGE.chance) { const s = N.rnd() < .5 ? -1 : 1; e.kx += (-dx / d * .6 - dy / d * s) * DODGE.push; e.ky += (-dy / d * .6 + dx / d * s) * DODGE.push * .7; N.ev.push({ k:'flutter', x:e.x, y:e.y - 20, id:e.id }); } }
-  e.cd -= dt; if (e.cd <= 0 && !e.rare && !e.gold && d < I.near && N.busy < N.maxBusy) { e.st = 'tell'; e.c = 0; e.f = Math.sign(dx) || 1; e.faceT = ARMOR.turn; N.ev.push({ k:'tell', x:e.x, y:e.y, id:e.id }); } }
+  e.cd -= dt; if (e.cd <= 0 && !e.rare && !e.gold && d < I.near && N.busy < N.maxBusy) { N.busy++; e.st = 'tell'; e.c = 0; e.f = Math.sign(dx) || 1; e.faceT = ARMOR.turn; N.ev.push({ k:'tell', x:e.x, y:e.y, id:e.id }); } }
 
 function launch(N, e, d) {
   e.st = 'rush'; e.c = 0; e.lintT = 0; e.bounced = false;

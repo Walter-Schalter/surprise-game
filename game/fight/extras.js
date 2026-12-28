@@ -1,5 +1,5 @@
 // Was sonst noch im Zimmer passiert: Schaf, Wecker, Parade, Gähnen, Schneeball, Schnarch-Schild, Schlafwandeln.
-import { M } from '../core/data.js'; import { hurt, ARENA, MARBLE } from './hit.js';
+import { M } from '../core/data.js'; import { hurt, ARENA, MARBLE } from './hit.js'; import { SPECIAL } from './special.js';
 export const SHEEP = { after:1.5, speed:185, secs:.75 };            // d10: je Stufe 0,75 s, getroffen wird es meistens
 export const CLOCK = { radius:340, dmg:1.5, push:820, stun:1.2 };    // s4
 export const PARADE = { count:22, speed:95, loot:2, hp:.6, from:5, to:9 }; // n5
@@ -48,8 +48,17 @@ export function parade(N, make) {
   N.paraded = true; const f = N.rnd() < .5 ? 1 : -1, y = N.rnd.range(ARENA.y0 + 90, ARENA.y1 - 90), kinds = N.mix.map(m => m[0]);
   for (let i = 0; i < PARADE.count; i++) { const x = (f > 0 ? ARENA.x0 : ARENA.x1) - f * (20 + i * 30), e = make(N, kinds[i % kinds.length], x, y + (i % 2 ? 26 : -26)); Object.assign(e, { par:true, f, hp:e.hp * PARADE.hp, max:e.max * PARADE.hp, born:1 }); }
   N.ev.push({ k:'parade', x:f > 0 ? ARENA.x0 : ARENA.x1, y, dir:f }); }
+// Besonderheit „Parade“: einer nach dem anderen kommt aus der einen Wand und verschwindet in der anderen
+export function column(N, make, dt) {
+  const q = N.file; if (!q || (q.t -= dt) > 0) return;
+  q.t += SPECIAL.parade.step; const x = q.f > 0 ? ARENA.x0 : ARENA.x1, kinds = N.mix.map(m => m[0]), e = make(N, kinds[q.n % kinds.length], x, q.y + (q.n % 2 ? 26 : -26));
+  Object.assign(e, { par:true, inside:true, f:q.f, hp:e.hp * PARADE.hp, max:e.max * PARADE.hp });
+  if (!q.n) N.ev.push({ k:'parade', x, y:q.y, dir:q.f });
+  if (++q.n >= SPECIAL.parade.count) N.file = null; }
 // Ein Fret im Zug läuft einfach geradeaus. false = er ist drüben wieder draußen
-export function march(e, dt) { e.vx += (e.f * PARADE.speed - e.vx) * 6 * dt; e.vy *= .9; e.x += (e.vx + e.kx) * dt; e.y += (e.vy + e.ky) * dt; e.kx *= .88; e.ky *= .88; return e.f > 0 ? e.x < ARENA.x1 + 40 : e.x > ARENA.x0 - 40; }
+export function march(e, dt) { e.vx += (e.f * PARADE.speed - e.vx) * 6 * dt; e.vy *= .9; e.x += (e.vx + e.kx) * dt; e.y += (e.vy + e.ky) * dt; e.kx *= .88; e.ky *= .88;
+  if (!e.inside) return e.f > 0 ? e.x < ARENA.x1 + 40 : e.x > ARENA.x0 - 40;
+  e.y = Math.max(ARENA.y0, Math.min(ARENA.y1, e.y)); e.x = e.f > 0 ? Math.max(ARENA.x0, e.x) : Math.min(ARENA.x1, e.x); return e.f > 0 ? e.x < ARENA.x1 : e.x > ARENA.x0; }
 
 // Combo Yawn: alle 15 Treffer ohne Pause gähnt Nod, ringsum fallen die Augen zu
 export function yawn(N) {

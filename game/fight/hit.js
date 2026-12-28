@@ -1,5 +1,5 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
-import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR } from './frets.js'; import { share, burstAt } from './pillow.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js';
+import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR } from './frets.js'; import { share, burstAt } from './pillow.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js'; import { SPECIAL } from './special.js';
 export const ARENA = { x0:46, x1:1234, y0:238, y1:700 }, HOLE = { x:640, y:172 }, CHEST = { x:640, y:330 };
 export const LUCKY_MORE = .25;                          // f11: Knöpfe fallen je Stufe 25 % öfter
 export const NOSE = .25;                                // f7: das gewählte Material je Stufe 25 % öfter
@@ -34,7 +34,7 @@ export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
   e.dead = true; const S = N.S, I = INFO[e.k]; N.kills++; N.killsAll++;
   // s6 Overslept: ab dem 3. Snooze tragen Starke mit Glück doppelt
   const heavy = e.strong && S.heavy && N.snooze?.n >= 3 && N.rnd() < S.heavy / 3 ? 2 : 1;
-  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.gold ? GOLD.loot : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * heavy);
+  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.gold ? e.worth || GOLD.loot : 1) * (N.special === 'Quiet Night' ? SPECIAL.quiet.loot : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * heavy);
   N.ev.push({ k:'pop', x:e.x, y:e.y, kind:e.k, strong:e.strong, z:e.z, dx, dy });
   if (S.lucky && N.rnd() < LUCKY.chance * S.lucky * (1 + LUCKY_MORE * S.buttons)) { const l = drop(N, e.x, e.y, I.mat, n * LUCKY.times, dx, { lucky:true }); N.ev.push({ k:'lucky', x:e.x, y:e.y - 20, m:I.mat, n:l.n }); }
   else { const pieces = Math.min(n, e.gold ? GOLD.pieces : e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx); }
