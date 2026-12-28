@@ -5,6 +5,7 @@ export const PATCH = Object.fromEntries(QUILT.map(n => [n.id, n]));
 export const BUILT = new Set('w1 w2 w3 w4 w5 d1 d2 d3 d4 t1 t2 f1 f2 f4 n1 n4 t3 t6'.split(' '));
 QUILT.forEach(n => { if (n.mark === 'Z' && /^(Firmer Stuffing|Quick Wrists|Long Pillowcase|Deeper Breath|Slipper Skates|Fluffier Frets|Neat Stitches|Restless Night)/.test(n.name)) BUILT.add(n.id); });
 't4 t7 t8 t9 t11 t13'.split(' ').forEach(id => BUILT.add(id)); // Werkstatt, Aufgabe 04 Teil 2
+'t15 t17 f14 f16 f19'.split(' ').forEach(id => BUILT.add(id)); // Werkstatt, Aufgabe 04 Teil 3; f12, f13 und f17 erst mit ihrer Wirkung im Kampf
 // Kampf-Flicken (Aufgabe 03)
 'w6 d5 s1 s3 f3 n2 f5 n3 w8 w9 w10 d8 s2 d6 n5 d9 n7 f8 w13 s4 w16 s5 d10 f11 d11 d12 f7'.split(' ').forEach(id => BUILT.add(id));
 // Zahl-Flicken wirken wie in den Daten. Diese hier wirken im Spiel anders als im Modell:
@@ -22,4 +23,5 @@ export function derive(q = {}) {
   s.night = Math.min(M.maxNight, M.sleep + s.time); s.over = Math.max(0, M.sleep + s.time - M.maxNight);
   s.knot = q.t3 || 0; s.regulars = q.t6 || 0; s.yield = 1 + .08 * (q.t2 || 0); // Werkstatt
   s.pockets = 1 + (q.t4 ? 1 : 0) + (q.t9 ? 1 : 0); s.mill = q.t7 || 0; s.paws = q.t8 || 0; s.window = q.t11 || 0; s.bulk = q.t13 || 0;
+  s.night2 = q.t15 || 0; s.master = q.t17 || 0; s.finds = q.f14 || 0; s.luck = s.keep * 1.05 ** (q.f16 || 0); s.string = q.f12 || 0; s.gold = q.f13 || 0; s.split = q.f17 || 0; // Werkstatt und Fundstücke bis Ebene 50
   return s; }
