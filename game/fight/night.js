@@ -63,7 +63,7 @@ function enter(N, first) {
 
 export function spawn(N, early) {
   let x, y, g = 0; const R = N.rnd, n = N.nod;
-  do { x = R.range(ARENA.x0 + 20, ARENA.x1 - 20); y = R.range(ARENA.y0 + 20, ARENA.y1 - 10); } while (++g < 25 && Math.hypot(x - n.x, (y - n.y) * 1.3) < (early ? 150 : 190));
+  do { x = R.range(ARENA.x0 + 40, ARENA.x1 - 40); y = R.range(ARENA.y0 + 34, ARENA.y1 - 24); } while (++g < 25 && Math.hypot(x - n.x, (y - n.y) * 1.3) < (early ? 150 : 190));
   const k = choose(N, N.mix), strong = N.spawned++ === N.strongAt || (N.S.big > 0 && R() < BIG.chance * N.S.big / N.tw.swarm);
   const e = add(N, k, x, y, strong); if (N.floor <= PEACE) e.cd = 1e9; // auf den ersten Ebenen greift niemand an
   if (N.tw.huge && !strong && R() < N.tw.huge) { Object.assign(e, { huge:true, strong:true, z:HUGE.z, hp:e.hp * HUGE.hp, max:e.max * HUGE.hp }); N.ev.push({ k:'huge', x, y:y - 40, id:e.id }); return e; }
@@ -189,7 +189,7 @@ function alarmClock(N, dt) {
   N.clock = { x, y, bonus:BONUS.secs }; N.ev.push({ k:'clock', x, y }); }
 
 // Die allererste Nacht: wenige Frets, gemächlicher Nachschub, die Uhr wartet auf den ersten Erfolg
-export const FIRST = { start:10, cap:12, refill:.8, never:8 }, PEACE = 2;
+export const FIRST = { start:13, cap:15, refill:.8, never:8 }, PEACE = 2;
 export const CROWD = 60; // n12 Overcrowded: kein Nachschub-Limit mehr, mindestens so viele, und immer mehr als ohne
 export const MOST = 240;  // mehr sind nie im Zimmer, damit es flüssig bleibt
 // Höchstzahl im Zimmer. Eine Regel, die Gewimmel verspricht, bringt nie weniger als ohne sie

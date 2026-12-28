@@ -46,6 +46,9 @@ export const LINT = { every:.09, life:1.2, near:24, slow:.65 };  // Faden der Wo
 export const LEARN = { until:5, more:.12 };
 // Gemütliche Menge: Die Frets trippeln langsam, die meisten haben es nicht auf Nod abgesehen
 export const CALM = { pace:.65, hunt:.4, kinds:new Set(['bunny', 'sock', 'wool', 'down', 'button']) };
+const calm = (N, e) => CALM.kinds.has(e.k) && !e.rare && !e.gold && !e.guard && !N.tw.border && !N.tw.copycat && !N.tw.backwards;
+// Beim Bummeln halten sie sich vom Rand weg, sonst sammeln sie sich an den Wänden
+function inward(e, a) { const x = Math.cos(a) + (e.x < ARENA.x0 + 60 ? 1 : e.x > ARENA.x1 - 60 ? -1 : 0), y = Math.sin(a) + (e.y < ARENA.y0 + 45 ? 1 : e.y > ARENA.y1 - 45 ? -1 : 0); return Math.atan2(y, x); }
 // Bis Ebene 10 dauert jedes Ausholen mindestens so lange, damit man jeden Angriff kommen sieht
 export const WARN = { min:1, until:10 };
 export const tellSlow = (floor, tell) => Math.max(floor <= WARN.until ? WARN.min / tell : 1, 1 + LEARN.more * Math.max(0, LEARN.until - floor));
@@ -61,7 +64,7 @@ function steer(N, e, dx, dy, d) {
   const lead = e.pack && N.foes.find(o => o.id === e.pack && !o.dead);
   if (lead) { const lx = lead.x - e.x, ly = lead.y - e.y, q = Math.hypot(lx, ly) || 1; if (q > 58) { e.ax = lx / q; e.ay = ly / q * .7; e.turn = e.c + .35; } else { e.ax = lead.ax; e.ay = lead.ay; e.turn = e.c + .3 + R() * .4; } return; }
   e.pack = 0;
-  const near = d < I.near * 2.2 && R() < N.nerve * CALM.hunt, a = near || e.k === 'button' && R() < .7 ? Math.atan2(dy, dx) + (R() - .5) * (e.k === 'button' ? .6 : 1.2) : R() * 6.283; e.ax = Math.cos(a); e.ay = Math.sin(a) * .7; }
+  const near = d < I.near * 2.2 && R() < N.nerve * CALM.hunt; let a = near || e.k === 'button' && R() < .7 ? Math.atan2(dy, dx) + (R() - .5) * (e.k === 'button' ? .6 : 1.2) : R() * 6.283; if (!near && calm(N, e)) a = inward(e, a); e.ax = Math.cos(a); e.ay = Math.sin(a) * .7; }
 
 function walk(N, e, dt, dx, dy, d) {
   const I = INFO[e.k]; if (e.c > e.turn && e.k !== 'cogling') steer(N, e, dx, dy, d);
@@ -94,7 +97,7 @@ function walk(N, e, dt, dx, dy, d) {
   if (e.rare || e.gold) { if (d < 260) { ax = -dx / d; ay = -dy / d; } pace = 1.5; }
   // n8: Wachen eilen zur Truhe
   if (e.guard && N.chest?.on) { const cx = N.chest.x - e.x, cy = N.chest.y - e.y, q = Math.hypot(cx, cy); if (q > 150) { ax = cx / q; ay = cy / q; pace = 2.2; } else e.guard = false; }
-  if (!(e.k === 'ropeworm' && e.hold) && e.k !== 'clockmoth') { const v = I.v * pace * (CALM.kinds.has(e.k) && !e.rare && !e.gold && !e.guard && !N.tw.border && !N.tw.copycat && !N.tw.backwards ? CALM.pace : 1); e.vx += (ax * v - e.vx) * 6 * dt; e.vy += (ay * v - e.vy) * 6 * dt; }
+  if (!(e.k === 'ropeworm' && e.hold) && e.k !== 'clockmoth') { const slow = calm(N, e); if (slow) { if (e.x < ARENA.x0 + 46 && ax < 0 || e.x > ARENA.x1 - 46 && ax > 0) { ax = -ax; e.ax = -e.ax; } if (e.y < ARENA.y0 + 36 && ay < 0 || e.y > ARENA.y1 - 36 && ay > 0) { ay = -ay; e.ay = -e.ay; } } /* an der Wand kehren sie um */ const v = I.v * pace * (slow ? CALM.pace : 1); e.vx += (ax * v - e.vx) * 6 * dt; e.vy += (ay * v - e.vy) * 6 * dt; }
   if (e.k === 'button') { if (e.faceT <= 0 && Math.abs(dx) > 8 && Math.sign(dx) !== e.f) { e.f = Math.sign(dx); e.faceT = ARMOR.turn; } } // dreht sich träge
   else if (Math.abs(e.vx) > 6) e.f = Math.sign(e.vx);
   // Downling: weicht dem Ausholen aus
