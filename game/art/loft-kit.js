@@ -24,7 +24,7 @@ export const at = (c, x, y, fn, r = 0, sx = 1, sy = sx) => { c.save(); c.transla
 // Einmal malen, dann zeigen. Bis zu zwei Schärfen je Bild bleiben liegen, etwa vor und nach dem Drehen des Handys
 const store = new Map(), sheet = (w, h) => Object.assign(document.createElement('canvas'), { width:Math.ceil(w), height:Math.ceil(h) });
 export function once(c, key, x, y, w, h, draw, max = 3) { const m = c.getTransform(), K = Math.max(.25, Math.min(max, Math.ceil(Math.hypot(m.a, m.b) * 4 - .01) / 4)); let L = store.get(key); if (!L) store.set(key, L = []); const need = Math.hypot(m.a, m.b); let e = L.find(q => q.K >= Math.min(max, need) * .97 && q.K <= Math.max(.25, need) * 1.7);
-  if (!e) { const v = sheet(w * K, h * K), q = v.getContext('2d'); q.scale(K, K); q.translate(-x, -y); q.lineCap = q.lineJoin = 'round'; draw(q); e = { K, v }; L.unshift(e); if (L.length > 2) L.pop(); } c.drawImage(e.v, x, y, e.v.width / K, e.v.height / K); }
+  if (!e) { const v = sheet(w * K, h * K), q = v.getContext('2d'); q.scale(K, K); q.translate(-x, -y); q.lineCap = q.lineJoin = 'round'; draw(q); e = { K, v }; L.unshift(e); if (L.length > 2) L.pop(); } c.drawImage(e.v, x, y, e.v.width / e.K, e.v.height / e.K); }
 export const forget = () => store.clear();
 // Flamme und Kerzenstummel
 export function flame(c, x, y, t, z = 1) { const w = Math.sin(t * 7) * 1.5 + Math.sin(t * 17.3) * .7, h = 1 + Math.sin(t * 9.1) * .05; at(c, x, y, () => { part(c, `M0 1C-8-2-7-13 ${w}-24C7-13 8-2 0 1Z`, { f:'#f2a03e', l:'#a4521f', w:1.5 }); c.fillStyle = '#ffe8a4'; c.fill(el(w * .15, -6, 3, 5.6)); }, 0, z, z * h); }

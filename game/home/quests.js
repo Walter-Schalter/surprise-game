@@ -24,6 +24,7 @@ export function report(st, k, n = 1, m) { if (!st.nights) return; const q = ques
 export function claim(st) { if (!done(st)) return null; const q = st.quest; st.beads += q.pay; st.quests = q.i + 1; st.quest = null; quest(st); return q; }
 // Nach jeder Nacht: Üblichen Ertrag mitschreiben, dann melden. bag = Beute der Nacht
 export function nightDone(st, { bag, kills, combo = 0 }) { const R = st.rate ??= { kills, mats:{}, sewn:{}, earn:0, combo }, mix = (a, b) => a + (b - a) * .4; R.kills = mix(R.kills, kills); R.combo = mix(R.combo, combo); for (const m of new Set([...Object.keys(R.mats), ...Object.keys(bag)])) R.mats[m] = R.mats[m] === undefined ? bag[m] : mix(R.mats[m], bag[m] || 0);
+  const q = quest(st); if (q.k === 'combo' && combo < q.n) q.n = Math.max(6, Math.floor(q.n * .92)); // zu schwer gewählt? Das Ziel kommt entgegen
   report(st, 'kill', kills); report(st, 'combo', combo); for (const m in bag) report(st, 'mat', bag[m], m); }
 // Nach dem Zuschneiden: Was die Nacht an Kissen und Winks bringt. Gemeldet wird erst beim Nähen und Verkaufen
 export function yields(st, made, sum) { const R = st.rate; if (!R) return; const mix = (a, b) => a === undefined ? b : a + (b - a) * .4, now = {}; for (const m of made) now[m.name] = (now[m.name] || 0) + m.n; for (const k of new Set([...Object.keys(R.sewn), ...Object.keys(now)])) R.sewn[k] = mix(R.sewn[k], now[k] || 0); R.earn = R.earn ? mix(R.earn, sum) : sum; }

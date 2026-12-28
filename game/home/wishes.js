@@ -1,6 +1,6 @@
 // Wer die Stammkunden sind: wie viel sie wollen, wie gut sie zahlen und was sie sagen. Regeln in workshop.js (newWishes, grant).
 // share = Anteil einer üblichen Nacht, pay = Vielfaches vom Preis, bead = Mondperle dazu, pick: new = nur das neueste Kissen, old = gern Altes
-export const STYLE = { calm:{ share:.12, pay:2, tag:'zahlt doppelt' }, grand:{ share:.4, pay:2, tag:'will viel, zahlt doppelt' }, tiny:{ share:.03, pay:5, tag:'will wenig, zahlt fünffach' }, picky:{ share:.1, pay:2.5, pick:'new', tag:'will nur das Neueste' }, old:{ share:.1, pay:3, pick:'old', tag:'mag Altes, zahlt dreifach' }, gift:{ share:.12, pay:1.5, bead:1, tag:'legt eine Mondperle dazu' } };
+export const STYLE = { calm:{ share:.25, pay:2, tag:'zahlt doppelt' }, grand:{ share:.8, pay:2, tag:'will viel, zahlt doppelt' }, tiny:{ share:.05, pay:5, tag:'will wenig, zahlt fünffach' }, picky:{ share:.2, pay:2.5, pick:'new', tag:'will nur das Neueste' }, old:{ share:.2, pay:3, pick:'old', tag:'mag Altes, zahlt dreifach' }, gift:{ share:.25, pay:1.5, bead:1, tag:'legt eine Mondperle dazu' } };
 // Stil | Bitte | Dank, in der Reihenfolge von GUESTS
 export const WHO = `calm|Meine Enkel schlafen nur auf deinen Kissen.|Huhu! Genau wie bestellt.
 grand|In der Backstube kippt nachts die ganze Schicht um.|Alle schnarchen. Danke!

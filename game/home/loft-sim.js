@@ -21,7 +21,7 @@ const rank = name => RECIPES.findIndex(r => r[1] === name);
 export const home = P => { for (const p of P) if (p.s === 2 || p.s === 5 || p.s === 6) p.s = 1; };
 export function createLoft(st, { x = SPOTS.bed - 120, helper = 0 } = {}) {
   const P = st.loft?.pieces || []; home(P);
-  return { st, x, vx:0, f:-1, held:0, wait:0, gap:LOFT.first, spot:null, bend:0, bendV:0, walk:0, goal:null, sewT:0, buyT:.6, sewN:1, buyN:1, helper, sew:boost(st, 'sew'), buy:boost(st, 'buy'), v:LOFT.v * boost(st, 'walk'), odd:null, bear:has(st, 'bear') ? { x:SPOTS.bench - 60, f:-1, walk:0, wait:0, home:true } : null, load:6, ev:[] }; }
+  return { st, x, vx:0, f:-1, held:0, wait:0, gap:LOFT.first, spot:null, bend:0, bendV:0, walk:0, goal:null, sewT:0, buyT:.6, sewN:1, buyN:1, helper, sew:boost(st, 'sew'), buy:boost(st, 'buy'), v:LOFT.v * boost(st, 'walk'), odd:null, bear:has(st, 'bear') ? { x:SPOTS.bench - 60, f:-1, walk:0, wait:0, home:true } : null, load:3, ev:[] }; }
 export const pieces = L => L.st.loft?.pieces || [];
 export const count = (L, s) => pieces(L).reduce((a, p) => a + (p.s === s), 0);
 export const near = L => { let best = null, bd = 1e9; for (const k in LOFT.reach) { const d = Math.abs(L.x - SPOTS[k]); if (d < LOFT.reach[k] && d < bd) { bd = d; best = k; } } return best; };
@@ -55,6 +55,6 @@ export function step(L, I, dt) {
 function run(L, dt) { const o = L.odd, d = o.x - L.x; o.t += dt; const lo = WORLD.x0 + 240, hi = WORLD.x1 - 20; if (o.x <= lo) o.f = 1; else if (o.x >= hi) o.f = -1; else if (Math.abs(d) < 170 && Math.sign(d) !== o.f && o.t > (o.turn || 0)) { o.f = Math.sign(d) || 1; o.turn = o.t + 1.1; } const tired = Math.max(.45, 1 - o.t / ODD.time * .6), pant = o.t % 3.4 > 2.7 ? .15 : 1; o.v = ODD.v * tired * pant; o.x = Math.max(lo, Math.min(hi, o.x + o.f * o.v * dt)); o.walk += o.v * dt;
   if (o.t > .8 && Math.abs(o.x - L.x) < ODD.catch) { o.p.s = 2; const n = o.p.odd; o.p.sum += n; delete o.p.odd; L.odd = null; L.ev.push({ k:'caught', p:o.p, n, x:o.x }); } else if (o.t > ODD.time) { o.p.s = 1; delete o.p.odd; L.odd = null; L.ev.push({ k:'fled', p:o.p, x:o.x }); } }
 // Der Helfer: holt fertige Kissen von der Bank, bringt sie zum Stand und wartet dann wieder an der Bank
-function carry(L, dt) { const b = L.bear, n = count(L, 6), more = count(L, 1) && n < L.load, busy = n || more, to = n && !(more && b.at === 'bench') ? SPOTS.stall + 95 : SPOTS.bench - 60, d = to - b.x; b.home = !busy; b.wait -= dt;
-  if (Math.abs(d) > 6) { b.at = null; b.f = Math.sign(d); const s = Math.min(Math.abs(d), 250 * dt); b.x += b.f * s; b.walk += s; return; } b.at = to < 600 ? 'stall' : 'bench'; if (b.wait > 0) return;
+function carry(L, dt) { const b = L.bear, n = count(L, 6), more = count(L, 1) && n < L.load, busy = n || more, to = n && !(more && b.at === 'bench') ? SPOTS.stall + 255 : SPOTS.bench - 60, d = to - b.x; b.home = !busy; b.wait -= dt;
+  if (Math.abs(d) > 6) { b.at = null; b.f = Math.sign(d); b.going = true; const s = Math.min(Math.abs(d), 250 * dt); b.x += b.f * s; b.walk += s; return; } b.going = false; b.at = to < 600 ? 'stall' : 'bench'; if (b.wait > 0) return;
   if (b.at === 'bench' && more) { mv(L, 1, 6, 'lift'); b.wait = .16; } else if (b.at === 'stall' && n) { mv(L, 6, 4, 'drop'); L.buyN = Math.max(count(L, 4), L.buyN); b.wait = .12; } }
