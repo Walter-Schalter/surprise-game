@@ -1,6 +1,6 @@
 # STATUS
 
-**Umbau, Stand 28.12. mittags: Schritt 1 ist im privaten Link und wartet auf Feedback.** Dachboden (`game/home/loft*.js`), Kegel mit Automatik-Schlag, kleiner Raum mit Falltür, 16 Frets und mehr je Ebene, neue Preise für Ebene 1 bis 25 (Automat: Ebene 5 nach 13, 10 nach 25, 25 nach 122 min). Mit simulierten Fingern geprüft, nicht auf echtem Handy. Danach: Extras der alten Werkstatt (Wünsche, Geschenke, Schaufenster) auf den Dachboden, Falltür als Ziel-Bild oben rechts, HP/PRICE sind bis Ebene 125 geeicht (Automat: Ebene 50 nach gut 6, 125 nach 17 bis 21 Stunden; rund ein Drittel der Nächte ohne Kauf, nach dem Feedback angehen). Die Räume ab Welt 2 sind für den neuen Kampf noch nicht umgebaut.
+**Umbau, Stand 28.12. mittags: Schritt 1 ist im privaten Link, Feedback: gefällt richtig gut. Snooze ist ausgebaut, eine Auswahl aus neuen Ideen steht aus.** Dachboden (`game/home/loft*.js`), Kegel mit Automatik-Schlag, kleiner Raum mit Falltür, 16 Frets und mehr je Ebene, neue Preise für Ebene 1 bis 25 (Automat: Ebene 5 nach 13, 10 nach 25, 25 nach 122 min). Mit simulierten Fingern geprüft, nicht auf echtem Handy. Danach: Extras der alten Werkstatt (Wünsche, Geschenke, Schaufenster) auf den Dachboden, Falltür als Ziel-Bild oben rechts, HP/PRICE sind bis Ebene 125 geeicht (Automat: Ebene 50 nach gut 6, 125 nach 17 bis 21 Stunden; rund ein Drittel der Nächte ohne Kauf, nach dem Feedback angehen). Die Räume ab Welt 2 sind für den neuen Kampf noch nicht umgebaut.
 
 Stand 28.12.2026
 - [x] Recherche, Plan, Grafikstil, Figuren abgenommen
@@ -15,7 +15,7 @@ Stand 28.12.2026
 - [x] Endabnahme durch den Prüfer (Runde 6), die fünf wichtigsten Funde behoben. Kleine Reste stehen in `tasks/check.md` (V6, V7 und „Weitere Reste“)
 - [ ] **Als Nächstes: Umbau nach `REWORK.md`** (erstes Feedback ist da). Schritt 1 mit Ebene 1 bis 10, dann ausprobieren lassen, erst danach die späteren Welten nachziehen
 
-Stand im privaten Link: Commit `48d84d7`
+Stand im privaten Link: Commit `d4a1647`
 
 **Regeln für alle Bau-Chats:** `game/README.md` und `tasks/README.md`.
 
