@@ -1,0 +1,59 @@
+// Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
+import { M } from '../core/data.js'; import { INFO, choose, ARMOR } from './frets.js'; import { share } from './pillow.js';
+export const ARENA = { x0:46, x1:1234, y0:238, y1:700 }, HOLE = { x:640, y:172 }, CHEST = { x:640, y:330 };
+const SNOOZE_LOOT = 1.5;
+export const LUCKY = { chance:.01, times:10 };          // f3, je Stufe 1 %
+export const STORM = { every:40, time:3, pieces:6, more:3, fall:.6 }; // f5: Stücke = 6 + 3 je Stufe
+export const BIG = { chance:.01, bead:1.2 };            // n2, je Stufe
+// Zufällig runden: 2,4 ist meist 2 und manchmal 3, im Mittel genau 2,4
+export const chance = (N, x) => Math.floor(x) + (N.rnd() < x % 1 ? 1 : 0);
+// Beutemenge eines Frets mit n Teilen auf der jetzigen Ebene
+export const worth = (N, n) => n * M.lootG ** (N.floor - 1) * N.S.fluff * (1 + N.S.over * .015);
+
+// Schaden an einem Fret. dx, dy = Richtung des Rückstoßes (vom Angreifer weg)
+export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src = 'swing', stun = 0 } = {}) {
+  if (e.dead || e.born < .5) return false;
+  // Buttonbug: von vorn prallt es ab, von hinten ist er weich. WHUMP und Rundumschlag gehen durch den Panzer.
+  if (e.k === 'button' && !whump && dx && src !== 'spin' && src !== 'knot') { const front = dx * e.f < 0; dmg *= front ? ARMOR.front : ARMOR.back; if (front) { N.ev.push({ k:'clank', x:e.x + e.f * 16, y:e.y - 24 * e.z }); push *= .5; } }
+  e.hp -= dmg; e.hit = 1; const w = push * INFO[e.k].light / (e.strong ? 2.6 : 1); e.kx += dx * w; e.ky += dy * w;
+  if (e.st !== 'rush' && !e.strong) { e.stun = Math.max(e.stun, stun || (whump ? .5 : .16)); if (e.st === 'tell') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
+  N.ev.push({ k:'hit', x:e.x, y:e.y - 26 * e.z, dmg, whump, id:e.id, kind:e.k, src });
+  if (src !== 'knot') share(N, e, dmg);
+  if (e.hp <= 0 && !e.dead) kill(N, e, dx, dy);
+  return true; }
+
+export function kill(N, e, dx = 0, dy = 0) {
+  e.dead = true; const S = N.S, I = INFO[e.k]; N.kills++; N.killsAll++;
+  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1));
+  N.ev.push({ k:'pop', x:e.x, y:e.y, kind:e.k, strong:e.strong, z:e.z, dx, dy });
+  if (S.lucky && N.rnd() < LUCKY.chance * S.lucky) { const l = drop(N, e.x, e.y, I.mat, n * LUCKY.times, dx, { lucky:true }); N.ev.push({ k:'lucky', x:e.x, y:e.y - 20, m:I.mat, n:l.n }); }
+  else { const pieces = Math.min(n, e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx); }
+  if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead * BIG.bead ** S.big)) drop(N, e.x, e.y, 'bead', 1, dx);
+  if (S.storm && ++N.stormK >= STORM.every) { N.stormK = 0; N.storm = STORM.time; N.ev.push({ k:'storm', x:640, y:360, secs:STORM.time }); }
+  if (!N.open && N.kills >= N.quota) { if (N.chest) { if (!N.chest.on) { N.chest.on = true; N.ev.push({ k:'chestOn', x:N.chest.x, y:N.chest.y }); } } else openHole(N); } }
+
+// Fluff Storm: Beute regnet rings um Nod herunter
+export function rain(N, dt) {
+  if (N.storm <= 0) return;
+  N.storm -= dt; N.rainT += dt * (STORM.pieces + STORM.more * N.S.storm) / STORM.time;
+  while (N.rainT >= 1) {
+    N.rainT--; const R = N.rnd, x = Math.max(ARENA.x0 + 20, Math.min(ARENA.x1 - 20, N.nod.x + R.range(-300, 300))), y = Math.max(ARENA.y0 + 10, Math.min(ARENA.y1, N.nod.y + R.range(-170, 170)));
+    const l = drop(N, x, y, INFO[choose(N, N.mix)].mat, Math.max(1, chance(N, worth(N, 1))), 0, { rain:true, dur:STORM.fall });
+    l.gx = l.sx = l.x = l.px = x; l.gy = y; l.sy = l.y = l.py = y - 420; } }
+
+export function openHole(N) { N.open = true; N.ev.push({ k:'open', x:HOLE.x, y:HOLE.y }); }
+
+// Ein Beutestück fliegt aus (x, y) heraus und bleibt liegen. In der Snooze-Zeit zählt alles 1,5-fach und wird gemerkt.
+export function drop(N, x, y, m, n, dx = 0, extra) {
+  const R = N.rnd, a = R() * 6.283, d = R.range(16, 52), snz = !!N.snooze;
+  if (snz) n = chance(N, n * SNOOZE_LOOT);
+  const l = { m, n, x, y:y - 18, sx:x, sy:y - 18, gx:Math.max(ARENA.x0, Math.min(ARENA.x1, x + Math.cos(a) * d + dx * 26)), gy:Math.max(ARENA.y0, Math.min(ARENA.y1, y + Math.sin(a) * d * .6)), a:0, fly:0, r:R.range(-.5, .5), px:x, py:y - 18, snz, ...extra };
+  N.loot.push(l); return l; }
+
+// Die große Truhe einstecken lassen. power = Zahl der Schläge auf einmal
+export function hitChest(N, power = 1) {
+  const b = N.chest; if (!b?.on) return false;
+  b.hp -= power; b.hit = 1; N.ev.push({ k:'chestHit', x:b.x, y:b.y - 40, left:Math.max(0, b.hp) / b.max });
+  drop(N, b.x, b.y, INFO[N.mix[N.mix.length - 1][0]].mat, Math.max(1, Math.round(M.lootG ** (N.floor - 1) * N.S.fluff)), N.nod.f);
+  if (b.hp <= 0) { N.ev.push({ k:'chestOpen', x:b.x, y:b.y }); for (let i = 0; i < 3; i++) drop(N, b.x, b.y, 'bead', 1, (i - 1) * 1.5); N.chests.push(N.floor); N.chest = null; openHole(N); }
+  return true; }

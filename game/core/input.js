@@ -1,7 +1,7 @@
 // Eingabe als Absicht: Richtung und Tasten. Maus, Tastatur, Finger und Controller liefern dasselbe.
 export function createInput(stage, toWorld) {
   const I = { mode:matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse', x:0, y:0, held:{}, hit:{}, stick:null, enabled:true }, keys = new Set(); let ptr = null, touchId = null;
-  const MAP = { Space:'dash', ShiftLeft:'dash', KeyE:'throw', KeyQ:'snooze', Enter:'ok', Escape:'menu' };
+  const MAP = { Space:'dash', ShiftLeft:'dash', KeyE:'throw', KeyF:'charge', KeyQ:'snooze', Enter:'ok', Escape:'menu' };
   const setMode = m => { if (I.mode !== m) { I.mode = m; document.documentElement.dataset.input = m; } }; document.documentElement.dataset.input = I.mode;
   I.press = b => { if (!I.held[b]) I.hit[b] = true; I.held[b] = true; }; I.release = b => { I.held[b] = false; };
   addEventListener('keydown', e => { if (e.repeat || /INPUT|TEXTAREA/.test(e.target.tagName)) return; keys.add(e.code); if (/^(Key[WASD]|Arrow)/.test(e.code)) setMode('keys'); if (MAP[e.code]) I.press(MAP[e.code]); if (I.enabled && /^(Arrow|Space)/.test(e.code)) e.preventDefault(); });
@@ -15,5 +15,5 @@ export function createInput(stage, toWorld) {
     if (I.mode === 'touch') { if (I.stick) { x = (I.stick.x - I.stick.x0) / 46; y = (I.stick.y - I.stick.y0) / 46; if (Math.hypot(x, y) < .14) x = y = 0; } }
     else if (I.mode === 'keys') { x = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0); y = (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0); }
     else if (I.mode === 'mouse' && ptr) { const w = toWorld(ptr[0], ptr[1]), dx = w.x - nod.x, dy = w.y + 26 - nod.y, d = Math.hypot(dx, dy); if (d > 12) { const k = Math.min(1, d / 70) / d; x = dx * k; y = dy * k; } }
-    const d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d; } const out = { x, y, charge:!!I.held.charge, dash:!!I.hit.dash, throw:!!I.hit.throw, snooze:!!I.hit.snooze }; I.hit = {}; return out; };
+    const d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d; } const out = { x, y, charge:!!I.held.charge, dash:!!I.hit.dash && !I.ring, throw:!!I.hit.throw, snooze:!!(I.hit.snooze || I.ring && (I.hit.dash || I.hit.ok)) }; I.hit = {}; return out; };
   return I; }
