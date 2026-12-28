@@ -3,7 +3,8 @@
 **Umbau, Stand 28.12. nachmittags: Ausbau nach Auswahl 1, 2, 5, 6 und den Zusatzwünschen.**
 - Fertig und im privaten Link: wachsender Dachboden (`home/grow.js`), Kundenwünsche mit Herzen (`home/wishes.js`), Morgenbilanz (`home/loft-ui.js`), mitwachsende Aufgaben (`home/quests.js`), Fehlnaht (`home/rare.js`).
 - Überraschungen in der Nacht (`fight/treats.js`): Nacht 3 Gold, 5 Mondstrahl, 8 Riese, danach rund 35 %. Im privaten Link.
-- In Arbeit im Kampf-Chat (`claude/fight-03`): Adoption (`adopt`, `home`, `N.adopted`). Die Seite des Dachbodens ist dafür schon fertig. Danach: Riese auf Ebene 16 lohnt sich noch nicht (Automat −7 %).
+- Adoption (`fight/adopt.js`, `home/rare.js`): ab Ebene 5 selten, spätestens nach 45 Nächten. Im privaten Link. Damit ist die ganze Auswahl fertig, Feedback steht aus.
+- In Arbeit im Kampf-Chat (`claude/fight-03`): Der Riese soll sich auch auf Ebene 16 lohnen (Automat −7 %).
 - Tempo (Automat, mit Wünschen und Aufgaben): Ebene 5 nach 14, 10 nach 23, 25 nach 98 min, 4 % Nächte ohne Kauf.
 - Offen: Räume ab Welt 2 für den neuen Kampf umbauen, dort auch die rund 40 % Nächte ohne Kauf. Restliche Extras der alten Werkstatt auf den Dachboden. Falltür als Ziel-Bild oben rechts.
 

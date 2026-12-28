@@ -47,3 +47,4 @@
 @media(max-width:940px){.lhint{left:42%}}
 @media(max-width:760px){.lhint{left:50%}.lquest{width:190px}}
 @media(prefers-reduced-motion:reduce){.lquest.in,.lmorn,.lask .note,.lquest strong{animation:none}}
+.lbanner{isolation:isolate}.lbanner::before{content:'';position:absolute;inset:-26px -70px;z-index:-1;background:radial-gradient(closest-side,#1a1220d9,#1a122099 60%,#1a122000);pointer-events:none}
