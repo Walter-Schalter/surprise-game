@@ -105,3 +105,7 @@
 @media(max-height:460px){.twist:first-child{min-height:50px;padding:3px 10px}.twist:first-child canvas{width:38px!important}}
 @media(max-height:380px){#twists .cover{padding:9px 14px 10px;gap:5px}#twists h2{display:flex;align-items:baseline;gap:12px}#twists h2 small{margin:0}#twists header button{min-height:44px}.twists{gap:5px;padding:3px 3px 5px}.twist{min-height:57px;padding:3px 9px 4px 6px}.twist b{font-size:15.5px}.twist small{margin-top:1px;line-height:1.15}.twist:first-child{min-height:44px;padding:1px 10px}}
 @media(max-height:380px){.twists{grid-template-columns:repeat(3,1fr)}.twist{gap:7px;padding-right:6px}.twist:not(:first-child) canvas{width:38px!important}.twist b{font-size:14.5px;letter-spacing:-.01em}.twist small{font-size:12.5px}}
+.pays{display:inline-flex;align-items:center;gap:3px;font-weight:800;color:#8a5230;white-space:nowrap}.askfor .pays{font-size:13px}.line.tenfold{background:rgba(232,176,74,.28);border-radius:9px}.line.tenfold small{color:#8a5230;font-weight:800}.tip canvas{vertical-align:-3px;margin-right:5px}.call b canvas{vertical-align:-3px}
+.call span{text-wrap:balance}@media(max-width:800px){.tab{font-size:14px;gap:4px;padding:2px 9px 2px 5px}.tab canvas{width:27px!important;height:auto!important}}
+.askfor .pays canvas{width:16px!important;height:16px!important}@media(max-width:800px){.tabs{gap:6px!important}.tab{font-size:13.5px;padding:2px 7px 2px 4px}}
+.line .pays{display:inline-flex;margin:0;gap:4px;line-height:1}.askfor .pays{margin-left:3px}.pays span{line-height:1}
