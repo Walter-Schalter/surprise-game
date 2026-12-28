@@ -1,4 +1,7 @@
 # STATUS
+
+**Umbau, Stand 28.12. mittags:** Dachboden spielbar (`game/home/loft-sim.js` Regeln, `game/home/loft.js` Ablauf, `game/art/loft*.js` Bilder), Maschine und Kunden arbeiten allein, auch an der Decke. Video des Besitzers ausgewertet (`design/CHEF_KNIGHT_NOTES.md` oben, Zahlen in `REWORK.md` unten). Offen: Kampf aus `claude/fight-03` einmischen, Flicken und Preise für Ebene 1 bis 10 neu, Rezept-Feier, Extras der alten Werkstatt (Wünsche, Geschenke, Schaufenster) auf den Dachboden holen, dann Link aktualisieren.
+
 Stand 28.12.2026
 - [x] Recherche, Plan, Grafikstil, Figuren abgenommen
 - [x] **Welt 1 (Ebene 1–25) komplett spielbar**, dazu Titelbild, Album, Abgleich im privaten Link. Tempo am echten Spiel geeicht (`node design/tune-real.mjs 5 25 1`)

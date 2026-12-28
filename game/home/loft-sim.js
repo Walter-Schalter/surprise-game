@@ -2,10 +2,10 @@
 // Zustand s eines Stücks: 0 Stoff, 3 in der Maschine, 1 auf der Bank, 2 auf Nods Kopf, 4 auf dem Tresen. Alles steht in st.loft und überlebt ein Neuladen.
 import { sell } from './workshop.js';
 import { RECIPES } from '../core/data.js';
-export const WORLD = { w:2200, h:720, floor:600, x0:150, x1:2070 };
+export const WORLD = { w:2200, h:720, floor:600, x0:235, x1:2070 };
 // Mitten der Stationen. art/loft.js zeichnet sie an genau diesen Stellen
 export const SPOTS = { stall:300, junk:640, bench:930, sewer:1190, quilt:1560, bed:1960 };
-export const LOFT = { v:460, acc:3400, reach:{ stall:150, bench:95, sewer:115, quilt:150, bed:140 }, first:.2, last:.04, speedup:.9, most:48, lean:.16, sew:[1.4, 11], buy:[1.5, 11] };
+export const LOFT = { v:460, acc:3400, reach:{ stall:150, bench:95, sewer:115, quilt:150, bed:140 }, first:.2, last:.04, speedup:.9, most:48, lean:.16, sew:[.9, 8], buy:[1.5, 11] };
 
 // Die Beute der Nacht wird zu Ware: gerechnet wird wie bisher in sell(), die Winks gibt es aber erst am Stand
 export function stock(st, S, rnd) {

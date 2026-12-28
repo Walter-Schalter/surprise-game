@@ -7,3 +7,4 @@
 .lbanner{position:absolute;left:50%;top:24%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font:800 32px Grandstander,sans-serif;color:#ffe6ad;text-shadow:0 3px 0 #3a1f1a,0 0 22px rgba(20,8,20,.9);pointer-events:none;animation:lban 4.2s both}.lbanner span{font-size:19px;display:flex;align-items:center;gap:8px;color:#f6e7cb}@keyframes lban{0%{opacity:0;transform:translate(-50%,14px) scale(.9)}8%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
 @media(max-height:460px){.lact{width:96px;height:96px;font-size:16px}.lact[data-a=sell]{font-size:14.5px}.lhint{font-size:14px;padding:6px 13px}.lbanner{font-size:25px}.lbanner span{font-size:16px}}
 @media(max-width:760px){.lhint{top:calc(max(12px,env(safe-area-inset-top)) + 46px)}}
+.lhint{transition:opacity .3s}.lhint.off{opacity:0}
