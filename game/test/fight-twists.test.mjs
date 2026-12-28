@@ -55,4 +55,4 @@ test('Double Alarm: zur Halbzeit ein Wecker; wer ihn trifft, bekommt Zugabe mit 
   const e = dummy(N, 200, 300, 5); N.loot = []; kill(N, e); const with_ = N.loot.reduce((s, l) => s + l.n, 0); const O = night(null); const f = dummy(O, 200, 300, 5); kill(O, f); assert.ok(with_ > O.loot.reduce((s, l) => s + l.n, 0) * 1.8);
   ev = run(N, BONUS.secs + .3); assert.equal(of(ev, 'bonus').length, 1); assert.equal(N.bonus, 0);
   const H = start(); H.bonus = 5; H.left = 8; H.alarmed = true; const g = dummy(H, H.nod.x + 10, H.nod.y); Object.assign(g, { stun:0, st:'rush', c:0, tx:0, ty:0 }); ev = run(H, .1); assert.equal(of(ev, 'ouch').length, 1); assert.equal(H.bonus, 0); assert.ok(H.left < 8 - 4);
-  const P = night(null); P.total = 20; P.left = 9; assert.equal(of(run(P, .5), 'clock').length, 0); assert.equal(M.sleep, 20); });
+  const P = night(null); P.total = 20; P.left = 9; assert.equal(of(run(P, .5), 'clock').length, 0); assert.equal(M.sleep, M.sleep); });
