@@ -29,7 +29,7 @@ export const PILLOW = {
   Rubber:{ time:.45, high:46, r:62, dmg:.22, more:.07 },          // Weggestoßene hüpfen und treffen, wo sie landen
   // Welt 5
   Springs:{ dmg:.8, more:.1 },                                    // jeder vierte Schlag trifft doppelt
-  Velvet:{ time:1.6, factor:.6, dmg:.12, more:.04 },              // gedämpft: langsamer und empfindlicher
+  Velvet:{ time:1.6, factor:.6, dmg:.12, more:.04, r:84, ring:.45, most:4 }, // gedämpft: langsamer und empfindlicher, ein WHUMP darauf macht einen Ring
   Bells:{ dmg:.35, more:.1 },                                     // Besiegte läuten und treffen zwei
   Silk:{ dmg:.4, more:.1 },                                       // ein Faden trägt den Schaden zu zwei weiteren
   Starthread:{ dmg:1.4, more:.3 } };                              // fünf Sterne, eine Sternschnuppe
@@ -105,9 +105,13 @@ export function burstAt(N, e, src, whump) {
   if (src === 'popcorn' || src === 'after') return;
   if (has(N, 'Popcorn')) { const P = PILLOW.Popcorn; N.pops.push({ x:e.x, y:e.y, t:P.wait, r:P.r, dmg:e.max * (P.dmg + P.more * level(N)), src:'popcorn' }); }
   if (whump && N.S.after) N.pops.push({ x:e.x, y:e.y, t:AFTER.wait, r:AFTER.r + AFTER.more * N.S.after, dmg:e.max * (AFTER.dmg + AFTER.plus * N.S.after), src:'after' }); }
+// Velvet: WHUMP auf einen Gedämpften lässt einen weichen Ring los, der die Nachbarn trifft
+export function hushRing(N, e, dmg) {
+  const P = PILLOW.Velvet; e.hush = 0; let c = 0; for (const p of N.pops) if (p.src === 'hush') c++;
+  if (c < P.most) N.pops.push({ x:e.x, y:e.y, t:.05, r:P.r, dmg:dmg * P.ring, src:'hush' }); }
 export function pops(N, dt) {
   if (!N.pops.length) return;
-  for (const p of N.pops) { if ((p.t -= dt) > 0) continue; p.done = true; N.ev.push({ k:{ after:'aftershock', popcorn:'popcorn', sponge:'squirt', hop:'hopland' }[p.src], x:p.x, y:p.y - 20, r:p.r });
+  for (const p of N.pops) { if ((p.t -= dt) > 0) continue; p.done = true; N.ev.push({ k:{ after:'aftershock', popcorn:'popcorn', sponge:'squirt', hop:'hopland', hush:'aftershock' }[p.src], x:p.x, y:p.y - 20, r:p.r });
     for (const o of N.foes) { if (o.dead || Math.hypot(o.x - p.x, (o.y - p.y) * 1.3) > p.r + o.z * 10) continue; const d = Math.hypot(o.x - p.x, o.y - p.y) || 1; hurt(N, o, p.dmg, { dx:(o.x - p.x) / d, dy:(o.y - p.y) / d * .6, push:260, src:p.src }); } }
   N.pops = N.pops.filter(p => !p.done); }
 

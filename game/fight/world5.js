@@ -6,6 +6,7 @@ export const roofed = floor => WORLDS > 4 && Math.floor((floor - 1) / 25) === 4;
 // Zahnräder: flach gesehen (Höhe 0,77 × r). turn = Bogenmaß je Sekunde, beim Ruck in jerkTime noch jerk dazu
 export const GEARS = { x:[330, 950], y:474, r:150, flat:.77, turn:.2, beat:4, jerk:.3, jerkTime:.22 };
 export const COG = { near:46, spin:8, fast:1.55, hold:1.2 };
+export const TOP = { speed:620, time:.7, dmg:.7 }; // der Partner eines getroffenen Zahnrads schießt als Kreisel davon
 export const SOOT = { r:62, time:3, ward:.55, most:10, cd:2.5 };
 export const BELL = { every:5, wind:1.2, r:150, haste:2.5, fast:1.4, pause:1.4 };
 export const MOTH = { beat:1, hop:60, steps:8, keep:175 };
@@ -45,8 +46,15 @@ export function turn(N, dt) {
 // Cogling: rollt geradeaus. Berühren sich zwei, drehen sie sich gegenseitig schneller. Rückgabe = Tempofaktor
 export function cog(N, e, dt) {
   if (!e.ax && !e.ay) { const a = N.rnd() * 6.283; e.ax = Math.cos(a); e.ay = Math.sin(a) * .7; }
-  if ((e.gearCd -= dt) <= 0) { e.gearCd = .2; for (const o of N.foes) if (o !== e && o.k === 'cogling' && !o.dead && Math.abs(o.x - e.x) < COG.near && Math.abs(o.y - e.y) < COG.near) { e.whirr = o.whirr = COG.hold; break; } }
+  if ((e.gearCd -= dt) <= 0) { e.gearCd = .2; for (const o of N.foes) if (o !== e && o.k === 'cogling' && !o.dead && Math.abs(o.x - e.x) < COG.near && Math.abs(o.y - e.y) < COG.near) { e.whirr = o.whirr = COG.hold; e.gear = o; o.gear = e; break; } }
   return e.whirr > 0 ? COG.fast : 1; }
+
+// Verzahnt und getroffen: der Partner fliegt in Schlagrichtung als Kreisel durch die Menge und rammt, wen er streift
+export function top(N, e, dmg, dx, dy) {
+  const o = e.gear; e.gear = null; if (o.dead || o.gear !== e) return; o.gear = null;
+  const d = Math.hypot(dx, dy) || 1, w = TOP.speed * (o.strong ? .5 : 1); e.whirr = 0; e.gearCd = o.gearCd = 1;
+  o.kx = dx / d * w; o.ky = dy / d * w * .7; o.whirr = o.skid = o.fly = TOP.time; o.flyDmg = dmg * TOP.dmg; o.flown = new Set([o.id, e.id]);
+  o.stun = Math.max(o.stun, TOP.time); o.st = 'walk'; o.c = o.turn = 0; N.ev.push({ k:'boing', x:o.x, y:o.y - 20 }); }
 
 // Sootpuff: Rußwolke, in der Frets weniger einstecken. WHUMP pustet sie weg.
 export function soot(N, e) {

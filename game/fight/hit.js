@@ -1,5 +1,5 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
-import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt, PILLOW, level } from './pillow.js'; import { soot, sooted, ding, SOOT, UNRAVEL } from './world5.js'; import { rouse, BACK, NAP, FLOAT } from './rules.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js'; import { SPECIAL } from './special.js'; import { HUGE, FLING, BONUS } from './twists.js'; import { scatter, HEAP } from './world4.js';
+import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt, PILLOW, level, hushRing } from './pillow.js'; import { soot, sooted, ding, SOOT, UNRAVEL, top } from './world5.js'; import { rouse, BACK, NAP, FLOAT } from './rules.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js'; import { SPECIAL } from './special.js'; import { HUGE, FLING, BONUS } from './twists.js'; import { scatter, HEAP } from './world4.js';
 export const ARENA = { x0:46, x1:1234, y0:238, y1:700 }, HOLE = { x:640, y:172 }, CHEST = { x:640, y:330 };
 export const LUCKY_MORE = .25;                          // f11: Knöpfe fallen je Stufe 25 % öfter
 export const NOSE = .25;                                // f7: das gewählte Material je Stufe 25 % öfter
@@ -36,6 +36,8 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   if (e.st !== 'rush' && !e.strong) { e.stun = Math.max(e.stun, stun || (whump ? .5 : .16)); if (e.st === 'tell') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
   N.ev.push({ k:'hit', x:e.x, y:e.y - 26 * e.z, dmg, whump, id:e.id, kind:e.k, src });
   if (src !== 'knot') share(N, e, dmg);
+  if (e.gear && e.whirr > 0 && (src === 'swing' || src === 'spin')) top(N, e, dmg, dx, dy);
+  if (whump && e.hush > 0) hushRing(N, e, dmg);
   if (napping) rouse(N, e);
   if (N.tw.lowgrav && !e.strong && !(e.float > 0) && e.hp > 0) e.float = FLOAT.time;
   if (e.ring > 0) ding(N, e, true);                  // Bellbug rechtzeitig erwischt

@@ -1,7 +1,7 @@
 // Eine Nacht, nur Regeln, kein Bild. 60 feste Schritte je Sekunde. Alles Sichtbare und Hörbare erfährt es über N.ev.
 import { M, hpAt, quotaAt, capAt, crowd } from '../core/data.js'; import { rng } from '../core/rng.js'; import { INFO, act, mix, choose, lint, snagged, LINT } from './frets.js';
 import { ARENA, HOLE, CHEST, hurt, kill, drop, rain, BIG, GOLD } from './hit.js'; import { SWING, WINDUP, TWIN, STOP, strike, windup, dash } from './moves.js'; import { timeUp, ringing, wake } from './snooze.js'; import { wears, PILLOW } from './pillow.js';
-import { toss, shots, clap } from './air.js'; import { puddles, weather, mired, fogged, PUDDLE, CLOUD } from './world2.js'; import { odd as oddOf, rare as rareOf } from './keepsakes.js'; import { pops } from './pillow.js'; import { sheep, parade, column, march, feedBall, roll, shield, moods, speed, tangle, strings, marbles, SHEEP, PARADE } from './extras.js';
+import { toss, shots, clap } from './air.js'; import { puddles, weather, mired, fogged, PUDDLE, CLOUD, brush } from './world2.js'; import { odd as oddOf, rare as rareOf } from './keepsakes.js'; import { pops } from './pillow.js'; import { sheep, parade, column, march, feedBall, roll, shield, moods, speed, tangle, strings, marbles, SHEEP, PARADE } from './extras.js';
 import { MATERIALS } from '../core/data.js'; import { pick as pickSpecial, SPECIAL } from './special.js'; import { separate } from './grid.js'; import { valuesOf, NONE, HUGE, FLING, BONUS } from './twists.js'; import { envAt } from './deep.js'; import { ruleValues, choicesOf, ruleFor, gilding, NAP, FLOAT } from './rules.js'; import { pactOf } from './pact.js'; import { dreamOf, gearset, turn, later, lit, fortAt, TRAIL, BELL } from './world5.js'; import { swingset, sway, chutes, echoes, bubbles, hold, SWINGS } from './world4.js'; import { whirls, backswing, hopping, sailing } from './pillow.js';
 import { isles, tide, wet, drift, fade, onChalk, chalkMap, TIDE, CHALK } from './world3.js'; import { size, reline, BODY, CHOIR } from './moves.js'; import { planes } from './pillow.js'; import { motes, meteor, METEOR } from './extras.js';
 export { ARENA, HOLE, CHEST, hurt, kill, drop };
@@ -76,7 +76,7 @@ export function add(N, k, x, y, strong = false) {
   const e = { id:N.ids++, soak:0, strokes:0, sopped:0, hide:0, hideCd:2, map:0, mapCd:1, chalkT:0, flip:0, k, x, y, px:x, py:y, vx:0, vy:0, ax:0, ay:0, f:R() < .5 ? -1 : 1, st:'walk', c:0, turn:0, cd:R.range(.8, 3), stun:0, p:R() * 6, hp, max:hp, hit:0, kx:0, ky:0, born:0, strong, huge:false, z:(strong ? 1.4 : 1) * N.tw.size, sleep:0, ballT:0, mark:false, par:false, slow:0, knot:0, knotT:0, shared:-1, tangle:false, drowsy:0, skid:0, cork:0, glue:0, glueT:0, air:0, sx:x, sy:y, jx:x, jy:y, boom:0, bounces:0, rare:false, rareT:0, guard:false, pack:0, dodge:0, faceT:0, curve:0, leap:0, lintT:0, bounced:false, tx:1, ty:0, fly:0, dead:false, seen:0,
     gold:false, worth:0, inside:false, flyDmg:0, flown:null,
     heap:0, heapCd:0, crowd:0, seeds:5, regrow:0, hx:x, hy:y, hold:0, mate:null, holdCd:0, puff:0, hops:0, hop:0, hopT:0, hopDmg:0, bub:false,
-    hush:0, haste:0, spin:0, whirr:0, gearCd:0, sootCd:0, ring:0, ringCd:2 + N.ids * .7 % 3, tick:0, jump:false, flit:0, fvx:0, fvy:0, trailCd:0, float:0, nap:false };
+    hush:0, haste:0, spin:0, whirr:0, gearCd:0, sootCd:0, ring:0, ringCd:2 + N.ids * .7 % 3, tick:0, jump:false, flit:0, fvx:0, fvy:0, trailCd:0, float:0, nap:false, gear:null };
   if (N.tw.silent && !strong) { e.nap = true; e.sleep = e.stun = NAP.time; } // Silent Night // alle Felder von Anfang an: ein Bauplan für jeden Fret, das rechnet viel schneller
   N.foes.push(e); N.ev.push({ k:'spawn', x, y, strong }); return e; }
 
@@ -199,6 +199,7 @@ function foes(N, dt) {
     e.born = Math.min(1, e.born + dt * 3.2); e.hit = Math.max(0, e.hit - dt * 7.5); e.p += dt; if (e.born < 1 || e.dead) continue;
     if (e.sleep > 0) e.sleep -= dt; if (e.ballT > 0) e.ballT -= dt;
     if (e.hopT > 0) hopping(N, e, dt); if (e.float > 0) { e.float -= dt; e.hop = e.float > 0 ? Math.sin((1 - e.float / FLOAT.time) * Math.PI) * FLOAT.high : 0; }
+    if (e.skid > 0 && (N.t * 60 + e.id | 0) % 6 === 0 && N.wears.includes('Linen')) brush(N, e.x, e.y, 50);
     if (e.sopped > 0) e.sopped -= dt; if (e.flip > 0) e.flip -= dt;
     if (e.par) { if (!march(e, dt)) e.dead = true; continue; } // marschiert nur durch, greift nie an
     if (e.rare && (e.rareT -= dt) <= 0) { e.dead = true; N.ev.push({ k:'gone', x:e.x, y:e.y - 20 }); continue; }

@@ -1,6 +1,6 @@
 // Nods Können: Schlag, Rundumschlag (Big Windup) und Rutscher (Blanket Dash).
 import { coil, sweep, fort, morph } from './world5.js'; import { mirror, flood } from './rules.js'; import { FEATHERS } from './air.js';
-import { M, MATERIALS } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, level, PILLOW } from './pillow.js'; import { hitProps, yawn, string, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe } from './world2.js'; import { bubble, charged, BUBBLE, ECHO } from './world4.js';
+import { M, MATERIALS } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, level, PILLOW } from './pillow.js'; import { hitProps, yawn, string, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe, brush } from './world2.js'; import { bubble, charged, BUBBLE, ECHO } from './world4.js';
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
 export const WINDUP = { time:.7, hold:.15, radius:150, dmg:2.2, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
 export const DASH = { time:.18, speed:920, cd:1.4, safe:.3 };
@@ -56,7 +56,7 @@ function swung(N) {
   if (N.S.echo) N.echoes.push({ t:ECHO.wait, x:n.x, y:n.y, f:n.f, reach, wide, dmg:dmg * ECHO.dmg * N.S.echo });
   if (N.S.bubble && got.length && ++N.bubbleN % BUBBLE.every === 0) { const e = got.find(e => !e.dead && !e.strong && !e.bub && !e.par); if (e) bubble(N, e, n.f, dmg); }
   if (got.length) N.sail = 0;
-  if (has(N, 'Linen')) wipe(N, n.x + n.f * 60, n.y, 60); // Linen wischt auch ohne Treffer
+  if (has(N, 'Linen')) { wipe(N, n.x + n.f * 60, n.y, 60); brush(N, n.x + n.f * 80, n.y, 110); } // Linen wischt auch ohne Treffer
   const b = N.chest; if (b?.on && Math.abs((b.x - n.x) * n.f - 40) < reach && (b.x - n.x) * n.f > -50 && Math.abs(b.y - n.y) < wide + 30 && hitChest(N)) c++;
   c += hitProps(N, o => { const dx = (o.x - n.x) * n.f; return dx > -40 && dx < reach + 20 && Math.abs(o.y - n.y) < wide + 24; });
   if (c && crit) whumped(N);
@@ -95,7 +95,7 @@ export function spin(N) {
     const d = Math.hypot(dx, dy) || 1;
     if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:dx / d, dy:dy / d * .7, push:WINDUP.push, whump:crit, stun:.6, src:'spin' })) { c++; got.push(e); } }
   onHits(N, got, dmg / WINDUP.dmg, true); inner(N, got, dmg); inflate(N, got.length, dmg / WINDUP.dmg);
-  if (has(N, 'Linen')) wipe(N, n.x, n.y, r);
+  if (has(N, 'Linen')) { wipe(N, n.x, n.y, r); brush(N, n.x, n.y, r); }
   const b = N.chest; if (b?.on && Math.hypot(b.x - n.x, (b.y - n.y) * 1.3) < r + 40 && hitChest(N, 3)) c++;
   c += hitProps(N, o => Math.hypot(o.x - n.x, (o.y - n.y) * 1.3) < r + 20);
   if (crit) sweep(N, s => Math.hypot(s.x - n.x, (s.y - n.y) * 1.3) < r + s.r * .5);

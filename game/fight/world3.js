@@ -4,7 +4,7 @@ import { WORLDS } from '../core/data.js';
 export const TIDE = { cycle:16, warn:6, up:8, rise:1.2, fall:14.8, slow:.7, drift:55 }; // Sekunden im Zyklus: ab warn Ansage, ab up steigt es, ab fall sinkt es
 export const ISLES = { min:3, max:4, r:[95, 135], hole:120, chest:105 };
 export const CHALK = { every:.09, life:3, near:22, fast:1.3, max:240 };
-export const SPONGE = { fill:6, wet:3, big:.3, slow:.45, r:110, push:420, soak:1.2 };
+export const SPONGE = { fill:6, wet:3, big:.3, slow:.45, r:110, push:420, soak:1.2, dmg:.9 };
 export const flooded = floor => WORLDS > 2 && Math.floor((floor - 1) / 25) === 2;
 
 // Inseln der Ebene: verteilt, ohne einander zu verdecken. Die erste liegt unter Nods Startplatz (sx, sy).
@@ -53,4 +53,5 @@ export function splash(N, e) {
   const r = SPONGE.r * (.6 + .4 * e.soak), n = N.nod;
   for (const o of N.foes) { if (o === e || o.dead) continue; const dx = o.x - e.x, dy = o.y - e.y, d = Math.hypot(dx, dy * 1.3); if (d > r) continue; o.kx += dx / (d || 1) * SPONGE.push; o.ky += dy / (d || 1) * SPONGE.push * .7; }
   if (Math.hypot(n.x - e.x, (n.y - e.y) * 1.3) < r) N.soaked = SPONGE.soak;
+  N.pops.push({ x:e.x, y:e.y, t:.08, r, dmg:e.max * SPONGE.dmg * e.soak, src:'sponge' }); // je voller, desto mehr trifft es die Nachbarn
   N.ev.push({ k:'splash', x:e.x, y:e.y - 10, r }); }

@@ -28,6 +28,8 @@ export function weather(N, dt) {
   if (N.clouds.length && N.clouds[0].t <= 0) N.clouds = N.clouds.filter(c => c.t > 0);
   let dried = false; for (const p of N.puddles) if (p.t !== undefined && (p.t -= dt) <= 0) dried = true; if (dried) N.puddles = N.puddles.filter(p => p.t === undefined || p.t > 0); }
 
+// Linen kehrt liegende Beute mit auf: sie fliegt zu Nod
+export function brush(N, x, y, r) { for (const l of N.loot) if (!l.fly && !l.pull && l.gx - x < r && x - l.gx < r && l.gy - y < r && y - l.gy < r) l.pull = true; }
 // Linen wischt Pfützen weg: jeder Treffer nimmt ein Stück, kleine Reste verschwinden
 export function wipe(N, x, y, r) {
   let hit = false; for (const p of N.puddles) if (Math.hypot(p.x - x, (p.y - y) * 1.3) < r + p.r * .6) { p.r -= 28; hit = true; N.ev.push({ k:'wipe', x:p.x, y:p.y, r:Math.max(0, p.r) }); }
