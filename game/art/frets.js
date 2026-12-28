@@ -1,4 +1,4 @@
-// Frets, Beute und Truhe. Ursprung = Boden zwischen den Füßen, Blick nach rechts.
+// Frets und Beute. Ursprung = Boden zwischen den Füßen, Blick nach rechts.
 // body(c, stage): Rumpf ohne Gesicht, stage 0-4 = Ebene innerhalb der Fünfergruppe (Flicken, Naht, kräftigerer Ton, zweiter Flicken).
 // Gesicht, Ohren, Flügel, Faden und Kopf sind eigene Teile, damit sie sich im Spiel mitbewegen. figure() setzt alles zu einem Standbild zusammen.
 import { part, ink, el, cloud } from './pen.js';
@@ -42,7 +42,4 @@ export const FRETS = {
 // Standbild einer Figur mit allen Teilen, für Menüs und Proben
 export function figure(c, k, stage = 0, strong = false, look = 'open') { const F = FRETS[k], at = (x, y, fn, r = 0, sx = 1) => { c.save(); c.translate(x, y); c.rotate(r); c.scale(sx, 1); fn(c, stage); c.restore(); }; at(-F.gap, 0, F.foot); at(F.gap, 0, F.foot);
   if (k === 'bunny') { at(-11, -47, F.ear, strong ? -.62 : -.3, -1); at(11, -47, F.ear, strong ? .62 : .3); } if (k === 'wool') { F.back(c); at(-20, -12, F.tail, 0, -1); } if (k === 'button') F.face(c, look); F.body(c, stage); if (k === 'wool') at(0, -28, F.yarn); if (k === 'down') at(-5, -27, F.wing); if (strong && k !== 'wool') F.boss(c); if (k !== 'button') F.face(c, look); if (strong && k === 'wool') F.boss(c); }
-export function chest(c) { // Nähkasten als große Truhe
-  part(c, 'M-52-40H52C54-26 52-10 48-2C30 2-30 2-48-2C-52-10-54-26-52-40Z', { f:'#8a5a3a', l:'#3f2519', w:3, s:[['M-60-14H60V8H-60Z', '#74482d'], ['M-20-44V4M22-44V4', '#5d3823', 2]] }); part(c, 'M-56-40C-60-70-38-80 0-80S60-70 56-40C30-34-30-34-56-40Z', { f:'#a94f43', l:'#3f2519', w:3, s:[['M14-90C30-70 30-50 22-30H70V-90Z', '#8c3d36'], ['M-36-84C-44-66-44-50-40-34M-12-84C-16-66-16-50-14-34M12-84C16-66 16-50 14-34M36-84C44-66 44-50 40-34', '#d8b98a', 2], [el(-30, -68, 12, 4, -.3), '#cf7a68']] }); part(c, el(0, -38, 13, 13), { f:'#dfb45c', l:'#5e3b18', w:2.600, s:[[el(0, -38, 8.500), '#c4943f']] }); for (const s of [-3, 3]) { c.fillStyle = '#5e3b18'; c.fill(el(s, -38, 1.900)); } }
-
 export const bead = c => { part(c, el(0, 0, 8.5), { f:'#bcd3e6', l:'#3c4f6b', s:[[el(3, 4, 7, 6), '#8facc9'], [el(-3, -3, 2.600, 2), '#fbfeff']] }); };

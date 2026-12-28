@@ -1,15 +1,13 @@
 # STATUS
 Stand 28.12.2026
 - [x] Recherche, Plan, Grafikstil, Figuren abgenommen
-- [x] **Phase 1 spielbar:** Nacht, Mauseloch, Werkstatt, Decke mit den ersten Flicken, Kissen selbst tragen, Speichern, Code zum Übertragen, Abgleich zwischen Geräten (im privaten Link)
-- [x] **Phase 2, Kampf:** Snooze, Rundumschlag, Rutscher, Starke, eigenes Verhalten je Fret, fünf Kissen-Wirkungen, Klänge und Schlaflied
-- [ ] **Phase 2, Bild und Werkstatt:** Räume, Nod, Decke, Werkstatt sind drin; Wirkungen im Kampf laufen (`tasks/02-art.md`)
-- [ ] **Phase 3, Kampf bis Ebene 25** läuft (`tasks/03-fight-2.md`), Werkstatt bis Ebene 25 (`tasks/04-home-2.md`)
+- [x] **Welt 1 (Ebene 1–25) komplett spielbar**, dazu Titelbild, Album, Abgleich im privaten Link. Tempo am echten Spiel geeicht (`node design/tune-real.mjs 5 25 1`)
+- [ ] **Welt 2** im Bau: `tasks/welt-2.md`, `tasks/02-art-2.md`, `tasks/03-fight-3.md`, `tasks/04-home-3.md`. `WORLDS` bleibt auf dem Hauptzweig 1, bis alle drei Teile zusammenpassen, dann Tempo bis Ebene 50 eichen
+- [ ] Prüfer Runde 2 (`tasks/check.md`)
+- [ ] Danach: Welten 3 bis 5 nach demselben Muster, Endlos-Ebenen
 
 **Regeln für alle Bau-Chats:** `game/README.md` und `tasks/README.md`.
 
-**Bekannt:** `design/check.mjs` meldet fünf Tempo-Abweichungen. Der Anfang wurde am echten Spiel neu eingestellt, das Rechenmodell ist dort zu optimistisch. Wird geeicht, sobald alle Flicken bis Ebene 25 gebaut sind.
-
 **Noch nicht geprüft:** Flüssigkeit auf einem echten Handy (Aufruf mit `?bench` zeigt Bilder je Sekunde mit 200 Frets), Abgleich zwischen zwei echten Geräten.
 
-**Werkzeuge:** `node design/check.mjs`, `node --test game/test/*.test.mjs`, `node game/test/bot.mjs 30 0.6`, `node game/test/shoot.cjs` (Bilder).
+**Werkzeuge:** `node design/check.mjs` (spielt bis Ebene 25), `node --test game/test/*.test.mjs`, `node game/test/bot.mjs 30 0.6`, `node game/test/shoot.cjs` (Bilder).

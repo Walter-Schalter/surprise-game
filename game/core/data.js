@@ -16,14 +16,14 @@ w5|Long Pillowcase|W|2|3|1.7|0|w4|xarea:.10|Z|+10 % Schlagbreite und Reichweite
 f2|Fluffier Frets|F|2|5|1.5|0|f1|xfluff:.15|Z|+15 % Beute pro Gegner
 d2|Slipper Skates|D|3|3|1.6|0|d1|xmove:.08|Z|+8 % Lauftempo
 n1|Restless Night|N|3|4|1.6|0|w1|xspawn:.12|Z|+12 % Gegner
-t2|Faster Needle|T|3|4|1.6|0|t1|xcraft:0.2|Z|Kissen stopfen 20 % schneller
+t2|Faster Needle|T|3|4|1.6|0|t1|xcraft:0.2|Z|+8 % Kissen aus derselben Beute
 d3|Soft Landing|D|3|3|1.6|0|d2|+ftime:0.7|Z|+0,7 s Schlaf bei jeder neuen Ebene
 f3|Lucky Button|F|4|3|1.7|0|f2|xfluff:0.09|S|Selten fällt ein Knopf: 10× Beute in einem Stück
-w6|Big Windup|W|4|1|1|1|w5|xdmg:0.18|S|Maus halten lädt einen Rundumschlag; loslassen räumt den Kreis frei
-t3|Perfect Knot|T|5|3|1.7|0|t2|xvalue:0.08|S|Ein Prachtkissen pro Nacht: im richtigen Moment klicken für doppelten Preis. Freiwillig
+w6|Big Windup|W|4|1|1|1|w5|xdmg:0.18|S|Gedrückt halten (Maus, F oder Kringel-Knopf) lädt einen Rundumschlag; loslassen räumt den Kreis frei
+t3|Perfect Knot|T|5|3|1.7|0|t2|xvalue:0.08|S|Eins der teuersten Kissen wird zum Prachtkissen: im richtigen Moment tippen für doppelten Preis. Je Stufe ein Kissen mehr. Freiwillig
 n2|Big Frets|N|5|3|1.7|0|n1|xbead:0.2,xfluff:0.05|S|Starke Gegner erscheinen öfter; sie tragen Mondperlen
 d4|Thick Pyjamas|D|5|4|1.6|0|d3|+safe:0.12|Z|Treffer kosten 12 % weniger Schlaf (Start: 1,5 s)
-d5|Blanket Dash|D|6|1|1|1|d4|xmove:0.12|S|Leertaste: kurzer Rutscher durch Gegner hindurch
+d5|Blanket Dash|D|6|1|1|1|d4|xmove:0.12|S|Kurzer Rutscher durch Gegner hindurch (Leertaste oder Schuh-Knopf)
 t4|Second Pocket|T|6|1|1|0|t3|xvalue:0.2|S|Das getragene Kissen wirkt mit zwei Materialien zugleich
 f4|Moonbead Eye|F|6|3|1.6|0|f3|xbead:0.25|Z|+25 % Mondperlen von Starken Gegnern
 f5|Fluff Storm|F|7|3|1.7|0|f4|xfluff:0.1|S|Alle 40 Besiegten regnet es 3 s lang Beute
@@ -64,7 +64,7 @@ f9|Fluffier Frets III|F|20|5|1.5|0|f6|xfluff:.15|Z|+15 % Beute pro Gegner
 w16|Combo Yawn|W|21|3|1.7|0|w8|xdmg:0.1|S|Ab 15 Treffern ohne Pause gähnt Nod: Gegner ringsum schlafen kurz ein
 s5|Cold Side|S|21|3|1.7|0|s2|xdmg:0.07|S|Kissen umdrehen: Jeder Snooze lädt das nächste WHUMP sicher auf
 d10|Counting Sheep|D|22|3|1.7|0|d9|+ftime:0.6|S|Ein Schaf hüpft durchs Bild; triffst du es, gibt es Schlaf (im Mittel +0,6 s je Ebene und Level)
-f11|Lucky Button II|F|22|4|1.6|0|f3|xfluff:0.08|Z|Knöpfe fallen 25 % öfter
+f11|Lucky Button II|F|22|4|1.6|0|f3|xfluff:0.08|S|Knöpfe fallen 25 % öfter
 t13|Bulk Order|T|23|3|1.7|0|t6|xvalue:0.1|S|Großauftrag über mehrere Nächte, der auch alte Materialien braucht
 d11|Sleepwalk|D|23|1|1|4|d8|xmove:0.15|S|Drei Sekunden ohne Treffer: Nod gleitet und zieht Schlaftrunkene mit
 d12|Snore Shield|D|24|3|1.7|0|d11|+safe:0.1|S|Alle 12/10/8 s verpufft ein Treffer als Schnarch-Stoß
@@ -147,9 +147,9 @@ w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kis
 s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten ist der Wecker selbst nur geträumt: Die Nacht beginnt neu, Beute bleibt
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
-export const PRICE = {"0":9,"5":220,"10":8000,"15":3900000,"20":150000000,"25":3200000000,"35":15000000000000,"45":3400000000000000,"55":2100000000000000000,"65":1.2e+21,"75":2.5e+23,"85":1e+26,"95":2.8e+29,"105":3.9999999999999995e+32,"115":3.0000000000000003e+35,"125":3.7999999999999994e+37};
+export const PRICE = {"0":9,"5":100,"10":1300,"15":130000,"20":3200000,"25":210000000,"35":990000000000,"45":230000000000000,"55":140000000000000000,"65":80000000000000000000,"75":1.7e+22,"85":6.6e+24,"95":1.8e+28,"105":2.6e+31,"115":2e+34,"125":2.5999999999999998e+36};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
-export const HP = {"1":5,"3":8,"5":13,"10":55,"15":1300,"20":14000,"25":140000,"35":16000000,"45":140000000,"55":980000000,"65":8400000000,"75":79000000000,"85":2000000000000,"95":76000000000000,"105":590000000000000,"115":8600000000000000,"125":85000000000000000};
+export const HP = {"1":5,"3":8,"5":13,"10":230,"15":3900,"20":29000,"25":130000,"35":15000000,"45":130000000,"55":900000000,"65":7800000000,"75":73000000000,"85":1900000000000,"95":71000000000000,"105":550000000000000,"115":7900000000000000,"125":79000000000000000};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 export const nice = x => { if (x < 10) return Math.max(1, Math.round(x)); const p = 10 ** (Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };
@@ -167,7 +167,7 @@ const ALL_MATERIALS = [['Fluff', 'Dust Bunny', 1, 'bunny'], ['Sock', 'Sockling',
   ['Linen', 'Towelin', 26, 'towelin'], ['Popcorn', 'Popper', 31, 'popper'], ['Lavender', 'Lavendling', 36, 'lavendling'], ['Cork', 'Corky', 41, 'corky'], ['Beeswax', 'Waxbee', 46, 'waxbee']];
 export const MATERIALS = ALL_MATERIALS.slice(0, WORLDS * 5);
 export const RECIPES = [[1, 'Tiny Pillow', { Fluff:1 }], [3, 'Puffy Pillow', { Fluff:3 }], [6, 'Sock Pillow', { Fluff:3, Sock:1 }], [8, 'Striped Bolster', { Fluff:4, Sock:3 }], [11, 'Knitted Pillow', { Fluff:4, Sock:1, Wool:2 }], [13, 'Cable-Knit Cushion', { Fluff:5, Sock:2, Wool:4 }], [16, 'Down Pillow', { Sock:2, Wool:2, Feather:4 }], [18, 'Winter Duvet', { Fluff:6, Wool:4, Feather:6 }], [21, 'Buttoned Cushion', { Sock:3, Wool:3, Feather:4, Button:2 }], [23, 'Royal Featherbed', { Fluff:8, Sock:4, Wool:4, Feather:8, Button:4 }],
-  [26, 'Linen Pillow', { Linen:3 }], [28, 'Embroidered Cushion', { Linen:5, Button:2 }], [31, 'Popcorn Pillow', { Linen:2, Popcorn:4 }], [33, 'Movie Night Bolster', { Linen:3, Popcorn:5, Wool:2 }], [36, 'Lavender Sachet', { Linen:2, Lavender:4 }], [38, 'Sweet Dreams Cushion', { Linen:4, Lavender:5, Feather:4 }], [41, 'Cork Headrest', { Linen:3, Lavender:2, Cork:4 }], [43, 'Picnic Bolster', { Linen:4, Popcorn:4, Cork:4, Sock:3 }], [46, 'Honeycomb Pillow', { Linen:3, Cork:3, Beeswax:4 }], [48, 'Midnight Feast Bed', { Linen:6, Popcorn:4, Lavender:4, Cork:4, Beeswax:6, Fluff:6 }]].filter(r => r[0] <= WORLDS * 25);
+  [26, 'Linen Pillow', { Linen:3 }], [28, 'Embroidered Cushion', { Button:2, Linen:5 }], [31, 'Popcorn Pillow', { Linen:2, Popcorn:4 }], [33, 'Movie Night Bolster', { Linen:3, Wool:2, Popcorn:5 }], [36, 'Lavender Sachet', { Linen:2, Lavender:4 }], [38, 'Sweet Dreams Cushion', { Linen:4, Feather:4, Lavender:5 }], [41, 'Cork Headrest', { Linen:3, Lavender:2, Cork:4 }], [43, 'Picnic Bolster', { Sock:3, Linen:4, Popcorn:4, Cork:4 }], [46, 'Honeycomb Pillow', { Linen:3, Cork:3, Beeswax:4 }], [48, 'Midnight Feast Bed', { Fluff:6, Linen:6, Popcorn:4, Lavender:4, Cork:4, Beeswax:6 }]].filter(r => r[0] <= WORLDS * 25);
 export const recipePrice = ([f, , need]) => nice(M.val * M.priceG ** (f - 1) * Object.values(need).reduce((a, b) => a + b, 0));
 // Keepsakes: Chance je besiegtem Starken. Weicher Pechschutz ab dem Erwartungswert, sicher beim 2,5-fachen.
 export const RARITY = { 'Odd':60, 'Rare':400, 'Fabled':3000, 'Once in a Dream':20000 };
