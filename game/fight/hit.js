@@ -1,5 +1,5 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
-import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt } from './pillow.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js'; import { SPECIAL } from './special.js'; import { HUGE, FLING, BONUS } from './twists.js'; import { scatter, HEAP } from './world4.js';
+import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt, PILLOW, level } from './pillow.js'; import { soot, sooted, ding, SOOT, UNRAVEL } from './world5.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js'; import { SPECIAL } from './special.js'; import { HUGE, FLING, BONUS } from './twists.js'; import { scatter, HEAP } from './world4.js';
 export const ARENA = { x0:46, x1:1234, y0:238, y1:700 }, HOLE = { x:640, y:172 }, CHEST = { x:640, y:330 };
 export const LUCKY_MORE = .25;                          // f11: Knöpfe fallen je Stufe 25 % öfter
 export const NOSE = .25;                                // f7: das gewählte Material je Stufe 25 % öfter
@@ -26,12 +26,16 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   // Satchel Snail: zurückgezogen von vorn geschützt. Atlas Crab: die aufgeklappte Karte schützt die Nachbarn
   if (e.k === 'satchel' && e.hide > 0 && !whump && dx && src !== 'spin' && src !== 'knot' && dx * e.f < 0) { dmg *= SATCHEL.front; N.ev.push({ k:'clank', x:e.x + e.f * 18, y:e.y - 24 * e.z }); push *= .5; }
   if (!whump && e.k !== 'atlas' && N.maps.some(a => !a.dead && Math.hypot(a.x - e.x, (a.y - e.y) * 1.3) < ATLAS.near)) { dmg *= ATLAS.ward; N.ev.push({ k:'ward', x:e.x, y:e.y - 30 * e.z }); }
+  if (e.hush > 0) dmg *= 1 + PILLOW.Velvet.dmg + PILLOW.Velvet.more * level(N); // Velvet: gedämpft steckt mehr ein
+  if (!whump && N.soots.length && sooted(N, e)) dmg *= SOOT.ward;
   e.hp -= dmg; e.hit = 1; const w = push * N.tw.push * INFO[e.k].light / (e.strong ? 2.6 : 1); e.kx += dx * w; e.ky += dy * w;
   // Everything Bounces: wer getroffen wird, fliegt los, prallt ab und rammt andere (Gerammte fliegen nicht weiter, sonst endet das nie)
   if (N.tw.bounce && src !== 'fly' && push > 0) { e.cork = Math.max(e.cork, FLING.cork); e.fly = Math.max(e.fly, FLING.time); e.flyDmg = Math.max(e.flyDmg, dmg * FLING.dmg); e.flown = new Set([e.id]); }
   if (e.st !== 'rush' && !e.strong) { e.stun = Math.max(e.stun, stun || (whump ? .5 : .16)); if (e.st === 'tell') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
   N.ev.push({ k:'hit', x:e.x, y:e.y - 26 * e.z, dmg, whump, id:e.id, kind:e.k, src });
   if (src !== 'knot') share(N, e, dmg);
+  if (e.ring > 0) ding(N, e, true);                  // Bellbug rechtzeitig erwischt
+  if (e.k === 'sootpuff' && !whump && src !== 'knot') soot(N, e);
   if (e.heap > HEAP.full) scatter(N, e); // Laubhaufen stiebt auseinander
   if (whump && e.mate) { e.mate = null; e.hold = 0; e.holdCd = 3; N.ev.push({ k:'snap', x:e.x, y:e.y - 20 }); } // Ropeworm: WHUMP reißt das Seil
   if (e.hp <= 0 && !e.dead) kill(N, e, dx, dy, src, whump);
@@ -40,6 +44,7 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
 
 export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
   e.dead = true; const S = N.S, I = INFO[e.k]; N.kills++; N.killsAll++;
+  if (S.unravel && ++N.unravelN >= UNRAVEL.need - UNRAVEL.less * (S.unravel - 1)) { N.unravelN = 0; N.unravelDue = true; }
   // s6 Overslept: ab dem 3. Snooze tragen Starke mit Glück doppelt
   const heavy = e.strong && S.heavy && N.snooze?.n >= 3 && N.rnd() < S.heavy / 3 ? 2 : 1;
   const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.gold ? e.worth || GOLD.loot : 1) * (N.special === 'Quiet Night' ? SPECIAL.quiet.loot : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * heavy * N.tw.loot * (e.huge ? HUGE.loot / 6 : 1) * N.hard.loot);
