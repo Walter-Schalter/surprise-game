@@ -14,10 +14,10 @@ const start = () => { const f = fake(); globalThis.window = { AudioContext:funct
 const QUIET = ['hit', 'miss', 'spawn', 'double', 'floor', 'dust'];
 test('jedes Ereignis des Kampfs klingt', () => {
   const dir = new URL('../fight/', import.meta.url), names = new Set();
-  for (const f of ['night.js', 'hit.js', 'moves.js', 'snooze.js', 'pillow.js', 'frets.js']) for (const m of readFileSync(new URL(f, dir), 'utf8').matchAll(/k:(?:crit \? )?'(\w+)'(?: : '(\w+)')?/g)) for (const n of m.slice(1)) if (n) names.add(n);
+  for (const f of ['night.js', 'hit.js', 'moves.js', 'snooze.js', 'pillow.js', 'frets.js', 'air.js', 'extras.js']) for (const m of readFileSync(new URL(f, dir), 'utf8').matchAll(/k:(?:crit \? )?'(\w+)'(?: : '(\w+)')?/g)) for (const n of m.slice(1)) if (n) names.add(n);
   assert.ok(names.size > 30, [...names].join());
   const { S, ac, count } = start();
-  for (const n of names) { if (QUIET.includes(n)) continue; ac.currentTime += 5; const before = count(); S.events([{ k:n, n:25, floor:1 }]); assert.ok(count() > before, 'kein Klang für ' + n); } });
+  for (const n of names) { if (QUIET.includes(n)) continue; ac.currentTime += 5; const before = count(); S.events([{ k:n, n:25, floor:1, on:true }]); assert.ok(count() > before, 'kein Klang für ' + n); } });
 
 test('Klänge der Werkstatt bleiben, Unbekanntes ist still', () => { const { S, ac, count } = start(); for (const n of ['coin', 'sew', 'buy', 'no', 'tap']) { ac.currentTime += 5; const b = count(); S.play(n); assert.ok(count() > b, n); } const b = count(); S.play('gibtsnicht'); assert.equal(count(), b); });
 

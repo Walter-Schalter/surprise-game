@@ -1,14 +1,19 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
-import { M } from '../core/data.js'; import { INFO, choose, ARMOR } from './frets.js'; import { share } from './pillow.js';
+import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR } from './frets.js'; import { share } from './pillow.js'; import { MULT } from './snooze.js';
 export const ARENA = { x0:46, x1:1234, y0:238, y1:700 }, HOLE = { x:640, y:172 }, CHEST = { x:640, y:330 };
-const SNOOZE_LOOT = 1.5;
+export const LUCKY_MORE = .25;                          // f11: Knöpfe fallen je Stufe 25 % öfter
+export const NOSE = .25;                                // f7: das gewählte Material je Stufe 25 % öfter
+export const RIP = { radius:130, dmg:1.2, again:2.5 };  // n7: Loose Threads
 export const LUCKY = { chance:.01, times:10 };          // f3, je Stufe 1 %
 export const STORM = { every:40, time:3, pieces:6, more:3, fall:.6 }; // f5: Stücke = 6 + 3 je Stufe
 export const BIG = { chance:.01, bead:1.2 };            // n2, je Stufe
 // Zufällig runden: 2,4 ist meist 2 und manchmal 3, im Mittel genau 2,4
 export const chance = (N, x) => Math.floor(x) + (N.rnd() < x % 1 ? 1 : 0);
+// f11 ist in den Daten ein Zahl-Flicken (+8 % Beute), laut Karte fallen aber nur Knöpfe öfter: die Zahl wird hier wieder herausgerechnet
+const F11 = QUILT.find(p => p.id === 'f11'), F11_EXTRA = F11.mark === 'Z' ? 1 + F11.sim[0].v : 1;
+const fluff = S => S.fluff / F11_EXTRA ** S.buttons;
 // Beutemenge eines Frets mit n Teilen auf der jetzigen Ebene
-export const worth = (N, n) => n * M.lootG ** (N.floor - 1) * N.S.fluff * (1 + N.S.over * .015);
+export const worth = (N, n) => n * M.lootG ** (N.floor - 1) * fluff(N.S) * (1 + N.S.over * .015);
 
 // Schaden an einem Fret. dx, dy = Richtung des Rückstoßes (vom Angreifer weg)
 export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src = 'swing', stun = 0 } = {}) {
@@ -24,13 +29,20 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
 
 export function kill(N, e, dx = 0, dy = 0) {
   e.dead = true; const S = N.S, I = INFO[e.k]; N.kills++; N.killsAll++;
-  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1));
+  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1));
   N.ev.push({ k:'pop', x:e.x, y:e.y, kind:e.k, strong:e.strong, z:e.z, dx, dy });
-  if (S.lucky && N.rnd() < LUCKY.chance * S.lucky) { const l = drop(N, e.x, e.y, I.mat, n * LUCKY.times, dx, { lucky:true }); N.ev.push({ k:'lucky', x:e.x, y:e.y - 20, m:I.mat, n:l.n }); }
+  if (S.lucky && N.rnd() < LUCKY.chance * S.lucky * (1 + LUCKY_MORE * S.buttons)) { const l = drop(N, e.x, e.y, I.mat, n * LUCKY.times, dx, { lucky:true }); N.ev.push({ k:'lucky', x:e.x, y:e.y - 20, m:I.mat, n:l.n }); }
   else { const pieces = Math.min(n, e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx); }
   if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead * BIG.bead ** S.big)) drop(N, e.x, e.y, 'bead', 1, dx);
   if (S.storm && ++N.stormK >= STORM.every) { N.stormK = 0; N.storm = STORM.time; N.ev.push({ k:'storm', x:640, y:360, secs:STORM.time }); }
+  if (e.mark) rip(N, e);
   if (!N.open && N.kills >= N.quota) { if (N.chest) { if (!N.chest.on) { N.chest.on = true; N.ev.push({ k:'chestOn', x:N.chest.x, y:N.chest.y }); } } else openHole(N); } }
+
+// Loose Threads: der markierte Fret reißt beim Platzen seine Nachbarn mit auf
+function rip(N, e) {
+  e.mark = false; N.markT = RIP.again; const pts = [];
+  for (const o of N.foes) { if (o === e || o.dead || Math.hypot(o.x - e.x, (o.y - e.y) * 1.3) > RIP.radius) continue; const d = Math.hypot(o.x - e.x, o.y - e.y) || 1; pts.push([o.x, o.y - 20]); hurt(N, o, e.max * RIP.dmg, { dx:(o.x - e.x) / d, dy:(o.y - e.y) / d * .6, push:300, src:'rip' }); }
+  N.ev.push({ k:'rip', x:e.x, y:e.y - 20, pts }); }
 
 // Fluff Storm: Beute regnet rings um Nod herunter
 export function rain(N, dt) {
@@ -46,7 +58,8 @@ export function openHole(N) { N.open = true; N.ev.push({ k:'open', x:HOLE.x, y:H
 // Ein Beutestück fliegt aus (x, y) heraus und bleibt liegen. In der Snooze-Zeit zählt alles 1,5-fach und wird gemerkt.
 export function drop(N, x, y, m, n, dx = 0, extra) {
   const R = N.rnd, a = R() * 6.283, d = R.range(16, 52), snz = !!N.snooze;
-  if (snz) n = chance(N, n * SNOOZE_LOOT);
+  if (snz) n = chance(N, n * MULT[Math.min(MULT.length, N.snooze.n) - 1]);
+  if (m === N.nose) n = chance(N, n * (1 + NOSE * N.S.keen)); // Keen Nose
   const l = { m, n, x, y:y - 18, sx:x, sy:y - 18, gx:Math.max(ARENA.x0, Math.min(ARENA.x1, x + Math.cos(a) * d + dx * 26)), gy:Math.max(ARENA.y0, Math.min(ARENA.y1, y + Math.sin(a) * d * .6)), a:0, fly:0, r:R.range(-.5, .5), px:x, py:y - 18, snz, ...extra };
   N.loot.push(l); return l; }
 
@@ -54,6 +67,6 @@ export function drop(N, x, y, m, n, dx = 0, extra) {
 export function hitChest(N, power = 1) {
   const b = N.chest; if (!b?.on) return false;
   b.hp -= power; b.hit = 1; N.ev.push({ k:'chestHit', x:b.x, y:b.y - 40, left:Math.max(0, b.hp) / b.max });
-  drop(N, b.x, b.y, INFO[N.mix[N.mix.length - 1][0]].mat, Math.max(1, Math.round(M.lootG ** (N.floor - 1) * N.S.fluff)), N.nod.f);
+  drop(N, b.x, b.y, INFO[N.mix[N.mix.length - 1][0]].mat, Math.max(1, Math.round(M.lootG ** (N.floor - 1) * fluff(N.S))), N.nod.f);
   if (b.hp <= 0) { N.ev.push({ k:'chestOpen', x:b.x, y:b.y }); for (let i = 0; i < 3; i++) drop(N, b.x, b.y, 'bead', 1, (i - 1) * 1.5); N.chests.push(N.floor); N.chest = null; openHole(N); }
   return true; }

@@ -11,6 +11,6 @@ export async function toCode(s) { const t = JSON.stringify(s), z = await pipe(ne
 export async function fromCode(code) { const m = String(code).replace(/\s+/g, '').match(/TTD1\.([\w-]+)\.(\w+)/); if (!m) return null; try { const t = new TextDecoder().decode(await pipe(un64(m[1]), new DecompressionStream('deflate-raw'))); return sum(t) === m[2] ? upgrade(JSON.parse(t)) : null; } catch { return null; } }
 // Drei Sicherungen im Wechsel. Ist eine kaputt, gilt die nächstjüngere.
 export function store(ls) { const read = k => { try { const j = JSON.parse(ls.getItem(k)); return j && sum(JSON.stringify(j.s)) === j.c ? upgrade(j.s) : null; } catch { return null; } };
-  return { load() { return [0, 1, 2].map(i => read(KEY + i)).filter(Boolean).sort((a, b) => b.rev - a.rev)[0] || null; },
+  return { broken:() => [0, 1, 2].some(i => { try { return ls.getItem(KEY + i); } catch { return false; } }) && ![0, 1, 2].some(i => read(KEY + i)), load() { return [0, 1, 2].map(i => read(KEY + i)).filter(Boolean).sort((a, b) => b.rev - a.rev)[0] || null; },
     save(s) { s.rev++; s.saved = Date.now(); const t = JSON.stringify(s); try { ls.setItem(KEY + s.rev % 3, `{"c":"${sum(t)}","s":${t}}`); return true; } catch { return false; } },
     wipe() { for (let i = 0; i < 3; i++) try { ls.removeItem(KEY + i); } catch {} } }; }

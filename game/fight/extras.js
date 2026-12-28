@@ -1,0 +1,81 @@
+// Was sonst noch im Zimmer passiert: Schaf, Wecker, Parade, Gähnen, Schneeball, Schnarch-Schild, Schlafwandeln.
+import { M } from '../core/data.js'; import { hurt, ARENA } from './hit.js';
+export const SHEEP = { after:1.5, speed:185, secs:.75 };            // d10: je Stufe 0,75 s, getroffen wird es meistens
+export const CLOCK = { radius:340, dmg:1.5, push:820, stun:1.2 };    // s4
+export const PARADE = { count:22, speed:95, loot:2, hp:.6, from:5, to:9 }; // n5
+export const YAWN = { every:15, radius:200, more:30, time:1.2, plus:.4 };  // w16
+export const BALL = { from:4, min:14, grow:3.2, max:58, speed:340, again:.6 };  // f8
+export const SHIELD = { every:[0, 12, 10, 8], radius:160, push:620, stun:.8 };  // d12
+export const GLIDE = { after:3, move:1.25, pull:150, range:210 };    // d11
+export const WIND = { last:5, move:.12 };                            // d6
+const near = (o, x, y, r) => Math.hypot(o.x - x, (o.y - y) * 1.3) < r;
+const base = N => M.dmg * N.S.dmg;
+const shove = (e, x, y, v) => { const dx = e.x - x, dy = e.y - y, d = Math.hypot(dx, dy) || 1; e.kx += dx / d * v / (e.strong ? 2.6 : 1); e.ky += dy / d * v * .7 / (e.strong ? 2.6 : 1); };
+
+// Schaf und Wecker treffen: test(o) sagt, ob der Angriff sie erreicht
+export function hitProps(N, test) {
+  let c = 0; if (N.sheep && test(N.sheep)) { catchSheep(N); c++; } if (N.clock && test(N.clock)) { punch(N); c++; } return c; }
+
+// Counting Sheep: einmal je Ebene hüpft ein Schaf durchs Bild
+export function sheep(N, dt) {
+  const s = N.sheep;
+  if (s) { s.px = s.x; s.py = s.y; s.p += dt; s.x += s.f * SHEEP.speed * dt; if (s.x < ARENA.x0 - 60 || s.x > ARENA.x1 + 60) N.sheep = null; return; }
+  if (!N.S.sheep || N.sheepT <= 0 || N.snooze || (N.sheepT -= dt) > 0) return;
+  const f = N.rnd() < .5 ? 1 : -1, x = f > 0 ? ARENA.x0 - 40 : ARENA.x1 + 40, y = N.rnd.range(ARENA.y0 + 60, ARENA.y1 - 80);
+  N.sheep = { x, y, px:x, py:y, f, p:0 }; N.ev.push({ k:'sheep', x, y }); }
+function catchSheep(N) {
+  const s = N.sheep; N.sheep = null; const secs = N.snooze ? 0 : SHEEP.secs * N.S.sheep; // im Snooze gibt es keine Zeit dazu
+  N.left = Math.min(Math.max(N.left, M.maxNight), N.left + secs); N.total = Math.max(N.total, N.left);
+  N.ev.push({ k:'sheepHit', x:s.x, y:s.y - 30, secs }); }
+
+// Alarm Punch: in jeder Snooze-Zeit steht ein Wecker im Zimmer
+export function setClock(N) {
+  if (!N.S.punch) return; let x, y, i = 0; do { x = N.rnd.range(ARENA.x0 + 80, ARENA.x1 - 80); y = N.rnd.range(ARENA.y0 + 60, ARENA.y1 - 40); } while (++i < 20 && Math.hypot(x - N.nod.x, y - N.nod.y) < 220);
+  N.clock = { x, y }; N.ev.push({ k:'clock', x, y }); }
+function punch(N) {
+  const c = N.clock; N.clock = null; N.ev.push({ k:'punch', x:c.x, y:c.y - 20, r:CLOCK.radius });
+  for (const e of N.foes) if (near(e, c.x, c.y, CLOCK.radius)) { if (e.st !== 'walk') { e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .9); } if (hurt(N, e, base(N) * CLOCK.dmg, { push:0, src:'punch', stun:CLOCK.stun })) shove(e, c.x, c.y, CLOCK.push); } }
+
+// Fret Parade: einmal je Nacht marschiert ein bunter Zug quer durchs Zimmer
+export function parade(N, make) {
+  if (!N.S.parade || N.paraded || N.t < N.paradeAt) return;
+  N.paraded = true; const f = N.rnd() < .5 ? 1 : -1, y = N.rnd.range(ARENA.y0 + 90, ARENA.y1 - 90), kinds = N.mix.map(m => m[0]);
+  for (let i = 0; i < PARADE.count; i++) { const x = (f > 0 ? ARENA.x0 : ARENA.x1) - f * (20 + i * 30), e = make(N, kinds[i % kinds.length], x, y + (i % 2 ? 26 : -26)); Object.assign(e, { par:true, f, hp:e.hp * PARADE.hp, max:e.max * PARADE.hp, born:1 }); }
+  N.ev.push({ k:'parade', x:f > 0 ? ARENA.x0 : ARENA.x1, y, dir:f }); }
+// Ein Fret im Zug läuft einfach geradeaus. false = er ist drüben wieder draußen
+export function march(e, dt) { e.vx += (e.f * PARADE.speed - e.vx) * 6 * dt; e.vy *= .9; e.x += (e.vx + e.kx) * dt; e.y += (e.vy + e.ky) * dt; e.kx *= .88; e.ky *= .88; return e.f > 0 ? e.x < ARENA.x1 + 40 : e.x > ARENA.x0 - 40; }
+
+// Combo Yawn: alle 15 Treffer ohne Pause gähnt Nod, ringsum fallen die Augen zu
+export function yawn(N) {
+  const n = N.nod, r = YAWN.radius + YAWN.more * N.S.yawn, t = YAWN.time + YAWN.plus * N.S.yawn;
+  for (const e of N.foes) if (near(e, n.x, n.y, r)) { e.stun = Math.max(e.stun, t); e.sleep = t; if (e.st !== 'walk') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
+  N.ev.push({ k:'yawn', x:n.x, y:n.y - 50, r }); }
+
+// Snowball: die eingesammelte Beute rollt als Ball hinter Nod her und wächst
+export function feedBall(N) {
+  if (!N.S.ball) return; N.ballN++;
+  if (!N.ball && N.ballN >= BALL.from) { N.ball = { x:N.nod.x, y:N.nod.y, px:N.nod.x, py:N.nod.y, r:BALL.min, rot:0 }; N.ev.push({ k:'ball', x:N.nod.x, y:N.nod.y }); } }
+export function roll(N, dt) {
+  const b = N.ball; if (!b) return;
+  b.px = b.x; b.py = b.y; b.r = Math.min(BALL.max, BALL.min + Math.sqrt(N.ballN) * BALL.grow);
+  const dx = N.nod.x - b.x, dy = N.nod.y - b.y, d = Math.hypot(dx, dy) || 1, v = Math.max(0, Math.min(BALL.speed, (d - 40 - b.r) * 4));
+  b.x += dx / d * v * dt; b.y += dy / d * v * dt; b.rot += v * dt / b.r * (dx < 0 ? -1 : 1);
+  if (v < 40) return;
+  for (const e of N.foes) { if (e.dead || e.ballT > 0 || !near(e, b.x, b.y, b.r + 18 * e.z)) continue; if (hurt(N, e, base(N) * (.5 + b.r / BALL.max), { push:0, src:'ball' })) { e.ballT = BALL.again; shove(e, b.x, b.y, 420); } } }
+
+// Snore Shield: fängt alle paar Sekunden einen Treffer ab
+export function shield(N) {
+  const n = N.nod; if (!N.S.shield || N.shieldT > 0) return false;
+  N.shieldT = SHIELD.every[N.S.shield]; n.inv = 1; n.shield = false;
+  for (const e of N.foes) if (near(e, n.x, n.y, SHIELD.radius)) { if (!e.strong) { e.stun = Math.max(e.stun, SHIELD.stun); e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .8); } shove(e, n.x, n.y, SHIELD.push); }
+  N.ev.push({ k:'snore', x:n.x, y:n.y - 30, r:SHIELD.radius }); return true; }
+
+// Zustände, die von selbst an- und ausgehen: Schild lädt nach, Second Wind, Sleepwalk
+export function moods(N, dt) {
+  const n = N.nod;
+  if (N.shieldT > 0) N.shieldT -= dt; n.shield = !!N.S.shield && N.shieldT <= 0;
+  if (N.phase === 'play') N.calm += dt;
+  const wind = !!N.S.wind && N.phase === 'play' && N.left <= WIND.last; if (wind !== N.wind) { N.wind = wind; N.ev.push({ k:'wind', on:wind, x:n.x, y:n.y - 60 }); }
+  const glide = !!N.S.glide && N.calm >= GLIDE.after; if (glide !== n.glide) { n.glide = glide; N.ev.push({ k:'glide', on:glide, x:n.x, y:n.y }); }
+  if (glide) for (const e of N.foes) { if (!(e.stun > 0 || e.sleep > 0 || e.st === 'rest') || e.par) continue; const dx = n.x - e.x, dy = n.y - e.y, d = Math.hypot(dx, dy); if (d > 60 && d < GLIDE.range) { e.x += dx / d * GLIDE.pull * dt; e.y += dy / d * GLIDE.pull * dt; } } }
+export const speed = N => (N.wind ? 1 + WIND.move * N.S.wind : 1) * (N.nod.glide ? GLIDE.move : 1);
