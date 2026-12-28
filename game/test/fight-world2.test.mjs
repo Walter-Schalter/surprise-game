@@ -12,7 +12,7 @@ const free = (N, k, x, y) => { const e = dummy(N, x, y, 1e9, k); Object.assign(e
 const swing = N => { N.nod.cd = 0; const ev = run(N, .15); N.nod.cd = 1e9; return ev; };
 
 test('Welt 2 ist gebaut: zehn Frets mit Werten, höchstens die sechs neuesten plus eine alte', () => {
-  assert.equal(WORLDS, 2); assert.deepEqual(KINDS, MATERIALS.map(m => m[3])); for (const k of KINDS) assert.ok(INFO[k] && INFO[k].mat === MATERIALS[KINDS.indexOf(k)][0], k);
+  assert.ok(WORLDS >= 2); assert.deepEqual(KINDS, MATERIALS.map(m => m[3])); for (const k of KINDS) assert.ok(INFO[k] && INFO[k].mat === MATERIALS[KINDS.indexOf(k)][0], k);
   assert.equal(mix(1).length, 1); assert.equal(mix(26).length, 6); const a = mix(46, () => 0), b = mix(46, () => .99);
   assert.equal(a.length, 7); assert.equal(a.at(-1)[0], 'waxbee'); assert.equal(a[0][0], 'bunny'); assert.equal(b[0][0], 'down'); assert.deepEqual(a.slice(1).map(x => x[0]), ['down', 'button', 'towelin', 'popper', 'lavendling', 'corky', 'waxbee'].slice(-6)); });
 

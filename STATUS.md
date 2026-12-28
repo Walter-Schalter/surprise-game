@@ -2,9 +2,11 @@
 Stand 28.12.2026
 - [x] Recherche, Plan, Grafikstil, Figuren abgenommen
 - [x] **Welt 1 (Ebene 1–25) komplett spielbar**, dazu Titelbild, Album, Abgleich im privaten Link. Tempo am echten Spiel geeicht (`node design/tune-real.mjs 5 25 1`)
-- [ ] **Welt 2** im Bau: `tasks/welt-2.md`, `tasks/02-art-2.md`, `tasks/03-fight-3.md`, `tasks/04-home-3.md`. `WORLDS` bleibt auf dem Hauptzweig 1, bis alle drei Teile zusammenpassen, dann Tempo bis Ebene 50 eichen
+- [x] **Welt 2 (Ebene 26–50) zusammengesetzt:** Bilder, Kampf, Werkstatt. Tempo wird mit `node design/tune-real.mjs 10 50 1` geeicht
 - [ ] Prüfer Runde 2 (`tasks/check.md`)
-- [ ] Danach: Welten 3 bis 5 nach demselben Muster, Endlos-Ebenen
+- [ ] Feinschliff: `tasks/03-fight-4.md`, `tasks/04-home-4.md`, `tasks/02-art-3.md` Punkt 1 und 2
+- [ ] **Welt 3** nach `tasks/welt-3.md`. `WORLDS` bleibt auf 2, zum Entwickeln `TTD_WORLDS=3` oder `?worlds=3`
+- [ ] Danach: Welten 4 und 5, Endlos-Ebenen
 
 **Regeln für alle Bau-Chats:** `game/README.md` und `tasks/README.md`.
 
