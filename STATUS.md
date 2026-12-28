@@ -1,6 +1,10 @@
 # STATUS
 
-**Umbau, Stand 28.12. mittags: Schritt 1 ist im privaten Link, Feedback: gefällt richtig gut. Snooze ist ausgebaut, eine Auswahl aus neuen Ideen steht aus.** Dachboden (`game/home/loft*.js`), Kegel mit Automatik-Schlag, kleiner Raum mit Falltür, 16 Frets und mehr je Ebene, neue Preise für Ebene 1 bis 25 (Automat: Ebene 5 nach 13, 10 nach 25, 25 nach 122 min). Mit simulierten Fingern geprüft, nicht auf echtem Handy. Danach: Extras der alten Werkstatt (Wünsche, Geschenke, Schaufenster) auf den Dachboden, Falltür als Ziel-Bild oben rechts, HP/PRICE ohne Snooze nachgemessen (Automat: Ebene 25 nach knapp 2, 50 nach 6 bis 7, 125 nach gut 17 Stunden). Offen: Übers ganze Spiel bleiben rund 40 % der Nächte ohne Kauf, bis Ebene 25 nur 7 %. Beim Umbau der späteren Welten angehen. Die Räume ab Welt 2 sind für den neuen Kampf noch nicht umgebaut.
+**Umbau, Stand 28.12. nachmittags: Ausbau nach Auswahl 1, 2, 5, 6 und den Zusatzwünschen.**
+- Fertig und im privaten Link: wachsender Dachboden (`home/grow.js`), Kundenwünsche mit Herzen (`home/wishes.js`), Morgenbilanz (`home/loft-ui.js`), mitwachsende Aufgaben (`home/quests.js`), Fehlnaht (`home/rare.js`).
+- In Arbeit im Kampf-Chat (`claude/fight-03`): Überraschungen in der Nacht (`createNight({nights,lastTreat})`, `N.treat`) und Adoption (`adopt`, `home`, `N.adopted`). Die Seite des Dachbodens ist dafür schon fertig.
+- Tempo (Automat, mit Wünschen und Aufgaben): Ebene 5 nach 14, 10 nach 23, 25 nach 98 min, 4 % Nächte ohne Kauf.
+- Offen: Räume ab Welt 2 für den neuen Kampf umbauen, dort auch die rund 40 % Nächte ohne Kauf. Restliche Extras der alten Werkstatt auf den Dachboden. Falltür als Ziel-Bild oben rechts.
 
 Stand 28.12.2026
 - [x] Recherche, Plan, Grafikstil, Figuren abgenommen
