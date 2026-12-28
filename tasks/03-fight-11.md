@@ -7,7 +7,7 @@
 - Nötige Besiegte 16/24/30/36/42, dann +3 je Ebene bis 60. Frets im Bild `capAt` = min(36, 13 + 1,4 f).
 - `I.ax`/`I.ay` richten den Kegel, ohne sie gilt die Laufrichtung.
 
-**Geprüft:** 312 von 313 Tests grün, rot bleibt `core.test.mjs` „Tempo: der Automat schafft Welt-1-Anfang“. Der Rechenzeit-Test
+**Geprüft:** 311 von 313 Tests grün im Gesamtlauf; rot bleibt `core.test.mjs` „Tempo: der Automat schafft Welt-1-Anfang“. Der Rechenzeit-Test
 „90 Frets … unter 1 ms“ schlägt nur unter Last manchmal an (einzeln 0,31 bis 0,59 ms, auf dem Hauptzweig gleich).
 
 **Offen, braucht euer Eichen (Preise, HP, ggf. `M.val`):** Weniger Frets und langsamerer Takt heißen weniger Einnahmen.
