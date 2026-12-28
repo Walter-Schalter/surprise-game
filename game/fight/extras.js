@@ -1,5 +1,5 @@
 // Was sonst noch im Zimmer passiert: Schaf, Wecker, Parade, Gähnen, Schneeball, Schnarch-Schild, Schlafwandeln.
-import { M } from '../core/data.js'; import { hurt, ARENA } from './hit.js';
+import { M } from '../core/data.js'; import { hurt, ARENA, MARBLE } from './hit.js';
 export const SHEEP = { after:1.5, speed:185, secs:.75 };            // d10: je Stufe 0,75 s, getroffen wird es meistens
 export const CLOCK = { radius:340, dmg:1.5, push:820, stun:1.2 };    // s4
 export const PARADE = { count:22, speed:95, loot:2, hp:.6, from:5, to:9 }; // n5
@@ -9,6 +9,9 @@ export const SHIELD = { every:[0, 12, 10, 8], radius:160, push:620, stun:.8 };  
 export const GLIDE = { after:3, move:1.25, pull:150, range:210 };    // d11
 export const WIND = { last:5, move:.12 };                            // d6
 export const TANGLE = { every:[0, 3, 2.5, 2], near:150, time:6 };    // n9: je Stufe öfter und mit einem Fret mehr
+export const SPLIT = { at:12, speed:260, size:.7 };                  // f17: ab so vielen Teilen teilt sich der Ball
+export const KITE = { time:4, r:16, stun:1.6, strong:.6 };           // Tangled Kite
+export const WHISTLE = .5;                                           // Half a Whistle: so viel später kommt das zweite Schaf
 const near = (o, x, y, r) => Math.hypot(o.x - x, (o.y - y) * 1.3) < r;
 const base = N => M.dmg * N.S.dmg;
 const shove = (e, x, y, v) => { const dx = e.x - x, dy = e.y - y, d = Math.hypot(dx, dy) || 1; e.kx += dx / d * v / (e.strong ? 2.6 : 1); e.ky += dy / d * v * .7 / (e.strong ? 2.6 : 1); };
@@ -21,9 +24,11 @@ export function hitProps(N, test) {
 export function sheep(N, dt) {
   const s = N.sheep;
   if (s) { s.px = s.x; s.py = s.y; s.p += dt; s.x += s.f * SHEEP.speed * dt; if (s.x < ARENA.x0 - 60 || s.x > ARENA.x1 + 60) N.sheep = null; return; }
+  if (N.twin) { if ((N.twin.t -= dt) <= 0) { hop(N, N.twin.f, N.twin.y); N.twin = null; } return; }
   if (!N.S.sheep || N.sheepT <= 0 || N.snooze || (N.sheepT -= dt) > 0) return;
-  const f = N.rnd() < .5 ? 1 : -1, x = f > 0 ? ARENA.x0 - 40 : ARENA.x1 + 40, y = N.rnd.range(ARENA.y0 + 60, ARENA.y1 - 80);
-  N.sheep = { x, y, px:x, py:y, f, p:0 }; N.ev.push({ k:'sheep', x, y }); }
+  const f = N.rnd() < .5 ? 1 : -1, y = N.rnd.range(ARENA.y0 + 60, ARENA.y1 - 80); hop(N, f, y);
+  if (N.odd.whistle) N.twin = { f, y:y + (y > (ARENA.y0 + ARENA.y1) / 2 ? -60 : 60), t:WHISTLE }; } // das zweite Schaf kommt hinterher
+function hop(N, f, y) { const x = f > 0 ? ARENA.x0 - 40 : ARENA.x1 + 40; N.sheep = { x, y, px:x, py:y, f, p:0 }; N.ev.push({ k:'sheep', x, y }); }
 function catchSheep(N) {
   const s = N.sheep; N.sheep = null; const secs = N.snooze ? 0 : SHEEP.secs * N.S.sheep; // im Snooze gibt es keine Zeit dazu
   N.left = Math.min(Math.max(N.left, M.maxNight), N.left + secs); N.total = Math.max(N.total, N.left);
@@ -58,11 +63,41 @@ export function feedBall(N) {
   if (!N.ball && N.ballN >= BALL.from) { N.ball = { x:N.nod.x, y:N.nod.y, px:N.nod.x, py:N.nod.y, r:BALL.min, rot:0 }; N.ev.push({ k:'ball', x:N.nod.x, y:N.nod.y }); } }
 export function roll(N, dt) {
   const b = N.ball; if (!b) return;
+  split(N, dt);
   b.px = b.x; b.py = b.y; b.r = Math.min(BALL.max, BALL.min + Math.sqrt(N.ballN) * BALL.grow);
   const dx = N.nod.x - b.x, dy = N.nod.y - b.y, d = Math.hypot(dx, dy) || 1, v = Math.max(0, Math.min(BALL.speed, (d - 40 - b.r) * 4));
   b.x += dx / d * v * dt; b.y += dy / d * v * dt; b.rot += v * dt / b.r * (dx < 0 ? -1 : 1);
-  if (v < 40) return;
+  if (v >= 40) crush(N, b); }
+function crush(N, b) {
   for (const e of N.foes) { if (e.dead || e.ballT > 0 || !near(e, b.x, b.y, b.r + 18 * e.z)) continue; if (hurt(N, e, base(N) * (.5 + b.r / BALL.max), { push:0, src:'ball' })) { e.ballT = BALL.again; shove(e, b.x, b.y, 420); } } }
+
+// Avalanche: der Ball teilt sich, die neuen rollen eigene Bahnen und prallen von den Wänden ab. N.ball bleibt der erste.
+function split(N, dt) {
+  const L = N.S.split; if (!L || N.ballN < SPLIT.at) return;
+  const b = N.ball;
+  if (N.balls.length < 1 + L) { N.balls = [b]; for (let i = 0; i < L; i++) { const a = N.rnd() * 6.283; N.balls.push({ x:b.x, y:b.y, px:b.x, py:b.y, r:b.r * SPLIT.size, rot:0, vx:Math.cos(a) * SPLIT.speed, vy:Math.sin(a) * SPLIT.speed * .7 }); } N.ev.push({ k:'split', x:b.x, y:b.y - b.r, n:L }); }
+  for (const o of N.balls.slice(1)) { o.px = o.x; o.py = o.y; o.r = b.r * SPLIT.size; o.x += o.vx * dt; o.y += o.vy * dt; o.rot += Math.hypot(o.vx, o.vy) * dt / o.r * Math.sign(o.vx || 1);
+    if (o.x < ARENA.x0) o.vx = Math.abs(o.vx); if (o.x > ARENA.x1) o.vx = -Math.abs(o.vx); if (o.y < ARENA.y0) o.vy = Math.abs(o.vy); if (o.y > ARENA.y1) o.vy = -Math.abs(o.vy);
+    crush(N, o); } }
+
+// Marble of Marbles: ein gelandeter Knopf rollt weiter und wirft um, was im Weg steht
+export function marbles(N, dt) {
+  for (const l of N.loot) { if (l.vx === undefined || l.fly || l.a < (l.dur || .36)) continue;
+    const k = Math.max(0, 1 - MARBLE.drag * dt); l.vx *= k; l.vy *= k; l.gx += l.vx * dt; l.gy += l.vy * dt; l.r += l.vx * dt / 12;
+    if (l.gx < ARENA.x0 || l.gx > ARENA.x1) { l.vx = -l.vx; l.gx = Math.max(ARENA.x0, Math.min(ARENA.x1, l.gx)); } if (l.gy < ARENA.y0 || l.gy > ARENA.y1) { l.vy = -l.vy; l.gy = Math.max(ARENA.y0, Math.min(ARENA.y1, l.gy)); }
+    l.x = l.gx; l.y = l.gy;
+    for (const e of N.foes) { if (e.dead || l.struck.has(e.id) || !near(e, l.gx, l.gy, MARBLE.r + 8 * e.z)) continue; l.struck.add(e.id); if (hurt(N, e, base(N) * MARBLE.dmg, { push:0, src:'marble', stun:.5 })) shove(e, l.gx, l.gy, 380); }
+    if (Math.hypot(l.vx, l.vy) < MARBLE.stop) l.vx = l.vy = undefined; } }
+
+// Tangled Kite: die Schnur des Rutschers hält jeden Fret einmal fest
+export function string(N, x1, y1, x2, y2) {
+  N.strings.push({ x1, y1, x2, y2, t:KITE.time, held:new Set() });
+  N.ev.push({ k:'thread', kite:true, pts:[0, .25, .5, .75, 1].map(u => [x1 + (x2 - x1) * u, y1 + (y2 - y1) * u - 10]) }); }
+export function strings(N, dt) {
+  for (const s of N.strings) { s.t -= dt; const dx = s.x2 - s.x1, dy = s.y2 - s.y1, len = dx * dx + dy * dy || 1;
+    for (const e of N.foes) { if (e.dead || e.par || e.born < 1 || s.held.has(e.id)) continue; const u = Math.max(0, Math.min(1, ((e.x - s.x1) * dx + (e.y - s.y1) * dy) / len)); if (!near(e, s.x1 + dx * u, s.y1 + dy * u, KITE.r + 10 * e.z)) continue;
+      s.held.add(e.id); e.stun = Math.max(e.stun, e.strong ? KITE.strong : KITE.stun); e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .8); e.vx = e.vy = e.kx = e.ky = 0; N.ev.push({ k:'snag', x:e.x, y:e.y - 20 }); } }
+  if (N.strings.some(s => s.t <= 0)) N.strings = N.strings.filter(s => s.t > 0); }
 
 // Snore Shield: fängt alle paar Sekunden einen Treffer ab
 export function shield(N) {

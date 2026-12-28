@@ -97,6 +97,11 @@ export function createSound(set) {
     guard:() => { chord(196, [0, 0, 7], .16, .14, .5); },
     sweet:() => { chord(523, [0, 7, 12, 16, 19], .07, .12, 1); },
     keepsake:() => { chord(392, [0, 7, 12, 16, 19, 24], .11, .13, 1.6); hush(6000, 3000, 1.2, .03, { type:'highpass', atk:.3 }); },
+    split:k => { tone(vary(240), 90, .2, .22 * k, { type:'triangle' }); hush(vary(900, .2), 300, .18, .16 * k, { type:'bandpass', q:1.1 }); },
+    snag:k => { tone(vary(330), 520, .12, .1 * k, { type:'triangle', atk:.004 }); hush(vary(2200, .2), 1200, .08, .08 * k, { type:'bandpass', q:2 }); },
+    string:() => { chord(659, [0, 7, 12], .09, .11, 1); },
+    gold:k => { chord(1175, [0, 7, 12, 19], .05, .05 * k, .8); },
+    goldpop:() => { chord(523, [0, 4, 7, 12, 16, 19], .05, .14, .8); hush(5000, 2000, .5, .05, { type:'highpass', atk:.05 }); },
     alarm:() => { for (let i = 0; i < 6; i++) { chime(vary(i % 2 ? 784 : 988, .006), .14, .5, i * .12, .4); hush(3000, 1500, .03, .05, { at:i * .12 }); } },
     // Es klingelt 3 s lang leise weiter, bis man sich entscheidet
     ring:() => { bell = gain(1, fx); for (let k = 0; k < 3; k++) for (let i = 0; i < 4; i++) chime(i % 2 ? 784 : 988, .09, .35, .75 + k * .8 + i * .11, .3, bell); },
@@ -111,7 +116,7 @@ export function createSound(set) {
     buy:k => { chord(349, [0, 7, 12], .07, .14 * k, .45); hush(1400, 400, .12, .08 * k); },
     no:k => { tone(175, 140, .18, .16 * k, { type:'triangle', atk:.02 }); },
     tap:k => { tone(vary(480, .04), 360, .06, .18 * k, { type:'triangle', atk:.003 }); } };
-  const GAP = { pop:.035, pick:.035, smack:.04, tell:.12, swing:.06, rush:.1, wrap:.08, clank:.08, thread:.12, bounce:.1, flutter:.12, coin:.04, dust:.1, puff:.12, land:.1, boing:.1, wax:.15, popcorn:.08, stick:.12, inner:.08, wipe:.1, aftershock:.08, rare:.3, gone:.15 };
+  const GAP = { pop:.035, pick:.035, smack:.04, tell:.12, swing:.06, rush:.1, wrap:.08, clank:.08, thread:.12, bounce:.1, flutter:.12, coin:.04, dust:.1, puff:.12, land:.1, boing:.1, wax:.15, popcorn:.08, stick:.12, inner:.08, wipe:.1, aftershock:.08, rare:.3, gone:.15, snag:.1, gold:.3, split:.3 };
   S.names = Object.keys(T);
   S.play = (k, v = 1) => { if (!S.ready || !T[k] || !(set.sound > 0) || ac.state !== 'running') return; const n = ac.currentTime; if (n - (last[k] ?? -9) < (GAP[k] || 0)) return; last[k] = n; T[k](v); };
 

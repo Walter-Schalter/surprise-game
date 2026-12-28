@@ -54,3 +54,19 @@ Beste Ebene jeweils 37. Von 292–297 Nächten blieben 165–173 ohne Kauf. **We
 - **Fundstücke einschalten:** `f14` steht noch nicht in `BUILT` (Zweig F, nicht meiner). Kampf und Spielstand sind bereit; erst mit `f14` fallen Fundstücke.
 - **Werkstatt:** `createNight` nimmt `off` (zweites Material für w17) – `main.js` übergibt es noch nicht.
 - **Balance:** `design/tune-real.mjs` für 25–50 laufen lassen.
+
+---
+
+## Nachtrag (nach den zwei Nachrichten des Orchestrators)
+
+- [x] `KEEP_BUILT` in `fight/keepsakes.js`: Es fällt nur, was wirkt (5 „Odd“, 5 „Rare“). Nicht dabei: Chewed Pencil, Unposted Letter (beide Werkstatt) sowie alle „Fabled“ und „Once in a Dream“.
+- [x] „Rare“ mit Wirkung und Test: Marble of Marbles, Borrowed Umbrella, Half a Whistle, Tin Moon, Tangled Kite.
+- [x] f12, f13, f17 gebaut, getestet und in `BUILT`.
+
+Geprüft: 137 Tests grün, `design/check.mjs` „Alles in Ordnung“, 10 Automaten-Nächte auf Ebene 26–46 mit allen zehn Fundstücken (keine kaputten Zahlen, Schritt im Mittel 0,02 ms, höchstens 4,1 ms). Nicht geprüft: nichts davon im Browser angesehen oder angehört.
+
+Selbst entschieden: f12 gibt beim dritten Starken die Perlen zusätzlich, einmal je Nacht. f13-Goldene bleiben, bis man sie hat. f17 teilt sich ab 12 Teilen. Half a Whistle: das zweite Schaf kommt 0,5 s nach dem ersten. „Knöpfe“ sind Knopf-Beute und der Glücksknopf, höchstens 8 rollen zugleich.
+
+Wünsche:
+- **Bild:** `N.balls` (ab dem zweiten Eintrag ist noch nichts zu sehen), `N.strings` (bisher nur Funken), `e.gold`.
+- **Werkstatt:** die `derive()`-Zeile für `string/gold/split` steht jetzt auch hier; die doppelte kann beim Zusammenführen weg. Wer Chewed Pencil oder Unposted Letter baut, trägt den Namen in `KEEP_BUILT` ein.

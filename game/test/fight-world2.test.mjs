@@ -1,7 +1,7 @@
 // Welt 2: Frets, Pfützen, Mischung, Kissen-Wirkungen, Flicken bis Ebene 50 und Fundstücke. node --test game/test/fight-world2.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { createNight, step, add, hurt, BOX, ROYAL, RARE } from '../fight/night.js'; import { derive, BUILT } from '../core/stats.js'; import { QUILT, MATERIALS, KEEPSAKES, RARITY, WORLDS } from '../core/data.js';
-import { kill, hitChest, worth, drop } from '../fight/hit.js'; import { mix, KINDS, INFO } from '../fight/frets.js'; import { puddles, mired, worldOf } from '../fight/world2.js'; import { roll, odd } from '../fight/keepsakes.js'; import { SWEET } from '../fight/snooze.js';
+import { kill, hitChest, worth, drop } from '../fight/hit.js'; import { mix, KINDS, INFO } from '../fight/frets.js'; import { puddles, mired, worldOf } from '../fight/world2.js'; import { roll, odd, KEEP_BUILT } from '../fight/keepsakes.js'; import { SWEET } from '../fight/snooze.js';
 
 const still = { x:0, y:0 };
 const run = (N, secs, I = still) => { const ev = []; for (let i = 0; i < Math.round(secs * 60); i++) { step(N, typeof I === 'function' ? I(i) : I); ev.push(...N.ev); N.ev.length = 0; } return ev; };
@@ -95,9 +95,14 @@ test('n11 Rare Breeds: seltene Frets fliehen, greifen nie an, bringen viel und v
   const sum = r => { const O = night(); let s = 0; for (let i = 0; i < 200; i++) { O.loot = []; O.foes = []; const x = dummy(O, 300, 500, 1); x.rare = r; hurt(O, x, 5); s += O.loot.filter(l => l.m === 'Fluff').reduce((a, l) => a + l.n, 0); } return s; }; assert.ok(Math.abs(sum(true) / sum(false) - RARE.loot) < .7); });
 
 test('Fundstücke: weicher Pechschutz, sicher beim 2,5-fachen, nie doppelt', () => {
-  for (const [rarity, E] of Object.entries(RARITY)) { const keep = KEEPSAKES.filter(k => k.rarity !== rarity).map(k => k.name), dry = {}; let n = 0; while (!roll(keep, dry, () => .999999)) n++; assert.ok(n + 1 <= Math.ceil(2.5 * E) && n + 1 > 2 * E, `${rarity}: nach ${n + 1}`); assert.equal(dry[rarity], 0); }
-  assert.equal(roll(KEEPSAKES.map(k => k.name), {}, () => 0), null);
-  let seed = 1; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; const keep = KEEPSAKES.filter(k => k.rarity !== 'Odd').map(k => k.name), dry = {}; let finds = 0, tries = 0; while (finds < 400) { tries++; if (roll(keep, dry, rnd)) finds++; } const mean = tries / finds; assert.ok(mean > 35 && mean < 65, 'im Mittel ' + mean); });
+  const ALL = new Set(KEEPSAKES.map(k => k.name));
+  for (const [rarity, E] of Object.entries(RARITY)) { const keep = KEEPSAKES.filter(k => k.rarity !== rarity).map(k => k.name), dry = {}; let n = 0; while (!roll(keep, dry, () => .999999, 1, ALL) && n < 1e5) n++; assert.ok(n + 1 <= Math.ceil(2.5 * E) && n + 1 > 2 * E, `${rarity}: nach ${n + 1}`); assert.equal(dry[rarity], 0); }
+  assert.equal(roll([...ALL], {}, () => 0, 1, ALL), null);
+  let seed = 1; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; const keep = KEEPSAKES.filter(k => k.rarity !== 'Odd').map(k => k.name), dry = {}; let finds = 0, tries = 0; while (finds < 400 && tries < 1e5) { tries++; if (roll(keep, dry, rnd, 1, ALL)) finds++; } const mean = tries / finds; assert.ok(mean > 35 && mean < 65, 'im Mittel ' + mean); });
+
+test('Fundstücke: es fällt nur, was auch wirkt', () => {
+  assert.equal(KEEP_BUILT.size, 10); for (const n of KEEP_BUILT) assert.ok(KEEPSAKES.some(k => k.name === n), n); assert.ok(!KEEP_BUILT.has('Chewed Pencil') && !KEEP_BUILT.has('Unposted Letter'), 'Werkstatt-Wirkungen fehlen noch');
+  const keep = [], dry = {}; for (let i = 0; i < 100000; i++) { const k = roll(keep, dry, () => 0); if (k) keep.push(k.name); } assert.deepEqual([...keep].sort(), [...KEEP_BUILT].sort()); });
 
 test('Fundstücke in der Nacht: nur mit Lost & Found, Ereignis und N.found', () => {
   const go = q => { const N = night(q, { seed:2 }); let ev = []; for (let i = 0; i < 400; i++) { N.foes = []; N.loot = []; const e = dummy(N, 300, 500, 1); e.strong = true; hurt(N, e, 5); ev.push(...of(N.ev, 'keepsake')); N.ev.length = 0; } return [N, ev]; };

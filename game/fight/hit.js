@@ -13,6 +13,9 @@ export const chance = (N, x) => Math.floor(x) + (N.rnd() < x % 1 ? 1 : 0);
 const F11 = QUILT.find(p => p.id === 'f11'), F11_EXTRA = F11.mark === 'Z' ? 1 + F11.sim[0].v : 1;
 const fluff = S => S.fluff / F11_EXTRA ** S.buttons;
 // Beutemenge eines Frets mit n Teilen auf der jetzigen Ebene
+export const MARBLE = { speed:300, drag:2.2, stop:40, r:22, dmg:.6, max:8 }; // Marble of Marbles
+export const STRING = 3;                                      // f12: so viele Starke je Nacht
+export const GOLD = { chance:.005, hp:2, loot:20, pieces:12 };  // f13: 1 von 200 je Stufe
 export const worth = (N, n) => n * M.lootG ** (N.floor - 1) * fluff(N.S) * (1 + N.S.over * .015);
 
 // Schaden an einem Fret. dx, dy = Richtung des Rückstoßes (vom Angreifer weg)
@@ -31,16 +34,19 @@ export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
   e.dead = true; const S = N.S, I = INFO[e.k]; N.kills++; N.killsAll++;
   // s6 Overslept: ab dem 3. Snooze tragen Starke mit Glück doppelt
   const heavy = e.strong && S.heavy && N.snooze?.n >= 3 && N.rnd() < S.heavy / 3 ? 2 : 1;
-  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * heavy);
+  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.gold ? GOLD.loot : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * heavy);
   N.ev.push({ k:'pop', x:e.x, y:e.y, kind:e.k, strong:e.strong, z:e.z, dx, dy });
   if (S.lucky && N.rnd() < LUCKY.chance * S.lucky * (1 + LUCKY_MORE * S.buttons)) { const l = drop(N, e.x, e.y, I.mat, n * LUCKY.times, dx, { lucky:true }); N.ev.push({ k:'lucky', x:e.x, y:e.y - 20, m:I.mat, n:l.n }); }
-  else { const pieces = Math.min(n, e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx); }
+  else { const pieces = Math.min(n, e.gold ? GOLD.pieces : e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx); }
   if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead * BIG.bead ** S.big * N.odd.bead)) drop(N, e.x, e.y, 'bead', heavy, dx);
   if (e.rare && N.rnd() < .25 * N.odd.bead) drop(N, e.x, e.y, 'bead', 1, dx);
+  if (e.gold) N.ev.push({ k:'goldpop', x:e.x, y:e.y - 20 });
+  // f12 Bead String: beim dritten Starken der Nacht sind so viele Perlen sicher wie die Stufe
+  if (e.strong && ++N.strongs === STRING && S.string) { for (let i = 0; i < S.string; i++) drop(N, e.x, e.y, 'bead', 1, (i - (S.string - 1) / 2) * 1.5); N.ev.push({ k:'string', x:e.x, y:e.y - 30, n:S.string }); }
   // f14 Lost & Found: Starke verlieren ab und zu ein Fundstück
   if (e.strong && S.has.f14) { const k = roll(N.keep.concat(N.found), N.dry, N.rnd, S.keep * 1.05 ** (S.has.f16 || 0)); if (k) { N.found.push(k.name); N.ev.push({ k:'keepsake', name:k.name, rarity:k.rarity, x:e.x, y:e.y - 30 }); } }
   burstAt(N, e, src, whump);
-  if (S.storm && ++N.stormK >= STORM.every) { N.stormK = 0; N.storm = STORM.time; N.ev.push({ k:'storm', x:640, y:360, secs:STORM.time }); }
+  if (S.storm && ++N.stormK >= STORM.every) { N.stormK = 0; N.storm = STORM.time * (N.odd.umbrella ? 2 : 1); N.ev.push({ k:'storm', x:640, y:360, secs:N.storm }); }
   if (e.mark) rip(N, e);
   if (!N.open && N.kills >= N.quota) { if (N.chest) { if (!N.chest.on) { N.chest.on = true; N.chest.call = !!S.royal; N.ev.push({ k:'chestOn', x:N.chest.x, y:N.chest.y }); } } else openHole(N); } }
 
@@ -68,6 +74,8 @@ export function drop(N, x, y, m, n, dx = 0, extra) {
   if (m === N.nose) n = chance(N, n * (1 + NOSE * N.S.keen)); // Keen Nose
   if (N.sweet && m !== 'bead') n = chance(N, n * (1 + N.sweet)); // Sweet Spot
   const l = { m, n, x, y:y - 18, sx:x, sy:y - 18, gx:Math.max(ARENA.x0, Math.min(ARENA.x1, x + Math.cos(a) * d + dx * 26)), gy:Math.max(ARENA.y0, Math.min(ARENA.y1, y + Math.sin(a) * d * .6)), a:0, fly:0, r:R.range(-.5, .5), px:x, py:y - 18, snz, ...extra };
+  // Marble of Marbles: Knöpfe (auch der Glücksknopf) rollen nach der Landung weiter
+  if (N.odd.marble && (m === 'Button' || l.lucky) && N.loot.reduce((c, o) => c + (o.vx !== undefined), 0) < MARBLE.max) { const b = R() * 6.283; l.vx = Math.cos(b) * MARBLE.speed; l.vy = Math.sin(b) * MARBLE.speed * .7; l.struck = new Set(); }
   N.loot.push(l); return l; }
 
 // Die große Truhe einstecken lassen. power = Zahl der Schläge auf einmal
