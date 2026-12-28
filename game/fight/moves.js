@@ -3,7 +3,7 @@ import { coil, sweep, fort, morph } from './world5.js'; import { mirror, flood }
 import { M, MATERIALS } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, level, PILLOW } from './pillow.js'; import { hitProps, yawn, string, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe, brush } from './world2.js'; import { bubble, charged, BUBBLE, ECHO } from './world4.js';
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
 // Der Kegel vor Nod: Er füllt sich, schlägt von selbst, und genau er ist die Trefferfläche. Der Boden ist schräg gesehen (flat)
-export const CONE = { range:200, half:.58, flat:1.3, most:1.45, body:14 };
+export const CONE = { range:220, half:.48, flat:1.3, most:1.45, body:14 };
 export function cone(N) { const z = size(N), n = N.nod; return { x:n.x, y:n.y, ux:n.ux, uy:n.uy, r:CONE.range * Math.sqrt(N.area) * (1 + (z.reach - 1) * .5), half:Math.min(CONE.most, CONE.half * z.wide) }; }
 export function inCone(c, x, y, body = CONE.body) {
   const dx = x - c.x, dy = (y - c.y) * CONE.flat, d = Math.hypot(dx, dy); if (d > c.r + body) return false; if (d <= body) return true;

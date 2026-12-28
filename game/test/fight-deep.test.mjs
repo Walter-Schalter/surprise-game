@@ -88,7 +88,7 @@ test('Kein Sprung bei 125 → 126: Leben, Fretzahl und Beute wachsen weiter', ()
 
 test('Ebenen 126 bis 1000: alles bleibt endlich, das Feld gedeckelt', () => {
   for (let f = 126; f <= 1000; f += f < 141 ? 5 : 97) for (const rule of [null, R.offers(f)[f % 3]]) {
-    const N = createNight({ stats:derive({ d5:1 }), seed:f, floor:f, best:f - 1, rule }); N.S.dmg = hpAt(f) / M.dmg; N.left = N.total = 30; let top = 0;
+    const N = createNight({ stats:derive({ d5:1 }), seed:f, floor:f, best:f - 1, rule }); N.S.dmg = 2 * hpAt(f) / M.dmg; N.left = N.total = 30; let top = 0;
     for (let i = 0; i < 600 && N.phase !== 'over'; i++) { step(N, { x:Math.sin(i / 50), y:Math.cos(i / 37) }); N.ev.length = 0; top = Math.max(top, N.foes.length); }
     assert.ok(N.killsAll > 0, f + ' ' + rule); assert.ok(top <= 200, f + ' ' + rule + ' ' + top);
     for (const v of [N.nod.x, N.nod.y, N.left, N.quota, ...Object.values(N.bag), ...N.foes.flatMap(e => [e.x, e.y, e.hp, e.max]), ...N.loot.map(l => l.n)]) assert.ok(Number.isFinite(v), f + ' ' + rule + ' ' + v); } });

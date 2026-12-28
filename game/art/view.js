@@ -69,16 +69,16 @@ export function createView(canvas, set) {
     G.at(S.spill, x, y - 6, 1, .75 + Math.sin(t * 5) * .05, 0, .5 * cl(lid), 0, .8);
     const n = N.nod; if (n.hatch > 0) { const u = cl(n.hatch / HOLE.stand); G.at(S.hoop, x, y, .62 - u * .2, (.62 - u * .2) * .72, 0, .5 + u * .5, 0, .6, 0xfff0c0); } }
 
-  // Der Kegel: blass immer da, füllt sich von der Spitze her, blitzt beim Schlag
+  // Der Kegel: Ein heller Bogen zeigt immer die Reichweite. Ein dunkler Fächer wächst von Nod bis zum Bogen: die Ladung.
+  // Ist er voll, blitzt er hell auf und das Laden beginnt von vorn
   function wedge(N) {
     const n = N.nod; if (N.phase !== 'play' || n.away) return;
-    const c = cone(N), i = BASES.reduce((b, v, j) => Math.abs(v - c.half) < Math.abs(BASES[b] - c.half) ? j : b, 0), a0 = BASES[i], sx = c.r / 100 * Math.cos(c.half) / Math.cos(a0), sy = c.r / 100 * Math.sin(c.half) / Math.sin(a0), ang = Math.atan2(c.uy, c.ux);
-    const fill = n.done ? cl(1 - n.cd / n.per) : 1, flash = n.done ? cl(1 - (n.per - n.cd) / .14) : 0, X = n.x, Y = n.y;
-    G.push(X, Y, 1, 1 / CONE.flat); G.push(0, 0, 1, 1, ang);
-    G.at(S['wedge' + i], 0, 0, sx, sy, 0, .2, 0, 0, 0xfff2da);
-    if (fill > .02) G.at(S['wedge' + i], 0, 0, sx * fill, sy * fill, 0, .2 + fill * fill * .22, 0, 0, 0xfff2da);
-    G.at(S['edge' + i], 0, 0, sx, sy, 0, .5 + fill * .4, 0, 0, 0xfff2da);
-    if (flash > 0) { G.at(S['wedge' + i], 0, 0, sx, sy, 0, .6 * flash, 1); G.at(S['edge' + i], 0, 0, sx * 1.04, sy * 1.04, 0, flash, 1); }
+    const c = cone(N), i = BASES.reduce((b, v, j) => Math.abs(v - c.half) < Math.abs(BASES[b] - c.half) ? j : b, 0), a0 = BASES[i], sx = c.r / 100 * Math.cos(c.half) / Math.cos(a0), sy = c.r / 100 * Math.sin(c.half) / Math.sin(a0);
+    const fill = n.done ? cl(1 - n.cd / n.per) : 1, flash = n.done ? cl(1 - (n.per - n.cd) / .2) : 0;
+    G.push(n.x, n.y, 1, 1 / CONE.flat); G.push(0, 0, 1, 1, Math.atan2(c.uy, c.ux));
+    if (fill > .03) { G.at(S['wedge' + i], 0, 0, sx * fill, sy * fill, 0, .52, 0, 0, 0x14080c); G.at(S['arc' + i], 0, 0, sx * fill, sy * fill, 0, .3, 0, 0, 0xdaf2ff); }
+    G.at(S['arc' + i], 0, 0, sx, sy, 0, .75, 0, 0, 0xdaf2ff);
+    if (flash > 0) { G.at(S['wedge' + i], 0, 0, sx, sy, 0, .75 * flash, 1); G.at(S['arc' + i], 0, 0, sx * 1.05, sy * 1.05, 0, flash, 1); }
     G.pop(); G.pop(); }
 
   // Weißer Rand um alles, was der nächste Schlag trifft: dieselbe Figur, rundum versetzt und ganz weiß darunter
@@ -88,13 +88,13 @@ export function createView(canvas, set) {
     G.spr = spr; }
   V.fxCount = () => F.list.length; return V; }
 
-const ZOOM = 1.2, FOCUS = 462, BASES = [.6, .8, 1.05, 1.4], RIM = [[-2.6, 0], [2.6, 0], [0, -2.6], [0, 2.4]];
+const ZOOM = 1.2, FOCUS = 462, BASES = [.48, .65, .85, 1.1, 1.4], RIM = [[-2.6, 0], [2.6, 0], [0, -2.6], [0, 2.4]];
 // Eigene Bilder für den Kampf: Kegel in einigen Öffnungen, die Luke, das Ausrufezeichen
 function fightArt(A) {
   BASES.forEach((a, i) => {
     const sector = c => { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 100, -a, a); c.closePath(); };
-    A.add('wedge' + i, -4, -104, 108, 208, c => { const g = c.createRadialGradient(0, 0, 6, 0, 0, 100); g.addColorStop(0, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,1)'); c.fillStyle = g; sector(c); c.fill(); });
-    A.add('edge' + i, -4, -104, 110, 208, c => { c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 1.3; sector(c); c.stroke(); c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 100, -a, a); c.stroke(); });
+    A.add('wedge' + i, -4, -104, 108, 208, c => { const g = c.createRadialGradient(0, 0, 4, 0, 0, 100); g.addColorStop(0, 'rgba(255,255,255,.7)'); g.addColorStop(1, 'rgba(255,255,255,1)'); c.fillStyle = g; sector(c); c.fill(); });
+    A.add('arc' + i, -4, -104, 112, 208, c => { c.lineCap = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 2.6; c.beginPath(); c.arc(0, 0, 100, -a, a); c.stroke(); });
   });
   const oval = (c, rx, ry, x = 0, y = 0) => { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); };
   const slab = (c, x, y, w, h, r, fill, line = '#3a2226', lw = 2.5) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = fill; c.fill(); if (lw) { c.strokeStyle = line; c.lineWidth = lw; c.stroke(); } };

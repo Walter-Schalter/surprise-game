@@ -78,7 +78,7 @@ test('s7 Sweet Spot: beim letzten Klingeln gedrückt zählt die ganze Nacht mehr
 
 test('w17 Twin Pillows: im Wechsel mit eigener Füllung, schneller', () => {
   const N = night({ w3:1, w13:1, w17:1 }, { wear:'Fluff', off:'Sock' }); assert.equal(N.off, 'Sock'); const e = dummy(N, 720, 520); const seen = []; for (let i = 0; i < 4; i++) { e.x = 720; e.fly = 0; e.kx = 0; N.nod.cd = 0; const ev = run(N, .25); seen.push(of(ev, 'wrap').length ? 'S' : 'F'); } assert.ok(seen.join('') === 'SFSF' || seen.join('') === 'FSFS', seen.join('')); assert.deepEqual(N.wears, ['Fluff']);
-  const count = q => { const M = night(q); const t = dummy(M, 720, 520); return of(run(M, 6, () => { t.x = 720; t.kx = 0; return still; }), 'swing').length; }; const fast = count({ w17:1 }) / count({}); assert.ok(fast > 1.2 && fast < 1.4, 'schneller: ' + fast);
+  const count = q => { const M = night(q); const t = dummy(M, 720, 520); return of(run(M, 30, () => { t.x = 720; t.kx = 0; return still; }), 'swing').length; }; const fast = count({ w17:1 }) / count({}); assert.ok(fast > 1.2 && fast < 1.4, 'schneller: ' + fast);
   assert.equal(night({ w17:1 }).off, null, 'ohne getragenes Kissen kein zweites Material'); assert.ok(night({ w17:1 }, { wear:'Fluff', best:30 }).off); });
 
 test('w21 Second Filling: ein zweites Material wirkt mit, und das innere Kissen stupst nach', () => {

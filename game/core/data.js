@@ -159,8 +159,8 @@ export const HP = {"1":26,"3":36,"5":55,"10":230,"15":4200,"20":56000,"25":19000
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 // Nötige Frets fürs Mauseloch, Andrang (Vielfaches von M.spawn) und Gedränge. Lieber viele, die schnell platzen, als wenige zähe.
-export const QUOTA = { 1:20, 3:25, 5:32, 10:52, 15:74, 20:96, 25:125, 50:190, 125:320 }, quotaAt = f => curve(QUOTA, Math.min(f, 125));
-export const crowd = f => Math.min(3.2, 1 + .055 * (f - 1)), capAt = f => Math.min(95, 27 + f * 3);
+export const QUOTA = [16, 24, 30, 36, 42], quotaAt = f => QUOTA[f - 1] ?? Math.min(60, QUOTA[4] + 3 * (f - 5)); // nach dem Video festgelegt
+export const crowd = f => Math.min(7, 1 + .12 * (f - 1)), capAt = f => Math.min(36, 13 + Math.round(f * 1.4)); // locker verteilt, der Raum ist nie leer
 export const nice = x => { if (x < 10) return Math.max(1, Math.round(x)); const p = 10 ** (Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };
 // Endlos-Flicken: bis Stufe DEEP.from (etwa Ebene 125) verdoppelt sich der Preis, danach wächst er im Takt der Beute, sonst stünde man auf den Endlos-Ebenen still
 export const DEEP = { from:120, g:1.27 };
@@ -169,7 +169,7 @@ export const open = (n, best) => best >= n.floor;
 export const beadCost = (n, lvl) => n.moon ? Math.ceil(10 * 1.25 ** lvl) : n.beads;
 // Grundwerte: sleep Schlaf in s, lootG Beute je Ebene, priceG Kissenpreis je Ebene (in Stufen durch neue Rezepte),
 // spawn Frets/s, dmg/aspd Schlagkraft und Schläge/s, quota/quotaG nötige Frets fürs Mauseloch, craft Werkstatt in s, strong Chance auf Perle je Starkem.
-export const M = { sleep:22, val:1, lootG:1.1, priceG:1.18, spawn:2.6, reach:.95, dmg:9, aspd:1.05, craft:6, maxNight:60, quota:6, quotaG:1.5, quotaMax:75, strong:.22, last:125 };
+export const M = { sleep:22, val:1, lootG:1.1, priceG:1.18, spawn:1.1, reach:.95, dmg:9, aspd:.77, craft:6, maxNight:60, quota:6, quotaG:1.5, quotaMax:75, strong:.22, last:125 };
 // Rezepte von Welt 1: ab Ebene | Name | Zutaten. Jede Zutat stammt von den Frets, die es bis dahin gibt.
 // Gebaute Welten. Erst erhöhen, wenn Frets, Räume und Wirkungen der Welt fertig sind.
 // Zum Entwickeln umschaltbar: TTD_WORLDS=3 vor node, ?worlds=3 im Browser.

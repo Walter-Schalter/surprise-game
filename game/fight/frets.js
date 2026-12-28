@@ -47,7 +47,7 @@ export const LEARN = { until:5, more:.12 };
 // Gemütliche Menge: Die Frets trippeln langsam, die meisten haben es nicht auf Nod abgesehen
 export const CALM = { pace:.65, hunt:.4, kinds:new Set(['bunny', 'sock', 'wool', 'down', 'button']) };
 // Bis Ebene 10 dauert jedes Ausholen mindestens so lange, damit man jeden Angriff kommen sieht
-export const WARN = { min:.9, until:10 };
+export const WARN = { min:1, until:10 };
 export const tellSlow = (floor, tell) => Math.max(floor <= WARN.until ? WARN.min / tell : 1, 1 + LEARN.more * Math.max(0, LEARN.until - floor));
 // Der neueste Fret ist am häufigsten, alte bleiben dabei.
 // Ab der siebten Art mischen nur die sechs neuesten, dazu je Ebene eine zufällige alte.
@@ -173,7 +173,7 @@ export function act(N, e, dt) {
   if (e.stun > 0) { e.stun -= dt; e.vx *= .86; e.vy *= .86; return false; }
   if (e.st === 'walk') { walk(N, e, dt, dx, dy, d); return false; }
   if (e.k === 'balloony' && e.st !== 'rush') e.puff = e.st === 'tell' ? Math.min(1, e.c / I.tell) : Math.max(0, e.puff - dt * 2);
-  if (e.st === 'tell') { e.c -= dt * (1 - 1 / tellSlow(N.floor, I.tell)); e.vx *= .8; e.vy *= .8; if (e.c < I.tell * .75) { e.tx = dx / d; e.ty = dy / d; e.f = Math.sign(dx) || 1; e.jx = nod.x; e.jy = nod.y; if (!e.curve) e.curve = (N.rnd() < .5 ? -1 : 1) * (e.k === 'towelin' ? 3.4 : 2.4); if (e.k === 'down' || e.k === 'towelin') { const a = -e.curve * I.len * .45, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } if (e.k === 'atlas') { e.tx = Math.sign(dx) || 1; e.ty = 0; } if (N.press) stretch(N, e, d); } if (e.c >= I.tell) launch(N, e, d); return false; }
+  if (e.st === 'tell') { e.c -= dt * (1 - 1 / tellSlow(N.floor, I.tell)); e.vx *= .8; e.vy *= .8; if (!e.curve) { /* Richtung steht ab dem „!“ fest */ e.tx = dx / d; e.ty = dy / d; e.f = Math.sign(dx) || 1; e.jx = nod.x; e.jy = nod.y; if (!e.curve) e.curve = (N.rnd() < .5 ? -1 : 1) * (e.k === 'towelin' ? 3.4 : 2.4); if (e.k === 'down' || e.k === 'towelin') { const a = -e.curve * I.len * .45, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } if (e.k === 'atlas') { e.tx = Math.sign(dx) || 1; e.ty = 0; } if (N.press) stretch(N, e, d); } if (e.c >= I.tell) launch(N, e, d); return false; }
   if (e.st === 'rush') return rush(N, e, dt);
   e.vx *= .85; e.vy *= .85; if (e.c > I.sit) { e.st = 'walk'; e.c = e.turn = 0; e.cd = I.rest * (.7 + N.rnd() * .6) / N.nerve * (1 - LATE.rest * N.press); } return false; }
 

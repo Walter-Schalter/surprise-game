@@ -84,7 +84,7 @@ test('w8 Double Tap: jeder 5./4./3. Schlag trifft zweimal', () => {
 const swingOnce = N => { const ev = run(N, .2); return ev; };
 
 test('Kissen Fluff: Getroffene fliegen und rammen andere', () => {
-  const N = night({ w3:1 }, { wear:'Fluff' }); const a = dummy(N, 700, 520), b = dummy(N, 870, 520); const ev = [...run(N, .2)]; N.nod.cd = 1e9; b.x = 800; ev.push(...run(N, .4)); assert.ok(a.x > 740, 'x ' + a.x); assert.ok(of(ev, 'hit').some(e => e.src === 'fly' && e.id === b.id), 'b gerammt'); });
+  const N = night({ w3:1 }, { wear:'Fluff' }); const a = dummy(N, 700, 520), b = dummy(N, 900, 520); const ev = [...run(N, .2)]; N.nod.cd = 1e9; b.x = 800; ev.push(...run(N, .4)); assert.ok(a.x > 740, 'x ' + a.x); assert.ok(of(ev, 'hit').some(e => e.src === 'fly' && e.id === b.id), 'b gerammt'); });
 
 test('Kissen Sock: Treffer wickelt ein, der Fret wird langsam und herangezogen', () => {
   const N = night({ w3:1 }, { wear:'Sock' }); const a = dummy(N, 736, 520); const ev = swingOnce(N); assert.equal(of(ev, 'wrap')[0].id, a.id); assert.ok(a.slow > 1); run(N, .3); assert.ok(a.x < 725, 'x ' + a.x);
@@ -99,7 +99,7 @@ test('Kissen Feather: jeder dritte Schlag schickt einen Stoß weit nach vorn', (
   assert.equal(of(ev, 'gust').length, 1); assert.equal(of(ev, 'swing').length, 3); assert.ok(far.hp < 1e9); });
 
 test('Kissen Button: ein Knopf springt von Gegner zu Gegner', () => {
-  const N = night({ w3:1 }, { wear:'Button' }); dummy(N, 700, 520); const b = dummy(N, 860, 520), c = dummy(N, 990, 520), d = dummy(N, 1100, 520); const ev = swingOnce(N); assert.equal(of(ev, 'bounce')[0].pts.length, 3); assert.ok(b.hp < 1e9 && c.hp < 1e9); assert.equal(d.hp, 1e9); });
+  const N = night({ w3:1 }, { wear:'Button' }); dummy(N, 740, 520); const b = dummy(N, 890, 520), c = dummy(N, 1000, 520), d = dummy(N, 1100, 520); const ev = swingOnce(N); assert.equal(of(ev, 'bounce')[0].pts.length, 3); assert.ok(b.hp < 1e9 && c.hp < 1e9); assert.equal(d.hp, 1e9); });
 
 test('Kissen: mehrere Materialien wirken zugleich', () => {
   const N = night({ w3:1 }, { wear:['Sock', 'Wool'] }); dummy(N, 720, 480); dummy(N, 720, 560); const ev = swingOnce(N); assert.ok(of(ev, 'wrap').length && of(ev, 'thread').length); });

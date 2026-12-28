@@ -40,7 +40,7 @@ test('f12 Bead String: beim dritten Starken der Nacht sind so viele Perlen siche
   const M = night({}); M.S.bead = 0; for (let i = 0; i < STRING + 2; i++) { const e = dummy(M, 300, 500, 1); e.strong = true; hurt(M, e, 5); } assert.equal(M.loot.filter(l => l.m === 'bead').length, 0); assert.ok(BUILT.has('f12')); });
 
 test('f13 Golden Lint: 1 von 200 je Stufe ist golden, flieht und platzt in viel Beute', () => {
-  const N = createNight({ stats:derive({ f13:3 }), seed:4 }); let gold = 0, all = 0; for (let i = 0; i < 6000; i++) { N.foes = []; N.spawnT = 1; step(N, still); for (const e of N.foes) { all++; if (e.gold) gold++; } N.ev.length = 0; } assert.ok(Math.abs(gold / all - GOLD.chance * 3) < .004, gold / all);
+  const N = createNight({ stats:derive({ f13:3 }), seed:4 }); let gold = 0, all = 0; for (let i = 0; i < 30000; i++) { N.foes = []; N.spawnT = 1; N.left = N.total = 100; step(N, still); for (const e of N.foes) { all++; if (e.gold) gold++; } N.ev.length = 0; } assert.ok(Math.abs(gold / all - GOLD.chance * 3) < .004, gold / all);
   const M = night({ f13:1 }); M.nod.cd = 1e9; const e = dummy(M, M.nod.x + 80, M.nod.y); Object.assign(e, { gold:true, stun:0, cd:0 }); M.nerve = 1; M.maxBusy = 9; const ev = run(M, 1); assert.ok(Math.hypot(e.x - M.nod.x, e.y - M.nod.y) > 110, 'flieht'); assert.equal(of(ev, 'tell').length, 0); run(M, 20); assert.equal(M.foes.length, 1, 'bleibt, bis man ihn hat');
   const sum = g => { const O = night(); let s = 0; for (let i = 0; i < 100; i++) { O.loot = []; O.foes = []; const x = dummy(O, 300, 500, 1); x.gold = g; hurt(O, x, 5); s += O.loot.filter(l => l.m === 'Fluff').reduce((a, l) => a + l.n, 0); } return s; }; assert.ok(Math.abs(sum(true) / sum(false) - GOLD.loot) < 1.5); assert.ok(BUILT.has('f13')); });
 

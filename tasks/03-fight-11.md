@@ -1,5 +1,24 @@
 # Umbau Kampf (tasks/umbau-kampf.md)
 
+## Stand 2: Vorgaben aus dem Laufvideo (gilt vor allem Folgenden)
+- Kegel 55°, Reichweite 220, Schlagtakt 1,3 s. Heller Bogen immer da, dunkler Fächer lädt bis zum Bogen, voll = heller Blitz (0,2 s).
+- Erste Nacht: 10 Frets (höchstens 12), schwacher Nachschub, 3 Schläge je Fret, Uhr läuft ab dem ersten Besiegten.
+- Ebene 1 und 2 ohne Angriffe. Später: mindestens 1 s Ansage, Richtung steht ab dem „!“ fest.
+- Nötige Besiegte 16/24/30/36/42, dann +3 je Ebene bis 60. Frets im Bild `capAt` = min(36, 13 + 1,4 f).
+- `I.ax`/`I.ay` richten den Kegel, ohne sie gilt die Laufrichtung.
+
+**Geprüft:** 312 von 313 Tests grün, rot bleibt `core.test.mjs` „Tempo: der Automat schafft Welt-1-Anfang“. Der Rechenzeit-Test
+„90 Frets … unter 1 ms“ schlägt nur unter Last manchmal an (einzeln 0,31 bis 0,59 ms, auf dem Hauptzweig gleich).
+
+**Offen, braucht euer Eichen (Preise, HP, ggf. `M.val`):** Weniger Frets und langsamerer Takt heißen weniger Einnahmen.
+| Automat | Hauptzweig vorher | mit diesem Stand |
+|---|---|---|
+| Ebene 1 (`design/check`) | 1,6 min | 6,3 min |
+| Ebene 5 | 14 min | 27 min |
+| Ebene 25 | 48 min | 68 min |
+Seeds streuen stark (Ebene 1: 1,8 / 6,3 / 7,0 min). Zum Vergleich mit `M.val` = 3: Ebene 1 nach 1,9 bis 2,9 min, Ebene 2 nach 6 min.
+Geändert habe ich `M.val` nicht.
+
 ## Was neu ist
 - **Kegel** vor Nod (66°, Reichweite 200, gut 3 Figurenbreiten): blass immer sichtbar, füllt sich von der Spitze, schlägt von selbst
   etwa alle 0,95 s, auch ins Leere. Trefferfläche = genau dieser Kegel, in alle Richtungen (Laufrichtung, im Stand die letzte; am PC
@@ -19,7 +38,7 @@ Ab Ebene 11 halten Frets mehr aus (`tough` in `fight/night.js`, höchstens ×4,5
 Ebene 25 nach 46 statt 80 bis 180 min erreicht gewesen.
 
 ## Geprüft
-Alle 311 Tests grün (auch `TTD_WORLDS=5`), `design/check.mjs` in Ordnung. Neu: `test/fight-cone.test.mjs` (Kegel, Rand, Luke, Vorlauf,
+Neu: `test/fight-cone.test.mjs` (Kegel, Rand, Luke, Vorlauf,
 Berühren, Menge). Bilder in 1280×720 und 915×412 angesehen.
 Angepasste alte Erwartungen: Ausholzeit (F11), Truhen-Treffer (F9, n8), Randmaße der Traumregeln, Stellungen in Kissen-Tests
 (Ziele außerhalb des längeren Kegels), Nod steht in Prüfständen wie früher bei 640/520.

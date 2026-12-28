@@ -85,8 +85,8 @@ test('Flicken ab Ebene 50: gebaut, sobald Welt 3 offen ist, und jeder ändert et
   for (const p of QUILT) if ('WDSN'.includes(p.br) && p.floor >= 50 && p.floor <= 75) assert.ok(BUILT.has(p.id), 'fehlt: ' + p.id + ' ' + p.name); });
 
 test('w25 Body Pillow: viel breiter und stärker, aber langsamer', () => {
-  const N = night({ w25:1 }); assert.equal(size(N).reach, BODY.reach); const a = dummy(N, 640 + 220, 520, 1000); swing(N); assert.ok(a.hp < 1000);
-  const plain = night(); const b = dummy(plain, 860, 520, 1000); swing(plain); assert.equal(b.hp, 1000);
+  const N = night({ w25:1 }); assert.equal(size(N).reach, BODY.reach); const a = dummy(N, 640 + 250, 520, 1000); swing(N); assert.ok(a.hp < 1000);
+  const plain = night(); const b = dummy(plain, 890, 520, 1000); swing(plain); assert.equal(b.hp, 1000);
   const count = q => { const M = night(q); dummy(M, 700, 520); return of(run(M, 4, () => { M.foes[0].x = 700; M.foes[0].kx = 0; return still; }), 'swing').length; }; assert.ok(count({ w25:1 }) < count({}) * .8); });
 test('w27 Meteor Nap: auf jeder Ebene ein Einschlag kurz nach der Ankunft', () => {
   const N = createNight({ stats:derive({ w27:1 }), seed:3, floor:52 }); N.ev.length = 0; assert.equal(N.meteorT, METEOR.after); N.spawnT = -1e9; N.foes = []; const a = dummy(N, N.nod.x + 150, N.nod.y, 1e6); let ev = run(N, 1); assert.equal(of(ev, 'meteor').length, 1); assert.ok(a.hp < 1e6);

@@ -57,7 +57,7 @@ test('w16 Combo Yawn: ab 15 Treffern ohne Pause schlafen Gegner ringsum ein', ()
   const ev = run(N, .2); assert.equal(of(ev, 'yawn').length, 1); assert.ok(other.sleep > 1 && other.stun > 1); assert.equal(other.st, 'walk'); });
 
 test('s5 Cold Side: jeder Snooze lädt das nächste WHUMP sicher auf', () => {
-  const N = night({ s1:1, s5:2 }); ring(N); snooze(N); assert.equal(N.sure, 2); const e = dummy(N, 700, 520); const ev = run(N, 1.5, () => { e.x = 700; e.y = 520; e.kx = 0; return still; });
+  const N = night({ s1:1, s5:2 }); ring(N); snooze(N); assert.equal(N.sure, 2); const e = dummy(N, 700, 520); const ev = run(N, 2.3, () => { e.x = 700; e.y = 520; e.kx = 0; return still; });
   assert.equal(of(ev, 'whump').length, 2); assert.equal(N.sure, 0); });
 
 test('d10 Counting Sheep: ein Schaf hüpft durchs Bild, ein Treffer gibt Schlaf', () => {
