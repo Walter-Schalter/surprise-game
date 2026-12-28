@@ -8,6 +8,7 @@ export const BALL = { from:4, min:14, grow:3.2, max:58, speed:340, again:.6 };  
 export const SHIELD = { every:[0, 12, 10, 8], radius:160, push:620, stun:.8 };  // d12
 export const GLIDE = { after:3, move:1.25, pull:150, range:210 };    // d11
 export const WIND = { last:5, move:.12 };                            // d6
+export const TANGLE = { every:[0, 3, 2.5, 2], near:150, time:6 };    // n9: je Stufe öfter und mit einem Fret mehr
 const near = (o, x, y, r) => Math.hypot(o.x - x, (o.y - y) * 1.3) < r;
 const base = N => M.dmg * N.S.dmg;
 const shove = (e, x, y, v) => { const dx = e.x - x, dy = e.y - y, d = Math.hypot(dx, dy) || 1; e.kx += dx / d * v / (e.strong ? 2.6 : 1); e.ky += dy / d * v * .7 / (e.strong ? 2.6 : 1); };
@@ -79,3 +80,13 @@ export function moods(N, dt) {
   const glide = !!N.S.glide && N.calm >= GLIDE.after; if (glide !== n.glide) { n.glide = glide; N.ev.push({ k:'glide', on:glide, x:n.x, y:n.y }); }
   if (glide) for (const e of N.foes) { if (!(e.stun > 0 || e.sleep > 0 || e.st === 'rest') || e.par) continue; const dx = n.x - e.x, dy = n.y - e.y, d = Math.hypot(dx, dy); if (d > 60 && d < GLIDE.range) { e.x += dx / d * GLIDE.pull * dt; e.y += dy / d * GLIDE.pull * dt; } } }
 export const speed = N => (N.wind ? 1 + WIND.move * N.S.wind : 1) * (N.nod.glide ? GLIDE.move : 1);
+
+// Tangle: Frets verheddern sich von selbst, Schaden springt dann über den Faden
+export function tangle(N, dt) {
+  const L = N.S.tangle; if (!L || (N.tangleT -= dt) > 0) return;
+  N.tangleT = TANGLE.every[L];
+  const free = N.foes.filter(e => e.born >= 1 && !e.dead && !e.par && !(e.knotT > 0)); if (free.length < 2) return;
+  const a = free[free.length * N.rnd() | 0], group = [a, ...free.filter(e => e !== a && Math.hypot(e.x - a.x, e.y - a.y) < TANGLE.near).sort((p, q) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(q.x - a.x, q.y - a.y)).slice(0, L)];
+  if (group.length < 2) return;
+  const id = N.ids++; for (const e of group) { e.knot = id; e.knotT = TANGLE.time; e.tangle = true; }
+  N.ev.push({ k:'thread', id, pts:group.map(e => [e.x, e.y - 20 * e.z]) }); }

@@ -1,10 +1,12 @@
 // Nods Können: Schlag, Rundumschlag (Big Windup) und Rutscher (Blanket Dash).
-import { M } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, PILLOW } from './pillow.js'; import { hitProps, yawn, YAWN } from './extras.js'; import { burst, clapLater } from './air.js';
+import { M } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, PILLOW } from './pillow.js'; import { hitProps, yawn, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe } from './world2.js';
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
 export const WINDUP = { time:.7, hold:.15, radius:150, dmg:2.2, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
 export const DASH = { time:.18, speed:920, cd:1.4, safe:.3 };
 // Trefferhalt: kurz je Treffer, aber aus einem Vorrat, der nur langsam nachfüllt. So steht nie mehr als ein Achtel der Zeit still.
 export const SLIDE = { r:50, dmg:1.2 };                 // d8
+export const TWIN = { speed:1.35 };                     // w17: das zweite Kissen schlägt im Wechsel mit
+export const INNER = { dmg:.35 };                       // w21: das innere Kissen stupst nach
 export const STOP = { smack:.035, whump:.085, spin:.11, bank:.13, refill:.12, min:.02 };
 
 // Zählt Treffer zur Serie und hält das Bild ganz kurz an
@@ -17,13 +19,21 @@ export function freeze(N, s) { const t = Math.min(s, N.bank); if (t >= STOP.min 
 
 function damage(N, factor = 1) { const r = N.rnd(), crit = N.sure > 0 || r < N.S.crit; return { crit, dmg:M.dmg * N.S.dmg * (crit ? N.S.whump : 1) * factor }; }
 
+// w21: das Kissen im Kissen trifft jeden noch einmal mit
+function inner(N, got, dmg) { if (!N.S.second || !N.wears.length || !got.length) return; for (const e of got) hurt(N, e, dmg * INNER.dmg, { push:0, src:'inner' }); N.ev.push({ k:'inner', x:N.nod.x, y:N.nod.y - 30, n:got.length }); }
+
 export function strike(N) {
+  // w17: jeder zweite Schlag kommt aus dem zweiten Kissen, mit dessen Füllung
+  const own = N.wears; if (N.S.twin && N.nod.hand && N.off) N.wears = [N.off];
+  swung(N); N.wears = own; }
+function swung(N) {
   const n = N.nod, reach = 112 * Math.sqrt(N.area), wide = 62 * Math.sqrt(N.area), { crit, dmg } = damage(N), got = []; let c = 0;
   for (const e of N.foes) {
     const dx = (e.x - n.x) * n.f, dy = e.y - n.y; if (dx < -30 || dx > reach + e.z * 16 || Math.abs(dy) > wide + e.z * 8) continue;
     const d = Math.hypot(e.x - n.x, dy) || 1;
-    if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:n.f * .9, dy:dy / d * .5, push:crit ? 620 : has(N, 'Fluff') ? PILLOW.Fluff.push : 300, whump:crit })) { c++; got.push(e); } }
-  onHits(N, got, dmg); onSwing(N, dmg);
+    if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:n.f * .9, dy:dy / d * .5, push:crit ? 620 : has(N, 'Fluff') ? PILLOW.Fluff.push : has(N, 'Cork') ? 420 : 300, whump:crit })) { c++; got.push(e); } }
+  onHits(N, got, dmg); onSwing(N, dmg); inner(N, got, dmg);
+  if (has(N, 'Linen')) wipe(N, n.x + n.f * 60, n.y, 60); // Linen wischt auch ohne Treffer
   const b = N.chest; if (b?.on && Math.abs((b.x - n.x) * n.f - 40) < reach && (b.x - n.x) * n.f > -50 && Math.abs(b.y - n.y) < wide + 30 && hitChest(N)) c++;
   c += hitProps(N, o => { const dx = (o.x - n.x) * n.f; return dx > -40 && dx < reach + 20 && Math.abs(o.y - n.y) < wide + 24; });
   if (c && crit) whumped(N);
@@ -47,7 +57,8 @@ export function spin(N) {
     const dx = e.x - n.x, dy = e.y - n.y; if (Math.hypot(dx, dy * 1.3) > r + e.z * 16) continue;
     const d = Math.hypot(dx, dy) || 1;
     if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:dx / d, dy:dy / d * .7, push:WINDUP.push, whump:crit, stun:.6, src:'spin' })) { c++; got.push(e); } }
-  onHits(N, got, dmg / WINDUP.dmg, true);
+  onHits(N, got, dmg / WINDUP.dmg, true); inner(N, got, dmg);
+  if (has(N, 'Linen')) wipe(N, n.x, n.y, r);
   const b = N.chest; if (b?.on && Math.hypot(b.x - n.x, (b.y - n.y) * 1.3) < r + 40 && hitChest(N, 3)) c++;
   c += hitProps(N, o => Math.hypot(o.x - n.x, (o.y - n.y) * 1.3) < r + 20);
   n.sw = 0; n.done = true; n.cd = 1 / (M.aspd * N.S.aspd); clapLater(N); if (c && crit) whumped(N);
