@@ -2,15 +2,8 @@
 // body(c, stage): Rumpf ohne Gesicht, stage 0-4 = Ebene innerhalb der Fünfergruppe (Flicken, Naht, kräftigerer Ton, zweiter Flicken).
 // Gesicht, Ohren, Flügel, Faden und Kopf sind eigene Teile, damit sie sich im Spiel mitbewegen. figure() setzt alles zu einem Standbild zusammen.
 import { part, ink, el, cloud } from './pen.js';
-const foot = (col, l) => c => part(c, 'M-6-5C-6-9 5-9 6.500-4C7 0 4 1 0 1S-6-1-6-5Z', { f:col, l, w:2.2 });
-const ALL = 'M-90-120H90V20H-90Z', deep = s => [ALL, `rgba(84,20,40,${s * .034})`];
-const patch = (c, x, y, w, h, r, col, st = '#ecdcbd') => { c.save(); c.translate(x, y); c.rotate(r); part(c, `M${-w / 2} ${-h / 2}L${w / 2} ${-h / 2 + 1}L${w / 2 - 1} ${h / 2}L${-w / 2 + 1} ${h / 2 - 1}Z`, { f:col, l:st, w:1.7 }); c.restore(); };
-const seam = (c, x, y, len, r, col) => { c.save(); c.translate(x, y); c.rotate(r); let d = `M${-len / 2} 0H${len / 2}`; for (let i = 0; i < 4; i++) d += `M${-len / 2 + len * (i + .5) / 4} -3V3`; ink(c, d, col, 1.7); c.restore(); };
-export const FACES = ['open', 'shut', 'mad', 'ouch'];
-// Augenpaar: offen, zu, entschlossen (holt aus), zusammengekniffen (getroffen)
-function gaze(c, x, y, gap, r, look, col = '#2b1d22') { for (const s of [-1, 1]) { const ex = x + s * gap; if (look === 'shut') { ink(c, `M${ex - r * 1.2} ${y}Q${ex} ${y + r * 1.1} ${ex + r * 1.2} ${y}`, col, 2.2); continue; } if (look === 'ouch') { ink(c, `M${ex + s * r} ${y - r * 1.1}L${ex - s * r * .9} ${y}L${ex + s * r} ${y + r * 1.1}`, col, 2.2); continue; }
-    const ox = ex + s * r * 1.5, oy = y - r * 1.55, ix = ex - s * r * 1.35, iy = y - r * .5; c.save(); if (look === 'mad') { c.beginPath(); c.moveTo(ox + s * r, oy - r * .37); c.lineTo(ix, iy); c.lineTo(ix, y + r * 4); c.lineTo(ox + s * r, y + r * 4); c.clip(); }
-    c.fillStyle = col; c.fill(el(ex, y, r, r * 1.28)); c.fillStyle = 'rgba(255,250,240,.9)'; c.fill(el(ex + r * .3, y - r * .4, r * .34)); c.restore(); if (look === 'mad') ink(c, `M${ox} ${oy}L${ix} ${iy}`, col, 2.4); } }
+import { foot, deep, patch, seam, gaze, FACES } from './kin.js'; import { PANTRY, DRESS } from './frets2.js';
+export { FACES };
 export const FRETS = {
   bunny: { name:'Dust Bunny', gap:9, line:'#5a4650', foot:foot('#a08b92', '#5a4650'), loot:c => part(c, cloud(0, 0, 9, 7.500, 6, .2), { f:'#d3bfc3', l:'#5a4650', s:[['M-14 3C-2 6 6 2 10-10H16V16H-14Z', '#ad979f'], [el(-3, -4, 3.500, 2), '#eee0e0']] }),
     ear:c => part(c, 'M-7 6C-10-8-8-29 0-30S10-8 7 6Z', { f:'#d2bec3', l:'#5a4650', s:[['M-3 6C-5-6-4-21 0-22S5-6 3 6Z', '#e6aea8']] }),
@@ -39,7 +32,11 @@ export const FRETS = {
     face(c, look) { ink(c, 'M24-34C26-46 31-49 35-48M31-32C35-41 40-42 44-40', '#2b1f22', 2.400); part(c, el(24, -21, 15, 14.500), { f:'#6b5658', l:'#2b1f22', s:[['M10-8C26-8 34-16 36-34H50V0H10Z', '#4f3e41'], [el(26, -32, 5, 1.800, .1), '#8d7577']] }); for (const [x, r] of [[23, 5], [33.500, 4.400]]) { if (look === 'shut') { ink(c, `M${x - 4}-22Q${x}-18 ${x + 4}-22`, '#fff3dc', 2.200); continue; } if (look === 'ouch') { const q = x < 28 ? 1 : -1; ink(c, `M${x - 3 * q}-26L${x + 3 * q}-22.500L${x - 3 * q}-19`, '#fff3dc', 2.200); continue; } c.save(); if (look === 'mad') { c.beginPath(); if (x < 28) c.moveTo(x - 7, -29), c.lineTo(x + 7, -23); else c.moveTo(x - 7, -23), c.lineTo(x + 7, -29); c.lineTo(x + 7, -8); c.lineTo(x - 7, -8); c.clip(); } c.fillStyle = '#fff3dc'; c.fill(el(x, -22.500, r, r * 1.12)); c.fillStyle = '#2b1f22'; c.fill(el(x + 1.200, -21.800, 2.200)); c.restore(); } },
     boss(c) { c.save(); c.translate(-9, -50); c.rotate(-.12); part(c, el(0, 0, 16, 8.500), { f:'#7f9db0', l:'#2c3b4c', w:2.500, s:[['M-20 3Q0 12 20-3V14H-20Z', '#5b788c'], [el(-6, -4, 4, 1.600, -.2), '#c4dae4']] }); part(c, el(0, -1.500, 9.500, 4.400), { f:'#6f8da0', l:'#46606f', w:1.700 }); for (const x of [-3.500, 3.500]) part(c, el(x, -1.500, 1.500, 1.100), { f:'#2c3b4c' }); ink(c, 'M-3.500-1.500H3.500', '#eadfc6', 1.700); c.restore(); } }
 };
+Object.assign(FRETS, PANTRY); for (const k of Object.keys(DRESS)) FRETS[k].dress = DRESS[k];
 // Standbild einer Figur mit allen Teilen, für Menüs und Proben
-export function figure(c, k, stage = 0, strong = false, look = 'open') { const F = FRETS[k], at = (x, y, fn, r = 0, sx = 1) => { c.save(); c.translate(x, y); c.rotate(r); c.scale(sx, 1); fn(c, stage); c.restore(); }; at(-F.gap, 0, F.foot); at(F.gap, 0, F.foot);
-  if (k === 'bunny') { at(-11, -47, F.ear, strong ? -.62 : -.3, -1); at(11, -47, F.ear, strong ? .62 : .3); } if (k === 'wool') { F.back(c); at(-20, -12, F.tail, 0, -1); } if (k === 'button') F.face(c, look); F.body(c, stage); if (k === 'wool') at(0, -28, F.yarn); if (k === 'down') at(-5, -27, F.wing); if (strong && k !== 'wool') F.boss(c); if (k !== 'button') F.face(c, look); if (strong && k === 'wool') F.boss(c); }
+export function figure(c, k, stage = 0, strong = false, look = 'open', dress = false) { const F = FRETS[k], at = (x, y, fn, r = 0, sx = 1, sy = 1) => { c.save(); c.translate(x, y); c.rotate(r); c.scale(sx, sy); fn(c, stage); c.restore(); }, bit = (n, ...a) => at(a[0], a[1], F.bits[n][4], ...a.slice(2)); at(-F.gap, 0, F.foot); at(F.gap, 0, F.foot);
+  if (k === 'bunny') { at(-11, -47, F.ear, strong ? -.62 : -.3, -1); at(11, -47, F.ear, strong ? .62 : .3); } if (k === 'wool') { F.back(c); at(-20, -12, F.tail, 0, -1); } if (k === 'button') F.face(c, look); if (k === 'towelin') bit('flap', -15, -20, .1, -.62, .85); if (k === 'lavendling') { bit('spike', -13, -56, -.45); bit('spike', 0, -61, -.05); bit('spike', 14, -57, .4); } if (k === 'waxbee' && !strong) bit('wick', 6, -47); F.body(c, stage);
+  if (k === 'wool') at(0, -28, F.yarn); if (k === 'down') at(-5, -27, F.wing); if (k === 'popper') bit('fluff', 0, -45); if (k === 'corky' && !strong) bit('tin', 0, -48); if (k === 'waxbee') { if (strong) bit('wick', 6, -57); bit('beewing', -4, -37, .1); bit('beewing', 3, -39, .55, .8); } if (k === 'lavendling') bit('bow', 0, -24);
+  if (strong && k !== 'wool') F.boss(c); if (k !== 'button') F.face(c, look); if (strong && k === 'wool') F.boss(c); if (dress && !strong && F.dress) F.dress(c); }
+
 export const bead = c => { part(c, el(0, 0, 8.5), { f:'#bcd3e6', l:'#3c4f6b', s:[[el(3, 4, 7, 6), '#8facc9'], [el(-3, -3, 2.600, 2), '#fbfeff']] }); };
