@@ -26,3 +26,10 @@ Nur für Entwickler.
   Ob das vorher schon so war, ist nicht gemessen; das Leben dort ist jetzt niedriger als vorher.
   Liegt eher an den Preisen und Flicken (`core/data.js`) als am Kampf.
 - Die Zahlen oben gelten nur, solange `tune-real.mjs` das Leben ab Ebene 26 nicht neu eicht.
+
+## Nachtrag: erste Welt (Wunsch Orchestrator)
+- Auch Ebene 11 bis 25 höchstens 3 gleichzeitige Ansagen; die dünnen Pfeile unter Frets und Nod gelten jetzt überall.
+- `design/check.mjs` (Startwert 2): Ebene 25 nach 106 statt 110 min, Ebene 20 nach 69 statt 74, Nächte ohne Kauf 5 statt 10 %.
+- Automat ab Start, Startwerte 1 bis 6, Mittel: Ebene 25 nach 101 statt 111 min (9 % schneller), Ebene 20 nach 60 statt 68
+  (12 %), Nächte ohne Kauf 7 statt 10 %, Treffer je Durchlauf 21 statt 38. Die erste Welt ist also spürbar sanfter.
+- Behoben: seit dem Welt-2-Push verblassten viele Drachenschnüre nicht mehr (Zeile in `art/crowd.js` lag im Kommentar).
