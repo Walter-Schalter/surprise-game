@@ -4,7 +4,7 @@
 export const BRANCHES = { W:'Wallop (Schlag)', D:'Doze (Zeit & Bewegung)', F:'Fluff (Beute)', T:'Stitchery (Werkstatt)', N:'Frets (Gegner)', S:'Snooze (Risiko)' };
 const parse = s => s.trim().split('\n').map(l => { const [id,name,br,floor,max,g,beads,req,sim,mark,text] = l.split('|'); return { id,name,br,floor:+floor,max:+max,g:+g,beads:+beads,req:req === '-' ? [] : req.split(','),mark,text,moon:name === 'Moon Thread',sim:sim.split(',').map(e => { const [k,v] = e.split(':'); return { op:k[0], key:k.slice(1), v:+v }; }) }; });
 export const QUILT = parse(`
-w1|Firmer Stuffing|W|0|5|1.5|0|-|xdmg:.25|Z|Du haust 25 % fester. Frets brauchen weniger Schläge
+w1|Firmer Stuffing|W|0|4|1.7|0|-|xdmg:.4|Z|Du haust 40 % fester. Frets brauchen weniger Schläge
 w2|Corner Hit|W|0|4|1.7|0|w1|xdmg:0.09|S|Manche Schläge werden zum „WHUMP“: dreifacher Schaden. Chance +8 %
 w3|First Filling|W|0|3|1.7|0|w2|xarea:0.07|S|Trag nachts ein eigenes Kissen. Je nach Füllung kann dein Schlag etwas anderes. Mit Fluff fliegen Frets weg und rammen andere
 w4|Quick Wrists|W|0|4|1.6|0|w3|xaspd:.08|Z|Du schlägst 8 % schneller zu
@@ -109,7 +109,7 @@ t19|Showpiece Rack|T|58|1|1|12|t3|xvalue:0.2|S|Zwei Prachtkissen pro Nacht, eine
 d17|Slipper Skates III|D|58|3|1.6|0|d13|xmove:.08|Z|+8 % Lauftempo
 w27|Meteor Nap|W|60|1|1|10|w17|xdmg:0.3|S|Auf jeder neuen Ebene landet Nod als Einschlag
 d18|Deeper Breath IV|D|60|4|1.6|0|d14|+time:2|Z|+2 s Schlaf pro Nacht
-s8|Deep Snooze|S|62|1|1|10|s6|xfluff:0.22|S|Der 4. Snooze öffnet das Mauseloch statt aufzuwecken
+s8|Deep Snooze|S|62|1|1|10|s6|xfluff:0.22|S|Der 4. Snooze öffnet die Falltür, statt dich zu wecken
 n12|Overcrowded|N|64|1|1|10|n6|xspawn:0.25|S|Viel mehr Frets auf einmal: Wer schnell genug ist, bekommt immer mehr
 w28|Quick Wrists IV|W|64|4|1.6|0|w20|xaspd:.08|Z|+8 % Schlagtempo
 n13|Restless Night IV|N|66|4|1.6|0|n10|xspawn:.12|Z|+12 % Frets. Ab dem Doppelten lässt jeder mehr Beute fallen
@@ -155,7 +155,7 @@ f26|Fluffier Frets XI|F|124|12|1.6|0|f25|xfluff:.15|Z|+15 % Beute pro Fret
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
 export const PRICE = {"0":9,"5":100,"10":1100,"15":250000,"20":15000000,"25":1200000000,"35":430000000000,"45":42000000000000,"50":2900000000000000,"60":100000000000000000,"75":2.5e+21,"90":6e+27,"100":1.2e+31,"110":2e+34,"125":1.4e+39,"150":1.3e+46};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
-export const HP = {"1":5,"3":7,"5":13,"10":230,"15":4200,"20":56000,"25":190000,"35":3100000,"45":28000000,"50":85000000,"60":2900000000,"75":2300000000000,"90":290000000000000,"100":4500000000000000,"110":260000000000000000,"125":110000000000000000000,"150":7.1e+23};
+export const HP = {"1":17,"3":24,"5":42,"10":230,"15":4200,"20":56000,"25":190000,"35":3100000,"45":28000000,"50":85000000,"60":2900000000,"75":2300000000000,"90":290000000000000,"100":4500000000000000,"110":260000000000000000,"125":110000000000000000000,"150":7.1e+23};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 // Nötige Frets fürs Mauseloch, Andrang (Vielfaches von M.spawn) und Gedränge. Lieber viele, die schnell platzen, als wenige zähe.
@@ -169,7 +169,7 @@ export const open = (n, best) => best >= n.floor;
 export const beadCost = (n, lvl) => n.moon ? Math.ceil(10 * 1.25 ** lvl) : n.beads;
 // Grundwerte: sleep Schlaf in s, lootG Beute je Ebene, priceG Kissenpreis je Ebene (in Stufen durch neue Rezepte),
 // spawn Frets/s, dmg/aspd Schlagkraft und Schläge/s, quota/quotaG nötige Frets fürs Mauseloch, craft Werkstatt in s, strong Chance auf Perle je Starkem.
-export const M = { sleep:20, val:1, lootG:1.1, priceG:1.18, spawn:2.6, reach:.95, dmg:9, aspd:1.05, craft:6, maxNight:60, quota:6, quotaG:1.5, quotaMax:75, strong:.22, last:125 };
+export const M = { sleep:22, val:1, lootG:1.1, priceG:1.18, spawn:2.6, reach:.95, dmg:9, aspd:1.05, craft:6, maxNight:60, quota:6, quotaG:1.5, quotaMax:75, strong:.22, last:125 };
 // Rezepte von Welt 1: ab Ebene | Name | Zutaten. Jede Zutat stammt von den Frets, die es bis dahin gibt.
 // Gebaute Welten. Erst erhöhen, wenn Frets, Räume und Wirkungen der Welt fertig sind.
 // Zum Entwickeln umschaltbar: TTD_WORLDS=3 vor node, ?worlds=3 im Browser.

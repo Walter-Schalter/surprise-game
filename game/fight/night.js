@@ -72,7 +72,7 @@ export function spawn(N, early) {
   return e; }
 
 // Der engere Raum bringt mehr Treffer je Schlag: in den Ebenen 11 bis 49 halten die Frets dafür mehr aus, damit das Tempo bleibt
-export const tough = f => 1 + 3.5 * Math.min(1, Math.max(0, f - 10) / 12) * Math.min(1, Math.max(0, 50 - f) / 20);
+export const tough = () => 1; // Leben je Ebene steht allein in HP, geeicht mit design/tune-real.mjs
 
 export function add(N, k, x, y, strong = false) {
   const R = N.rnd, I = INFO[k], hp = hpAt(N.floor) * tough(N.floor) * I.hp * N.tw.hp * N.hard.hp * N.S.thin * (N.floor > N.best - N.best % 5 ? N.soft : 1) * (strong ? 5 : 1);

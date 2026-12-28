@@ -32,7 +32,7 @@ function loop(now) { requestAnimationFrame(loop); const raw = Math.max(0, now - 
   view.draw(N, Math.min(1, acc / DT), dt); }
 // Zwei kurze Sätze in der allerersten Nacht: was die Zahlen oben bedeuten
 function teach(N) { const s = app.st.seen; if (app.hint || app.st.nights || N.phase !== 'play') return;
-  if (!s.goal && N.t > 4.5 && !N.open) { s.goal = 1; app.toast('Das sind Frets', `Hau ${N.quota} um, dann öffnet sich oben das Mauseloch.`); }
+  if (!s.goal && N.t > 4.5 && !N.open) { s.goal = 1; app.toast('Das sind Frets', `Hau ${N.quota} um, dann öffnet sich die Falltür in der Mitte.`); }
   else if (!s.clock && s.goal && N.left < 8 && N.t > 8) { s.clock = 1; app.toast('Gleich klingelt der Wecker', 'Dann nähst du aus deiner Beute Kissen.'); } }
 // Das Zimmer der nächsten Nacht wird vorgemalt, damit sie ohne Halt beginnt
 let hope = ''; function ahead() { const st = app.st, L = derive(st.q).wear ? [].concat(st.wear || []) : [], key = st.start + L.join(); if (key !== hope) { hope = key; view.expect(Math.max(1, Math.min(st.start, st.best + 1)), L); } }
