@@ -32,7 +32,7 @@ test('Schaukeln nur ab Ebene 76: zwei Bahnen, nie über Mauseloch und Truhe, im 
   const N = createNight({ stats:derive({}), seed:5, floor:80 }); N.left = 99; N.nod.inv = 1e9; const ev = []; for (let i = 0; i < 60 * SWINGS.cycle * 2; i++) { step(N, still); ev.push(...N.ev); N.ev.length = 0; } assert.ok(of(ev, 'creak').length >= 3); });
 
 test('Schaukel: stößt Frets weit weg mit Schaden; Nod bekommt mitlaufend Schwung, sonst nur einen Schubs, nie Schaden', () => {
-  const N = night(); N.nod.cd = 1e9; N.nod.x = 1100; const e = dummy(N, 310, 470, 1000); lay(N, 300); const ev = run(N, 1.3); assert.ok(e.hp < 1000 * (1 - SWINGS.dmg) + 1); assert.ok(Math.hypot(e.x - 310, e.y - 470) > 40);
+  const N = night(); N.nod.cd = 1e9; N.nod.x = 1100; const e = dummy(N, 310, 470, 40); lay(N, 300); const ev = run(N, 1.3); assert.ok(e.hp <= 40 * (1 - SWINGS.dmg) + .01); assert.ok(Math.hypot(e.x - 310, e.y - 470) > 40);
   assert.ok(ev.filter(x => x.k === 'hit' && x.src === 'seat').length === 1, 'jeder nur einmal');
   const S = night(); S.nod.cd = 1e9; S.nod.x = 320; S.nod.y = 500; const left = S.left; lay(S, 300); const a = run(S, 1.3); assert.equal(of(a, 'swinghit').length, 1); assert.equal(of(a, 'ouch').length, 0); assert.ok(S.nod.x > 340); assert.ok(left - S.left < 1.5, 'kein Schlafverlust');
   const M2 = night(); M2.nod.cd = 1e9; M2.nod.x = 300; M2.nod.y = 420; lay(M2, 300); const b = run(M2, 1.3, { x:0, y:1 }); assert.equal(of(b, 'swingride').length, 1); assert.ok(M2.ride > 0); });
