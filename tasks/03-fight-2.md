@@ -15,13 +15,13 @@ Zahl-Flicken (Zeichen Z) brauchen nur `BUILT`, sofern ihr Wert schon wirkt.
 - [x] 1 Automat wirft, snoozt mehrmals, nimmt Wecker und Schaf mit, rutscht durch Grüppchen
 - [x] 2 Leistung · [x] 3 Liste unten · [x] 4 Messung unten
 
-**Wichtig vor dem Veröffentlichen:** Vieles davon ist im Bild noch unsichtbar (Wunsch 1). Der Text auf der Karte stimmt, man sieht es nur nicht.
+Die Bilder dazu (Grafik-Chat) sind inzwischen zusammengeführt: Schaf, Wecker, Schneeball, geworfenes Kissen, Schild, roter Faden und Schlaf-Zzz sind im Browser zu sehen.
 
 ### Geprüft
 - `node --test game/test/*.test.mjs`: 76 Tests laufen. `node design/check.mjs` meldet dieselben fünf Tempo-Zeilen wie der Grundzweig (bekannt, `STATUS.md`) und endet deshalb mit Fehlercode.
 - Regel-Schritt mit 90 Frets, Snowball und Federn (`fight-perf.test.mjs`): im Mittel 0,13 ms, 99 % unter 0,7 ms, höchstens 1,4 ms.
 - 12 volle Nächte mit allen Flicken im Automaten: jede neue Mechanik löst aus, keine kaputten Werte.
-- Browser 1280x720 und 915x412x2t mit allen Flicken (auch probeweise mit `claude/art-02` zusammengeführt): keine Fehler in der Konsole.
+- Browser 1280x720 und 915x412x2t mit allen Flicken und den neuen Bildern vom Hauptzweig: keine Fehler in der Konsole.
 
 ### Nicht geprüft
 - Kein Mensch am Spiel, kein echtes Handy: Wurf, Schaf, Wecker und Gleiten sind nur gerechnet, nicht gefühlt.
@@ -77,7 +77,7 @@ Zahl-Flicken (Zeichen Z) brauchen nur `BUILT`, sofern ihr Wert schon wirkt.
 `throw {x,y,dx,dy}`, `catch`, `feathers {x,y,n}`, `clap {x,y,r}`, `yawn {x,y,r}`, `sheep`, `sheepHit {secs}`, `clock`, `punch {x,y,r}`, `parade {x,y,dir}`, `ball`, `snore {x,y,r}`, `glide {on}`, `wind {on}`, `cold {n}`, `mark {x,y,id}`, `rip {x,y,pts}`. `hit.src` neu: `slide`, `throw`, `feather`, `ball`, `punch`, `rip`. `ring.n` und `snooze.n` zählen 1–4. Alle haben schon einen Klang.
 
 ## Wünsche an den Orchestrator
-1. **Bild (Chat 02), vor dem Veröffentlichen.** Ohne Zeichnung kaum spielbar: `N.sheep` (d10), `N.clock` (s4), `mark` (n7). Unsichtbar, aber wirksam: `nod.away` (w13), `N.shots` (w9), `N.ball` (f8), `nod.shield`, `clap`, `yawn`/`sleep`, `rip`, `punch`, `snore`, `glide`, `wind`, `par`. Falls das nicht rechtzeitig kommt: diese Kennungen aus der `BUILT`-Zeile nehmen.
+1. **Bild:** erledigt, die neuen Felder werden gezeichnet.
 2. **d9 wirkt noch nicht:** die Decke baut ihre Start-Ebenen selbst. In `home/quilt-ui.js` `starts(st.best, st.q)` aus `fight/starts.js` verwenden, sonst kauft man den Flicken umsonst.
 3. **f7:** eine Materialwahl in der Werkstatt, in `core/main.js` als `nose` an `createNight` geben.
 4. **f11** in `core/data.js` auf Zeichen S stellen; das Herausrechnen in `fight/hit.js` schaltet sich dann von selbst ab.
