@@ -2,7 +2,9 @@
 Stand 28.12.2026
 - [x] Recherche, Plan, Grafikstil, Figuren abgenommen
 - [x] **Phase 1 spielbar:** Nacht, Mauseloch, Werkstatt, Decke mit den ersten Flicken, Kissen selbst tragen, Speichern, Code zum Übertragen, Abgleich zwischen Geräten (im privaten Link)
-- [ ] **Phase 2 läuft:** Aufgaben in `tasks/`, verteilt auf eigene Chats
+- [x] **Phase 2, Kampf:** Snooze, Rundumschlag, Rutscher, Starke, eigenes Verhalten je Fret, fünf Kissen-Wirkungen, Klänge und Schlaflied
+- [ ] **Phase 2, Bild und Werkstatt:** Räume, Nod und Decke sind drin, der Rest läuft (`tasks/02-art.md`, `tasks/04-home.md`)
+- [ ] **Phase 3, Kampf bis Ebene 25** läuft (`tasks/03-fight-2.md`)
 
 **Regeln für alle Bau-Chats:** `game/README.md` und `tasks/README.md`.
 
