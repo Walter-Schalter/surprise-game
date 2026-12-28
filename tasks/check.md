@@ -155,3 +155,72 @@ Gesehen: je Nacht ein `keydown`-Lauscher mehr (4 → 28 nach 24 Nächten), dazu 
 ### Nicht geprüft
 
 Echtes Handy (Daumen, Bildrate, Ton, Wärme), Safari/iPhone, Controller, Spielgefühl durch einen Menschen. Einmal brach mein Testskript beim Kaufen ab, weil der Kaufknopf keine Fläche hatte; nicht wiederholbar, daher kein Fund.
+
+## Runde 3
+
+Geprüft: Stand `d067dd0`, Chromium ohne Grafikchip, 915×412×2 mit echten Berührungen und 1280×720 mit Maus. Tests: 197 von 197 grün, `design/check.mjs` „Alles in Ordnung“. Am Spiel wurde nichts geändert. In den Nächten steuerte der Automat; „Neuling“ heißt hier: neuer Spielstand, Bildschirme und Hinweise wie ein Neuer angesehen.
+
+### R1 bis R6 nachgeprüft
+
+- **R3, R4, R5, R6:** weg (R6: 12 Nächte ohne Tastendruck, Lauscher bleiben gleich).
+- **R1:** weitgehend weg. Die Flicken nennen jetzt auch die Knöpfe („… oder Schuh-Knopf“). Am Handy steht „Maus“, „F“, „Leertaste“ aber weiter dabei.
+- **R2:** nur teilweise. Nod hat einen hellen Rand, ist in dichten Momenten ab etwa Ebene 26 trotzdem schwer zu finden (Sicht-Einschätzung).
+
+### Neue Funde
+
+#### S1 – stört – core
+**Am Handy verschwindet Nod unter den Kampfknöpfen.**
+Schritte: 915×412, Stand mit Rutscher und Wurf, in der Nacht Nod ganz nach unten rechts laufen (geprüft durch Setzen an diese Stelle).
+Gesehen: Nod ist von den drei runden Knöpfen fast ganz verdeckt. Die Stelle liegt innerhalb des Spielfelds.
+
+#### S2 – stört – core
+**Der Truhen-Hinweis erklärt das Falsche.**
+Schritte: neuer Stand, erste Truhe (Ebene 3).
+Gesehen: „Räum die Ebene frei, dann geht sie auf.“ Sie geht aber nicht von selbst auf: Ist genug besiegt, muss man sie aufschlagen (`fight/hit.js`, `hitChest`).
+
+#### S3 – stört – core / home (Neuling)
+**Uhr, Loch-Anzeige und „Winks“ werden nie erklärt.**
+Gesehen: Oben stehen „19 s“ und „0 / 6“ nur mit kleinem Bild. Dass die Uhr der Schlaf ist und die Zahl besiegte Frets bis zum Mauseloch, sagt nichts; das Mauseloch wird erst erklärt, wenn es offen ist. „Noch 5 Winks bis …“ taucht auf der Decke auf, ohne dass gesagt wird, dass Winks die Münzen sind. „Fret“ wird nirgends als Gegner eingeführt. Das ist eine Einschätzung aus den Bildschirmen, kein Test mit einem Menschen.
+
+#### S4 – klein – core
+**Der Hinweis bei Speicherfehler nennt einen Knopf, den es nicht gibt.**
+Gesehen (im Text, `core/main.js`): „Sichere deinen Stand über Pause → Übertragen.“ Der Bereich heißt „Auf ein anderes Gerät mitnehmen“, der Knopf „Code kopieren“, außerhalb der Nacht heißt das Fenster „Einstellungen“.
+
+#### S5 – klein – home
+**Sehr große Zahlen heißen „aa“.**
+Schritte: Stand mit Ebene 50.
+Gesehen: „4,46aa“ Winks, Preis „6,1aa“. Davor „B“ und „T“; „B“ liest man auf Deutsch leicht als „Billion“.
+
+#### S6 – klein – home
+**Zwei Album-Seiten lassen sich nicht voll sammeln.**
+Gesehen (im Code): „Chewed Pencil“ (Odd) und „Unposted Letter“ (Rare) stehen auf den Seiten, fehlen aber in `KEEP_BUILT` und können nie fallen.
+
+#### S7 – klein – core
+**Texte, die anders sind als die Regel (im Code gelesen).**
+- „Sweet Spot“: „Genau beim letzten Klingeln aufwachen“. Man muss den Snooze-Knopf drücken, also gerade weiterschlafen (`fight/snooze.js`, `ringing`).
+- „Long Pillowcase“ und die zwei gleichartigen Flicken: „+10 % … Reichweite“, die Reichweite wächst nur um etwa 5 % je Stufe (`fight/moves.js`, `Math.sqrt(N.area)`), die Karte zeigt 10 %.
+- Fundstück „Night-Light Stub“: „durch Wände und Nebel sichtbar“; dafür fand ich keinen Code, nur die +10 % Mondperlen (Vermutung: fehlt).
+
+#### S8 – klein – core / home
+**Schwer verständliche oder schiefe Sätze.**
+- Snooze Button: „… und 25 % der Nacht dazu“ klingt nach Gewinn; gemeint ist, dass zusätzlich 25 % der restlichen Zeit verloren gehen. Gleich im Hinweis „Hochgeschreckt!“.
+- Thunderclap: „die Beute zu dir und Gegner weg drückt“ (Beute wird gezogen; „wegdrückt“ in einem Wort).
+- Shortcut Hole: „Start 4, dann 3 Ebenen vor der nächsten neuen“ ist kein verständlicher Satz.
+- Erste Nacht am Handy: „Daumen auflegen und ziehen / Er haut von selbst zu.“ – „Er“ klingt nach dem Daumen.
+- Begriffe wechseln: „Gegner“/„Frets“, „Keepsakes“/„Fundstücke“, „Perlen“/„Mondperlen“ („Perlen-Senke“ ist Entwicklersprache), „Fenster“/„Schaufenster“.
+
+#### S9 – klein – art
+**Die Ansage besonderer Ebenen liegt ohne Hintergrund über der Wanddeko.**
+Gesehen: „Huddle“, „Parade“, „Golden Lint“, „Quiet Night“ samt Untertitel stehen über Gläsern, Popcorn-Eimer und Mauseloch; der kleine Untertitel ist am Handy schwer zu lesen.
+
+### Ohne Befund (Runde 3)
+
+- Spielstände aus `8cc3020` (Ebene 8, 19, 26) laden mit gleichem Stand (Münzen, Ebene), Nacht und Werkstatt laufen.
+- Übertragen: Code kopieren, in leerem Stand mitten in der Nacht über Pause laden (mit Rückfrage), nach Neuladen noch da.
+- Neue Stände bis Ebene 25, 32, 38, 44, 50, 51: Decke, Nacht, Werkstatt ohne Seitenfehler. Übergang 25 → 26 mit Truhe. Alle vier besonderen Ebenen erschienen. Ebene 51 sieht nicht kaputt aus.
+- Meisterstück: „Verkaufen“ und „Behalten“ wirken. Album (erste Seite) öffnet und schließt.
+- Neuling am Handy (9 Nächte) und am PC (3 Nächte): keine Seitenfehler, kein Hänger, immer ein klarer nächster Knopf.
+
+### Nicht geprüft
+
+Volle 10 Minuten am Stück mit einem Menschen; echtes Handy, iPhone, Ton, Spielgefühl. Zweites Kissen nur als eingeschaltete Fähigkeit (nicht am Bild nachgewiesen), übrige Album-Seiten nicht durchgeblättert. Das Ende einer Nacht auf Ebene 51 (192 Frets) hat der Automat nicht erreicht.
