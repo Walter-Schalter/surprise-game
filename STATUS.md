@@ -7,7 +7,7 @@
 - Tempo (Automat, mit Wünschen und Aufgaben): Ebene 5 nach 14, 10 nach 23, 25 nach 98 min, 4 % Nächte ohne Kauf.
 - Räume aller Ebenen und der Kampf der Ebenen 26 bis 50 sind umgebaut (höchstens 3 Angriffe gleichzeitig, 13 bis 17 % Nächte ohne Kauf). Chat 03 (`claude/fight-03`) macht mit Ebene 51 bis 125 weiter, ein Push je Welt.
 - Entscheidung: Ebene 25 bis 50 dauert beim Automaten nur noch rund 140 statt 270 min. Länger wird es über mehr und kleinere Flicken (Chat 04, `claude/home-04`), nicht über zähere Gegner. Ziel 200 bis 230 min bei unter 20 % Nächten ohne Kauf.
-- **Öffentlich über GitHub Pages (Ja des Besitzers am 28.12.):** `pages/build.mjs` baut aus `game/` die App-Fassung (installierbar, offline, Schriften beim Bauen geholt), `.github/workflows/pages.yml` stellt sie bei jedem Push auf den Hauptzweig online. Adresse: https://walter-schalter.github.io/surprise-game/. Der Besitzer muss Pages einmal in den Einstellungen einschalten (Source: GitHub Actions), danach löst der nächste Push die erste Fassung aus. Kein automatischer Abgleich dort, nur der Übertragungs-Code.
+- **Öffentlich über GitHub Pages (Ja des Besitzers am 28.12.):** `pages/build.mjs` baut aus `game/` die App-Fassung (installierbar, offline, Schriften beim Bauen geholt), `.github/workflows/pages.yml` stellt sie bei jedem Push auf den Hauptzweig online. Adresse: https://walter-schalter.github.io/surprise-game/. Pages ist eingeschaltet (28.12.). Kein automatischer Abgleich dort, nur der Übertragungs-Code.
 - Offen: Restliche Extras der alten Werkstatt auf den Dachboden. Falltür als Ziel-Bild oben rechts.
 
 Stand 28.12.2026
