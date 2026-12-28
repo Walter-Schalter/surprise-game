@@ -1,4 +1,4 @@
-// Werkstatt-Regeln der späteren Flicken: Rag Mill, Display Window, Bulk Order, Taschen, Startwahl. Ohne Bild, getestet in test/home2.test.mjs.
+// Werkstatt-Regeln der späteren Flicken: Rag Mill, Display Window, Bulk Order, Taschen, Spürnase. Ohne Bild, getestet in test/home2.test.mjs.
 import { MATERIALS, nice } from '../core/data.js'; import { recipes, sew, wearable } from './workshop.js';
 const ALL = MATERIALS.map(m => m[0]), worth = (made, boost) => made.reduce((a, m) => a + m.n * m.price * (boost[m.name] || 1), 0);
 // Rag Mill (t7): 3 überzählige Stücke werden 1 fehlendes. Gemahlen wird nur, wenn die Nacht dadurch mehr einbringt, zuerst das älteste Material. Was entsteht, wird nicht wieder gemahlen.
@@ -28,5 +28,3 @@ export function deliver(st) { const o = st.bulk, R = recipes(st.best), add = o.i
 export const pockets = q => 1 + (q.t4 ? 1 : 0) + (q.t9 ? 1 : 0), worn = st => [].concat(st.wear || []).slice(0, pockets(st.q));
 export function toggleWear(st, m) { const max = pockets(st.q); let L = worn(st); L = !m ? [] : L.includes(m) ? L.filter(x => x !== m) : [...L, m].slice(-max); st.wear = !L.length ? null : max === 1 ? L[0] : L; return L; }
 export const nose = st => wearable(st.best).includes(st.nose) ? st.nose : wearable(st.best).at(-1);
-// Start-Ebenen: Zwischenlösung, bis game/fight/starts.js auf diesem Zweig ist. Gleiche Regel, gleiches Format.
-export function starts(best, q = {}) { const s = [1]; for (let f = 5; f <= best; f += 5) s.push(f + 1); if (q.d9) { const f = best + 1 - (q.d9 > 1 ? 3 : 4); if (f > 1 && !s.includes(f)) s.push(f); } return s.sort((a, b) => a - b); }

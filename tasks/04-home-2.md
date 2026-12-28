@@ -15,7 +15,7 @@ Dateien und Regeln wie in `tasks/04-home.md`, dazu erlaubt: eigene Zeilen für d
 - [x] **2 Taschen (t4, t9):** Knöpfe mit Nummer 1, 2, 3; das Bild auf dem Reiter wird zum Kissen aus diesen Bahnen. Ist alles voll, fällt das älteste heraus. Auch direkt auf der Karte von w3, t4 und t9 wählbar.
 - [x] **3 Zweig T bis Ebene 24:** Regeln in `home/trade.js` und `workshop.js`, Bilder in `home/helpers.js`: Traumhelfer, Mühle, Schauständer, Auftragskiste.
 - [x] **4 Keen Nose (f7):** Auswahl in der Werkstatt und auf der Karte, `st.nose`. Beim Kauf ist das neueste Material gewählt.
-- [x] **5 Shortcut Hole (d9):** Startwahl zeigt die neuen Ebenen, auch sofort nach dem Kauf.
+- [x] **5 Shortcut Hole (d9):** Startwahl zeigt die neuen Ebenen aus `fight/starts.js`, auch sofort nach dem Kauf.
 - [x] **6 Neues Rezept:** `home/recipe-card.js`, höchstens drei Zettel nebeneinander, ein Tipp oder rund vier Sekunden.
 - [x] **7 Album:** `home/album.js`, 21 Zeichnungen in `home/keepsakes.js`. Fehlendes ist eine leere gestickte Stelle, bei allen gleich nichtssagend. Seiten für Fabled und seltener gibt es erst mit dem ersten Fund dort, ohne Anzahl.
 - [x] **8 Durchgang bis Ebene 25** mit 64 Flicken, Milliarden Winks, vier Wünschen, Großauftrag.
@@ -27,7 +27,7 @@ Dateien und Regeln wie in `tasks/04-home.md`, dazu erlaubt: eigene Zeilen für d
 - Bulk Order: drei Sorten, mindestens eine aus Fluff oder Sock, je Nacht höchstens ein Viertel. Lohn: Materialwert und 40 % einer Nacht je Stufe. Nach acht Nächten wird der gelieferte Teil bezahlt. `st.bulk`.
 - Prachtkissen: Wer nicht tippt, verkauft es nach fünf Runden normal.
 
-**Geprüft:** alle Tests, je Flicken einer. Browser (Chromium ohne Grafikkarte) in 740×360, 915×412 und 1280×720, dazu ein Ablauf mit echten Berührungen: Rezept, Prachtkissen, drei Materialien, Schaufenster, Spürnase, nächste Nacht, zweite Werkstatt, Spielstand-Code. Mit dem Stand von `claude/fight-03` in einem Wegwerf-Ordner zusammengeführt: kein Konflikt, 84 Tests grün.
+**Geprüft:** alle Tests, je Flicken einer. Browser (Chromium ohne Grafikkarte) in 740×360, 915×412 und 1280×720, dazu ein Ablauf mit echten Berührungen: Rezept, Prachtkissen, drei Materialien, Schaufenster, Spürnase, nächste Nacht, zweite Werkstatt, Spielstand-Code. Zuletzt noch einmal nach dem Einmischen des Hauptzweigs mit Kampf Teil 2: 88 Tests grün.
 
 `node design/check.mjs` meldet unverändert die fünf bekannten Tempo-Abweichungen.
 
@@ -35,6 +35,6 @@ Dateien und Regeln wie in `tasks/04-home.md`, dazu erlaubt: eigene Zeilen für d
 
 **Wünsche an den Orchestrator**
 1. `main.js`, `app.night`: `nose:st.nose` an `createNight` geben. Ohne das nimmt die Nacht immer das neueste Material, die Auswahl bleibt wirkungslos (im Test so gesehen).
-2. Sobald `game/fight/starts.js` da ist: in `quilt-ui.js` `starts` von dort holen und die Kopie am Ende von `home/trade.js` löschen (der Test importiert sie auch).
+2. Welt 2: Farbe und Bild eines Rezepts richten sich nach der letzten Zutat (`matOf` in `home/bits.js`, ebenso die Auswahl beim Großauftrag). In den neuen Rezepten steht das Hauptmaterial teils vorn, bitte in `RECIPES` ans Ende stellen.
 3. `bot.mjs` wählt weder Schaufenster noch Prachtkissen. Beim Eichen beachten.
 4. Fundstücke: Das Album zeigt die Wirkung als Text. Bitte erst fallen lassen, wenn sie wirklich wirkt.
