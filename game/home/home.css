@@ -109,3 +109,11 @@
 .call span{text-wrap:balance}@media(max-width:800px){.tab{font-size:14px;gap:4px;padding:2px 9px 2px 5px}.tab canvas{width:27px!important;height:auto!important}}
 .askfor .pays canvas{width:16px!important;height:16px!important}@media(max-width:800px){.tabs{gap:6px!important}.tab{font-size:13.5px;padding:2px 7px 2px 4px}}
 .line .pays{display:inline-flex;margin:0;gap:4px;line-height:1}.askfor .pays{margin-left:3px}.pays span{line-height:1}
+.about .gold.star{display:flex;align-items:center;gap:5px}.about .gold.star canvas{width:24px!important;height:24px!important}
+/* Night Terror Pact: zweiter Reiter im Fenster der Dream Twists */
+#twists .two h2{flex:1;min-width:0}#twists .tabs{justify-content:flex-start;padding:0 0 3px;gap:8px}#twists .two .tab{font-size:18px;padding:4px 16px;min-height:44px}
+.twists.pacts{grid-template-columns:repeat(6,1fr)}.pacts .twist{grid-column:span 2;min-height:82px;justify-content:flex-start}.pacts .twist:nth-child(5){grid-column:2/span 2}.pacts .twist[aria-disabled=true]{opacity:.6}
+.pactsum{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;padding:10px 16px;color:#3a2730}.pactsum b{font:800 18px/1.15 var(--head);white-space:nowrap}.pactsum small{flex:1;font:700 14px/1.2 var(--text);color:#6b4a45}.pactsum .loot{color:#4d6b2a}.pactsum.nudge{animation:nudge .3s}@keyframes nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+[data-t]{position:relative}[data-t] .hard{position:absolute;right:-3px;top:-5px;min-width:20px;height:20px;border-radius:10px;background:#b95845;border:2px solid #33202a;color:#fff6e4;font:800 13px/16px var(--head);text-align:center}
+@media(max-height:460px){.pacts .twist{min-height:74px;padding:6px 10px 6px 7px}.pactsum{padding:6px 14px}#twists .two .tab{font-size:16px;padding:2px 14px}}
+@media(max-height:380px){.pacts .twist:not(:first-child) canvas{width:44px!important}.pacts .twist{min-height:72px}.pactsum{padding:5px 12px}.pactsum b{font-size:16px}.pactsum small{font-size:13px}#twists .two h2 small{font-size:12.5px}}
