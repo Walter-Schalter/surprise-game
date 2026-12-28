@@ -45,7 +45,7 @@ export const LINT = { every:.09, life:1.2, near:24, slow:.65 };  // Faden der Wo
 // Auf den ersten Ebenen dauert das Ausholen länger (Ebene 1 rund 1,5-fach, ab Ebene 5 normal), damit man das Ausweichen lernt
 export const LEARN = { until:5, more:.12 };
 // Gemütliche Menge: Die Frets trippeln langsam, die meisten haben es nicht auf Nod abgesehen
-export const CALM = { pace:.65, hunt:.4, kinds:new Set(['bunny', 'sock', 'wool', 'down', 'button', 'towelin', 'popper', 'lavendling', 'corky', 'waxbee']) };
+export const CALM = { pace:.65, hunt:.4, kinds:new Set(['bunny', 'sock', 'wool', 'down', 'button', 'towelin', 'popper', 'lavendling', 'corky', 'waxbee', 'spongle', 'chalkie', 'paperduck', 'atlas', 'leafling', 'dandel', 'kitebat', 'ropeworm', 'balloony', 'sootpuff', 'bellbug']) };
 const calm = (N, e) => CALM.kinds.has(e.k) && !e.rare && !e.gold && !e.guard && !N.tw.border && !N.tw.copycat && !N.tw.backwards;
 // Beim Bummeln halten sie sich vom Rand weg, sonst sammeln sie sich an den Wänden
 function inward(e, a) { const x = Math.cos(a) + (e.x < ARENA.x0 + 60 ? 1 : e.x > ARENA.x1 - 60 ? -1 : 0), y = Math.sin(a) + (e.y < ARENA.y0 + 45 ? 1 : e.y > ARENA.y1 - 45 ? -1 : 0); return Math.atan2(y, x); }

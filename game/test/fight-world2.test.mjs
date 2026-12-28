@@ -114,7 +114,12 @@ test('eine volle Nacht in Welt 2 mit allem läuft sauber und gleich bei gleichem
     return [N.floor, N.killsAll, JSON.stringify(N.bag)]; };
   const a = play(); assert.ok(a[1] > 100, String(a)); assert.deepEqual(play(), a); });
 
-test('Welt 2: höchstens 3 Ansagen zugleich, etwas weniger Leben – Welt 1 bleibt wie sie war', async () => {
+test('Höchstens 3 Ansagen zugleich bis Ebene 50; Nachlass beim Leben erst ab Welt 2', async () => {
   const { tough, TAME } = await import('../fight/night.js'); for (let f = 1; f <= TAME.from; f++) assert.equal(tough(f), 1); assert.equal(tough(26), TAME.hp);
-  for (const floor of [26, 41, 50]) { const N = night({}, { floor }); assert.ok(N.maxBusy <= TAME.busy);
+  for (const floor of [12, 20, 25, 26, 41, 50]) { const N = night({}, { floor }); assert.ok(N.maxBusy <= TAME.busy);
     for (let i = 0; i < 900; i++) { N.left = 30; run(N, 1 / 60, { x:Math.cos(i / 90), y:Math.sin(i / 70) }); assert.ok(N.foes.filter(e => e.st === 'tell').length <= TAME.busy); } } });
+
+test('Leben ab Welt 2: Nachlass in Welt 2 und 5, in Welt 3 wächst es zurück, Welt 4 voll', async () => {
+  const { tough, TAME } = await import('../fight/night.js'); assert.equal(tough(50), TAME.hp); assert.equal(tough(55), TAME.hp); assert.ok(tough(65) > TAME.hp && tough(65) < 1);
+  for (const f of [75, 76, 100]) assert.equal(tough(f), 1); for (const f of [101, 125, 200]) assert.equal(tough(f), TAME.hp);
+  for (let f = 27; f <= 100; f++) assert.ok(tough(f) - tough(f - 1) <= .03, 'kein Sprung nach oben bei ' + f); });
