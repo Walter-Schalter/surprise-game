@@ -108,6 +108,7 @@ const I = {
   'Keepsake Shelf':c => { line(c, 'M-17 9H17', C.ink, 5); line(c, 'M-17 9H17', C.wood, 2.400); at(c, -10, 0, .5, 0, bead, 9); at(c, 1, 0, .5, 0, sock); at(c, 11, 1, .5, 0, button); },
   'Restless Night':c => { at(c, 0, -8, .62, 0, bunny); at(c, -9, 7, .62, 0, bunny); at(c, 9, 7, .62, 0, bunny); },
   'Big Frets':c => { at(c, -2, 1, 1.080, 0, bunny, '#a98f98', '#86707b'); part(c, 'M-9-3L-2-6M0 0', { l:C.ink, w:2 }); at(c, 12, 11, .6, 0, bead); },
+  'Loose Hinges':c => { part(c, 'M-15-6H15L18 14H-18Z', { f:'#3a2430', l:C.ink, w:L }); part(c, 'M-15-6H15L12-17H-18Z', { f:'#c08a55', l:C.ink, w:L, s:sh('M-20-11H16V-4H-20Z', '#9a6640') }); line(c, 'M-8-16L-5-7M3-16L6-7', '#7a4c30', 1.6); line(c, 'M0-2V7M-5 3L0 8.500L5 3', C.gold, 3); },
   'Bunched Up':c => { for (const [x, y] of [[-6, -6], [6, -7], [0, 5]]) at(c, x, y, .72, 0, bunny); line(c, 'M-17-2Q-19 12-7 16M17-2Q19 12 7 16', C.greenD, 2.200); },
   'Thin Seams':c => { bunny(c); line(c, 'M-9 7L8-3M-6 2L-4 7M-1-1L1 4M4-4L6 1', C.redD, 1.800); },
   'Fret Parade':c => { for (const i of [-1, 0, 1]) at(c, i * 11, 5, .52, 0, c => fret(c, i + 1)); part(c, 'M-17-15H-7L-12-7ZM-5-15H5L0-7ZM7-15H17L12-7Z', { f:C.gold, l:C.ink, w:1.600 }); },

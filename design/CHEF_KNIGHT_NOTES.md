@@ -1,5 +1,21 @@
 # Chef Knight: Auswertung des offiziellen Videomaterials
 
+## Nachtrag 28.12.: echter Durchlauf (Video des Besitzers), gilt vor den älteren Angaben
+Quelle: Bildschirmaufnahme des YouTube-Videos „Chef Knight any% Full Game Speedrun in 1:34:20“, 262,7 s, ab etwa 14,5 s doppelt so schnell und mit Sprüngen. Vier Agenten, jede Videosekunde mit vier Bildern, Schlüsselstellen Bild für Bild. Zeiten in echten Sekunden. Der Spieler ist sehr geübt. (S) = Schätzung.
+
+**Kegel (von zwei Agenten gemessen und nachgeprüft):** Dauernd sichtbar. Ein blasser Bogen zeigt die Reichweite, ein dunkler Fächer wächst von der Figur dorthin, dann heller Blitz von 0,2 s = Schlag. Er lädt sofort neu und schlägt auch ins Leere. Takt am Anfang 1,33 s, später 0,8 bis 0,9 s. 55 bis 60 Grad, 2,1 Figurbreiten ab Mitte, nach dem ersten Kauf ein Drittel weiter. Ältere Angabe „nur kurz sichtbar“ ist falsch. Laufen mit Tasten oder linkem Stick, **zielen mit Maus oder rechtem Stick**; zwei Zusatzmodi (nur Maus; Zielen in Laufrichtung).
+
+**Anfang:** 25 s Zeit, 6 Pilze ohne Nachschub, je 3 Schläge. In den ersten drei Läufen wird keine Ebene geschafft (14 Besiegte reichten nicht, 15 bis 16 (S)). Im allerersten Lauf beginnt die Uhr erst nach dem ersten Besiegten. Ebene 2 braucht 35 bis 45 (S).
+**Erste Käufe (Gold):** Schaden 1→2 (5), Reichweite +33,5 % (5), Schaden 2→3 (15), Gegner kommen nach (10), Zeit 25→30 s (20), mehr Gegner +16,5 % (10), Lauftempo (15), Schlagtempo (20), Verkaufswert (5 und 1 roter Stein), Schaden 3→5 (50). Je Besuch zwei bis drei Käufe, jeder sofort spürbar.
+**Gegnerzahl:** 6 → 11 bis 16 → um 30 → im zweiten Gebiet 17 bis 40, tief über 100 (dort unlesbar). Sie stehen locker verteilt und laufen niemandem nach.
+**Gefahr:** Im ersten Gebiet keine Angriffe, Berühren schadet nie. Später wenige große Angreifer: Schild mit „!“ 0,6 s über dem Kopf, dann Ausfall in die vorher festgelegte Richtung, danach etwa 1 s offen. Oder roter wachsender Kreis am Boden, 0,7 bis 2 s Vorlauf. Ein Treffer kostet eine Mütze (Leben).
+**Küche:** Zutaten strömen bei gehaltener Taste in 1 bis 2 s in den Kessel. **Danach läuft alles allein:** ein Gericht je 2 s, am Stand kauft je 1 bis 2 s ein Kunde. Währenddessen steht man schon im Skilltree und das Geld zählt hoch. Von Hand bleiben: einwerfen, Turm holen, hintragen. Erste Runde 25 s, später 13 s. Jede Station zeigt ihren Vorrat als Blase.
+**Skillkarte:** Name, ein klarer Satz, „alt → neu“, Stufe x/y, Preis (rot = zu teuer). Sichtbar sind nur gekaufte und unmittelbar offene Knoten.
+**Neues Rezept:** Schriftrolle fällt groß ins Bild, Lichtstrahlen hinter dem Gericht, „Unlocked!“, schrumpft dann in die Station.
+**Nach dem Lauf:** Karte „Ingredients Collected“ mit Stückzahlen und Auftragsbalken, ein Knopf. Nächster Lauf immer durchs Tor, wieder ab Ebene 1.
+**Nicht erkennbar:** offene Luke und Abstieg, genaue Zahl je Ebene, Reaktion auf einen Treffer, spätes Ende.
+
+
 Zweck: Prinzipien, Maße und Zeiten für unser eigenes Spiel (eigene Figuren, kein Kochspiel). Keine Bilder übernehmen.
 
 ## Quellen und Vorbehalte

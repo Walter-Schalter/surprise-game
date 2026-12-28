@@ -2,6 +2,9 @@
 
 Stand: 28.12.2026. Neues Feedback kommt nach oben und geht immer vor.
 
+## 28.12.: Video eines echten Chef-Knight-Laufs
+Der Besitzer hat eine Aufnahme geschickt (2-fache Geschwindigkeit, vorgespult) und möchte, dass mehrere Agenten sie Bild für Bild auswerten. Ergebnisse kommen in `design/CHEF_KNIGHT_NOTES.md`, das Video selbst nie ins Repo.
+
 ## Feedback
 - 28.12.2026, **erstes Ausprobieren (gilt vor allem Älteren):**
   - **Es fehlt ein eigener, begehbarer Ort.** Wie im Vorbild will der Besitzer dort von links nach rechts laufen, selbst herstellen und seine Kisten verkaufen. Bisher gibt es nur Decke, Startbildschirm und Dungeon; die Werkstatt ist „ein ganz normaler Bildschirm“, man muss nichts tun. Das geht am gewünschten Spielprinzip vorbei.
