@@ -161,7 +161,7 @@ export const beadCost = (n, lvl) => n.moon ? Math.ceil(10 * 1.25 ** lvl) : n.bea
 export const M = { sleep:20, val:1, lootG:1.1, priceG:1.18, spawn:2.6, reach:.95, dmg:4, aspd:2.2, craft:6, maxNight:60, quota:6, quotaG:1.5, quotaMax:75, strong:.22, last:125 };
 // Rezepte von Welt 1: ab Ebene | Name | Zutaten. Jede Zutat stammt von den Frets, die es bis dahin gibt.
 // Gebaute Welten. Erst erhöhen, wenn Frets, Räume und Wirkungen der Welt fertig sind.
-export const WORLDS = 1;
+export const WORLDS = 2;
 // Material | Fret | ab Ebene | Kennung des Frets in fight/ und art/
 const ALL_MATERIALS = [['Fluff', 'Dust Bunny', 1, 'bunny'], ['Sock', 'Sockling', 6, 'sock'], ['Wool', 'Woolly', 11, 'wool'], ['Feather', 'Downling', 16, 'down'], ['Button', 'Buttonbug', 21, 'button'],
   ['Linen', 'Towelin', 26, 'towelin'], ['Popcorn', 'Popper', 31, 'popper'], ['Lavender', 'Lavendling', 36, 'lavendling'], ['Cork', 'Corky', 41, 'corky'], ['Beeswax', 'Waxbee', 46, 'waxbee']];
