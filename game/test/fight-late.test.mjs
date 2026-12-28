@@ -11,7 +11,7 @@ const night = (wear, floor = 30, q = {}) => { const N = createNight({ stats:deri
 const dummy = (N, x, y, k = 'bunny', hp = 1e6) => { const e = add(N, k, x, y); Object.assign(e, { born:1, stun:1e9, sleep:0, hp, max:hp, f:1 }); N.ev.pop(); return e; };
 
 test('Cogling: ein getroffener, verzahnter schickt den Partner als Kreisel durch die Menge', () => {
-  const N = night(null, 101), a = dummy(N, 500, 500, 'cogling'), b = dummy(N, 530, 500, 'cogling'); a.stun = b.stun = 0; run(N, .1); a.stun = b.stun = 1e9; assert.equal(a.gear, b); assert.equal(b.gear, a);
+  const N = night(null, 101), a = dummy(N, 500, 500, 'cogling'), b = dummy(N, 530, 500, 'cogling'); a.stun = b.stun = 0; a.cd = b.cd = 1e9; run(N, .1); a.stun = b.stun = 1e9; assert.equal(a.gear, b); assert.equal(b.gear, a);
   const far = dummy(N, 700, 500), x = b.x; hurt(N, a, 100, { dx:1 }); assert.equal(a.gear, null); assert.equal(b.gear, null); const ev = run(N, .8); assert.ok(b.x - x > 150, String(b.x - x)); assert.ok(far.hp < 1e6);
   assert.ok(ev.some(e => e.k === 'hit' && e.src === 'fly' && e.id === far.id)); hurt(N, a, 100, { dx:1 }); assert.ok(!(b.fly > 0)); });
 
@@ -27,3 +27,24 @@ test('Linen: Kissen und rutschende Frets kehren liegende Beute zu Nod', () => {
   const lie = (N, x, y) => { const l = { m:'Fluff', n:1, x, y, sx:x, sy:y, gx:x, gy:y, a:1, fly:0 }; N.loot.push(l); return l; };
   for (const [wear, ok] of [['Linen', true], ['Fluff', false]]) { const N = night(wear); N.nod.x = 200; N.nod.y = 500; N.nod.f = 1; dummy(N, 270, 500); const near = lie(N, 360, 500), e = dummy(N, 900, 400), by = lie(N, 930, 400); e.skid = 1; N.nod.cd = 0; run(N, .4); N.nod.cd = 1e9;
     assert.equal(!!(near.pull || near.end), ok, wear); assert.equal(!!(by.pull || by.end), ok, wear); } });
+
+const { press, LATE } = await import('../fight/late.js');
+const { INFO } = await import('../fight/frets.js');
+const free = (N, x, y, k = 'bunny', hp = 1e14) => { const e = dummy(N, x, y, k, hp); Object.assign(e, { stun:0, cd:0, turn:1e9, ax:0, ay:0 }); return e; };
+
+test('Gefahr: bis Ebene 40 nichts, danach wächst sie bis Ebene 90', () => {
+  for (let f = 1; f <= 40; f++) assert.equal(press(f), 0); assert.ok(press(41) > 0 && press(60) < 1); assert.equal(press(90), 1); assert.equal(press(400), 1);
+  const early = night(null, 30), late = night(null, 100); assert.equal(late.maxBusy, early.maxBusy + LATE.busy);
+  const tells = (N, d) => { N.nod.x = 200; N.nod.y = 500; free(N, 200 + d, 500); run(N, .05); return N.foes[0].st === 'tell'; }; assert.equal(tells(night(null, 30), 270), false); assert.equal(tells(night(null, 100), 270), true); });
+
+test('Gefahr: wer ausholt, ist entschlossen – kein Schieben, kein Abbruch; ein tödlicher Treffer wirkt nach dem Anlauf', () => {
+  const N = night(null, 100), e = free(N, 400, 500); N.nod.x = 200; N.nod.y = 500; run(N, .1); assert.equal(e.st, 'tell'); const x = e.x;
+  hurt(N, e, 1e30, { dx:1, src:'spin', stun:1 }); assert.ok(!e.dead && e.hp > 0); assert.equal(e.st, 'tell'); assert.equal(e.kx, 0); assert.ok(N.ev.some(v => v.k === 'ward'));
+  assert.equal(N.kills, 1); const ev = run(N, (INFO.bunny.tell + INFO.bunny.len * LATE.long) + .1); assert.ok(e.dead); assert.equal(N.kills, 1); assert.equal(N.killsAll, 1); assert.ok(ev.some(v => v.k === 'pop'));
+  const s = free(N, 400, 600); run(N, .1); hurt(N, s, 1, { src:'swing' }); run(N, 2.6); assert.ok(!s.dead); // wer nicht genug abbekam, bleibt
+  const low = night(null, 30), o = free(low, 300, 500); low.nod.x = 200; low.nod.y = 500; run(low, .1); o.st = 'tell'; hurt(low, o, 1e30); assert.ok(o.dead); });
+
+test('Gefahr: die Vorwarnung bleibt voll, und der Satz reicht bis zu Nod', () => {
+  const N = night(null, 100); N.nod.x = 200; N.nod.y = 500; const e = free(N, 470, 500); let t = 0, seen = 0, hit = 0;
+  for (; t < 3 && !hit; t += 1 / 60) { step(N, still); if (!seen && e.st === 'tell') seen = t; if (N.ev.some(v => v.k === 'ouch')) hit = t; N.ev.length = 0; }
+  assert.ok(hit, 'kein Treffer'); assert.ok(hit - seen >= INFO.bunny.tell, String(hit - seen)); });

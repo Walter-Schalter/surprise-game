@@ -1,7 +1,7 @@
 // Welt 5 (Ebene 101–125): Zwei Zahnräder im Dachboden drehen alles im Kreis, alle 4 s ein Ruck. Dazu alles, was die neuen
 // Frets, Kissen und Flicken neben den Figuren tun: Ruß, Glocken, Lichtspuren, Sternschnuppen, Faden, Burg.
 // Feldnamen wie in tasks/welt-5.md.
-import { MATERIALS, WORLDS } from '../core/data.js'; import { hurt, hitChest, ARENA } from './hit.js'; import { PILLOW, level, has } from './pillow.js';
+import { MATERIALS, WORLDS } from '../core/data.js'; import { hurt, hitChest, ARENA } from './hit.js'; import { PILLOW, level, has } from './pillow.js'; import { set } from './late.js';
 export const roofed = floor => WORLDS > 4 && Math.floor((floor - 1) / 25) === 4;
 // Zahnräder: flach gesehen (Höhe 0,77 × r). turn = Bogenmaß je Sekunde, beim Ruck in jerkTime noch jerk dazu
 export const GEARS = { x:[330, 950], y:474, r:150, flat:.77, turn:.2, beat:4, jerk:.3, jerkTime:.22 };
@@ -51,7 +51,7 @@ export function cog(N, e, dt) {
 
 // Verzahnt und getroffen: der Partner fliegt in Schlagrichtung als Kreisel durch die Menge und rammt, wen er streift
 export function top(N, e, dmg, dx, dy) {
-  const o = e.gear; e.gear = null; if (o.dead || o.gear !== e) return; o.gear = null;
+  const o = e.gear; e.gear = null; if (o.dead || o.gear !== e || set(N, o)) return; o.gear = null;
   const d = Math.hypot(dx, dy) || 1, w = TOP.speed * (o.strong ? .5 : 1); e.whirr = 0; e.gearCd = o.gearCd = 1;
   o.kx = dx / d * w; o.ky = dy / d * w * .7; o.whirr = o.skid = o.fly = TOP.time; o.flyDmg = dmg * TOP.dmg; o.flown = new Set([o.id, e.id]);
   o.stun = Math.max(o.stun, TOP.time); o.st = 'walk'; o.c = o.turn = 0; N.ev.push({ k:'boing', x:o.x, y:o.y - 20 }); }
@@ -67,7 +67,7 @@ export function sweep(N, test) { if (!N.soots.length) return; N.soots = N.soots.
 export function ding(N, e, ok) {
   e.ring = 0; e.ringCd = BELL.every;
   for (const o of N.foes) { if (o === e || o.dead || Math.hypot(o.x - e.x, (o.y - e.y) * 1.3) > BELL.r) continue;
-    if (!ok) o.haste = BELL.haste; else { o.haste = 0; if (o.st !== 'rush') { o.stun = Math.max(o.stun, BELL.pause); o.st = 'walk'; o.c = o.turn = 0; } } }
+    if (!ok) o.haste = BELL.haste; else { o.haste = 0; if (o.st !== 'rush' && !set(N, o)) { o.stun = Math.max(o.stun, BELL.pause); o.st = 'walk'; o.c = o.turn = 0; } } }
   N.ev.push({ k:'ding', x:e.x, y:e.y - 24, r:BELL.r, ok }); }
 export function toll(N, e, dt) { // läuft beim Gehen: erst warten, dann ausholen (e.ring 0..1), dann läuten
   if (e.ring > 0) { e.ring += dt / BELL.wind; e.vx *= .8; e.vy *= .8; if (e.ring >= 1) ding(N, e, false); return true; }
@@ -111,7 +111,7 @@ export function knell(N, e, dmg) { if (N.chimes.length < CHIME.queue) N.chimes.p
 // n16 Unravel: ein Faden reißt quer durchs Bild, alle Frets hängen daran und teilen den Schaden
 function unravel(N) {
   const y = Math.max(300, Math.min(640, N.nod.y)), id = N.ids++; N.unravelDue = false;
-  for (const e of N.foes) { if (e.dead || e.par || e.born < 1) continue; e.knot = id; e.knotT = UNRAVEL.time; e.tangle = false; const w = e.strong ? 2.6 : 1; e.ky = (y - e.y) * 8 / w; if (!e.strong && e.st !== 'rush') { e.stun = Math.max(e.stun, UNRAVEL.hold); e.st = 'walk'; e.c = e.turn = 0; } }
+  for (const e of N.foes) { if (e.dead || e.par || e.born < 1) continue; e.knot = id; e.knotT = UNRAVEL.time; e.tangle = false; const w = e.strong ? 2.6 : 1; e.ky = (y - e.y) * 8 / w; if (!e.strong && e.st !== 'rush' && !set(N, e)) { e.stun = Math.max(e.stun, UNRAVEL.hold); e.st = 'walk'; e.c = e.turn = 0; } }
   N.ev.push({ k:'unravel', x:640, y }); }
 
 // w41 Pillow Fort: steht, wo die Ebene beginnt, wächst mit den Treffern und schlägt bei jedem Schlag mit

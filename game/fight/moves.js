@@ -1,5 +1,5 @@
 // Nods Können: Schlag, Rundumschlag (Big Windup) und Rutscher (Blanket Dash).
-import { coil, sweep, fort, morph } from './world5.js'; import { mirror, flood } from './rules.js'; import { FEATHERS } from './air.js';
+import { coil, sweep, fort, morph } from './world5.js'; import { mirror, flood } from './rules.js'; import { set } from './late.js'; import { FEATHERS } from './air.js';
 import { M, MATERIALS } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, level, PILLOW } from './pillow.js'; import { hitProps, yawn, string, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe, brush } from './world2.js'; import { bubble, charged, BUBBLE, ECHO } from './world4.js';
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
 export const WINDUP = { time:.7, hold:.15, radius:150, dmg:2.2, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
@@ -54,7 +54,7 @@ function swung(N) {
   if (has(N, 'Canvas') && Math.hypot(n.vx, n.vy) > PILLOW.Canvas.min) wave(N, dmg);
   inflate(N, got.length, dmg);
   if (N.S.echo) N.echoes.push({ t:ECHO.wait, x:n.x, y:n.y, f:n.f, reach, wide, dmg:dmg * ECHO.dmg * N.S.echo });
-  if (N.S.bubble && got.length && ++N.bubbleN % BUBBLE.every === 0) { const e = got.find(e => !e.dead && !e.strong && !e.bub && !e.par); if (e) bubble(N, e, n.f, dmg); }
+  if (N.S.bubble && got.length && ++N.bubbleN % BUBBLE.every === 0) { const e = got.find(e => !e.dead && !e.strong && !e.bub && !e.par && !set(N, e)); if (e) bubble(N, e, n.f, dmg); }
   if (got.length) N.sail = 0;
   if (has(N, 'Linen')) { wipe(N, n.x + n.f * 60, n.y, 60); brush(N, n.x + n.f * 80, n.y, 110); } // Linen wischt auch ohne Treffer
   const b = N.chest; if (b?.on && Math.abs((b.x - n.x) * n.f - 40) < reach && (b.x - n.x) * n.f > -50 && Math.abs(b.y - n.y) < wide + 30 && hitChest(N)) c++;

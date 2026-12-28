@@ -1,6 +1,6 @@
 // Das getragene Kissen: sein Material bestimmt, was ein Treffer zusätzlich tut. N.wears kann mehrere nennen.
 // Stufe von First Filling (w3) macht jede Wirkung etwas stärker.
-import { hurt } from './hit.js'; import { wipe } from './world2.js'; import { seed, plain } from './world4.js'; import { silk, knell, sparkle } from './world5.js';
+import { hurt } from './hit.js'; import { set } from './late.js'; import { wipe } from './world2.js'; import { seed, plain } from './world4.js'; import { silk, knell, sparkle } from './world5.js';
 export const wears = w => Array.isArray(w) ? w.filter(Boolean) : w ? [w] : [];
 export const has = (N, m) => N.wears.includes(m);
 export const PILLOW = {
@@ -93,7 +93,7 @@ function stick(N, list, L) {
   if (group.length === 1) { const a = group[0]; let best = null, bd = 150; for (const e of N.foes) { const d = Math.hypot(e.x - a.x, e.y - a.y); if (e !== a && !e.dead && e.born >= 1 && d < bd) { bd = d; best = e; } } if (best) group.push(best); }
   if (group.length < 2) return;
   const id = N.ids++, cx = group.reduce((s, e) => s + e.x, 0) / group.length, cy = group.reduce((s, e) => s + e.y, 0) / group.length, t = PILLOW.Beeswax.time + PILLOW.Beeswax.more * L;
-  for (const e of group) { e.glue = id; e.glueT = t; const w = e.strong ? 2.6 : 1; e.kx = (cx - e.x) * 6 / w; e.ky = (cy - e.y) * 6 / w; if (!e.strong && e.st !== 'rush') { e.stun = Math.max(e.stun, t); e.st = 'walk'; e.c = e.turn = 0; } }
+  for (const e of group) { e.glue = id; e.glueT = t; const w = e.strong ? 2.6 : 1; e.kx = (cx - e.x) * 6 / w; e.ky = (cy - e.y) * 6 / w; if (!e.strong && e.st !== 'rush' && !set(N, e)) { e.stun = Math.max(e.stun, t); e.st = 'walk'; e.c = e.turn = 0; } }
   N.ev.push({ k:'stick', id, pts:group.map(e => [e.x, e.y - 20 * e.z]) }); }
 
 // Beim Besiegen: Popcorn springt auf, Aftershock platzt. Was dadurch stirbt, platzt nicht noch einmal.
