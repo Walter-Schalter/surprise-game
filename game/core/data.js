@@ -147,9 +147,9 @@ w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kis
 s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten ist der Wecker selbst nur geträumt: Die Nacht beginnt neu, Beute bleibt
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
-export const PRICE = {"0":15,"5":780,"10":29000,"15":3900000,"20":150000000,"25":3200000000,"35":15000000000000,"45":3400000000000000,"55":2100000000000000000,"65":1.2e+21,"75":2.5e+23,"85":1e+26,"95":2.8e+29,"105":3.9999999999999995e+32,"115":3.0000000000000003e+35,"125":3.7999999999999994e+37};
+export const PRICE = {"0":9,"5":220,"10":8000,"15":3900000,"20":150000000,"25":3200000000,"35":15000000000000,"45":3400000000000000,"55":2100000000000000000,"65":1.2e+21,"75":2.5e+23,"85":1e+26,"95":2.8e+29,"105":3.9999999999999995e+32,"115":3.0000000000000003e+35,"125":3.7999999999999994e+37};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
-export const HP = {"1":7,"5":25,"10":130,"15":1300,"20":14000,"25":140000,"35":16000000,"45":140000000,"55":980000000,"65":8400000000,"75":79000000000,"85":2000000000000,"95":76000000000000,"105":590000000000000,"115":8600000000000000,"125":85000000000000000};
+export const HP = {"1":5,"3":8,"5":13,"10":55,"15":1300,"20":14000,"25":140000,"35":16000000,"45":140000000,"55":980000000,"65":8400000000,"75":79000000000,"85":2000000000000,"95":76000000000000,"105":590000000000000,"115":8600000000000000,"125":85000000000000000};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 export const nice = x => { if (x < 10) return Math.max(1, Math.round(x)); const p = 10 ** (Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };
@@ -158,7 +158,7 @@ export const open = (n, best) => best >= n.floor;
 export const beadCost = (n, lvl) => n.moon ? Math.ceil(10 * 1.25 ** lvl) : n.beads;
 // Grundwerte: sleep Schlaf in s, lootG Beute je Ebene, priceG Kissenpreis je Ebene (in Stufen durch neue Rezepte),
 // spawn Frets/s, dmg/aspd Schlagkraft und Schläge/s, quota/quotaG nötige Frets fürs Mauseloch, craft Werkstatt in s, strong Chance auf Perle je Starkem.
-export const M = { sleep:20, val:1, lootG:1.1, priceG:1.18, spawn:2.6, reach:.95, dmg:4, aspd:2.2, craft:6, maxNight:60, quota:7, quotaG:2, quotaMax:75, strong:.22, last:125 };
+export const M = { sleep:20, val:1, lootG:1.1, priceG:1.18, spawn:2.6, reach:.95, dmg:4, aspd:2.2, craft:6, maxNight:60, quota:6, quotaG:1.5, quotaMax:75, strong:.22, last:125 };
 // Rezepte von Welt 1: ab Ebene | Name | Zutaten. Jede Zutat stammt von den Frets, die es bis dahin gibt.
 export const MATERIALS = [['Fluff', 'Dust Bunny', 1], ['Sock', 'Sockling', 6], ['Wool', 'Woolly', 11], ['Feather', 'Downling', 16], ['Button', 'Buttonbug', 21]];
 export const RECIPES = [[1, 'Tiny Pillow', { Fluff:1 }], [3, 'Puffy Pillow', { Fluff:3 }], [6, 'Sock Pillow', { Fluff:3, Sock:1 }], [8, 'Striped Bolster', { Fluff:4, Sock:3 }], [11, 'Knitted Pillow', { Fluff:4, Sock:1, Wool:2 }], [13, 'Cable-Knit Cushion', { Fluff:5, Sock:2, Wool:4 }], [16, 'Down Pillow', { Sock:2, Wool:2, Feather:4 }], [18, 'Winter Duvet', { Fluff:6, Wool:4, Feather:6 }], [21, 'Buttoned Cushion', { Sock:3, Wool:3, Feather:4, Button:2 }], [23, 'Royal Featherbed', { Fluff:8, Sock:4, Wool:4, Feather:8, Button:4 }]];

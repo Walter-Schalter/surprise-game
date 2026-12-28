@@ -1,7 +1,9 @@
 // Werkstatt: Beute wird zu Kissen, Kissen werden zu Winks. Höchstens sechs Sekunden, jederzeit abkürzbar.
-import { sell, wearable, wearCost, short } from './workshop.js'; import { lootIcon } from '../core/hud.js'; import { derive } from '../core/stats.js'; import { RECIPES, MATERIALS } from '../core/data.js';
+import { sell, wearable, wearCost, short } from './workshop.js'; import { lootIcon } from '../core/hud.js'; import { derive } from '../core/stats.js'; import { RECIPES, QUILT, cost } from '../core/data.js';
 import { coin, pillowIcon } from './bits.js'; const top = need => Object.keys(need).at(-1);
-export function showWorkshop(app, { bag, beads, floor, was }) { const st = app.st, S = derive(st.q), first = st.nights === 1, r = sell(st, S); if (first && st.coins < 15) { r.gift = 15 - st.coins; st.coins = 15; }
+// Nach der ersten Nacht reicht es immer für den ersten Flicken.
+const M_GIFT = cost(QUILT.find(n => n.id === 'w1'), 0);
+export function showWorkshop(app, { bag, beads, floor, was }) { const st = app.st, S = derive(st.q), first = st.nights === 1, r = sell(st, S); if (first && st.coins < M_GIFT) { r.gift = M_GIFT - st.coins; st.coins = M_GIFT; }
   const d = document.createElement('div'); d.className = 'shade'; const newRec = RECIPES.filter(x => x[0] <= st.best + 1 && x[0] > was + 1);
   d.innerHTML = `<div class="panel"><div class="row"><h2 class="grow">${floor > was + 1 || st.best > was ? `Ebene ${st.best} geschafft!` : 'Guten Morgen'}</h2><div class="row bagrow"></div></div><div class="shelf"></div><div class="row"><div class="sum row"></div><div class="grow"></div><button class="big" data-go>Zur Decke</button></div><div class="extra"></div></div>`; const $ = q => d.querySelector(q);
   for (const [m, n] of [...Object.entries(bag), ...(beads ? [['bead', beads]] : [])]) { const c = document.createElement('div'); c.className = 'chip'; c.append(lootIcon(m), short(n)); $('.bagrow').append(c); }
