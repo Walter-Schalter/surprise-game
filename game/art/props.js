@@ -2,6 +2,7 @@
 // Oben die Zeichnungen fürs Sammelbild, unten die Bewegung. Ursprung stehender Dinge = Boden, Blick nach rechts.
 import { part, ink, el, cloud, shift } from './pen.js';
 const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, lerp = (a, b, k) => a + (b - a) * k, PI = 3.1416, L = '#4a4058';
+export const GALA = [0x6478d8, 0x9ad0f6, 0x8fb27c, 0xc890a0, 0xe0c890]; const gala = { a:0, t:0 }; // Festfarben für Umzug und Schnüre
 const WOOLLY = cloud(-3, -31, 25, 17, 11, .2, .2);
 export const props = {
   sheepLeg(c) { part(c, 'M-3.500-11H3.500L3 0C3 2-3 2-3 0Z', { f:'#4f4560', l:'#241d30', w:2.2 }); },
@@ -38,6 +39,13 @@ export function createProps(G) {
     // Duftwolken über den Figuren, so durchsichtig, dass man Nod darin noch gut sieht
     clouds(N, S, t) { for (const o of N.clouds) { const z = o.r / 76, a = cl(o.t * 1.6) * .42; for (let i = 0; i < 6; i++) { const q = i * 1.05 + o.x * .1 + t * .35 * (i % 2 ? 1 : -1), d = i ? 44 * z : 0; G.at(S.scent, o.x + Math.cos(q) * d, o.y - 14 + Math.sin(q) * d * .66, z * (.82 + i % 3 * .14 + Math.sin(t * 2 + i) * .04), undefined, q * .4, a); } } },
     // Popcorn-Kissen und Aftershock: was gleich platzt, bläht sich kurz auf
+    // Schnur vom Rutscher: gedrehter Faden mit Schleifchen, wer hängen bleibt, zupft daran
+    strings(N, S, t) { for (const s of N.strings) { const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L = Math.hypot(dx, dy) || 1, n = Math.max(3, Math.round(L / 22)), al = cl(s.t * 2.5), nx = -dy / L, ny = dx / L, at = u => { const o = Math.sin(u * L * .045 + t * 2) * 3.5 * Math.sin(u * 3.1416); return [s.x1 + dx * u + nx * o, s.y1 + dy * u + ny * o - 5]; };
+      for (let i = 0; i < n; i++) { const [ax, ay] = at(i / n), [bx, by] = at((i + 1) / n); G.at(S.strand, (ax + bx) / 2, (ay + by) / 2, Math.hypot(bx - ax, by - ay) / 28 * 1.08, 1.5, Math.atan2(by - ay, bx - ax), al, 0, 0, 0xa8d8ff); }
+      for (let i = 1; i < n; i += 3) { const [x, y] = at((i + .5) / n), c = GALA[i % 5], w = .14 * Math.sin(t * 4 + i); G.at(S.flag, x, y, .95, .8, 1.57 + w, al, 0, 0, c); G.at(S.flag, x, y, .95, .8, -1.57 + w, al, 0, 0, c); } } },
+    // Wimpelkette quer durchs Zimmer, solange ein Umzug läuft
+    garland(N, S, t) { const on = !!N.file || N.foes.some(e => e.par), dt = Math.min(.05, Math.max(0, t - gala.t)); gala.t = t; gala.a = N.t < .1 && !on ? 0 : cl(gala.a + (on ? dt * 2.2 : -dt * 1.2)); if (gala.a <= 0) return; const drop = (1 - gala.a) ** 2 * -60;
+      for (let g = 0; g < 4; g++) { const x0 = 40 + g * 300, at = u => [x0 + 300 * u, 74 + drop + Math.sin(u * 3.1416) * (32 + Math.sin(t * 1.3 + g) * 2)]; for (let i = 0; i < 10; i++) { const [ax, ay] = at(i / 10), [bx, by] = at((i + 1) / 10), r = Math.atan2(by - ay, bx - ax); G.at(S.strand, (ax + bx) / 2, (ay + by) / 2, Math.hypot(bx - ax, by - ay) / 28 * 1.1, 1, r, gala.a, 0, 0, 0xc8d8e8); G.at(S.flag, (ax + bx) / 2, (ay + by) / 2 + 1, 1.25, 1.25, r + Math.sin(t * 2.6 + i + g) * .1, gala.a, 0, 0, GALA[(i + g) % 5]); } } },
     pops(N, S, t) { for (const p of N.pops) { const u = 1 - cl(p.t * 4), w = Math.sin(t * 60) * 2 * u; if (p.src === 'popcorn') { G.at(S.shadow, p.x, p.y + 1, .5); G.at(S['loot-Popcorn'], p.x + w, p.y - 12 - u * 12, .8 + u, undefined, w * .1); } else if (p.src === 'sponge') G.at(S.drop || S.dot, p.x, p.y - 40, 1.4); else G.at(S.glow, p.x, p.y - 16, .5 + u, undefined, 0, .3 + u * .5, 0, 1); } },
     sheep(o, k, S) { const x = lerp(o.px, o.x, k), y = lerp(o.py, o.y, k), h = Math.sin((o.p * 1.55) % 1 * PI), air = h * 54, v = Math.cos((o.p * 1.55) % 1 * PI), sq = 1 - (1 - h) ** 6 * .2, z = 1.06;
       G.at(S.shadow, x, y + 2, 1 - h * .3, 1 - h * .3, 0, 1 - h * .4); G.at(S.glow, x, y - air - 30, 1.5, 1.3, 0, .16, 0, 1); G.push(x, y - air, o.f * z * (2 - sq), z * sq, -v * .26 * o.f); for (const [lx, s] of [[-19, 1], [-9, .6], [5, -.6], [13, -1]]) G.at(S.sheepLeg, lx, -7, 1, 1, v * .75 * s * (h > .05 ? 1 : 0)); G.spr(S.sheep); G.pop();
