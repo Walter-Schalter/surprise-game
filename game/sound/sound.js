@@ -24,7 +24,7 @@ export function createSound(set) {
     } catch {} };
   S.volume = () => { if (S.vol) { S.vol.gain.value = (set.sound ?? .7) * .8; S.mvol.gain.value = (set.music ?? .6) * .55; } };
   S.pause = p => { if (ac) p ? ac.suspend() : ac.resume(); };
-  S.music = (l, w = world) => { level = Math.max(1, Math.min(LAYERS, l | 0)); world = Math.max(0, Math.min(2, w | 0)); };
+  S.music = (l, w = world) => { level = Math.max(1, Math.min(LAYERS, l | 0)); world = Math.max(0, Math.min(4, w | 0)); };
   S.tempo = x => { tempo = x; }; // Second Wind: die Musik wird schneller
 
   // Ein Ton: Tonhöhe gleitet von f0 nach f1, weicher Einsatz, weiches Ausklingen

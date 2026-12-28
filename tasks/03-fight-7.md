@@ -26,3 +26,5 @@ Uhr, jeder Schlag wird stärker, höchstens doppelt. Die Schaukel schadet Nod ni
 - Bild: Blasen sind noch unsichtbar: `N.bubbles = [{ x, y, r, t }]`, `e.bub`, Ereignisse `bubble { x, y }`,
   `bubblepop { x, y, r }`. Ohne eigenes Bild sind auch `creak`, `swat`, `echo { x, y, f }` und `hold { x, y, secs }`.
 - Chat 02: Fehler in `art/crowd.js` (`e.air` gilt für alle Frets), schon gesondert gemeldet.
+
+**Berichtigung:** Das vierte Schlaflied fehlte in 601159e, obwohl der Bericht oben es nennt. Es ist jetzt nachgebaut (Tests grün).
