@@ -69,15 +69,16 @@ export function createView(canvas, set) {
     G.at(S.spill, x, y - 6, 1, .75 + Math.sin(t * 5) * .05, 0, .5 * cl(lid), 0, .8);
     const n = N.nod; if (n.hatch > 0) { const u = cl(n.hatch / HOLE.stand); G.at(S.hoop, x, y, .62 - u * .2, (.62 - u * .2) * .72, 0, .5 + u * .5, 0, .6, 0xfff0c0); } }
 
-  // Der Kegel: Ein heller Bogen zeigt immer die Reichweite. Ein dunkler Fächer wächst von Nod bis zum Bogen: die Ladung.
+  // Der Kegel: Die ganze Fläche ist immer blass zu sehen, mit klarem Rand. Ein hellerer Fächer wächst von Nod bis zum Bogen: die Ladung.
   // Ist er voll, blitzt er hell auf und das Laden beginnt von vorn
   function wedge(N) {
     const n = N.nod; if (N.phase !== 'play' || n.away) return;
     const c = cone(N), i = BASES.reduce((b, v, j) => Math.abs(v - c.half) < Math.abs(BASES[b] - c.half) ? j : b, 0), a0 = BASES[i], sx = c.r / 100 * Math.cos(c.half) / Math.cos(a0), sy = c.r / 100 * Math.sin(c.half) / Math.sin(a0);
     const fill = n.done ? cl(1 - n.cd / n.per) : 1, flash = n.done ? cl(1 - (n.per - n.cd) / .2) : 0;
     G.push(n.x, n.y, 1, 1 / CONE.flat); G.push(0, 0, 1, 1, Math.atan2(c.uy, c.ux));
-    if (fill > .03) { G.at(S['wedge' + i], 0, 0, sx * fill, sy * fill, 0, .52, 0, 0, 0x14080c); G.at(S['arc' + i], 0, 0, sx * fill, sy * fill, 0, .3, 0, 0, 0xdaf2ff); }
-    G.at(S['arc' + i], 0, 0, sx, sy, 0, .75, 0, 0, 0xdaf2ff);
+    const warm = 0xa8e2ff, /* BGR: warmes Gelb */ ripe = cl((fill - .78) / .22); G.at(S['wedge' + i], 0, 0, sx, sy, 0, .13, 0, 0, warm);
+    if (fill > .03) { G.at(S['wedge' + i], 0, 0, sx * fill, sy * fill, 0, .2 + ripe * .14, 0, 0, warm); G.at(S['arc' + i], 0, 0, sx * fill, sy * fill, 0, .45, 0, 0, warm); }
+    G.at(S['edge' + i], 0, 0, sx, sy, 0, .42 + ripe * .3, 0, 0, warm); G.at(S['arc' + i], 0, 0, sx, sy, 0, .95, 0, 0, warm);
     if (flash > 0) { G.at(S['wedge' + i], 0, 0, sx, sy, 0, .75 * flash, 1); G.at(S['arc' + i], 0, 0, sx * 1.05, sy * 1.05, 0, flash, 1); }
     G.pop(); G.pop(); }
 
@@ -94,6 +95,7 @@ function fightArt(A) {
   BASES.forEach((a, i) => {
     const sector = c => { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 100, -a, a); c.closePath(); };
     A.add('wedge' + i, -4, -104, 108, 208, c => { const g = c.createRadialGradient(0, 0, 4, 0, 0, 100); g.addColorStop(0, 'rgba(255,255,255,.7)'); g.addColorStop(1, 'rgba(255,255,255,1)'); c.fillStyle = g; sector(c); c.fill(); });
+    A.add('edge' + i, -4, -104, 112, 208, c => { c.lineCap = 'round'; const g = c.createRadialGradient(0, 0, 18, 0, 0, 100); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, '#fff'); c.strokeStyle = g; c.lineWidth = 1.7; c.beginPath(); c.moveTo(100 * Math.cos(a), -100 * Math.sin(a)); c.lineTo(0, 0); c.lineTo(100 * Math.cos(a), 100 * Math.sin(a)); c.stroke(); });
     A.add('arc' + i, -4, -104, 112, 208, c => { c.lineCap = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 2.6; c.beginPath(); c.arc(0, 0, 100, -a, a); c.stroke(); });
   });
   const oval = (c, rx, ry, x = 0, y = 0) => { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); };

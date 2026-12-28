@@ -153,9 +153,9 @@ t27|Neat Stitches XI|T|120|12|1.6|0|t26|xvalue:.15|Z|+15 % Verkaufspreis
 f26|Fluffier Frets XI|F|124|12|1.6|0|f25|xfluff:.15|Z|+15 % Beute pro Fret
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
-export const PRICE = {"0":9,"5":100,"10":1100,"15":250000,"20":15000000,"25":1200000000,"35":430000000000,"45":42000000000000,"50":2900000000000000,"60":100000000000000000,"75":2.5e+21,"90":6e+27,"100":1.2e+31,"110":2e+34,"125":1.4e+39,"150":1.3e+46};
+export const PRICE = {"0":9,"5":750.0,"10":13500,"15":215000,"20":6900000.0,"25":160000000.0,"35":57000000000.0,"45":5600000000000.0,"50":390000000000000.0,"60":1.3e+16,"75":3.3e+20,"90":8e+26,"100":1.6e+30,"110":2.7e+33,"125":1.9e+38,"150":1.7e+45};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
-export const HP = {"1":26,"3":36,"5":55,"10":230,"15":4200,"20":56000,"25":190000,"35":3100000,"45":28000000,"50":85000000,"60":2900000000,"75":2300000000000,"90":290000000000000,"100":4500000000000000,"110":260000000000000000,"125":110000000000000000000,"150":7.1e+23};
+export const HP = {"1":26,"3":30,"5":48,"10":790,"15":12900,"20":212000,"25":430000,"35":7000000.0,"45":63000000.0,"50":190000000.0,"60":6600000000.0,"75":5200000000000.0,"90":660000000000000.0,"100":1e+16,"110":5.9e+17,"125":2.5e+20,"150":1.6e+24};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 // Nötige Frets fürs Mauseloch, Andrang (Vielfaches von M.spawn) und Gedränge. Lieber viele, die schnell platzen, als wenige zähe.
@@ -169,7 +169,7 @@ export const open = (n, best) => best >= n.floor;
 export const beadCost = (n, lvl) => n.moon ? Math.ceil(10 * 1.25 ** lvl) : n.beads;
 // Grundwerte: sleep Schlaf in s, lootG Beute je Ebene, priceG Kissenpreis je Ebene (in Stufen durch neue Rezepte),
 // spawn Frets/s, dmg/aspd Schlagkraft und Schläge/s, quota/quotaG nötige Frets fürs Mauseloch, craft Werkstatt in s, strong Chance auf Perle je Starkem.
-export const M = { sleep:22, val:1, lootG:1.1, priceG:1.18, spawn:1.1, reach:.95, dmg:9, aspd:.77, craft:6, maxNight:60, quota:6, quotaG:1.5, quotaMax:75, strong:.22, last:125 };
+export const M = { sleep:22, val:2.5, lootG:1.1, priceG:1.18, spawn:1.5, reach:.95, dmg:9, aspd:.85, craft:6, maxNight:60, quota:6, quotaG:1.5, quotaMax:75, strong:.22, last:125 };
 // Rezepte von Welt 1: ab Ebene | Name | Zutaten. Jede Zutat stammt von den Frets, die es bis dahin gibt.
 // Gebaute Welten. Erst erhöhen, wenn Frets, Räume und Wirkungen der Welt fertig sind.
 // Zum Entwickeln umschaltbar: TTD_WORLDS=3 vor node, ?worlds=3 im Browser.
