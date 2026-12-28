@@ -2,7 +2,7 @@
 // Weich und satt statt piepsig: gedämpfte Wellen, etwas Raumhall, jede Wiederholung klingt leicht anders.
 import { bar, BPM, BEATS, LAYERS } from './music.js';
 export function createSound(set) {
-  let ac, fx, verb, noise, music, musicBus, bell, timer, last = {}, pitch = 0, pitchT = 0, level = 1, world = 0, barNo = 0, beatNo = 0, beatT = 0, tempo = 1;
+  let ac, fx, verb, noise, music, musicBus, bell, timer, last = {}, pitch = 0, pitchT = 0, pops = 0, popT = 0, level = 1, world = 0, barNo = 0, beatNo = 0, beatT = 0, tempo = 1;
   const S = { ready:false }, R = Math.random, vary = (x, p = .05) => x * (1 + (R() - .5) * 2 * p);
   const gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; if (to) g.connect(to); return g; };
   const filter = (type, f, to, q = .7) => { const b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
@@ -45,7 +45,8 @@ export function createSound(set) {
     swing:k => { hush(vary(500, .2), vary(1500, .2), .13, .2 * k, { type:'bandpass', q:.9, atk:.05 }); },
     smack:k => { tone(vary(150), 55, .16, .5 * k, { atk:.004 }); hush(vary(1100, .2), 200, .09, .26 * k); tone(vary(290, .1), 180, .06, .1 * k, { type:'triangle' }); },
     whump:k => { tone(vary(110), 32, .42, .85 * k, { wet:.25 }); tone(vary(220), 60, .2, .28 * k, { type:'triangle' }); hush(900, 90, .32, .42 * k, { wet:.3 }); },
-    pop:k => { const f = vary(300, .18); tone(f, f * .45, .12, .2 * k, { type:'triangle', atk:.004 }); hush(vary(2400, .25), 500, .11, .11 * k, { type:'bandpass', q:.6 }); },
+    thud:k => { tone(vary(100), 40, .24, .62 * k, { atk:.004 }); hush(vary(800, .2), 140, .14, .32 * k); tone(vary(200, .1), 120, .1, .14 * k, { type:'triangle' }); },
+    pop:k => { const n = ac.currentTime; pops = n - popT < .8 ? Math.min(12, pops + 1) : 0; popT = n; const f = vary(300, .08) * 2 ** (pops / 24); tone(f, f * .45, .12, .2 * k, { type:'triangle', atk:.004 }); hush(vary(2400, .25), 500, .11, .11 * k, { type:'bandpass', q:.6 }); },
     pick:k => { const n = ac.currentTime; pitch = n - pitchT < .5 ? Math.min(14, pitch + 1) : 0; pitchT = n; chime(392 * 2 ** (PENTA[pitch % 5] / 12 + Math.floor(pitch / 5)), .11 * k, .16, 0, .15); },
     ouch:k => { tone(vary(190), 62, .3, .5 * k, { type:'triangle', atk:.012, wet:.2 }); hush(600, 120, .22, .28 * k); tone(vary(330), 240, .28, .09 * k, { at:.05, atk:.05 }); },
     tell:k => { hush(vary(380, .15), vary(900, .15), .2, .12 * k, { type:'bandpass', q:2.2, atk:.12 }); },
@@ -102,6 +103,7 @@ export function createSound(set) {
     string:() => { chord(659, [0, 7, 12], .09, .11, 1); },
     gold:k => { chord(1175, [0, 7, 12, 19], .05, .05 * k, .8); },
     goldpop:() => { chord(523, [0, 4, 7, 12, 16, 19], .05, .14, .8); hush(5000, 2000, .5, .05, { type:'highpass', atk:.05 }); },
+    special:() => { chord(587, [0, 4, 7, 11], .08, .08, .7); },
     alarm:() => { for (let i = 0; i < 6; i++) { chime(vary(i % 2 ? 784 : 988, .006), .14, .5, i * .12, .4); hush(3000, 1500, .03, .05, { at:i * .12 }); } },
     // Es klingelt 3 s lang leise weiter, bis man sich entscheidet
     ring:() => { bell = gain(1, fx); for (let k = 0; k < 3; k++) for (let i = 0; i < 4; i++) chime(i % 2 ? 784 : 988, .09, .35, .75 + k * .8 + i * .11, .3, bell); },
@@ -116,7 +118,7 @@ export function createSound(set) {
     buy:k => { chord(349, [0, 7, 12], .07, .14 * k, .45); hush(1400, 400, .12, .08 * k); },
     no:k => { tone(175, 140, .18, .16 * k, { type:'triangle', atk:.02 }); },
     tap:k => { tone(vary(480, .04), 360, .06, .18 * k, { type:'triangle', atk:.003 }); } };
-  const GAP = { pop:.035, pick:.035, smack:.04, tell:.12, swing:.06, rush:.1, wrap:.08, clank:.08, thread:.12, bounce:.1, flutter:.12, coin:.04, dust:.1, puff:.12, land:.1, boing:.1, wax:.15, popcorn:.08, stick:.12, inner:.08, wipe:.1, aftershock:.08, rare:.3, gone:.15, snag:.1, gold:.3, split:.3 };
+  const GAP = { thud:.08, pop:.035, pick:.035, smack:.04, tell:.12, swing:.06, rush:.1, wrap:.08, clank:.08, thread:.12, bounce:.1, flutter:.12, coin:.04, dust:.1, puff:.12, land:.1, boing:.1, wax:.15, popcorn:.08, stick:.12, inner:.08, wipe:.1, aftershock:.08, rare:.3, gone:.15, snag:.1, gold:.3, split:.3 };
   S.names = Object.keys(T);
   S.play = (k, v = 1) => { if (!S.ready || !T[k] || !(set.sound > 0) || ac.state !== 'running') return; const n = ac.currentTime; if (n - (last[k] ?? -9) < (GAP[k] || 0)) return; last[k] = n; T[k](v); };
 
@@ -137,6 +139,7 @@ export function createSound(set) {
   S.events = ev => { for (const e of ev) {
     if (e.k === 'floor') S.music(1 + Math.floor((e.floor - 1) % 25 / 5), e.floor > 25); // je Welt wachsen die Schichten neu
     else if (e.k === 'charge') S.play(e.full ? 'chargeFull' : 'charge');
+    else if (e.k === 'smack' && e.heavy) S.play('thud');
     else if (e.k === 'combo') S.play('combo', e.n >= 50 ? 1.5 : e.n >= 25 ? 1.25 : 1);
     else if (e.k === 'wind') { S.tempo(e.on ? 1.3 : 1); if (e.on) S.play('windUp'); }
     else if (e.k === 'glide') { if (e.on) S.play('glide'); }

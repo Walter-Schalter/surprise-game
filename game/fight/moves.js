@@ -8,12 +8,13 @@ export const SLIDE = { r:50, dmg:1.2 };                 // d8
 export const TWIN = { speed:1.35 };                     // w17: das zweite Kissen schlägt im Wechsel mit
 export const INNER = { dmg:.35 };                       // w21: das innere Kissen stupst nach
 export const STOP = { smack:.035, whump:.085, spin:.11, bank:.13, refill:.12, min:.02 };
+export const HITS = { push:360, keep:2, beat:3, heavy:1.4, more:.02, miles:[5, 10, 25, 50, 100, 200, 500] }; // keep: so lange hält eine Serie; jeder dritte Treffer sitzt satter
 
 // Zählt Treffer zur Serie und hält das Bild ganz kurz an
 export function landed(N, c, stop) {
   if (!c) return;
-  const was = N.combo; N.combo += c; N.comboT = 1.6; freeze(N, stop);
-  for (const m of [10, 25, 50, 100, 200, 500]) if (was < m && N.combo >= m) N.ev.push({ k:'combo', n:m, x:N.nod.x, y:N.nod.y - 80 });
+  const was = N.combo; N.combo += c; N.comboT = HITS.keep; freeze(N, stop);
+  for (const m of HITS.miles) if (was < m && N.combo >= m) N.ev.push({ k:'combo', n:m, x:N.nod.x, y:N.nod.y - 80 });
   if (N.S.yawn && Math.floor(was / YAWN.every) < Math.floor(N.combo / YAWN.every)) yawn(N); }
 export function freeze(N, s) { const t = Math.min(s, N.bank); if (t >= STOP.min && t > N.stop) { N.bank -= t - Math.max(0, N.stop); N.stop = t; } }
 
@@ -28,16 +29,18 @@ export function strike(N) {
   swung(N); N.wears = own; }
 function swung(N) {
   const n = N.nod, reach = 112 * Math.sqrt(N.area), wide = 62 * Math.sqrt(N.area), { crit, dmg } = damage(N), got = []; let c = 0;
+  // Schlagrhythmus: in einer Serie landet jeder dritte Schlag schwerer (mehr Rückstoß und Trefferhalt, gleicher Schaden)
+  const heavy = N.comboT > 0 && (N.beat + 1) % HITS.beat === 0, kick = heavy ? HITS.heavy : 1;
   for (const e of N.foes) {
     const dx = (e.x - n.x) * n.f, dy = e.y - n.y; if (dx < -30 || dx > reach + e.z * 16 || Math.abs(dy) > wide + e.z * 8) continue;
     const d = Math.hypot(e.x - n.x, dy) || 1;
-    if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:n.f * .9, dy:dy / d * .5, push:crit ? 620 : has(N, 'Fluff') ? PILLOW.Fluff.push : has(N, 'Cork') ? 420 : 300, whump:crit })) { c++; got.push(e); } }
+    if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:n.f * .9, dy:dy / d * .5, push:(crit ? 620 : has(N, 'Fluff') ? PILLOW.Fluff.push : has(N, 'Cork') ? 420 : HITS.push) * kick, whump:crit })) { c++; got.push(e); } }
   onHits(N, got, dmg); onSwing(N, dmg); inner(N, got, dmg);
   if (has(N, 'Linen')) wipe(N, n.x + n.f * 60, n.y, 60); // Linen wischt auch ohne Treffer
   const b = N.chest; if (b?.on && Math.abs((b.x - n.x) * n.f - 40) < reach && (b.x - n.x) * n.f > -50 && Math.abs(b.y - n.y) < wide + 30 && hitChest(N)) c++;
   c += hitProps(N, o => { const dx = (o.x - n.x) * n.f; return dx > -40 && dx < reach + 20 && Math.abs(o.y - n.y) < wide + 24; });
   if (c && crit) whumped(N);
-  if (c) { landed(N, c, crit ? STOP.whump : STOP.smack); N.ev.push({ k:crit ? 'whump' : 'smack', x:n.x + n.f * 60, y:n.y - 30, n:c }); } else N.ev.push({ k:'miss', x:n.x + n.f * 60, y:n.y - 30 }); }
+  if (c) { N.beat = N.comboT > 0 ? N.beat + 1 : 1; landed(N, c, (crit ? STOP.whump : STOP.smack) + (heavy ? HITS.more : 0)); N.ev.push({ k:crit ? 'whump' : 'smack', x:n.x + n.f * 60, y:n.y - 30, n:heavy ? c + 2 : c, heavy }); } else N.ev.push({ k:'miss', x:n.x + n.f * 60, y:n.y - 30 }); }
 
 // Nach jedem gelandeten WHUMP: Cold Side verbraucht sich, Federn fliegen
 function whumped(N) { if (N.sure > 0) N.sure--; burst(N); }
