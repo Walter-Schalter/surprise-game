@@ -95,3 +95,8 @@
 @media(max-height:460px){.twists{gap:7px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.twist{min-height:70px;padding:6px 10px 6px 7px;gap:8px}.twist canvas{width:46px!important;height:auto!important}.twist b{font-size:16px}.twist small{font-size:13px;line-height:1.2}}
 .launch.three{gap:8px}.launch.three .square{width:52px;min-width:52px}#go .launch.three .big{font-size:18px;padding:8px 4px}.whats em{white-space:nowrap}.goal .left{display:flex;align-items:center;gap:4px}.goal .left canvas{width:15px!important;height:15px!important}
 @media(max-width:1000px),(max-height:460px){.launch.three{gap:6px}.launch.three .square{width:45px;min-width:45px}#go .launch.three .big{font-size:16.5px}}
+/* Welt 4: Lieblinge, Fundstücke auf dem Tisch, umgedrehte Decke */
+.mine{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tag{min-height:1.2em}.mine small{flex:1;min-width:88px;font:700 14px/1.25 var(--text);color:#6b4a45}.mine .pic{padding:0;border:0;background:none;box-shadow:none;min-width:46px;min-height:46px}.mine .pic:after,.flip:after{display:none}.acts .wide{flex:1;min-height:46px;font-size:16px}.onshelf{flex:none;max-width:150px;text-align:right;font:700 14px/1.2 var(--text);color:#8a5230}.about .soft{flex:none}
+.flip{position:absolute;left:12px;top:12px;z-index:2;display:flex;align-items:center;gap:7px;padding:4px 14px 4px 7px;min-height:46px;font-size:15px}
+@media(max-height:380px){#card:has(.acts .wide) .change>div:nth-child(2){display:none}}
+.change b{white-space:nowrap}@media(max-width:800px){.change>div:has(i){font-size:14px;gap:5px}}
