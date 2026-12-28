@@ -1,33 +1,41 @@
 // Eine Nacht, nur Regeln, kein Bild. 60 feste Schritte je Sekunde. Alles Sichtbare und Hörbare erfährt es über N.ev.
 import { M, hpAt } from '../core/data.js'; import { rng } from '../core/rng.js'; import { INFO, act, mix, choose } from './frets.js';
-import { ARENA, HOLE, CHEST, hurt, kill, drop } from './hit.js'; import { SWING, WINDUP, strike, windup, dash } from './moves.js'; import { timeUp, ringing, wake } from './snooze.js';
+import { ARENA, HOLE, CHEST, hurt, kill, drop, rain, BIG } from './hit.js'; import { SWING, WINDUP, strike, windup, dash } from './moves.js'; import { timeUp, ringing, wake } from './snooze.js';
 export { ARENA, HOLE, CHEST, hurt, kill, drop };
 export const DT = 1 / 60;
+const BUNCH = { area:1.06, spawn:1.08 }; // n3: Gegner kommen zu 3, 4 oder 5
 
 export function createNight({ stats:S, floor = 1, seed = 1, best = 0, wear = null, ease = 0, chests = [] }) {
   const N = { S, floor, best, first:floor, wear, chests:[...chests], t:0, left:S.night, total:S.night, phase:'play', pt:0, ev:[], foes:[], loot:[], bag:{}, beads:0, kills:0, killsAll:0, quota:0, open:false, stop:0, ids:1, busy:0, rnd:rng(seed), soft:.96 ** ease, chest:null, combo:0, comboT:0,
-    area:S.area, snooze:null, want:{ dash:0, snooze:false },
-    nod:{ x:640, y:520, px:640, py:520, vx:0, vy:0, f:1, sw:9, cd:0, inv:0, hurt:0, done:true, kx:0, ky:0, hold:0, charge:0, dash:0, dashT:0, dashCd:0, safe:0, ddx:1, ddy:0 } };
+    area:S.area * BUNCH.area ** (S.bunch || 0), snooze:null, storm:0, stormK:0, rainT:0, swings:0, want:{ dash:0, snooze:false },
+    nod:{ x:640, y:520, px:640, py:520, vx:0, vy:0, f:1, sw:9, cd:0, inv:0, hurt:0, done:true, kx:0, ky:0, hold:0, charge:0, dash:0, dashT:0, dashCd:0, safe:0, ddx:1, ddy:0, again:false } };
   enter(N, true); return N; }
 
 function enter(N, first) {
   const f = N.floor; N.quota = Math.ceil(Math.min(M.quotaMax, M.quota + M.quotaG * (f - 1)) * Math.max(.5, N.soft)); N.kills = 0; N.open = false; N.foes = []; N.loot = []; N.mix = mix(f); N.spawnT = 0; N.strongAt = f >= 3 ? 2 + Math.floor(N.rnd() * Math.min(6, N.quota * .5)) : -1; N.spawned = 0;
   N.nerve = Math.min(1.5, .45 + f * .06); N.maxBusy = Math.min(7, 1 + Math.floor(f / 3)); N.cap = Math.min(90, 11 + f * 1.3);
   N.chest = f % 5 === 0 && f > N.best && !N.chests.includes(f) ? { x:CHEST.x, y:CHEST.y, hp:14, max:14, on:false, hit:0 } : null;
-  const n = N.nod; n.x = n.px = 640; n.y = n.py = first ? 520 : 600; n.vx = n.vy = n.kx = n.ky = 0; n.hold = n.charge = n.dash = n.dashT = 0;
-  const start = Math.min(N.cap * .6, 6 + f * .6); for (let i = 0; i < start; i++) spawn(N, true);
+  const n = N.nod; n.x = n.px = 640; n.y = n.py = first ? 520 : 600; n.vx = n.vy = n.kx = n.ky = 0; n.hold = n.charge = n.dash = n.dashT = 0; N.storm = 0;
+  const start = Math.min(N.cap * .6, 6 + f * .6); for (let i = 0; i < start; i += group(N)) spawnGroup(N, true);
   N.ev.push({ k:'floor', floor:f, first, chest:!!N.chest }); }
 
 export function spawn(N, early) {
   let x, y, g = 0; const R = N.rnd, n = N.nod;
   do { x = R.range(ARENA.x0 + 20, ARENA.x1 - 20); y = R.range(ARENA.y0 + 20, ARENA.y1 - 10); } while (++g < 25 && Math.hypot(x - n.x, (y - n.y) * 1.3) < (early ? 150 : 190));
-  const k = choose(N, N.mix), strong = N.spawned++ === N.strongAt;
+  const k = choose(N, N.mix), strong = N.spawned++ === N.strongAt || (N.S.big > 0 && R() < BIG.chance * N.S.big);
   return add(N, k, x, y, strong); }
 
 export function add(N, k, x, y, strong = false) {
   const R = N.rnd, I = INFO[k], hp = hpAt(N.floor) * I.hp * N.S.thin * (N.floor > N.best - N.best % 5 ? N.soft : 1) * (strong ? 5 : 1);
   const e = { id:N.ids++, k, x, y, px:x, py:y, vx:0, vy:0, ax:0, ay:0, f:R() < .5 ? -1 : 1, st:'walk', c:0, turn:0, cd:R.range(.8, 3), stun:0, p:R() * 6, hp, max:hp, hit:0, kx:0, ky:0, born:0, strong, z:strong ? 1.4 : 1, fly:0, dead:false, seen:0 };
   N.foes.push(e); N.ev.push({ k:'spawn', x, y, strong }); return e; }
+
+// Bunched Up: statt einzeln kommt gleich ein ganzes Knäuel an dieselbe Stelle
+const group = N => N.S.bunch ? 2 + N.S.bunch : 1;
+export function spawnGroup(N, early) {
+  const lead = spawn(N, early), R = N.rnd;
+  for (let i = 1; i < group(N); i++) { const e = add(N, lead.k, Math.max(ARENA.x0, Math.min(ARENA.x1, lead.x + R.range(-42, 42))), Math.max(ARENA.y0, Math.min(ARENA.y1, lead.y + R.range(-30, 30)))); e.pack = lead.id; e.cd = lead.cd + R.range(0, 1.5); }
+  return lead; }
 
 // Treffer auf Nod kostet Schlaf
 function hitNod(N, e) {
@@ -56,7 +64,8 @@ function autoSwing(N) {
   const b = N.chest; if (!T && b?.on && Math.abs(b.x - n.x) < reach + 40 && Math.abs(b.y - n.y) < wide + 20) T = b;
   if (!T) return;
   if (Math.abs(T.x - n.x) > 6) n.f = Math.sign(T.x - n.x);
-  n.sw = 0; n.done = false; n.cd = 1 / (M.aspd * N.S.aspd); N.ev.push({ k:'swing', x:n.x, y:n.y, f:n.f }); }
+  n.sw = 0; n.done = false; n.cd = 1 / (M.aspd * N.S.aspd); N.ev.push({ k:'swing', x:n.x, y:n.y, f:n.f });
+  if (N.S.tap && ++N.swings % (6 - N.S.tap) === 0) n.again = true; } // Double Tap: jeder 5./4./3. Schlag
 
 export function step(N, I) {
   const dt = DT, n = N.nod; n.px = n.x; n.py = n.y; for (const e of N.foes) { e.px = e.x; e.py = e.y; } for (const l of N.loot) { l.px = l.x; l.py = l.y; }
@@ -74,11 +83,11 @@ export function step(N, I) {
   move(N, I, dt);
   windup(N, I, dt);
   autoSwing(N);
-  if (!n.done && n.sw >= SWING.hit) { n.done = true; strike(N); }
+  if (!n.done && n.sw >= SWING.hit) { n.done = true; strike(N); if (n.again) { n.again = false; n.done = false; n.sw = .05; N.ev.push({ k:'double', x:n.x, y:n.y - 30 }, { k:'swing', x:n.x, y:n.y, f:n.f, double:true }); } }
   if (N.comboT > 0 && (N.comboT -= dt) <= 0) N.combo = 0;
   foes(N, dt);
   if (N.phase === 'over') return; // beim Aufschrecken aus dem Snooze endet alles sofort
-  if (N.phase === 'play') { N.spawnT += dt * M.spawn * N.S.spawn * (1 + .01 * N.floor) * (N.snooze ? 1.3 : 1); while (N.spawnT >= 1) { N.spawnT--; if (N.foes.length < N.cap * Math.min(2, N.S.spawn)) spawn(N); } if (N.foes.length < 3) N.spawnT += dt * 3; }
+  if (N.phase === 'play') { const g = group(N); N.spawnT += dt * M.spawn * N.S.spawn * BUNCH.spawn ** (N.S.bunch || 0) * (1 + .01 * N.floor) * (N.snooze ? 1.3 : 1); while (N.spawnT >= g) { N.spawnT -= g; if (N.foes.length < N.cap * Math.min(2, N.S.spawn)) spawnGroup(N); } if (N.foes.length < 3) N.spawnT += dt * 3; rain(N, dt); }
   if (N.chest) N.chest.hit = Math.max(0, N.chest.hit - dt * 6);
   collect(N, dt, false);
   if (N.phase === 'play' && N.open && Math.abs(n.x - HOLE.x) < 46 && n.y < HOLE.y + 52) { N.phase = 'down'; N.pt = 0; n.hold = n.charge = n.dash = n.dashT = 0; if (N.floor > N.best) N.best = N.floor; N.ev.push({ k:'down', floor:N.floor }); return; }
@@ -103,7 +112,7 @@ function collect(N, dt, all) {
   const n = N.nod, R = 78 * N.S.pick;
   for (const l of N.loot) {
     l.a += dt;
-    if (!l.fly) { const q = Math.min(1, l.a / .36); l.x = l.sx + (l.gx - l.sx) * q; l.y = l.sy + (l.gy - l.sy) * q - Math.sin(q * 3.1416) * 42; if (l.a > .42 && (all || Math.hypot(l.gx - n.x, (l.gy - n.y) * 1.2) < R)) l.fly = 1e-6; }
+    if (!l.fly) { const q = Math.min(1, l.a / (l.dur || .36)); l.x = l.sx + (l.gx - l.sx) * q; l.y = l.sy + (l.gy - l.sy) * q - Math.sin(q * 3.1416) * 42; if (l.a > (l.dur || .36) + .06 && (all || Math.hypot(l.gx - n.x, (l.gy - n.y) * 1.2) < R)) l.fly = 1e-6; }
     else { l.fly = Math.min(1, l.fly + dt / .3); const u = l.fly * l.fly; l.x = l.gx + (n.x - l.gx) * u; l.y = l.gy + (n.y - 34 - l.gy) * u - Math.sin(u * 3.1416) * 30; if (l.fly >= 1) take(N, l); } }
   if (N.loot.some(l => l.end)) N.loot = N.loot.filter(l => !l.end); }
 

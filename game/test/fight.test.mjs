@@ -1,6 +1,6 @@
 // Kampf: je Flicken und Wirkung ein Test. node --test game/test/fight.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { createNight, step, add, hurt, ARENA } from '../fight/night.js'; import { derive } from '../core/stats.js'; import { M } from '../core/data.js';
+import { createNight, step, add, hurt, spawn, spawnGroup } from '../fight/night.js'; import { derive } from '../core/stats.js'; import { M } from '../core/data.js';
 
 // Leeres Zimmer ohne Nachschub, damit jeder Test nur seine eigenen Frets hat
 const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, ...o }); N.foes = []; N.spawnT = -1e9; N.ev.length = 0; return N; };
@@ -53,3 +53,29 @@ test('s1 Snooze: nur einmal je Nacht', () => { const N = night({ s1:1 }); ring(N
 test('s1: im Snooze bringt das Mauseloch keine Zeit', () => { const N = night({ s1:1 }); ring(N); run(N, 1 / 60, { x:0, y:0, snooze:true }); N.open = true; N.nod.x = 640; N.nod.y = 200; const f = N.floor; run(N, 1.4); assert.equal(N.floor, f + 1); assert.ok(N.left < 5, 'left ' + N.left); });
 
 test('s3 Warm Side: ein Snooze dauert je Stufe 1 s länger', () => { const N = night({ s1:1, s3:2 }); ring(N); run(N, 1 / 60, { x:0, y:0, snooze:true }); assert.equal(N.left, 7); });
+
+test('f3 Lucky Button: selten fällt ein einziges Stück mit zehnfacher Beute', () => {
+  const N = night({ f3:3 }); let lucky = 0; const kills = 3000;
+  for (let i = 0; i < kills; i++) { N.loot = []; const e = dummy(N, 300, 500, 1); hurt(N, e, 5); const ev = N.ev.splice(0); if (of(ev, 'lucky').length) { lucky++; assert.equal(N.loot.length, 1); assert.equal(N.loot[0].n, 10); assert.equal(N.loot[0].lucky, true); } }
+  assert.ok(lucky > kills * .015 && lucky < kills * .05, String(lucky));
+  const O = night(); for (let i = 0; i < 500; i++) { hurt(O, dummy(O, 300, 500, 1), 5); } assert.equal(of(O.ev, 'lucky').length, 0); });
+
+test('n2 Big Frets: Starke kommen öfter und bringen eher Mondperlen', () => {
+  const count = q => { const N = night(q, { floor:6 }); let s = 0; for (let i = 0; i < 3000; i++) { s += spawn(N).strong; N.foes.length = 0; N.ev.length = 0; } return s; };
+  assert.ok(count({}) <= 1); const c = count({ n2:3 }); assert.ok(c > 50 && c < 140, String(c));
+  const beads = q => { const N = night(q); let b = 0; for (let i = 0; i < 2000; i++) { N.loot = []; const e = dummy(N, 300, 500, 1); e.strong = true; hurt(N, e, 5); b += N.loot.filter(l => l.m === 'bead').length; N.ev.length = 0; N.foes = []; } return b / 2000; };
+  assert.ok(beads({ n2:3 }) > beads({}) * 1.4); });
+
+test('f5 Fluff Storm: alle 40 Besiegten regnet es 3 s Beute', () => {
+  const N = night({ f5:1 }); N.nod.cd = 1e9; const kill40 = () => { for (let i = 0; i < 39; i++) hurt(N, dummy(N, 100, 690, 1), 5); assert.equal(of(N.ev, 'storm').length, 0); hurt(N, dummy(N, 100, 690, 1), 5); assert.equal(of(N.ev, 'storm').length, 1); };
+  kill40(); N.ev.length = 0; N.loot = []; N.foes = []; N.open = false; N.quota = 1e9;
+  run(N, 3.2); const rained = N.loot.filter(l => l.rain).length + Object.values(N.bag).reduce((a, b) => a + b, 0); assert.ok(rained >= 8 && rained <= 10, String(rained)); assert.ok(N.storm <= 0); });
+
+test('n3 Bunched Up: Gegner kommen im Knäuel und Nod schlägt etwas breiter', () => {
+  const N = night({ n3:1 }); spawnGroup(N); assert.equal(N.foes.length, 3); const [a, ...rest] = N.foes; for (const e of rest) { assert.equal(e.k, a.k); assert.ok(Math.hypot(e.x - a.x, e.y - a.y) < 80); }
+  assert.ok(N.area > night().area); const O = night(); spawnGroup(O); assert.equal(O.foes.length, 1); });
+
+test('w8 Double Tap: jeder 5./4./3. Schlag trifft zweimal', () => {
+  for (const [lvl, every] of [[1, 5], [2, 4], [3, 3]]) { const N = night({ w8:lvl }); const e = dummy(N, 700, 520); const ev = [];
+    for (let i = 0; i < 60 * 12; i++) { e.x = 700; e.kx = e.ky = 0; e.y = 520; N.nod.x = 640; N.nod.y = 520; step(N, still); ev.push(...N.ev.splice(0)); N.left = 20; }
+    const swings = of(ev, 'swing').filter(s => !s.double).length, doubles = of(ev, 'double').length, hits = of(ev, 'hit').length; assert.equal(doubles, Math.floor(swings / every), `Stufe ${lvl}: ${doubles} von ${swings}`); assert.ok(Math.abs(hits - swings - doubles) <= 1); } });

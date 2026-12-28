@@ -1,7 +1,10 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
-import { M } from '../core/data.js'; import { INFO } from './frets.js';
+import { M } from '../core/data.js'; import { INFO, choose } from './frets.js';
 export const ARENA = { x0:46, x1:1234, y0:238, y1:700 }, HOLE = { x:640, y:172 }, CHEST = { x:640, y:330 };
 const SNOOZE_LOOT = 1.5;
+export const LUCKY = { chance:.01, times:10 };          // f3, je Stufe 1 %
+export const STORM = { every:40, time:3, pieces:6, more:3, fall:.6 }; // f5: Stücke = 6 + 3 je Stufe
+export const BIG = { chance:.01, bead:1.2 };            // n2, je Stufe
 // Zufällig runden: 2,4 ist meist 2 und manchmal 3, im Mittel genau 2,4
 export const chance = (N, x) => Math.floor(x) + (N.rnd() < x % 1 ? 1 : 0);
 // Beutemenge eines Frets mit n Teilen auf der jetzigen Ebene
@@ -20,9 +23,20 @@ export function kill(N, e, dx = 0, dy = 0) {
   e.dead = true; const S = N.S, I = INFO[e.k]; N.kills++; N.killsAll++;
   const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1));
   N.ev.push({ k:'pop', x:e.x, y:e.y, kind:e.k, strong:e.strong, z:e.z, dx, dy });
-  const pieces = Math.min(n, e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx);
-  if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead)) drop(N, e.x, e.y, 'bead', 1, dx);
+  if (S.lucky && N.rnd() < LUCKY.chance * S.lucky) { const l = drop(N, e.x, e.y, I.mat, n * LUCKY.times, dx, { lucky:true }); N.ev.push({ k:'lucky', x:e.x, y:e.y - 20, m:I.mat, n:l.n }); }
+  else { const pieces = Math.min(n, e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx); }
+  if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead * BIG.bead ** S.big)) drop(N, e.x, e.y, 'bead', 1, dx);
+  if (S.storm && ++N.stormK >= STORM.every) { N.stormK = 0; N.storm = STORM.time; N.ev.push({ k:'storm', x:640, y:360, secs:STORM.time }); }
   if (!N.open && N.kills >= N.quota) { if (N.chest) { if (!N.chest.on) { N.chest.on = true; N.ev.push({ k:'chestOn', x:N.chest.x, y:N.chest.y }); } } else openHole(N); } }
+
+// Fluff Storm: Beute regnet rings um Nod herunter
+export function rain(N, dt) {
+  if (N.storm <= 0) return;
+  N.storm -= dt; N.rainT += dt * (STORM.pieces + STORM.more * N.S.storm) / STORM.time;
+  while (N.rainT >= 1) {
+    N.rainT--; const R = N.rnd, x = Math.max(ARENA.x0 + 20, Math.min(ARENA.x1 - 20, N.nod.x + R.range(-300, 300))), y = Math.max(ARENA.y0 + 10, Math.min(ARENA.y1, N.nod.y + R.range(-170, 170)));
+    const l = drop(N, x, y, INFO[choose(N, N.mix)].mat, Math.max(1, chance(N, worth(N, 1))), 0, { rain:true, dur:STORM.fall });
+    l.gx = l.sx = l.x = l.px = x; l.gy = y; l.sy = l.y = l.py = y - 420; } }
 
 export function openHole(N) { N.open = true; N.ev.push({ k:'open', x:HOLE.x, y:HOLE.y }); }
 
