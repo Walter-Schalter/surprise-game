@@ -1,6 +1,6 @@
 # STATUS
 
-**Umbau, Stand 28.12. mittags: Schritt 1 ist im privaten Link und wartet auf Feedback.** Dachboden (`game/home/loft*.js`), Kegel mit Automatik-Schlag, kleiner Raum mit Falltür, 16 Frets und mehr je Ebene, neue Preise für Ebene 1 bis 25 (Automat: Ebene 5 nach 13, 10 nach 24, 25 nach 114 min). Mit simulierten Fingern geprüft, nicht auf echtem Handy. Danach: Extras der alten Werkstatt (Wünsche, Geschenke, Schaufenster) auf den Dachboden, Falltür als Ziel-Bild oben rechts, HP/PRICE ab Ebene 26 mit `design/tune-real.mjs` eichen (bisher nur hochgerechnet).
+**Umbau, Stand 28.12. mittags: Schritt 1 ist im privaten Link und wartet auf Feedback.** Dachboden (`game/home/loft*.js`), Kegel mit Automatik-Schlag, kleiner Raum mit Falltür, 16 Frets und mehr je Ebene, neue Preise für Ebene 1 bis 25 (Automat: Ebene 5 nach 13, 10 nach 25, 25 nach 122 min). Mit simulierten Fingern geprüft, nicht auf echtem Handy. Danach: Extras der alten Werkstatt (Wünsche, Geschenke, Schaufenster) auf den Dachboden, Falltür als Ziel-Bild oben rechts, HP/PRICE sind bis Ebene 125 geeicht (Automat: Ebene 50 nach gut 6, 125 nach 17 bis 21 Stunden; rund ein Drittel der Nächte ohne Kauf, nach dem Feedback angehen). Die Räume ab Welt 2 sind für den neuen Kampf noch nicht umgebaut.
 
 Stand 28.12.2026
 - [x] Recherche, Plan, Grafikstil, Figuren abgenommen

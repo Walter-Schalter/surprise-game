@@ -153,9 +153,9 @@ t27|Neat Stitches XI|T|120|12|1.6|0|t26|xvalue:.15|Z|+15 % Verkaufspreis
 f26|Fluffier Frets XI|F|124|12|1.6|0|f25|xfluff:.15|Z|+15 % Beute pro Fret
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
-export const PRICE = {"0":9,"5":750.0,"10":13500,"15":215000,"20":6900000.0,"25":160000000.0,"35":57000000000.0,"45":5600000000000.0,"50":390000000000000.0,"60":1.3e+16,"75":3.3e+20,"90":8e+26,"100":1.6e+30,"110":2.7e+33,"125":1.9e+38,"150":1.7e+45};
+export const PRICE = {"0":9,"5":740,"10":13000,"15":210000,"20":6900000,"25":190000000,"35":64000000000,"45":7500000000000,"50":470000000000000,"60":5100000000000000,"75":470000000000000000000,"90":1.1999999999999999e+27,"100":1.7e+29,"110":2.2000000000000002e+33,"125":1e+38,"150":9.3e+44};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
-export const HP = {"1":26,"3":30,"5":48,"10":790,"15":12900,"20":212000,"25":430000,"35":7000000.0,"45":63000000.0,"50":190000000.0,"60":6600000000.0,"75":5200000000000.0,"90":660000000000000.0,"100":1e+16,"110":5.9e+17,"125":2.5e+20,"150":1.6e+24};
+export const HP = {"1":26,"3":30,"5":48,"10":800,"15":13000,"20":210000,"25":380000,"35":13000000,"45":40000000,"50":820000000,"60":2600000000,"75":980000000000,"90":200000000000000,"100":3800000000000000,"110":1600000000000000000,"125":87000000000000000000,"150":5.6e+23};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 // Nötige Frets fürs Mauseloch, Andrang (Vielfaches von M.spawn) und Gedränge. Lieber viele, die schnell platzen, als wenige zähe.
