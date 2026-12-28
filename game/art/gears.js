@@ -3,7 +3,7 @@
 import { part, ink, el, P } from './pen.js';
 const TAU = 6.2832, FLAT = .77, R0 = 150, WARN = .125, cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
 export function createGears(G) {
-  let last = 1, kick = 0; const T = {}; T.reset = () => { last = 1; kick = 0; }; T.update = (N, dt) => { const q = N?.tock ?? 1; if (q > last + .4) kick = 1; last = q; kick = Math.max(0, kick - dt * 2.6); };
+  let last = 1, kick = 0; const T = {}; T.reset = () => { last = 1; kick = 0; }; T.update = (N, dt) => { const q = N?.tock ?? 1; if (q > last + .4) kick = 1; last = q; kick = Math.max(0, kick - dt * 2.6); hop *= Math.exp(-dt * 9); };
   T.floor = (N, S, t) => { for (const g of N.gears) { const z = (g.r || R0) / R0, d = g.dir < 0 ? -1 : 1, q = N.tock ?? 1, warn = q < WARN ? 1 - q / WARN : 0; G.at(S.gearbed, g.x, g.y, z, z * FLAT);
       G.push(g.x, g.y, z, z * FLAT); for (let i = 0; i < 8; i++) G.at(S.gearpie, 0, 0, 1, d, (g.a || 0) + i * TAU / 8); if (kick > 0) for (let i = 0; i < 12; i++) G.at(S.bow12, 0, 0, 1.36 + (1 - kick) * .14, 1.36 + (1 - kick) * .14, i * TAU / 12, kick * .5); if (warn) for (let i = 0; i < 12; i++) G.at(S.bow12, 0, 0, 1.27, 1.27, i * TAU / 12, warn * .55, .2); G.pop();
       // Der Zeiger läuft in einem Takt einmal herum, vor dem Ruck zittert er
@@ -14,6 +14,10 @@ export function createGears(G) {
   T.trails = (N, S, t) => { const L = N.trails; for (let i = 0; i < L.length; i++) { const p = L[i], a = cl((p.t ?? 1) * 1.4); G.at(S.lightspot, p.x, p.y, 1, 1, 0, a * .6); if (i % 4 === 0) G.at(S.spark, p.x + Math.sin(i * 2.4) * 12, p.y - 6 - (t * 14 + i * 7) % 18, .9, undefined, 0, a * .9, 0, .4); } };
   // gesammelte Sterne kreisen um Nods Mütze
   T.stars = (N, S, t) => { const n = N.nod, k = Math.min(4, N.stars); for (let i = 0; i < k; i++) { const q = t * 1.9 + i * TAU / k, x = n.x + Math.cos(q) * 46, y = n.y - 96 + Math.sin(q) * 12; G.at(S.glow, x, y, .42, .42, 0, .5, 0, 1); G.at(S['loot-Starthread'], x, y, .56, .56, Math.sin(t * 3 + i) * .2); } };
+  // Kissenburg: jede Stufe eine Reihe mehr, sie federt bei jedem Schlag. Steht Nod dahinter, wird sie durchsichtig
+  const ROWS = [[3], [4, 3], [4, 3, 2], [5, 4, 3, 2], [5, 4, 4, 3, 2]], TONE = [0xffffff, 0xd0c0f0, 0xf0d8c4, 0xbce0f4, 0xd4ecd0]; let hop = 0; T.bump = (k = 1) => { hop = Math.max(hop, k); };
+  T.fort = (N, S, t) => { const b = N.fort, n = N.nod, L = ROWS[Math.max(1, Math.min(5, b.h)) - 1], hi = L.length * 19 + 14, wide = L[0] * 19, a = Math.abs(n.x - b.x) < wide + 16 && n.y < b.y && n.y > b.y - hi - 8 ? .5 : 1, q = hop * .09; G.at(S.shadow, b.x, b.y + 5, wide / 32, 1.25, 0, a);
+    G.push(b.x, b.y, 1 + q, 1 - q); for (let r = 0; r < L.length; r++) for (let i = 0; i < L[r]; i++) { const k = i + r * 2, x = (i - (L[r] - 1) / 2) * 38; G.at(S.brick, x, -13 - r * 19, i % 2 ? -1 : 1, 1, Math.sin(k * 2.1) * .07, a, 0, 0, TONE[(k * 2 + r) % 5]); } G.at(S.strand, 0, -hi - 8, .86, 1.3, 1.5708, a, 0, 0, 0x9cc4dc); G.at(S.flag, 1, -hi - 15 - hop * 2, 1.35, 1.35, -1.5708 + Math.sin(t * 2.4) * .12, a, 0, 0, 0x7088f0); G.pop(); };
   return T; }
 export function bakeGears(a) {
   const arc = (r, w) => `M${r * Math.cos(w)} ${-r * Math.sin(w)}A${r} ${r} 0 0 1 ${r * Math.cos(w)} ${r * Math.sin(w)}`, W = Math.PI / 8 + .006; // ein Achtel, minimal überlappend
@@ -24,5 +28,6 @@ export function bakeGears(a) {
     const ring = P(e + `A108 108 0 0 0 ${p(108, -W)}Z`); c.fillStyle = f; c.fill(ring); c.save(); c.clip(ring); ink(c, arc(112, W), dk, 9); ink(c, arc(130, W), 'rgba(250,226,184,.2)', 3); c.restore(); ink(c, e.replace(/^M[^L]*L/, 'M').replace(/L[^L]*$/, ''), l, 2.800); ink(c, arc(108, W), l, 2.600);
     for (const w of [-s * 1.35, s * 1.35]) { c.fillStyle = l; c.fill(el(121 * Math.cos(w), 121 * Math.sin(w), 3)); } ink(c, `M${p(116, .085)}L${p(121, .15)}L${p(126, .085)}M${p(121, -.13)}A121 121 0 0 1 ${p(121, .12)}`, 'rgba(246,220,170,.42)', 2.600); }); // eingravierter Pfeil: hier geht es lang
   a('lightspot', -36, -22, 72, 44, c => { c.scale(1, .6); const g = c.createRadialGradient(0, 0, 0, 0, 0, 35); g.addColorStop(0, 'rgba(255,238,178,.95)'); g.addColorStop(.4, 'rgba(255,220,140,.5)'); g.addColorStop(1, 'rgba(255,206,120,0)'); c.fillStyle = g; c.fillRect(-36, -36, 72, 72); });
+  a('brick', -25, -17, 50, 34, c => part(c, 'M-20-12C-12-9 12-9 20-12C24-13 24-9 22-5C20-1 20 3 22 7C24 12 23 14 19 13C10 10-10 10-19 13C-23 14-24 12-22 7C-20 3-20-1-22-5C-24-9-24-13-20-12Z', { f:'#f3ead8', l:'#5b4350', w:2.500, s:[['M-26 8C-8 4 10 2 16-14H28V18H-26Z', '#cfbfb4'], ['M-15-7Q-6-5 2-6', 'rgba(255,255,255,.75)', 2.600], ['M-13 5q6-3 9 0M9 4q3-3 6-2', 'rgba(91,67,80,.35)', 1.600]] }));
   a('gearhand', -14, -104, 28, 120, c => { part(c, 'M-4 12L-5-66C-13-72-11-82 0-100C11-82 13-72 5-66L4 12Z', { f:'#e0b45e', l:'#3a261a', w:2.800, s:[['M1-104H16V16H1Z', '#b5853a']] }); });
   a('gearcap', -30, -26, 60, 52, c => { part(c, el(0, 3, 25, 19.500), { f:'#6d584c', l:'#33252f', w:2.800 }); part(c, el(0, 0, 19, 14.500), { f:'#e0b45e', l:'#3a261a', w:2.600, s:[[el(5, 5, 18, 13), '#b5853a'], [el(-6, -5, 6, 2.800, -.4), '#f8e2a4']] }); }); }
