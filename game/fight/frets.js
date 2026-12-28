@@ -94,7 +94,7 @@ function walk(N, e, dt, dx, dy, d) {
   else if (Math.abs(e.vx) > 6) e.f = Math.sign(e.vx);
   // Downling: weicht dem Ausholen aus
   if (e.k === 'down' && e.dodge <= 0 && N.nod.sw < .05 && d < DODGE.range) { e.dodge = DODGE.cd; if (N.rnd() < DODGE.chance) { const s = N.rnd() < .5 ? -1 : 1; e.kx += (-dx / d * .6 - dy / d * s) * DODGE.push; e.ky += (-dy / d * .6 + dx / d * s) * DODGE.push * .7; N.ev.push({ k:'flutter', x:e.x, y:e.y - 20, id:e.id }); } }
-  e.cd -= dt; if (e.cd <= 0 && !e.rare && !e.gold && !(e.hide > 0) && !(e.heap > HEAP.full) && (e.k !== 'dandel' || e.seeds > 0) && d < I.near * (1 + LATE.reach * N.press) && (e.k !== 'atlas' || Math.abs(dy) < ATLAS.lane) && N.busy < N.maxBusy) { N.busy++; e.st = 'tell'; e.c = 0; e.f = Math.sign(dx) || 1; e.faceT = ARMOR.turn; N.ev.push({ k:'tell', x:e.x, y:e.y, id:e.id }); } }
+  e.cd -= dt; if (e.cd <= 0 && !e.rare && !e.gold && !(e.hide > 0) && !(e.heap > HEAP.full) && (e.k !== 'dandel' || e.seeds > 0) && d < I.near * (1 + LATE.reach * N.press) && (e.k !== 'atlas' || Math.abs(dy) < ATLAS.lane) && N.busy < N.maxBusy) { N.busy++; e.st = 'tell'; e.curve = 0; e.c = 0; e.f = Math.sign(dx) || 1; e.faceT = ARMOR.turn; N.ev.push({ k:'tell', x:e.x, y:e.y, id:e.id }); } }
 
 // Leaflings, die nah beieinander sind, rücken zu einem Haufen zusammen (nur alle paar Schritte nachgesehen)
 function gather(N, e, dt) {
@@ -168,7 +168,7 @@ export function act(N, e, dt) {
   if (e.stun > 0) { e.stun -= dt; e.vx *= .86; e.vy *= .86; return false; }
   if (e.st === 'walk') { walk(N, e, dt, dx, dy, d); return false; }
   if (e.k === 'balloony' && e.st !== 'rush') e.puff = e.st === 'tell' ? Math.min(1, e.c / I.tell) : Math.max(0, e.puff - dt * 2);
-  if (e.st === 'tell') { e.c -= dt * (1 - 1 / (1 + LEARN.more * Math.max(0, LEARN.until - N.floor))); e.vx *= .8; e.vy *= .8; if (e.c < I.tell * .75) { e.tx = dx / d; e.ty = dy / d; e.f = Math.sign(dx) || 1; e.jx = nod.x; e.jy = nod.y; e.curve = (N.rnd() < .5 ? -1 : 1) * (e.k === 'towelin' ? 3.4 : 2.4); if (e.k === 'down' || e.k === 'towelin') { const a = -e.curve * I.len * .45, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } if (e.k === 'atlas') { e.tx = Math.sign(dx) || 1; e.ty = 0; } if (N.press) stretch(N, e, d); } if (e.c >= I.tell) launch(N, e, d); return false; }
+  if (e.st === 'tell') { e.c -= dt * (1 - 1 / (1 + LEARN.more * Math.max(0, LEARN.until - N.floor))); e.vx *= .8; e.vy *= .8; if (e.c < I.tell * .75) { e.tx = dx / d; e.ty = dy / d; e.f = Math.sign(dx) || 1; e.jx = nod.x; e.jy = nod.y; if (!e.curve) e.curve = (N.rnd() < .5 ? -1 : 1) * (e.k === 'towelin' ? 3.4 : 2.4); if (e.k === 'down' || e.k === 'towelin') { const a = -e.curve * I.len * .45, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } if (e.k === 'atlas') { e.tx = Math.sign(dx) || 1; e.ty = 0; } if (N.press) stretch(N, e, d); } if (e.c >= I.tell) launch(N, e, d); return false; }
   if (e.st === 'rush') return rush(N, e, dt);
   e.vx *= .85; e.vy *= .85; if (e.c > I.sit) { e.st = 'walk'; e.c = e.turn = 0; e.cd = I.rest * (.7 + N.rnd() * .6) / N.nerve * (1 - LATE.rest * N.press); } return false; }
 
