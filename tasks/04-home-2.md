@@ -9,3 +9,32 @@ Dateien und Regeln wie in `tasks/04-home.md`, dazu erlaubt: eigene Zeilen für d
 6. **Neue Rezepte feiern:** kurzer schöner Moment, wenn ein Rezept dazukommt, mit Bild und Zutaten.
 7. **Fundstücke-Album (Phase 4 vorgezogen):** nur die Ansicht. Liste `KEEPSAKES` in `core/data.js`, Besitz in `st.keep = { Name: Anzahl }`. Ein genähtes Album mit Seiten, gefundene Stücke gezeichnet, fehlende nur als Umriss ohne Namen und ohne Verrat. Welt-2-und-später-Dinge nicht zeigen. Erreichbar von der Decke, sobald das erste Stück da ist.
 8. Alles bis Ebene 25 einmal im Browser durchgehen: große Zahlen, 60 und mehr Flicken, viele Rezepte auf dem Zettel.
+
+## Stand 28.12.2026: alle acht Punkte gebaut
+- [x] **1 Goldring:** Die Auswahl für heute Nacht kommt erst nach Verkauf und Prachtkissen. Nichts überdeckt sich mehr.
+- [x] **2 Taschen (t4, t9):** Knöpfe mit Nummer 1, 2, 3; das Bild auf dem Reiter wird zum Kissen aus diesen Bahnen. Ist alles voll, fällt das älteste heraus. Auch direkt auf der Karte von w3, t4 und t9 wählbar.
+- [x] **3 Zweig T bis Ebene 24:** Regeln in `home/trade.js` und `workshop.js`, Bilder in `home/helpers.js`: Traumhelfer, Mühle, Schauständer, Auftragskiste.
+- [x] **4 Keen Nose (f7):** Auswahl in der Werkstatt und auf der Karte, `st.nose`. Beim Kauf ist das neueste Material gewählt.
+- [x] **5 Shortcut Hole (d9):** Startwahl zeigt die neuen Ebenen, auch sofort nach dem Kauf.
+- [x] **6 Neues Rezept:** `home/recipe-card.js`, höchstens drei Zettel nebeneinander, ein Tipp oder rund vier Sekunden.
+- [x] **7 Album:** `home/album.js`, 21 Zeichnungen in `home/keepsakes.js`. Fehlendes ist eine leere gestickte Stelle, bei allen gleich nichtssagend. Seiten für Fabled und seltener gibt es erst mit dem ersten Fund dort, ohne Anzahl.
+- [x] **8 Durchgang bis Ebene 25** mit 64 Flicken, Milliarden Winks, vier Wünschen, Großauftrag.
+
+**Regeln, die ich festgelegt habe**
+- Rag Mill: 3 zu 1, nur wenn die Nacht dadurch mehr einbringt. Gemahlen wird zuerst das älteste Material.
+- Helping Paws: Stufe 1 näht parallel (halbe Nähzeit), Stufe 2 verkauft mit. Kein Geldvorteil, reiner Komfort.
+- Display Window: +20 % je Stufe für eine Sorte. Was gerade im Fenster stand, geht eine Nacht lang nicht. `st.show = { name, last }`, `st.sold` merkt die Einnahmen je Sorte.
+- Bulk Order: drei Sorten, mindestens eine aus Fluff oder Sock, je Nacht höchstens ein Viertel. Lohn: Materialwert und 40 % einer Nacht je Stufe. Nach acht Nächten wird der gelieferte Teil bezahlt. `st.bulk`.
+- Prachtkissen: Wer nicht tippt, verkauft es nach fünf Runden normal.
+
+**Geprüft:** alle Tests, je Flicken einer. Browser (Chromium ohne Grafikkarte) in 740×360, 915×412 und 1280×720, dazu ein Ablauf mit echten Berührungen: Rezept, Prachtkissen, drei Materialien, Schaufenster, Spürnase, nächste Nacht, zweite Werkstatt, Spielstand-Code. Mit dem Stand von `claude/fight-03` in einem Wegwerf-Ordner zusammengeführt: kein Konflikt, 84 Tests grün.
+
+`node design/check.mjs` meldet unverändert die fünf bekannten Tempo-Abweichungen.
+
+**Nicht geprüft:** echtes Handy, Safari und Firefox, Klang, ob sich Schaufenster und Großauftrag über viele echte Nächte gut anfühlen. Preise sind dafür nicht geeicht.
+
+**Wünsche an den Orchestrator**
+1. `main.js`, `app.night`: `nose:st.nose` an `createNight` geben. Ohne das nimmt die Nacht immer das neueste Material, die Auswahl bleibt wirkungslos (im Test so gesehen).
+2. Sobald `game/fight/starts.js` da ist: in `quilt-ui.js` `starts` von dort holen und die Kopie am Ende von `home/trade.js` löschen (der Test importiert sie auch).
+3. `bot.mjs` wählt weder Schaufenster noch Prachtkissen. Beim Eichen beachten.
+4. Fundstücke: Das Album zeigt die Wirkung als Text. Bitte erst fallen lassen, wenn sie wirklich wirkt.
