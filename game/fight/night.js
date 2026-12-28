@@ -2,8 +2,8 @@
 import { M, hpAt, quotaAt, capAt, crowd } from '../core/data.js'; import { rng } from '../core/rng.js'; import { INFO, act, mix, choose, lint, snagged, LINT } from './frets.js';
 import { ARENA, HOLE, CHEST, hurt, kill, drop, rain, BIG, GOLD } from './hit.js'; import { SWING, WINDUP, TWIN, STOP, strike, windup, dash } from './moves.js'; import { timeUp, ringing, wake } from './snooze.js'; import { wears, PILLOW } from './pillow.js';
 import { toss, shots, clap } from './air.js'; import { puddles, weather, mired, fogged, PUDDLE, CLOUD } from './world2.js'; import { odd as oddOf, rare as rareOf } from './keepsakes.js'; import { pops } from './pillow.js'; import { sheep, parade, column, march, feedBall, roll, shield, moods, speed, tangle, strings, marbles, SHEEP, PARADE } from './extras.js';
-import { MATERIALS } from '../core/data.js'; import { pick as pickSpecial, SPECIAL } from './special.js';
-import { isles, tide, wet, drift, fade, onChalk, TIDE, CHALK } from './world3.js'; import { size, reline, BODY, CHOIR } from './moves.js'; import { planes } from './pillow.js'; import { motes, meteor, METEOR } from './extras.js';
+import { MATERIALS } from '../core/data.js'; import { pick as pickSpecial, SPECIAL } from './special.js'; import { separate } from './grid.js';
+import { isles, tide, wet, drift, fade, onChalk, chalkMap, TIDE, CHALK } from './world3.js'; import { size, reline, BODY, CHOIR } from './moves.js'; import { planes } from './pillow.js'; import { motes, meteor, METEOR } from './extras.js';
 export { ARENA, HOLE, CHEST, hurt, kill, drop };
 export const DT = 1 / 60;
 const BUNCH = { area:1.06, spawn:1.08 }; // n3: Gegner kommen zu 3, 4 oder 5
@@ -17,7 +17,7 @@ export const RARE = { chance:.015, hp:1.5, stay:9, loot:8, bead:.25 }; // n11, j
 export function createNight({ stats:S, floor = 1, seed = 1, best = 0, wear = null, ease = 0, chests = [], nose = null, off = null, keep = [], dry = {} }) {
   const N = { S, floor, best, first:floor, wear, wears:wears(wear), gustC:0, chests:[...chests], t:0, left:S.night, total:S.night, phase:'play', pt:0, ev:[], foes:[], loot:[], bag:{}, beads:0, kills:0, killsAll:0, quota:0, open:false, stop:0, bank:STOP.bank, ids:1, busy:0, rnd:rng(seed), soft:.96 ** ease, chest:null, combo:0, comboT:0, beat:0,
     shots:[], wave:null, sheep:null, sheepT:0, clock:null, ball:null, ballN:0, paraded:false, paradeAt:0, shieldT:0, calm:0, wind:false, sure:0, markT:1,
-    nose:S.keen ? nose || MATERIALS.filter(m => m[2] <= best + 1).at(-1)[0] : null, off:null, keep:[...keep], dry:{ ...dry }, found:[], odd:{ ...oddOf(keep), ...rareOf(keep) }, twin:null, special:null, file:null, isles:[], tide:0, tideT:0, chalk:[], planes:[], maps:[], grip:0, puff:0, soaked:0, heat:0, motes:[], moteT:4, frozen:0, choirT:0, meteorT:0, reline:false, strings:[], balls:[], strongs:0, puddles:[], clouds:[], pops:[], tangleT:2, sweet:0, lint:[], area:S.area * BUNCH.area ** (S.bunch || 0), snooze:null, storm:0, stormK:0, rainT:0, swings:0, want:{ dash:0, snooze:false, toss:0 },
+    nose:S.keen ? nose || MATERIALS.filter(m => m[2] <= best + 1).at(-1)[0] : null, off:null, keep:[...keep], dry:{ ...dry }, found:[], odd:{ ...oddOf(keep), ...rareOf(keep) }, twin:null, special:null, file:null, isles:[], tide:0, tideT:0, chalk:[], chalkMap:null, planes:[], maps:[], grip:0, puff:0, soaked:0, heat:0, motes:[], moteT:4, frozen:0, choirT:0, meteorT:0, reline:false, strings:[], balls:[], strongs:0, puddles:[], clouds:[], pops:[], tangleT:2, sweet:0, lint:[], area:S.area * BUNCH.area ** (S.bunch || 0), snooze:null, storm:0, stormK:0, rainT:0, swings:0, want:{ dash:0, snooze:false, toss:0 },
     nod:{ x:640, y:520, px:640, py:520, vx:0, vy:0, f:1, sw:9, cd:0, inv:0, hurt:0, done:true, kx:0, ky:0, hold:0, charge:0, dash:0, dashT:0, dashCd:0, safe:0, ddx:1, ddy:0, again:false, hand:0, away:null, tossCd:0, shield:false, glide:false, slid:null } };
   if (S.parade) N.paradeAt = N.rnd.range(PARADE.from, PARADE.to);
   const newest = () => MATERIALS.filter(m => m[2] <= best + 1).map(m => m[0]).reverse().find(m => !N.wears.includes(m)) || null;
@@ -40,7 +40,7 @@ function enter(N, first) {
   if (box && (royal || f > N.best && !N.chests.includes(f))) { const hp = Math.round(box.hp * (1 + ROYAL.hp * royal)); N.chest = { x:CHEST.x, y:CHEST.y, hp, max:hp, beads:box.beads + royal, rich:1 + ROYAL.rich * royal, small:box === BOX.small, rest:BOX.rest, on:false, hit:0 }; } else N.chest = null;
   N.special = pickSpecial(f, N.special, !box, N.rnd); N.file = N.special === 'Parade' ? { t:SPECIAL.parade.at, n:0, f:N.rnd() < .5 ? 1 : -1, y:N.rnd.range(ARENA.y0 + 90, ARENA.y1 - 90) } : null;
   if (N.special === 'Quiet Night') N.maxBusy = SPECIAL.quiet.busy;
-  N.isles = isles(N, f, 640, first ? 520 : 600); N.tide = N.tideT = 0; N.chalk = []; N.planes = []; N.maps = []; N.motes = []; N.soaked = 0; N.meteorT = N.S.meteor ? METEOR.after : 0;
+  N.isles = isles(N, f, 640, first ? 520 : 600); N.tide = N.tideT = 0; N.chalk = []; N.chalkMap = chalkMap(); N.planes = []; N.maps = []; N.motes = []; N.soaked = 0; N.meteorT = N.S.meteor ? METEOR.after : 0;
   const n = N.nod; n.x = n.px = 640; n.y = n.py = first ? 520 : 600; n.vx = n.vy = n.kx = n.ky = 0; n.hold = n.charge = n.dash = n.dashT = 0; N.storm = 0;
   n.away = null; n.from = null; N.shots = []; N.wave = null; N.sheep = null; N.twin = null; N.strings = []; N.sheepT = SHEEP.after; for (const b of N.ball ? [N.ball, ...N.balls.slice(1)] : []) { b.x = b.px = n.x; b.y = b.py = n.y; }
   const start = Math.min(N.cap * .6, 6 + f * .6); for (let i = 0; i < start; i += group(N)) spawnGroup(N, true);
@@ -59,7 +59,8 @@ export function spawn(N, early) {
 
 export function add(N, k, x, y, strong = false) {
   const R = N.rnd, I = INFO[k], hp = hpAt(N.floor) * I.hp * N.S.thin * (N.floor > N.best - N.best % 5 ? N.soft : 1) * (strong ? 5 : 1);
-  const e = { id:N.ids++, soak:0, strokes:0, sopped:0, hide:0, hideCd:2, map:0, mapCd:1, chalkT:0, flip:0, k, x, y, px:x, py:y, vx:0, vy:0, ax:0, ay:0, f:R() < .5 ? -1 : 1, st:'walk', c:0, turn:0, cd:R.range(.8, 3), stun:0, p:R() * 6, hp, max:hp, hit:0, kx:0, ky:0, born:0, strong, z:strong ? 1.4 : 1, sleep:0, ballT:0, mark:false, par:false, slow:0, knot:0, knotT:0, shared:-1, tangle:false, drowsy:0, skid:0, cork:0, glue:0, glueT:0, air:0, sx:x, sy:y, jx:x, jy:y, boom:0, bounces:0, rare:false, rareT:0, guard:false, pack:0, dodge:0, faceT:0, curve:0, leap:0, lintT:0, bounced:false, tx:1, ty:0, fly:0, dead:false, seen:0 };
+  const e = { id:N.ids++, soak:0, strokes:0, sopped:0, hide:0, hideCd:2, map:0, mapCd:1, chalkT:0, flip:0, k, x, y, px:x, py:y, vx:0, vy:0, ax:0, ay:0, f:R() < .5 ? -1 : 1, st:'walk', c:0, turn:0, cd:R.range(.8, 3), stun:0, p:R() * 6, hp, max:hp, hit:0, kx:0, ky:0, born:0, strong, z:strong ? 1.4 : 1, sleep:0, ballT:0, mark:false, par:false, slow:0, knot:0, knotT:0, shared:-1, tangle:false, drowsy:0, skid:0, cork:0, glue:0, glueT:0, air:0, sx:x, sy:y, jx:x, jy:y, boom:0, bounces:0, rare:false, rareT:0, guard:false, pack:0, dodge:0, faceT:0, curve:0, leap:0, lintT:0, bounced:false, tx:1, ty:0, fly:0, dead:false, seen:0,
+    gold:false, worth:0, inside:false, flyDmg:0, flown:null }; // alle Felder von Anfang an: ein Bauplan für jeden Fret, das rechnet viel schneller
   N.foes.push(e); N.ev.push({ k:'spawn', x, y, strong }); return e; }
 
 // Bunched Up: statt einzeln kommt gleich ein ganzes Knäuel an dieselbe Stelle
@@ -152,7 +153,7 @@ function foes(N, dt) {
   const n = N.nod, wild = N.snooze ? 1.4 : 1, nerve = N.nerve, busy = N.maxBusy;
   N.nerve = nerve * wild; N.maxBusy = busy + (N.snooze ? 2 : 0);
   N.busy = 0; for (const e of N.foes) if (e.st === 'tell' || e.st === 'rush') N.busy++;
-  N.maps = N.foes.filter(e => e.k === 'atlas' && e.map > 0);
+  N.maps.length = 0; for (const e of N.foes) if (e.k === 'atlas' && e.map > 0) N.maps.push(e);
   for (const e of N.foes) {
     e.born = Math.min(1, e.born + dt * 3.2); e.hit = Math.max(0, e.hit - dt * 7.5); e.p += dt; if (e.born < 1 || e.dead) continue;
     if (e.sleep > 0) e.sleep -= dt; if (e.ballT > 0) e.ballT -= dt;
@@ -166,19 +167,19 @@ function foes(N, dt) {
     if (wall && e.cork > 0 && e.flown) { e.fly = Math.max(e.fly, .3); e.flown = new Set([e.id]); N.ev.push({ k:'boing', x:e.x, y:e.y - 20 }); }
     if (e.boom) { if (Math.hypot(e.x - n.x, (e.y - n.y) * 1.3) < e.boom + 13) hitNod(N, e); e.boom = 0; if (N.phase === 'over') break; }
     if (hot && Math.hypot(e.x - n.x, (e.y - n.y) * 1.3) < INFO[e.k].r * e.z + 13) { hitNod(N, e); if (N.phase === 'over') break; }
-    if (e.fly > 0) { e.fly -= dt; for (const o of N.foes) if (!o.dead && !e.flown.has(o.id) && Math.hypot(o.x - e.x, (o.y - e.y) * 1.3) < 46) { e.flown.add(o.id); hurt(N, o, e.flyDmg, { dx:Math.sign(e.kx), dy:(o.y - e.y) / 46 * .5, push:330, src:'fly' }); } } }
+    if (e.fly > 0) { e.fly -= dt; for (const o of N.foes) if (o.x - e.x < 46 && e.x - o.x < 46 && !o.dead && !e.flown.has(o.id) && Math.hypot(o.x - e.x, (o.y - e.y) * 1.3) < 46) { e.flown.add(o.id); hurt(N, o, e.flyDmg, { dx:Math.sign(e.kx), dy:(o.y - e.y) / 46 * .5, push:330, src:'fly' }); } } }
   N.nerve = nerve; N.maxBusy = busy;
-  // Abstand halten, damit niemand übereinander steht
-  for (let i = 0; i < N.foes.length; i++) { const a = N.foes[i]; if (a.st === 'rush' || a.par) continue; for (let j = i + 1; j < N.foes.length; j++) { const b = N.foes[j], dx = b.x - a.x; if (dx > 46 || dx < -46 || b.par || a.glue && a.glue === b.glue) continue; const dy = (b.y - a.y) * 1.5, d = dx * dx + dy * dy; if (d < 2000 && d > .01) { const q = Math.sqrt(d), s = (44.7 - q) * .05 / q; a.x -= dx * s; b.x += dx * s; a.y -= dy * s * .5; b.y += dy * s * .5; } } }
+  separate(N.foes); // Abstand halten, damit niemand übereinander steht
   if (N.foes.some(e => e.dead)) N.foes = N.foes.filter(e => !e.dead); }
 
 // Beute fliegt kurz aus und schießt dann zu Nod. Was zugleich losfliegt, kommt nacheinander an: so klingt jedes Stück für sich.
 export const SUCK = { time:.3, gap:.035, most:6 };
+const LAID = Math.sin(3.1416) * 42; // Höhe eines gelandeten Stücks (fast null, einmal ausgerechnet)
 function collect(N, dt, all) {
   const n = N.nod, R = 78 * N.S.pick; let went = 0;
   for (const l of N.loot) {
     l.a += dt;
-    if (!l.fly) { const q = Math.min(1, l.a / (l.dur || .36)); l.x = l.sx + (l.gx - l.sx) * q; l.y = l.sy + (l.gy - l.sy) * q - Math.sin(q * 3.1416) * 42; if (l.a > (l.dur || .36) + .06 && (all || l.pull || Math.hypot(l.gx - n.x, (l.gy - n.y) * 1.2) < R)) l.fly = 1e-6 - Math.min(SUCK.most, went++) * SUCK.gap / SUCK.time; }
+    if (!l.fly) { const q = Math.min(1, l.a / (l.dur || .36)); l.x = l.sx + (l.gx - l.sx) * q; l.y = l.sy + (l.gy - l.sy) * q - (q < 1 ? Math.sin(q * 3.1416) * 42 : LAID); if (l.a > (l.dur || .36) + .06 && (all || l.pull || l.gx - n.x < R && n.x - l.gx < R && Math.hypot(l.gx - n.x, (l.gy - n.y) * 1.2) < R)) l.fly = 1e-6 - Math.min(SUCK.most, went++) * SUCK.gap / SUCK.time; }
     else { l.fly = Math.min(1, l.fly + dt / SUCK.time); if (!l.fly) l.fly = 1e-9; const q = Math.max(0, l.fly), u = q * q * (2.2 * q - 1.2); l.x = l.gx + (n.x - l.gx) * u; l.y = l.gy + (n.y - 34 - l.gy) * u - Math.sin(q * q * 3.1416) * 30; if (l.fly >= 1) take(N, l); } }
   if (N.loot.some(l => l.end)) N.loot = N.loot.filter(l => !l.end); }
 

@@ -4,7 +4,7 @@ export const THROW = { range:340, out:.34, back:.3, cd:1.2, dmg:1.6, r:48, spin:
 export const FEATHERS = { speed:640, life:.62, r:30, dmg:.7, max:48 }; // Anzahl 4/6/8
 export const CLAP = { wait:.16, radius:230, more:40, push:700, pull:220 };
 const base = N => M.dmg * N.S.dmg;
-const near = (o, x, y, r) => Math.hypot(o.x - x, (o.y - y) * 1.3) < r;
+const near = (o, x, y, r) => { const dx = o.x - x; return dx < r && dx > -r && Math.hypot(dx, (o.y - y) * 1.3) < r; }; // erst grob, dann genau
 
 // Werfen: hinaus und zurück, jeder wird auf beiden Wegen einmal getroffen. Solange haut Nod nicht.
 export function toss(N, I, dt) {
@@ -42,7 +42,7 @@ export function shots(N, dt) {
   for (const s of N.shots) {
     s.t -= dt; s.x += s.vx * dt; s.y += s.vy * dt;
     for (const e of N.foes) { const dx = e.x - s.x; if (dx > 60 || dx < -60 || e.dead || s.seen.has(e.id) || !near(e, s.x, s.y, FEATHERS.r + e.z * 10)) continue; if (hurt(N, e, dmg, { dx:s.vx / FEATHERS.speed, dy:s.vy / FEATHERS.speed, push:180, src:'feather' })) s.seen.add(e.id); } }
-  N.shots = N.shots.filter(s => s.t > 0); }
+  let k = 0; for (const s of N.shots) if (s.t > 0) N.shots[k++] = s; N.shots.length = k; } // verbrauchte Federn heraus, ohne neue Liste
 
 // Druckwelle kurz nach dem Rundumschlag: Gegner weg, Beute her
 export function clapLater(N) { if (N.S.clap) N.wave = { x:N.nod.x, y:N.nod.y, t:CLAP.wait, r:CLAP.radius + CLAP.more * N.S.clap }; }
