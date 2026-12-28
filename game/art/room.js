@@ -1,10 +1,10 @@
 // Welt 1: das alte Schlafzimmer bei Nacht, fünf Orte aus Sicht eines Winzlings. room(K, index) zeichnet einen Ort einmal, danach wird er nur noch gezeigt.
 // Aufbau immer gleich, damit sich die Spielfläche nie ändert: Wand bis 104, Leiste bis 170, Mauseloch bei 640, Boden darunter. Dinge stehen nur hinten (unterhalb von y = 228 ist frei).
-import { part, ink, el, P } from './pen.js'; import { WORLDS } from '../core/data.js'; import { PANTRY_ROOMS, PANTRY_LIGHTS } from './rooms2.js';
+import { part, ink, el, P } from './pen.js'; import { WORLDS } from '../core/data.js'; import { PANTRY_ROOMS, PANTRY_LIGHTS } from './rooms2.js'; import { LAGOON_ROOMS, LAGOON_LIGHTS } from './rooms3.js';
 import { EDGE, X0, X1, Y0, Y1, INK, rnd, box, soft, wash, planks, skirting, hole, sh, shBox, candle, lantern, warm, moon, finish, wallEdge, book, spool, rug } from './decor.js';
 export { EDGE };
 // Kerzenflammen je Ort (x, y Fuß der Flamme, Größe) und ein ruhiger Lichtstrahl für schwebenden Staub
-export const LIGHTS = [{ flames:[[260, 175, 1], [1012, 171, 1]], dust:[300, 560] }, { flames:[[330, 183, .8]], dust:[760, 1180] }, { flames:[[472, 168, 1], [884, 172, .9]], dust:[120, 420] }, { flames:[[1060, 128, 1]], dust:[260, 760] }, { flames:[[408, 178, .85], [930, 178, .85]], dust:[520, 900] }, ...PANTRY_LIGHTS];
+export const LIGHTS = [{ flames:[[260, 175, 1], [1012, 171, 1]], dust:[300, 560] }, { flames:[[330, 183, .8]], dust:[760, 1180] }, { flames:[[472, 168, 1], [884, 172, .9]], dust:[120, 420] }, { flames:[[1060, 128, 1]], dust:[260, 760] }, { flames:[[408, 178, .85], [930, 178, .85]], dust:[520, 900] }, ...PANTRY_LIGHTS, ...LAGOON_LIGHTS];
 const ROOMS = [
   // 1–5 Schlafzimmer: blaue Tapete, warme Dielen, großer runder Teppich
   (c, R) => { planks(c, R, { cols:['#654a3c', '#5e4438', '#6b4f3f', '#5a4036'], line:'#35241f', grain:'rgba(52,30,26,.42)' }); wash(c, R, X0, 170, EDGE.w, 660, ['120,72,44', '40,24,48', '150,100,60'], 46);
@@ -59,8 +59,9 @@ const ROOMS = [
     c.save(); c.translate(24, 0); sh(c, 1310, 216, 40, 9); part(c, el(1310, 184, 34), { f:'#c79a52', l:INK, w:3, s:[['M1270 170Q1310 200 1350 170V196Q1310 226 1270 196Z', '#a4544c'], [el(1324, 200, 30, 26), 'rgba(24,8,24,.25)'], [el(1298, 168, 9, 5, -.5), '#ecd09a']] }); c.restore(); sh(c, -60, 216, 46, 11); cube(-60, 214, 72, '#8a7299', '#ac94ba', '#665273', star);
     warm(c, 408, 201, .95); warm(c, 930, 201, .95); moon(c, 470, 270, 1.05, .9); }
 ];
-ROOMS.push(...PANTRY_ROOMS);
-export function room(K, index = 0) { const v = document.createElement('canvas'); v.width = Math.round(EDGE.w * K); v.height = Math.round(EDGE.h * K); const c = v.getContext('2d', { alpha:false }); c.scale(K, K); c.translate(-X0, -Y0); ROOMS[index % ROOMS.length](c, rnd(77 + index)); finish(c, K); for (const [x, y, z] of LIGHTS[index]?.flames || []) { shine(c, x, y - 12, 2.2 * z, 2.1 * z, .2); shine(c, x, y + 66, 3 * z, 1.1 * z, .1); } return v; }
+ROOMS.push(...PANTRY_ROOMS, ...LAGOON_ROOMS);
+// cut = Ausschnitt { x, y, w, h } in Bildpunkten, zum Malen in Streifen
+export function room(K, index = 0, cut = null) { const v = document.createElement('canvas'); v.width = cut ? cut.w : Math.round(EDGE.w * K); v.height = cut ? cut.h : Math.round(EDGE.h * K); const c = v.getContext('2d', { alpha:false }); if (cut) c.translate(-cut.x, -cut.y); c.scale(K, K); c.translate(-X0, -Y0); ROOMS[index % ROOMS.length](c, rnd(77 + index)); finish(c, K); for (const [x, y, z] of LIGHTS[index]?.flames || []) { shine(c, x, y - 12, 2.2 * z, 2.1 * z, .2); shine(c, x, y + 66, 3 * z, 1.1 * z, .1); } return v; }
 // Ruhiger Teil des Kerzenscheins, fest im Raum; nur das Flackern kommt im Spiel dazu
 function shine(c, x, y, sx, sy, a) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = a; c.translate(x, y); c.scale(sx, sy); const g = c.createRadialGradient(0, 0, 0, 0, 0, 62); g.addColorStop(0, 'rgba(255,176,92,1)'); g.addColorStop(.35, 'rgba(240,140,70,.45)'); g.addColorStop(1, 'rgba(220,110,50,0)'); c.fillStyle = g; c.fillRect(-64, -64, 128, 128); c.restore(); }
 export const roomOf = floor => Math.floor((floor - 1) / 5) % (WORLDS * 5);

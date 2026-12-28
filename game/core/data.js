@@ -117,16 +117,16 @@ s9|Snore Choir|S|70|1|1|14|t8|xarea:0.3|S|Traumhelfer schnarchen im Takt; Schlä
 f21|Fluffier Frets VII|F|70|5|1.5|0|f20|xfluff:.15|Z|+15 % Beute pro Gegner
 w31|Long Pillowcase IV|W|72|3|1.7|0|w23|xarea:.10|Z|+10 % Schlagbreite und Reichweite
 w32|Loose Lining|W|73|1|1|12|w31|xdmg:0.35|S|Das Material im Kissen wechselt bei jedem WHUMP
-t21|Favourite Patch|T|76|3|1.7|0|t20|xdmg:0.2,xvalue:0.2|S|Ein Flicken pro Level darf sein Maximum überschreiten
+t21|Favourite Patch|T|76|3|1.7|0|t20|xdmg:0.2,xvalue:0.2|S|Je Level ein Liebling: Ein voller Flicken mit Zahlenwert darf zwei Stufen über sein Maximum
 w33|Echo Sleeper|W|79|3|1.7|6|w32|xaspd:0.18|S|Ein Echo wiederholt deine Schläge 2 s später
 w34|Firmer Stuffing VIII|W|81|5|1.5|0|w30|xdmg:.25|Z|+25 % Schlagkraft
-t22|Row Bonus|T|82|3|1.7|0|t21|xvalue:0.3,xfluff:0.3|S|Volle Flicken-Reihen geben doppelten Reihen-Bonus
+t22|Row Bonus|T|82|3|1.7|0|t21|xvalue:0.3,xfluff:0.3|S|Jede volle Reihe gibt je Level +2 % Beute und Verkaufspreis. Fünf Flicken eines Bereichs sind eine Reihe, volle leuchten golden
 t23|Neat Stitches VIII|T|82|5|1.5|0|t20|xvalue:.15|Z|+15 % Verkaufspreis
 f22|Fluffier Frets VIII|F|83|5|1.5|0|f21|xfluff:.15|Z|+15 % Beute pro Gegner
 w35|Bubble Pillow|W|85|1|1|17|w29|xaspd:0.4|S|Neues Kissen: fängt Gegner in Blasen, die andere mitnehmen
 d19|Deeper Breath V|D|87|4|1.6|0|d18|+time:2|Z|+2 s Schlaf pro Nacht
-f23|Keepsake Shelf|F|88|3|1.7|0|f14|xvalue:0.25|S|+1 Platz für Fundstücke
-t24|Reversible Quilt|T|91|1|1|15|t23|xvalue:0.4|S|Die Decke umdrehen: zweites Muster mit eigenen Reihen-Boni
+f23|Keepsake Shelf|F|88|3|1.7|0|f14|xvalue:0.25|S|Je Level steht ein Fundstück auf dem Nähtisch und lockt Kunden an: +15 bis +60 % Verkaufspreis, je seltener, desto mehr
+t24|Reversible Quilt|T|91|1|1|15|t23|xvalue:0.4|S|Jede volle Reihe gibt +2 % mehr. Und du kannst die Decke umdrehen: Hinten geben die Reihen Schlagkraft statt Beute und Verkaufspreis
 w36|Quick Wrists V|W|92|4|1.6|0|w28|xaspd:.08|Z|+8 % Schlagtempo
 n14|Night Terror Pact|N|94|5|1.7|8|n13|xfluff:0.25|S|Freiwillige Erschwernisse wählen, jede erhöht die Beute
 w37|Firmer Stuffing IX|W|94|5|1.5|0|w34|xdmg:.25|Z|+25 % Schlagkraft
@@ -147,9 +147,9 @@ w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kis
 s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten ist der Wecker selbst nur geträumt: Die Nacht beginnt neu, Beute bleibt
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
-export const PRICE = {"0":9,"5":100,"10":1300,"15":130000,"20":3200000,"25":210000000,"35":990000000000,"45":230000000000000,"55":140000000000000000,"65":80000000000000000000,"75":1.7e+22,"85":6.6e+24,"95":1.8e+28,"105":2.6e+31,"115":2e+34,"125":2.5999999999999998e+36};
+export const PRICE = {"0":9,"5":100,"10":1100,"15":250000,"20":15000000,"25":1200000000,"35":430000000000,"45":42000000000000,"50":1500000000000000,"55":140000000000000000,"65":80000000000000000000,"75":1.7e+22,"85":6.6e+24,"95":1.8e+28,"105":2.6e+31,"115":2e+34,"125":2.5999999999999998e+36};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
-export const HP = {"1":5,"3":8,"5":13,"10":230,"15":3900,"20":29000,"25":130000,"35":15000000,"45":130000000,"55":900000000,"65":7800000000,"75":73000000000,"85":1900000000000,"95":71000000000000,"105":550000000000000,"115":7900000000000000,"125":79000000000000000};
+export const HP = {"1":5,"3":8,"5":13,"10":230,"15":4200,"20":56000,"25":190000,"35":3100000,"45":28000000,"50":85000000,"55":900000000,"65":7800000000,"75":73000000000,"85":1900000000000,"95":71000000000000,"105":550000000000000,"115":7900000000000000,"125":79000000000000000};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 // Nötige Frets fürs Mauseloch, Andrang (Vielfaches von M.spawn) und Gedränge. Lieber viele, die schnell platzen, als wenige zähe.
@@ -169,11 +169,13 @@ export const WORLDS = +(globalThis.process?.env?.TTD_WORLDS || new URLSearchPara
 // Material | Fret | ab Ebene | Kennung des Frets in fight/ und art/
 const ALL_MATERIALS = [['Fluff', 'Dust Bunny', 1, 'bunny'], ['Sock', 'Sockling', 6, 'sock'], ['Wool', 'Woolly', 11, 'wool'], ['Feather', 'Downling', 16, 'down'], ['Button', 'Buttonbug', 21, 'button'],
   ['Linen', 'Towelin', 26, 'towelin'], ['Popcorn', 'Popper', 31, 'popper'], ['Lavender', 'Lavendling', 36, 'lavendling'], ['Cork', 'Corky', 41, 'corky'], ['Beeswax', 'Waxbee', 46, 'waxbee'],
-  ['Sponge', 'Spongle', 51, 'spongle'], ['Chalk', 'Chalkie', 56, 'chalkie'], ['Paper', 'Paperduck', 61, 'paperduck'], ['Leather', 'Satchel Snail', 66, 'satchel'], ['Canvas', 'Atlas Crab', 71, 'atlas']];
+  ['Sponge', 'Spongle', 51, 'spongle'], ['Chalk', 'Chalkie', 56, 'chalkie'], ['Paper', 'Paperduck', 61, 'paperduck'], ['Leather', 'Satchel Snail', 66, 'satchel'], ['Canvas', 'Atlas Crab', 71, 'atlas'],
+  ['Leaves', 'Leafling', 76, 'leafling'], ['Seed Down', 'Dandel', 81, 'dandel'], ['Sailcloth', 'Kitebat', 86, 'kitebat'], ['Rope', 'Ropeworm', 91, 'ropeworm'], ['Rubber', 'Balloony', 96, 'balloony']];
 export const MATERIALS = ALL_MATERIALS.slice(0, WORLDS * 5);
 export const RECIPES = [[1, 'Tiny Pillow', { Fluff:1 }], [3, 'Puffy Pillow', { Fluff:3 }], [6, 'Sock Pillow', { Fluff:3, Sock:1 }], [8, 'Striped Bolster', { Fluff:4, Sock:3 }], [11, 'Knitted Pillow', { Fluff:4, Sock:1, Wool:2 }], [13, 'Cable-Knit Cushion', { Fluff:5, Sock:2, Wool:4 }], [16, 'Down Pillow', { Sock:2, Wool:2, Feather:4 }], [18, 'Winter Duvet', { Fluff:6, Wool:4, Feather:6 }], [21, 'Buttoned Cushion', { Sock:3, Wool:3, Feather:4, Button:2 }], [23, 'Royal Featherbed', { Fluff:8, Sock:4, Wool:4, Feather:8, Button:4 }],
   [26, 'Linen Pillow', { Linen:3 }], [28, 'Embroidered Cushion', { Button:2, Linen:5 }], [31, 'Popcorn Pillow', { Linen:2, Popcorn:4 }], [33, 'Movie Night Bolster', { Linen:3, Wool:2, Popcorn:5 }], [36, 'Lavender Sachet', { Linen:2, Lavender:4 }], [38, 'Sweet Dreams Cushion', { Linen:4, Feather:4, Lavender:5 }], [41, 'Cork Headrest', { Linen:3, Lavender:2, Cork:4 }], [43, 'Picnic Bolster', { Sock:3, Linen:4, Popcorn:4, Cork:4 }], [46, 'Honeycomb Pillow', { Linen:3, Cork:3, Beeswax:4 }], [48, 'Midnight Feast Bed', { Fluff:6, Linen:6, Popcorn:4, Lavender:4, Cork:4, Beeswax:6 }],
-  [51, 'Sponge Pillow', { Sponge:4 }], [53, 'Bath Time Bolster', { Linen:3, Sponge:5 }], [56, 'Chalk Stripe Cushion', { Linen:3, Sponge:2, Chalk:4 }], [58, 'Blackboard Bolster', { Wool:4, Sponge:4, Chalk:5 }], [61, 'Origami Pillow', { Chalk:3, Paper:5 }], [63, 'Love Letter Cushion', { Lavender:3, Chalk:3, Paper:6 }], [66, 'Satchel Seat', { Sponge:4, Paper:3, Leather:4 }], [68, 'Reading Nook Bolster', { Feather:5, Paper:5, Leather:5 }], [71, 'Sailcloth Pillow', { Sponge:4, Leather:3, Canvas:5 }], [73, 'Grand Voyage Bed', { Feather:6, Sponge:6, Chalk:4, Paper:4, Leather:4, Canvas:7 }]].filter(r => r[0] <= WORLDS * 25);
+  [51, 'Sponge Pillow', { Sponge:4 }], [53, 'Bath Time Bolster', { Linen:3, Sponge:5 }], [56, 'Chalk Stripe Cushion', { Linen:3, Sponge:2, Chalk:4 }], [58, 'Blackboard Bolster', { Wool:4, Sponge:4, Chalk:5 }], [61, 'Origami Pillow', { Chalk:3, Paper:5 }], [63, 'Love Letter Cushion', { Lavender:3, Chalk:3, Paper:6 }], [66, 'Satchel Seat', { Sponge:4, Paper:3, Leather:4 }], [68, 'Reading Nook Bolster', { Feather:5, Paper:5, Leather:5 }], [71, 'Sailcloth Pillow', { Sponge:4, Leather:3, Canvas:5 }], [73, 'Grand Voyage Bed', { Feather:6, Sponge:6, Chalk:4, Paper:4, Leather:4, Canvas:7 }],
+  [76, 'Leaf Pile Pillow', { Leaves:5 }], [78, 'Autumn Nap Bolster', { Wool:4, Leaves:6 }], [81, 'Dandelion Cushion', { Leaves:3, 'Seed Down':5 }], [83, 'Daydream Duvet', { Feather:5, Leaves:4, 'Seed Down':6 }], [86, 'Kite Tail Pillow', { 'Seed Down':3, Sailcloth:5 }], [88, 'Windy Day Bolster', { Canvas:4, 'Seed Down':4, Sailcloth:6 }], [91, 'Hammock Pillow', { Leaves:4, Sailcloth:3, Rope:5 }], [93, 'Treehouse Bed', { Cork:5, Leaves:5, Sailcloth:4, Rope:6 }], [96, 'Bouncy Cushion', { Sailcloth:3, Rope:4, Rubber:5 }], [98, 'Endless Summer Bed', { Lavender:6, Leaves:6, 'Seed Down':5, Sailcloth:5, Rope:5, Rubber:8 }]].filter(r => r[0] <= WORLDS * 25);
 export const recipePrice = ([f, , need]) => nice(M.val * M.priceG ** (f - 1) * Object.values(need).reduce((a, b) => a + b, 0));
 // Keepsakes: Chance je besiegtem Starken. Weicher Pechschutz ab dem Erwartungswert, sicher beim 2,5-fachen.
 export const RARITY = { 'Odd':60, 'Rare':400, 'Fabled':3000, 'Once in a Dream':20000 };

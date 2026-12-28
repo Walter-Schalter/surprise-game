@@ -27,11 +27,12 @@ function title() { const d = document.createElement('div'); d.id = 'title'; d.in
 let last = performance.now(), acc = 0, slow = 0, frames = 0, fpsT = 0; app.fps = 60;
 function loop(now) { requestAnimationFrame(loop); const raw = Math.max(0, now - last) / 1000, dt = Math.min(.1, raw); last = now; frames++; fpsT += raw; if (fpsT > 1) { app.fps = frames / fpsT; frames = fpsT = 0; adapt(); }
   if (app.paused) return; const N = app.N; if (N && app.mode === 'night') { acc += dt * app.speed; let n = 0; while (acc >= DT && n++ < 8 * app.speed) { const I = app.auto ? app.auto(N) : input.read(N.nod); step(N, I); acc -= DT; if (N.ev.length) { view.events(N.ev); sound.events(N.ev); hud.events(N.ev, N, app); for (const e of N.ev) if (e.k === 'whump') app.st.stats.whumps++; N.ev.length = 0; } } if (acc > DT * 4) acc = 0; hud.update(N, dt); if (app.hint) { app.hint -= dt; if (app.hint <= 0) { app.hint = 0; app.st.seen.move = 1; app.toast(input.mode === 'touch' ? 'Daumen auflegen und ziehen' : 'Nod folgt deiner Maus', 'Er haut von selbst zu.'); } } if (N.phase === 'over' && (N.pt += dt) > 1.05) app.end(); }
-  if (app.mode !== 'night') return; // Titel, Werkstatt und Decke verdecken das Zimmer ganz
-  view.draw(N || app.idleN, app.mode === 'night' ? Math.min(1, acc / DT) : 1, dt); if (!N && app.idleN) app.idleN.nod.sw = 9; }
+  if (app.mode !== 'night') { ahead(); return; } // Titel, Werkstatt und Decke verdecken das Zimmer ganz
+  view.draw(N, Math.min(1, acc / DT), dt); }
+// Das Zimmer der nächsten Nacht wird vorgemalt, damit sie ohne Halt beginnt
+let hope = ''; function ahead() { const st = app.st, L = derive(st.q).wear ? [].concat(st.wear || []) : [], key = st.start + L.join(); if (key !== hope) { hope = key; view.expect(Math.max(1, Math.min(st.start, st.best + 1)), L); } }
 // Läuft es ruckelig, wird das Bild etwas gröber gerechnet, bevor das Spiel langsam wird.
 function adapt() { if (document.hidden || app.mode !== 'night') return; if (app.fps < 48) slow++; else slow = Math.max(0, slow - 1); if (slow >= 3 && view.quality > .55) { view.quality = Math.max(.55, view.quality - .15); slow = 0; view.resize(); } }
-{ const N = createNight({ stats:derive({}), seed:3 }); N.foes = N.foes.slice(0, 5); N.foes.forEach((e, i) => { e.born = 1; e.x = e.px = [330, 430, 860, 970, 760][i]; e.y = e.py = [470, 610, 440, 590, 300][i]; e.f = e.x < 640 ? 1 : -1; }); N.nod.y = N.nod.py = 430; N.ev.length = 0; app.idleN = N; }
 if (Q.has('bench')) import('./bench.js').then(m => m.bench(app)); else { title(); if (!Q.has('new')) createSync(app).then(y => { app.sync = y; }); } requestAnimationFrame(loop); document.body.dataset.ready = 1;
 
 { const v = document.createElement('canvas'); v.width = v.height = 128; drawIcon(v.getContext('2d'), 128); const l = document.createElement('link'); l.rel = 'icon'; l.href = v.toDataURL(); document.head.append(l); }
