@@ -1,0 +1,28 @@
+// Welt 1: das alte Schlafzimmer bei Nacht. Dunkler, ruhiger Boden, warme Kerzen, Mauseloch als Durchgang.
+import { part, ink, el, P } from './pen.js';
+// Spielfläche ist 1280×720. Der Raum reicht darüber hinaus, damit breite Handys und hohe Tablets keinen Rand sehen.
+export const EDGE = { x:-200, y:-120, w:1680, h:960 };
+const rnd = s => () => (s = s * 48271 % 2147483647) / 2147483647;
+export function room(K) { const W = 1280, H = 720, X0 = EDGE.x, X1 = EDGE.x + EDGE.w, Y0 = EDGE.y, Y1 = EDGE.y + EDGE.h, v = document.createElement('canvas'); v.width = EDGE.w * K; v.height = EDGE.h * K; const c = v.getContext('2d', { alpha:false }), R = rnd(77); c.scale(K, K); c.translate(-X0, -Y0);
+  c.fillStyle = '#3d3239'; c.fillRect(X0, Y0, EDGE.w, EDGE.h); const top = 168, rh = 69;
+  for (let r = 0; r * rh + top < Y1; r++) { const y = top + r * rh; let x = X0 - R() * 260; while (x < X1) { const w = 230 + R() * 170; c.fillStyle = ['#40343b', '#3c3138', '#43373d', '#3a2f36'][R() * 4 | 0]; c.beginPath(); c.roundRect(x + 1.500, y + 1.500, w - 3, rh - 3, 5); c.fill();
+      c.strokeStyle = 'rgba(30,20,28,.33)'; c.lineWidth = 1.600; for (let i = 0; i < 3; i++) { const gy = y + 13 + i * 20 + R() * 7, gx = x + 14 + R() * w * .4; c.stroke(P(`M${gx} ${gy}q${w * .1} ${R() * 8 - 4} ${w * .2} 0t${w * (.1 + R() * .18)} 0`)); } if (R() < .35) { const kx = x + w * (.25 + R() * .5), ky = y + rh * .5; c.stroke(el(kx, ky, 11, 5)); c.stroke(el(kx, ky, 5, 2)); }
+      c.fillStyle = 'rgba(24,16,22,.5)'; for (const q of [x + 9, x + w - 9]) for (const t of [12, rh - 12]) c.fill(el(q, y + t, 1.800)); x += w; } c.fillStyle = '#2b2128'; c.fillRect(X0, y - 1.500, EDGE.w, 3); }
+  // Teppich
+  c.save(); c.translate(660, 455); part(c, el(0, 0, 372, 178), { f:'#4d4a5b', l:'#2f2a38', w:3 }); for (const [k, col, w] of [[.94, '#6a5d63', 5], [.84, '#5a566a', 12], [.73, '#6a5d63', 3], [.45, '#565267', 3]]) { c.strokeStyle = col; c.lineWidth = w; c.stroke(el(0, 0, 372 * k, 178 * k)); }
+  c.fillStyle = '#6a5d63'; for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283; c.fill(el(Math.cos(a) * 312, Math.sin(a) * 149, 6, 4, a)); } c.strokeStyle = '#57505c'; c.lineWidth = 3; c.lineCap = 'round'; for (let i = 0; i < 110; i++) { const a = i / 110 * 6.283, x = Math.cos(a), y = Math.sin(a); c.beginPath(); c.moveTo(x * 374, y * 180); c.lineTo(x * 386, y * 188); c.stroke(); } c.restore();
+  // Wand und Fußleiste
+  c.fillStyle = '#332a37'; c.fillRect(X0, Y0, EDGE.w, 112 - Y0); for (let x = -232; x < X1; x += 58) { c.fillStyle = '#382e3c'; c.fillRect(x, Y0, 29, 112 - Y0); c.fillStyle = '#40354a'; for (let y = -110; y < 100; y += 44) c.fill(P(`M${x + 14.500} ${y - 7}q6 7 0 14q-6-7 0-14Z`)); }
+  part(c, `M${X0 - 9} 104H${X1 + 9}V170H${X0 - 9}Z`, { f:'#574048', l:'#241a20', w:3, s:[[`M${X0 - 9} 104H${X1 + 9}V116H${X0 - 9}Z`, '#6d5157'], [`M${X0 - 9} 156H${X1 + 9}V172H${X0 - 9}Z`, '#432f38']] }); ink(c, `M${X0} 124H${X1}`, '#47323b', 2);
+  const g = c.createLinearGradient(0, 170, 0, 214); g.addColorStop(0, 'rgba(16,10,18,.55)'); g.addColorStop(1, 'rgba(16,10,18,0)'); c.fillStyle = g; c.fillRect(X0, 170, EDGE.w, 44);
+  // Mauseloch
+  for (const x of [640]) { part(c, `M${x - 46} 172V138C${x - 46} 92 ${x + 46} 92 ${x + 46} 138V172Z`, { f:'#8b6350', l:'#2c1d1e', w:3 }); part(c, `M${x - 34} 172V140C${x - 34} 106 ${x + 34} 106 ${x + 34} 140V172Z`, { f:'#1d1218', l:'#2c1d1e', w:3 }); }
+  const book = (x, y, w, h, col, d) => part(c, `M${x} ${y}h${w}q5 ${h / 2} 0 ${h}h${-w}q-6 ${-h / 2} 0 ${-h}Z`, { f:col, l:'#2a1b20', s:[[`M${x + 10} ${y}v${h}M${x + 16} ${y}v${h}`, d, 2.500], [`M${x} ${y + h * .65}h${w + 9}v${h}h${-w - 9}Z`, 'rgba(20,10,20,.22)']] });
+  const sh = (x, y, rx, ry) => { c.fillStyle = 'rgba(18,10,18,.42)'; c.fill(el(x, y, rx, ry)); }; sh(150, 214, 84, 13); book(84, 186, 128, 25, '#5d6b58', '#93966b'); book(94, 163, 112, 23, '#7b4a45', '#b98a5a'); book(86, 144, 104, 19, '#4e5a76', '#8d97ad');
+  candle(c, 260, 212); candle(c, 1012, 208); sh(1130, 222, 68, 14); // Pantoffel
+  part(c, 'M1072 212C1068 190 1090 172 1118 174C1150 176 1186 192 1192 208C1194 220 1180 223 1160 223H1092C1078 223 1073 220 1072 212Z', { f:'#87594c', l:'#2f1c1d', w:3, s:[['M1060 214H1200V230H1060Z', '#5f3b38'], [el(1098, 190, 24, 12, -.2), '#4c2f32'], ['M1122 180C1134 192 1136 206 1130 214', '#a9775f', 3]] });
+  const vg = c.createRadialGradient(W / 2, H * .56, 260, W / 2, H * .56, 800); vg.addColorStop(0, 'rgba(14,8,18,0)'); vg.addColorStop(1, 'rgba(14,8,18,.72)'); c.fillStyle = vg; c.fillRect(X0, Y0, EDGE.w, EDGE.h);
+  c.globalCompositeOperation = 'lighter'; for (const [x, y, r, a] of [[260, 168, 210, .30], [1012, 164, 210, .30]]) glow(c, x, y, r, a); c.globalCompositeOperation = 'source-over'; return v; }
+export function glow(c, x, y, r, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,170,84,${a})`); g.addColorStop(.4, `rgba(230,130,64,${a * .4})`); g.addColorStop(1, 'rgba(200,100,50,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
+function candle(c, x, y) { c.fillStyle = 'rgba(18,10,18,.42)'; c.fill(el(x, y, 28, 8)); part(c, el(x, y - 5, 23, 7), { f:'#a07c48', l:'#3a261a' }); part(c, `M${x - 9} ${y - 7}V${y - 36}C${x - 6} ${y - 40} ${x + 6} ${y - 40} ${x + 9} ${y - 35}V${y - 7}Q${x} ${y - 3} ${x - 9} ${y - 7}Z`, { f:'#ecdcb9', l:'#4a3527', s:[[`M${x + 2} ${y - 50}h12v50h-12Z`, '#cbb488']] }); }
+export const flame = (c, x, y, t) => { const s = Math.sin(t * 9 + x) * 1.500; part(c, `M${x} ${y}C${x - 8} ${y - 3} ${x - 6} ${y - 13} ${x + s} ${y - 23}C${x + 6} ${y - 13} ${x + 8} ${y - 3} ${x} ${y}Z`, { f:'#f3a03d', l:'#a14e1e', w:1.800 }); c.fillStyle = '#ffe49a'; c.fill(el(x, y - 6, 3, 5)); };

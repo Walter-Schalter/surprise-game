@@ -1,0 +1,10 @@
+.shelf{display:flex;gap:10px;flex-wrap:wrap;min-height:112px;align-items:flex-end;background:linear-gradient(transparent calc(100% - 14px),#8a5a3a 0 calc(100% - 4px),#3f2519 0);padding:6px 10px 18px;margin:12px 0}
+.item{display:grid;justify-items:center;font:800 15px/1.2 var(--head);animation:rise .3s backwards cubic-bezier(.2,1.6,.4,1);text-align:center;max-width:130px}.item small{font:600 13px/1.2 var(--text);color:#dccbbf}
+.sum{font:800 34px/1 var(--head);color:var(--gold2)}
+.wear{display:flex;gap:8px;flex-wrap:wrap}.wear button{padding:6px 12px;font-size:14px;display:flex;align-items:center;gap:6px;min-height:46px}.wear button[aria-pressed=false]{background:#7a5a5f;color:var(--cream);border-color:#2c1d1e;box-shadow:0 4px 0 #2c1d1e}
+#quilt{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#3b2f45,#17101c 75%);animation:fade .2s}
+#quilt>canvas{position:absolute;inset:0;touch-action:none;cursor:grab}
+#purse{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));display:flex;gap:8px;pointer-events:none}#purse .chip{font-size:19px}
+#card{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:min(330px,42vw);padding:16px 18px}#card .fx{min-height:44px}#card .tag{font:800 13px/1 var(--head);color:var(--gold2)}
+#go{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+@media(max-height:460px){.shelf{min-height:84px;margin:6px 0}.sum{font-size:26px}#card{padding:10px 14px;font-size:14px}}

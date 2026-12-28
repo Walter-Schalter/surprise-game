@@ -1,0 +1,25 @@
+// Alles, was einmal gezeichnet und dann nur bewegt wird.
+import { part, el, cloud, ink, GLYPH, P } from './pen.js'; import { nod, pillow, FABRIC, CAP_BENDS } from './nod.js'; import { FRETS, chest, bead } from './frets.js'; import { createAtlas } from '../core/gl.js';
+export function bakeSprites(K, max) { const A = createAtlas(K, max), a = A.add;
+  a('foot', -14, -18, 30, 24, nod.foot); a('coat', -38, -56, 76, 62, nod.coat); for (const l of ['sleepy', 'wide', 'shut']) a('face-' + l, -36, -82, 72, 54, c => nod.face(c, l)); a('scarf', -32, -50, 66, 30, nod.scarf); a('scarfEnd', -42, -14, 52, 34, nod.scarfEnd); CAP_BENDS.forEach((b, i) => a('cap' + i, -98, -142, 144, 104, c => nod.cap(c, b))); a('hand', -12, -12, 24, 24, nod.hand); for (const f of Object.keys(FABRIC)) a('pillow-' + f, -14, -36, 92, 74, c => pillow(c, f));
+  for (const [k, F] of Object.entries(FRETS)) { for (let s = 0; s < 5; s++) a(`${k}-b${s}`, -54, -96, 122, 106, c => F.body(c, s)); a(k + '-f', -14, -16, 30, 24, F.foot); }
+  const LOOT = { Fluff:'bunny', Sock:'sock', Wool:'wool', Feather:'down', Button:'button' }; for (const [m, k] of Object.entries(LOOT)) a('loot-' + m, -20, -20, 40, 40, FRETS[k].loot); a('loot-bead', -14, -14, 28, 28, bead);
+  a('chest', -72, -94, 144, 106, chest); a('chestShut', -72, -94, 144, 106, c => { chest(c); c.fillStyle = 'rgba(24,14,24,.42)'; c.globalCompositeOperation = 'source-atop'; c.fillRect(-80, -100, 160, 120); });
+  // Effekte
+  a('shadow', -40, -14, 80, 28, c => { c.fillStyle = 'rgba(16,8,16,.42)'; c.fill(el(0, 0, 36, 11)); });
+  a('glow', -64, -64, 128, 128, c => { const g = c.createRadialGradient(0, 0, 0, 0, 0, 62); g.addColorStop(0, 'rgba(255,176,92,1)'); g.addColorStop(.35, 'rgba(240,140,70,.45)'); g.addColorStop(1, 'rgba(220,110,50,0)'); c.fillStyle = g; c.fillRect(-64, -64, 128, 128); });
+  a('star', -30, -30, 60, 60, c => part(c, 'M0-27Q3.5-3.5 27 0Q3.500 3.500 0 27Q-3.500 3.500-27 0Q-3.500-3.500 0-27Z', { f:'#fffaf0' }));
+  a('burst', -70, -70, 140, 140, c => { let d = ''; for (let i = 0; i < 22; i++) { const t = i / 22 * 6.283, r = i % 2 ? 40 : 60 + (i * 7 % 9); d += (i ? 'L' : 'M') + Math.cos(t) * r + ' ' + Math.sin(t) * r; } part(c, d + 'Z', { f:'#ffe7a6', l:'#8a5a2b', w:3 }); part(c, el(0, 0, 32), { f:'#fffaf0' }); });
+  a('puff', -26, -26, 52, 52, c => part(c, cloud(0, 0, 17, 15.500, 7, .24), { f:'#efe3d6', l:'#8d7672', w:2.200, s:[[el(5, 8, 16, 11), '#d8c6bd']] })); a('bit', -9, -6, 18, 12, c => { c.fillStyle = '#fffaf0'; c.fill(el(0, 0, 7, 3)); });
+  a('feather', -14, -14, 28, 28, FRETS.down.loot); a('spark', -8, -8, 16, 16, c => part(c, 'M0-7Q1-1 7 0Q1 1 0 7Q-1 1-7 0Q-1-1 0-7Z', { f:'#ffe49a' })); a('dot', -4, -4, 8, 8, c => { c.fillStyle = '#fff'; c.fill(el(0, 0, 3.500)); });
+  a('warn', -12, -20, 24, 34, c => { part(c, 'M-5-15C-5-18 5-18 5-15L3 1H-3Z', { f:'#ffd27a', l:'#5e2b18', w:2.600 }); part(c, el(0, 7.500, 3.600), { f:'#ffd27a', l:'#5e2b18', w:2.400 }); });
+  a('ring', -50, -50, 100, 100, c => { c.strokeStyle = '#fff3dc'; c.lineWidth = 5; c.stroke(el(0, 0, 45)); });
+  a('swoosh', -10, -112, 130, 190, c => { const g = c.createLinearGradient(0, -96, 0, 70); g.addColorStop(0, 'rgba(255,246,226,0)'); g.addColorStop(.55, 'rgba(255,246,226,.75)'); g.addColorStop(1, 'rgba(255,246,226,.95)'); c.fillStyle = g; c.fill(P('M20-98C78-84 112-42 108 8C106 38 84 58 60 66C82 44 90 22 86-6C82-42 56-78 20-98Z')); });
+  a('holeGlow', -40, -80, 80, 84, c => part(c, 'M-34 0V-32C-34-66 34-66 34-32V0Z', { f:'#d98f45', l:'#2c1d1e', w:3, s:[[el(0, 4, 27, 48), '#eeb25e'], [el(0, 6, 17, 32), '#f9d489']] })); a('arrow', -20, -20, 40, 40, c => part(c, 'M0 15L-15-3H-6V-15H6V-3H15Z', { f:'#ffdf8e', l:'#5e3b18', w:3 }));
+  for (let i = 0; i < 3; i++) a('flame' + i, -11, -28, 22, 32, c => { const s = (i - 1) * 2.500; part(c, `M0 0C-8-3-6-13 ${s}-23C6-13 8-3 0 0Z`, { f:'#f3a03d', l:'#a14e1e', w:1.800 }); c.fillStyle = '#ffe49a'; c.fill(el(0, -6, 3, 5)); });
+  for (const [g, col, edge] of [['n', '#fff6e4', '#2c1f28'], ['w', '#ffd27a', '#5e2b18'], ['r', '#f0917c', '#4a1c1c']]) for (const [k, d] of Object.entries(GLYPH)) a(g + k, -12, -15, 24, 30, c => { c.lineCap = c.lineJoin = 'round'; for (const [q, w] of [[edge, 8], [col, 3.600]]) { c.strokeStyle = q; c.lineWidth = w; c.stroke(P(d)); } });
+  a('minus', -9, -5, 18, 10, c => { c.lineCap = 'round'; for (const [q, w] of [['#4a1c1c', 8], ['#f0917c', 3.600]]) { c.strokeStyle = q; c.lineWidth = w; c.stroke(P('M-4 0H4')); } });
+  a('white', 0, 0, 8, 8, c => { c.fillStyle = '#fff'; c.fillRect(-2, -2, 12, 12); }); a('iris', -256, -256, 512, 512, c => { c.fillStyle = '#0e090f'; c.fillRect(-260, -260, 520, 520); c.globalCompositeOperation = 'destination-out'; c.fill(el(0, 0, 200)); });
+  A.build(); return A; }
+// Einzelbild für Menüs
+export function icon(fn, x0, y0, w, h, px = 64) { const k = Math.min(3, (devicePixelRatio || 1)) * px / Math.max(w, h), v = document.createElement('canvas'); v.width = w * k; v.height = h * k; v.style.width = px * w / Math.max(w, h) + 'px'; const c = v.getContext('2d'); c.scale(k, k); c.translate(-x0, -y0); fn(c); return v; }

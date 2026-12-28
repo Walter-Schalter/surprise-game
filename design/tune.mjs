@@ -6,5 +6,5 @@ const want = f => 1.2 + f / 125 * 4, A = Object.keys(GOAL).map(Number); for (con
 for (const f of A) { const d = f - (p || 1); PRICE[f] = PRICE[p] * (p ? 1.5 : 1.7) ** (f - p); let slope;
   for (let k = 0; k < 4; k++) { let lo = 1.12, hi = LIM[0], r; for (let i = 0; i < 9; i++) { slope = Math.sqrt(lo * hi); HP[f] = HP[p || 1] * slope ** d; r = play({ hours:GOAL[f] * 1.02, until:f }); r.st.best >= f && r.t / 3600 < GOAL[f] ? lo = slope : hi = slope; } HP[f] = HP[p || 1] * lo ** d; r = play({ hours:GOAL[f] * 1.1, until:f }); slope = lo; const I = r.income[f]; if (I) PRICE[f] = Math.max(PRICE[p] * 1.5, Math.sqrt(PRICE[f] * want(f) * I)); }
   console.log(f, 'Leben ×' + slope.toFixed(2), 'Preis ×' + ((PRICE[f] / PRICE[p]) ** (1 / (f - p))).toFixed(2)); p = f; }
-for (const f in PRICE) PRICE[f] = nice(PRICE[f]); for (const f in HP) HP[f] = nice(HP[f]); const F = process.argv[3] || new URL('./data.mjs', import.meta.url), J = x => JSON.stringify(x);
+for (const f in PRICE) PRICE[f] = nice(PRICE[f]); for (const f in HP) HP[f] = nice(HP[f]); const F = process.argv[3] || new URL('../game/core/data.js', import.meta.url), J = x => JSON.stringify(x);
 fs.writeFileSync(F, fs.readFileSync(F, 'utf8').replace(/export const PRICE = .*;/, `export const PRICE = ${J(PRICE)};`).replace(/export const HP = .*;/, `export const HP = ${J(HP)};`));
