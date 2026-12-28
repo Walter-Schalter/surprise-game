@@ -35,7 +35,7 @@ function orb(c, id) { const [f, d, l] = HUES[id] || HUES.alarm, R = el(0, 0, 35,
 export const hasPic = id => !!PICS[id];
 export const twistIcon = (t, px) => icon(c => orb(c, t ? t.id : 'none'), -39, -38, 78, 76, px);
 // Zeichen für die Ebenen-Anzeige im Kampf: was gerade gilt, Traumregel oder Twist (N.twist aus fight/night.js). Beim Ereignis 'floor' neu fragen, denn die Regel wechselt mit der Fünfergruppe
-export const nightIcon = (N, px = 24) => N?.twist ? twistIcon({ id:N.twist }, px) : null;
+export const nightIcon = (N, px = 24) => { const id = N?.rule || N?.twist; return id ? twistIcon({ id }, px) : null; };
 // Ein Fenster, bis zu vier Reiter: Traumregel (ab Ebene 126), Dream Twist (eine Regel), Pact (mehrere, mit n14) und Traum bauen (Zimmer und Frets, mit d22)
 // go: vor der ersten Nacht einer Fünfergruppe wird nur die Traumregel gefragt, jede Karte startet die Nacht
 let tab = null;
