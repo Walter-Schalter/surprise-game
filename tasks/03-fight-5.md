@@ -40,7 +40,7 @@ Flicken mit eigenem Aussehen: `S.body` (Body Pillow: Schlag ist 2,3-mal so weit)
   damit die neuen Flicken erst mit Welt 3 auftauchen.
 
 ## Geprüft
-- 179 Tests, 0 Fehler (davon 25 neue in `game/test/fight-world3.test.mjs`)
+- 180 Tests, 0 Fehler nach dem Einmischen des Hauptzweigs (davon 25 neue in `game/test/fight-world3.test.mjs`)
 - Zwei Welten, gleiche Saat und Eingaben, Ebene 1–53: alter und neuer Stand liefern dieselbe Prüfsumme (45 688 Schritte)
 - Jede neue Art: 40 von 40 Angriffen treffen einen stehenden Nod, Vorwarnung mindestens 0,6 s
 - Fairness (6 Nächte je Ebene, nur Fluff-Kissen): mit 0,35 s Reaktion treffen 6–7 % der Angriffe, ohne Ausweichen 8–13 %
@@ -51,7 +51,7 @@ Flicken mit eigenem Aussehen: `S.body` (Body Pillow: Schlag ist 2,3-mal so weit)
 - Welt-3-Bilder fehlen noch: mit `?worlds=3` bricht das Spiel auf diesem Stand beim Zeichnen ab. Flut, Inseln, Striche usw. sind unsichtbar.
 - Klänge und Musik nie angehört.
 - Balance nicht geeicht: Mit allen Flicken auf Höchststufe besiegt der Automat alles, bevor es angreift.
-- `design/check.mjs` meldet weiter „Ebene 25 nach 75 min“ (Ziel ab 80). Das ist der Stand aus dem Hauptzweig, nicht diese Arbeit.
+- `design/check.mjs` endet mit „Ebene 25 nach 75 min“ (Ziel ab 80). Der Hauptzweig allein zeigt genau dasselbe: nicht diese Arbeit.
 
 ## Wünsche an den Orchestrator
 - Art-Chat: fünf Figuren, fünf Räume, Stoffe, Flut/Inseln/Striche und die Ereignisse oben.
