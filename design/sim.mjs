@@ -7,7 +7,7 @@ function stats(q) { const m = { dmg:1,aspd:1,area:1,move:1,fluff:1,value:1,spawn
 export function night(st, skill, s, start) {
   const lose = Math.max(.02, .22 / skill * (1 - Math.min(.8, s.safe))), over = Math.max(0, M.sleep + s.time - M.maxNight), soft = .96 ** (st.ease || 0), ease = Math.max(.5, soft); // Nachtlicht: wer feststeckt, bekommt es jede Nacht etwas leichter
   let left = Math.min(M.maxNight, M.sleep + s.time) * (1 - lose), t = 0, fl = 0, kills = 0, beads = 0, f = start, best = st.best, strong = 0;
-  while (left > 0 && f < 999) { const swings = Math.ceil(hpAt(f) * (f >= st.best ? soft : 1) / (M.dmg * s.dmg)), targets = Math.min(45, 2 * s.area ** 1.5);
+  while (left > 0 && f < 999) { const swings = Math.ceil(hpAt(f) * (f > st.best - st.best % 5 ? soft : 1) / (M.dmg * s.dmg)), targets = Math.min(45, 2 * s.area ** 1.5);
     const rate = Math.min(M.spawn * s.spawn * (1 + .01 * f), targets / (swings / (M.aspd * s.aspd) + 1 / (M.reach * s.move * 1.6 * s.area ** .5))) * skill;
     const quota = Math.min(M.quotaMax, M.quota + M.quotaG * (f - 1)) * ease, fight = quota / rate, need = fight + 1.1, use = Math.min(left, need), k = rate * Math.min(use, fight);
     kills += k; fl += k * M.val * (M.lootG * M.priceG) ** (f - 1) * s.fluff * (1 + over * .015); t += use; left -= use; if (use < need) break;
