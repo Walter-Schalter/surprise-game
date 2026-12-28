@@ -6,10 +6,10 @@ export const TREATS = ['gold', 'moon', 'giant', 'rain', 'parade'];
 export const TREAT = {
   fixed:{ 3:'gold', 5:'moon', 8:'giant' }, after:8, p:.35,   // die ersten drei sind fest, danach Zufall, nie zweimal dieselbe hintereinander
   at:[5, 12], late:8,                                        // Sekunden Spielzeit; reicht der Schlaf nicht mehr, kommt sie früher
-  share:{ gold:.35, giant:.4, rain:.4, parade:.4 },         // Topf als Teil der üblichen Beute; die Jagd kostet selbst Zeit, unterm Strich bleiben 15 bis 25 %
+  share:{ gold:.35, giant:.25, rain:.4, parade:.4 },         // Topf als Teil der üblichen Beute; die Jagd kostet selbst Zeit, unterm Strich bleiben 15 bis 25 %
   gold:{ time:7.5, hits:3, drops:.2 },                       // je Treffer fällt ein Fünftel, beim Platzen der Rest
   moon:{ time:8, r:205, speed:40 },
-  giant:{ z:2.6, hits:[4, 6], kids:8, keep:.6, speed:34, every:3.2, tell:1.2, r:118 },
+  giant:{ z:2.6, hits:[3, 4], luck:.25, kids:8, keep:.6, speed:34, first:.3, every:3.2, tell:1.2, r:118 },
   rain:{ time:3, pieces:18, least:8 },
   parade:{ count:12, share:8 } };                            // der Topf ist auf 8 erwischte Frets verteilt
 
@@ -46,7 +46,7 @@ function start(N, add) {
   if (T.kind === 'gold') { ({ x, y } = spot(N, R)); const e = add(N, 'bunny', x, y);
     Object.assign(e, { treat:'gold', gold:true, rare:false, strong:false, z:1.2, hp:TREAT.gold.hits, max:TREAT.gold.hits, pot:P, life:TREAT.gold.time, cd:1e9 }); }
   else if (T.kind === 'giant') { ({ x, y } = spot(N, R, 300, 130)); const G = TREAT.giant, d = swing(N), hp = Math.max(G.hits[0] * d, Math.min(G.hits[1] * d, 3 * hpAt(N.floor) * N.S.thin)), e = add(N, 'bunny', x, y, true);
-    Object.assign(e, { treat:'giant', z:G.z, hp, max:hp, pot:P * G.keep, life:G.every * .6, cd:1e9 }); }
+    Object.assign(e, { treat:'giant', z:G.z, hp, max:hp, pot:P * G.keep, life:G.first, cd:1e9 }); }
   else if (T.kind === 'moon') { let most = -1; for (let i = 0; i < 6; i++) { const p = spot(N, R, 0, 180); let c = 0; for (const e of N.foes) if (Math.hypot(e.x - p.x, (e.y - p.y) * 1.3) < TREAT.moon.r) c++; if (c > most) { most = c; ({ x, y } = p); } } /* es geht dort auf, wo gerade viele sind */ const a = R() * 6.283; N.moon = { x, y, px:x, py:y, vx:Math.cos(a) * TREAT.moon.speed, vy:Math.sin(a) * TREAT.moon.speed * .7, t:TREAT.moon.time, r:TREAT.moon.r }; }
   else if (T.kind === 'rain') { x = N.nod.x; y = N.nod.y; T.clock = TREAT.rain.time; T.rest = 0; T.pieces = Math.max(TREAT.rain.least, Math.min(TREAT.rain.pieces, Math.round(P))); }
   else { const f = R() < .5 ? 1 : -1; y = R.range(ARENA.y0 + 100, ARENA.y1 - 100); x = f > 0 ? ARENA.x0 : ARENA.x1; N.march = { t:0, n:0, f, y }; }
@@ -72,7 +72,7 @@ export function giant(N, e, dt) {
   const G = TREAT.giant, n = N.nod, dx = n.x - e.x, dy = n.y - e.y, d = Math.hypot(dx, dy) || 1;
   if (e.stomp > 0) { e.vx *= .8; e.vy *= .8; e.stomp += dt / G.tell; if (e.stomp >= 1) { e.stomp = 0; e.life = G.every; e.boom = G.r; N.ev.push({ k:'stomp', x:e.x, y:e.y, r:G.r }); } return; }
   const v = d > 90 ? G.speed : 0; e.vx += (dx / d * v - e.vx) * 4 * dt; e.vy += (dy / d * v * .7 - e.vy) * 4 * dt; if (Math.abs(e.vx) > 4) e.f = Math.sign(e.vx);
-  if ((e.life -= dt) <= 0 && d < 260) { e.stomp = .001; N.ev.push({ k:'stompWarn', x:e.x, y:e.y, id:e.id }); } }
+  if ((e.life -= dt) <= 0 && d < 300) { e.stomp = .001; N.ev.push({ k:'stompWarn', x:e.x, y:e.y, id:e.id }); } }
 
 // Er zerfällt in viele kleine, die ein Schlag schafft
 function burstGiant(N, e, add) {
@@ -89,4 +89,5 @@ export function running(N) {
   if (T.kind === 'moon') return N.moon ? N.moon.t / TREAT.moon.time : null;
   if (T.kind === 'rain') return T.clock > 0 ? T.clock / TREAT.rain.time : null;
   if (T.kind === 'parade') { let c = N.march ? TREAT.parade.count - N.march.n : 0; for (const e of N.foes) if (e.treat === 'parade' && !e.dead) c++; return c ? c / TREAT.parade.count : null; }
+  if (T.kind === 'giant' && T.done) return 1; // das Riesenglück hält bis zum Morgen
   const e = N.foes.find(e => e.treat === T.kind && !e.dead); return !e ? null : T.kind === 'gold' ? Math.max(0, e.life / TREAT.gold.time) : e.hp / e.max; }

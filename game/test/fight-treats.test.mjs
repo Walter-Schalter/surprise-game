@@ -50,6 +50,12 @@ test('Riese: stampft nur mit Vorwarnung, trifft nur im Kreis und zerfällt in vi
   const M = night({ nights:8 }); play(M, M => M.foes.some(e => e.stomp > 0)); const s = M.foes.find(e => e.stomp > 0); M.foes = [s]; M.nod.x = s.x < 640 ? 1090 : 190; const left = M.left; let bumped = false;
   while (s.stomp > 0) { step(M, { x:0, y:0 }); bumped ||= M.ev.some(e => e.k === 'ouch'); M.ev.length = 0; } assert.equal(bumped, false); assert.ok(left - M.left < TREAT.giant.tell + .1); });
 
+test('Riese: wer ihn umhaut, hat bis zum Morgen Riesenglück und lohnt sich damit auf jeder Ebene', () => {
+  const N = night({ nights:8 }); assert.equal(N.luck, 1); play(N, N => N.treat.done); assert.equal(N.luck, 1 + TREAT.giant.luck); assert.equal(running(N), 1);
+  // Spielstand, wie ihn der Bot nach sechs Minuten erspielt hat, auf drei Ebenen
+  const stats = derive({ w1:4, d1:4, t1:5, f1:4, w2:3, w3:3, w4:4, n0:2, w5:1, f2:1 });
+  for (const floor of [1, 3, 5]) { let a = 0, b = 0; for (let seed = 1; seed <= 60; seed++) { const x = night({ seed, floor, best:floor, stats, nights:8 }), y = night({ seed, floor, best:floor, stats }); play(x); play(y); a += loot(x); b += loot(y); } assert.ok(a > b * 1.08, 'Ebene ' + floor + ': ' + (a / b).toFixed(2)); } });
+
 test('Beuteregen und Parade zahlen ohne Flicken', () => {
   for (const kind of ['rain', 'parade']) { let more = 0; for (let seed = 1; seed <= 30; seed++) { const a = night({ seed, nights:3 }), b = night({ seed }); a.treat.kind = kind; assert.equal(a.S.parade || 0, 0); play(a); play(b); more += loot(a) - loot(b); } assert.ok(more > 0, kind + ' ' + more); } });
 

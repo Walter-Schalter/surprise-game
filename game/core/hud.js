@@ -33,6 +33,7 @@ export function createHud(root, input, onPause) { root.innerHTML = '<div class="
         if (e.k === 'floor') { txt($('.floor span'), 'f', 'Ebene ' + e.floor); $('.floor canvas')?.remove(); { const i = nightIcon(N, 24); if (i) $('.floor').append(i); } const s = app.st.seen, fresh = MATERIALS.findIndex(m => m[2] === e.floor); if (fresh > 0 && !s['m' + fresh]) { s['m' + fresh] = 1; app.toast('Neuer Fret: ' + MATERIALS[fresh][1], 'Er bringt ein neues Material.'); } if (e.chest && !s.chest) { s.chest = 1; app.toast('Eine große Truhe!', 'Räum die Ebene frei und hau sie dann auf.'); } }
         if (e.k === 'special' && SPECIALS[e.name]) say(e.name, SPECIALS[e.name]);
         if (e.k === 'treat') say(TREATS[e.kind][0], TREATS[e.kind][1]);
+        if (e.k === 'treatDone' && e.kind === 'giant') say('Riesenglück!', 'Bis zum Morgen bringt alles mehr Beute.');
         if (e.k === 'adopt' && e.stage === 'sleep') say('Er ist eingeschlafen!', 'Nimm ihn mit nach Hause.');
         if (e.k === 'clock' && N.twist === 'alarm') say('Da klingelt etwas!', 'Hau den Wecker für eine Zugabe'); if (e.k === 'bonus' && e.on) say('Zugabe!', `${e.secs} s viel mehr Beute, lass dich nicht treffen`); if (e.k === 'bonus' && e.hit) say('Erwischt!', 'Die Zugabe ist vorbei');
         if (e.k === 'rule') { const r = app.rules.find(r => r.id === e.id); if (r) say(r.name, r.text, true); }

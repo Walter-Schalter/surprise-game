@@ -61,7 +61,7 @@ export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
   N.ev.push({ k:'pop', x:e.x, y:e.y, kind:e.k, strong:e.strong, z:e.z, dx, dy });
   if (lit) { N.treat.done = true; N.ev.push({ k:'moonpop', x:e.x, y:e.y - 24 }); }
   if (e.treat === 'gold' || e.treat === 'giant' || e.treat === 'parade') { if (e.treat !== 'parade' || !N.treat.done) N.ev.push({ k:'treatDone', kind:e.treat, x:e.x, y:e.y - 30 }); N.treat.done = true; }
-  if (e.treat === 'giant') N.split = e; // zerfällt gleich (treats)
+  if (e.treat === 'giant') { N.split = e; N.luck = 1 + TREAT.giant.luck; } // zerfällt gleich (treats), danach bringt alles mehr
   if (S.lucky && N.rnd() < LUCKY.chance * S.lucky * (1 + LUCKY_MORE * S.buttons)) { const l = drop(N, e.x, e.y, I.mat, n * LUCKY.times, dx, { lucky:true }); N.ev.push({ k:'lucky', x:e.x, y:e.y - 20, m:I.mat, n:l.n }); }
   else { const pieces = Math.min(n, e.gold ? GOLD.pieces : e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx); }
   if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead * BIG.bead ** S.big * N.odd.bead)) drop(N, e.x, e.y, 'bead', 1, dx);
@@ -107,6 +107,7 @@ export function drop(N, x, y, m, n, dx = 0, extra) {
   const R = N.rnd, a = R() * 6.283, d = R.range(16, 52);
   if (N.bonus > 0 && m !== 'bead') n = chance(N, n * BONUS.loot); // Double Alarm: Zugabe
   if (m === N.nose) n = chance(N, n * (1 + NOSE * N.S.keen)); // Keen Nose
+  if (N.luck > 1 && m !== 'bead') n = chance(N, n * N.luck); // Riesenglück
   const l = { m, n, x, y:y - 18, sx:x, sy:y - 18, gx:Math.max(ARENA.x0, Math.min(ARENA.x1, x + Math.cos(a) * d + dx * 26)), gy:Math.max(ARENA.y0, Math.min(ARENA.y1, y + Math.sin(a) * d * .6)), a:0, fly:0, r:R.range(-.5, .5), px:x, py:y - 18,
     lucky:!!extra?.lucky, rain:!!extra?.rain, dur:extra?.dur || 0, pull:false, vx:undefined, vy:undefined, struck:null, end:false }; // alle Felder von Anfang an, das rechnet schneller
   if (N.tw.magnet) l.pull = true;
