@@ -108,6 +108,7 @@ export function drop(N, x, y, m, n, dx = 0, extra) {
   if (N.bonus > 0 && m !== 'bead') n = chance(N, n * BONUS.loot); // Double Alarm: Zugabe
   if (m === N.nose) n = chance(N, n * (1 + NOSE * N.S.keen)); // Keen Nose
   if (N.luck > 1 && m !== 'bead') n = chance(N, n * N.luck); // Riesenglück
+  if (N.rich > 1 && m !== 'bead') n = chance(N, n * N.rich); // zähe Stellen, siehe TAME in night.js
   const l = { m, n, x, y:y - 18, sx:x, sy:y - 18, gx:Math.max(ARENA.x0, Math.min(ARENA.x1, x + Math.cos(a) * d + dx * 26)), gy:Math.max(ARENA.y0, Math.min(ARENA.y1, y + Math.sin(a) * d * .6)), a:0, fly:0, r:R.range(-.5, .5), px:x, py:y - 18,
     lucky:!!extra?.lucky, rain:!!extra?.rain, dur:extra?.dur || 0, pull:false, vx:undefined, vy:undefined, struck:null, end:false }; // alle Felder von Anfang an, das rechnet schneller
   if (N.tw.magnet) l.pull = true;

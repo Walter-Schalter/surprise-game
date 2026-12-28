@@ -52,16 +52,56 @@ Jedes Rezept baut auf den vorigen auf. Ein größeres Kissen bringt **mehr Geld 
 <!-- RECIPES -->
 | Ab Ebene | Rezept | Zutaten | Preis | je Material |
 |---|---|---|---|---|
-| 1 | Tiny Pillow | 1 Fluff | 1 | 1,0 |
-| 3 | Puffy Pillow | 3 Fluff | 4 | 1,3 |
-| 6 | Sock Pillow | 3 Fluff + 1 Sock | 9 | 2,3 |
-| 8 | Striped Bolster | 4 Fluff + 3 Sock | 22 | 3,1 |
-| 11 | Knitted Pillow | 4 Fluff + 1 Sock + 2 Wool | 37 | 5,3 |
-| 13 | Cable-Knit Cushion | 5 Fluff + 2 Sock + 4 Wool | 80 | 7,3 |
-| 16 | Down Pillow | 2 Sock + 2 Wool + 4 Feather | 96 | 12,0 |
-| 18 | Winter Duvet | 6 Fluff + 4 Wool + 6 Feather | 270 | 16,9 |
-| 21 | Buttoned Cushion | 3 Sock + 3 Wool + 4 Feather + 2 Button | 330 | 27,5 |
-| 23 | Royal Featherbed | 8 Fluff + 4 Sock + 4 Wool + 8 Feather + 4 Button | 1,1K | 39,3 |
+| 1 | Tiny Pillow | 1 Fluff | 3 | 3,0 |
+| 3 | Puffy Pillow | 3 Fluff | 10 | 3,3 |
+| 6 | Sock Pillow | 3 Fluff + 1 Sock | 23 | 5,8 |
+| 8 | Striped Bolster | 4 Fluff + 3 Sock | 56 | 8,0 |
+| 11 | Knitted Pillow | 4 Fluff + 1 Sock + 2 Wool | 92 | 13,1 |
+| 13 | Cable-Knit Cushion | 5 Fluff + 2 Sock + 4 Wool | 200 | 18,2 |
+| 16 | Down Pillow | 2 Sock + 2 Wool + 4 Feather | 240 | 30,0 |
+| 18 | Winter Duvet | 6 Fluff + 4 Wool + 6 Feather | 670 | 41,9 |
+| 21 | Buttoned Cushion | 3 Sock + 3 Wool + 4 Feather + 2 Button | 820 | 68,3 |
+| 23 | Royal Featherbed | 8 Fluff + 4 Sock + 4 Wool + 8 Feather + 4 Button | 2,7K | 96,4 |
+| 26 | Linen Pillow | 3 Linen | 470 | 156,7 |
+| 28 | Embroidered Cushion | 2 Button + 5 Linen | 1,5K | 214,3 |
+| 31 | Popcorn Pillow | 2 Linen + 4 Popcorn | 2,2K | 366,7 |
+| 33 | Movie Night Bolster | 3 Linen + 2 Wool + 5 Popcorn | 5K | 500,0 |
+| 36 | Lavender Sachet | 2 Linen + 4 Lavender | 4,9K | 816,7 |
+| 38 | Sweet Dreams Cushion | 4 Linen + 4 Feather + 5 Lavender | 15K | 1153,8 |
+| 41 | Cork Headrest | 3 Linen + 2 Lavender + 4 Cork | 17K | 1888,9 |
+| 43 | Picnic Bolster | 3 Sock + 4 Linen + 4 Popcorn + 4 Cork | 39K | 2600,0 |
+| 46 | Honeycomb Pillow | 3 Linen + 3 Cork + 4 Beeswax | 43K | 4300,0 |
+| 48 | Midnight Feast Bed | 6 Fluff + 6 Linen + 4 Popcorn + 4 Lavender + 4 Cork + 6 Beeswax | 180K | 6000,0 |
+| 51 | Sponge Pillow | 4 Sponge | 39K | 9750,0 |
+| 53 | Bath Time Bolster | 3 Linen + 5 Sponge | 110K | 13750,0 |
+| 56 | Chalk Stripe Cushion | 3 Linen + 2 Sponge + 4 Chalk | 200K | 22222,2 |
+| 58 | Blackboard Bolster | 4 Wool + 4 Sponge + 5 Chalk | 410K | 31538,5 |
+| 61 | Origami Pillow | 3 Chalk + 5 Paper | 410K | 51250,0 |
+| 63 | Love Letter Cushion | 3 Lavender + 3 Chalk + 6 Paper | 860K | 71666,7 |
+| 66 | Satchel Seat | 4 Sponge + 3 Paper + 4 Leather | 1,3M | 118181,8 |
+| 68 | Reading Nook Bolster | 5 Feather + 5 Paper + 5 Leather | 2,5M | 166666,7 |
+| 71 | Sailcloth Pillow | 4 Sponge + 3 Leather + 5 Canvas | 3,2M | 266666,7 |
+| 73 | Grand Voyage Bed | 6 Feather + 6 Sponge + 4 Chalk + 4 Paper + 4 Leather + 7 Canvas | 12M | 387096,8 |
+| 76 | Leaf Pile Pillow | 5 Leaves | 3,1M | 620000,0 |
+| 78 | Autumn Nap Bolster | 4 Wool + 6 Leaves | 8,6M | 860000,0 |
+| 81 | Dandelion Cushion | 3 Leaves + 5 Seed Down | 11M | 1375000,0 |
+| 83 | Daydream Duvet | 5 Feather + 4 Leaves + 6 Seed Down | 29M | 1933333,3 |
+| 86 | Kite Tail Pillow | 3 Seed Down + 5 Sailcloth | 26M | 3250000,0 |
+| 88 | Windy Day Bolster | 4 Canvas + 4 Seed Down + 6 Sailcloth | 63M | 4500000,0 |
+| 91 | Hammock Pillow | 4 Leaves + 3 Sailcloth + 5 Rope | 88M | 7333333,3 |
+| 93 | Treehouse Bed | 5 Cork + 5 Leaves + 4 Sailcloth + 6 Rope | 210M | 10500000,0 |
+| 96 | Bouncy Cushion | 3 Sailcloth + 4 Rope + 5 Rubber | 200M | 16666666,7 |
+| 98 | Endless Summer Bed | 6 Lavender + 6 Leaves + 5 Seed Down + 5 Sailcloth + 5 Rope + 8 Rubber | 820M | 23428571,4 |
+| 101 | Pocket Spring Pillow | 5 Springs | 190M | 38000000,0 |
+| 103 | Tick-Tock Bolster | 4 Button + 6 Springs | 540M | 54000000,0 |
+| 106 | Chimney Cushion | 3 Springs + 5 Velvet | 710M | 88750000,0 |
+| 108 | Rooftop Recliner | 5 Leather + 4 Springs + 6 Velvet | 1,8B | 120000000,0 |
+| 111 | Jingle Pillow | 3 Velvet + 5 Bells | 1,6B | 200000000,0 |
+| 113 | Midnight Chime Duvet | 4 Beeswax + 4 Velvet + 6 Bells | 3,9B | 278571428,6 |
+| 116 | Silk Moth Pillow | 4 Springs + 3 Bells + 5 Silk | 5,5B | 458333333,3 |
+| 118 | Skylight Bed | 5 Paper + 5 Velvet + 4 Bells + 6 Silk | 13B | 650000000,0 |
+| 121 | First Light Cushion | 3 Bells + 4 Silk + 5 Starthread | 13B | 1083333333,3 |
+| 123 | The Morning Bed | 6 Rubber + 6 Springs + 5 Velvet + 5 Bells + 5 Silk + 8 Starthread | 51B | 1457142857,1 |
 <!-- /RECIPES -->
 
 - **Verkauf ist automatisch klug:** Die Werkstatt näht zuerst das wertvollste Rezept, dann mit dem Rest das nächste. Niemand muss rechnen.
@@ -94,7 +134,7 @@ Später wirken zwei und drei Materialien zugleich.
 Eine Flickendecke, die von der Mitte nach außen wächst. Sechs Bereiche, jeder ein eigener Fächer. Am Anfang ist genau **ein** Flicken sichtbar, danach zeigen sich immer nur die nächsten Nachbarn. So bleibt auch eine riesige Decke übersichtlich. Je fünf Flicken eines Bereichs bilden eine Reihe; ist sie voll, leuchtet sie und gibt +5 %. Bezahlbares leuchtet, die Ansicht merkt sich Zoom und Ort.
 
 <!-- COUNT -->
-**141 Flicken mit zusammen 433 Stufen**, dazu 4 endlose. **70** davon ändern das Spielgefühl (★). Neue Mechaniken je Welt: 35, 15, 10, 8, 6. Zum Vergleich: Im Vorbild sind 86 Skills belegt (RESEARCH.md).
+**157 Flicken mit zusammen 655 Stufen**, dazu 4 endlose. **81** davon ändern das Spielgefühl (★). Neue Mechaniken je Welt: 32, 32, 9, 8, 5. Zum Vergleich: Im Vorbild sind 86 Skills belegt (RESEARCH.md).
 <!-- /COUNT -->
 
 Preis = Grundpreis der Ebene × Kostenfaktor^Level. „Ab“ ist die Ebene, die geschafft sein muss.
@@ -104,158 +144,183 @@ Preis = Grundpreis der Ebene × Kostenfaktor^Level. „Ab“ ist die Ebene, die 
 
 | Flicken | Ab | Wirkung | Level | Winks (erstes → letztes Level) | Perlen je Level | Braucht | Art |
 |---|---|---|---|---|---|---|---|
-| Firmer Stuffing | Start | +25 % Schlagkraft | 5 | 15 → 76 | – | – | Zahl |
-| Corner Hit | Start | 8 % Chance je Level auf „WHUMP“: dreifacher Schaden und Wölkchen | 4 | 24 → 120 | – | Firmer Stuffing | ★ Gefühl |
-| First Filling | Start | Ein Kissen pro Nacht selbst tragen statt verkaufen. Sein Material bestimmt den Schlag. Fluff: Gegner fliegen weg und schaden allem, was sie rammen | 3 | 24 → 69 | – | Corner Hit | ★ Gefühl |
-| Quick Wrists | Start | +8 % Schlagtempo | 4 | 15 → 61 | – | First Filling | Zahl |
-| Long Pillowcase | 2 | +10 % Schlagbreite und Reichweite | 3 | 73 → 210 | – | Quick Wrists | Zahl |
-| Big Windup | 4 | Maus halten lädt einen Rundumschlag; loslassen räumt den Kreis frei | 1 | 570 | 1 | Long Pillowcase | ★ Gefühl |
-| Firmer Stuffing II | 7 | +25 % Schlagkraft | 5 | 3,3K → 17K | – | Firmer Stuffing | Zahl |
-| Firmer Stuffing ∞ | 9 | +12 % Schlagkraft, ohne Obergrenze | ∞ | 14K … ×2 | – | Firmer Stuffing II | Zahl |
-| Double Tap | 10 | Jeder 5./4./3. Schlag schlägt sofort ein zweites Mal zu | 3 | 46K → 130K | – | Firmer Stuffing II | ★ Gefühl |
-| Feather Burst | 13 | WHUMP verschießt 4/6/8 Federn, die durch Gegner fliegen | 3 | 880K → 2,5M | 1 | Corner Hit | ★ Gefühl |
-| Thunderclap | 13 | Rundumschlag hinterlässt eine Druckwelle, die Beute zu dir und Gegner weg drückt | 3 | 880K → 2,5M | – | Big Windup | ★ Gefühl |
-| Quick Wrists II | 14 | +8 % Schlagtempo | 4 | 1,5M → 6M | – | Quick Wrists | Zahl |
-| Firmer Stuffing III | 18 | +25 % Schlagkraft | 5 | 35M → 180M | – | Firmer Stuffing II | Zahl |
-| Pillow Throw | 19 | Rechtsklick wirft das Kissen; es kommt zurück und trifft zweimal | 1 | 120M | 3 | First Filling | ★ Gefühl |
-| Long Pillowcase II | 20 | +10 % Schlagbreite und Reichweite | 3 | 150M → 430M | – | Long Pillowcase | Zahl |
-| Combo Yawn | 21 | Ab 15 Treffern ohne Pause gähnt Nod: Gegner ringsum schlafen kurz ein | 3 | 440M → 1,3B | – | Double Tap | ★ Gefühl |
-| Twin Pillows | 27 | Zweites Kissen in der anderen Hand, aus eigenem Material, eigene Füllung | 1 | 28B | 6 | Pillow Throw | ★ Gefühl |
-| Critical Fluff | 28 | WHUMP macht +60 % Schaden | 4 | 40B → 170B | – | Feather Burst | Zahl |
-| Firmer Stuffing IV | 30 | +25 % Schlagkraft | 5 | 220B → 1,1T | – | Firmer Stuffing III | Zahl |
-| Quick Wrists III | 38 | +8 % Schlagtempo | 4 | 76T → 310T | – | Quick Wrists II | Zahl |
-| Second Filling | 40 | Zwei Kissen ineinander tragen: beide wirken | 1 | 360T | 8 | Third Pocket | ★ Gefühl |
-| Firmer Stuffing V | 42 | +25 % Schlagkraft | 5 | 670T → 3,4Qa | – | Firmer Stuffing IV | Zahl |
-| Long Pillowcase III | 45 | +10 % Schlagbreite und Reichweite | 3 | 3,4Qa → 9,8Qa | – | Long Pillowcase II | Zahl |
-| Aftershock | 48 | WHUMP-Opfer platzen und treffen Nachbarn | 3 | 37Qa → 110Qa | – | Thunderclap | ★ Gefühl |
-| Body Pillow | 51 | Neues Kissen: lang, langsam, fegt den halben Bildschirm | 1 | 260Qa | 10 | Aftershock | ★ Gefühl |
-| Firmer Stuffing VI | 55 | +25 % Schlagkraft | 5 | 2,1Qi → 11Qi | – | Firmer Stuffing V | Zahl |
-| Meteor Nap | 60 | Auf jeder neuen Ebene landet Nod als Einschlag | 1 | 80Qi | 10 | Twin Pillows | ★ Gefühl |
-| Quick Wrists IV | 64 | +8 % Schlagtempo | 4 | 640Qi → 2,6Sx | – | Quick Wrists III | Zahl |
-| Pufferfish Pillow | 67 | Neues Kissen: bläht sich bei Treffern auf und platzt | 1 | 5,6Sx | 13 | Body Pillow | ★ Gefühl |
-| Firmer Stuffing VII | 68 | +25 % Schlagkraft | 5 | 6Sx → 30Sx | – | Firmer Stuffing VI | Zahl |
-| Long Pillowcase IV | 72 | +10 % Schlagbreite und Reichweite | 3 | 50Sx → 150Sx | – | Long Pillowcase III | Zahl |
-| Loose Lining | 73 | Das Material im Kissen wechselt bei jedem WHUMP | 1 | 140Sx | 12 | Long Pillowcase IV | ★ Gefühl |
-| Echo Sleeper | 79 | Ein Echo wiederholt deine Schläge 2 s später | 3 | 4,4Sp → 13Sp | 6 | Loose Lining | ★ Gefühl |
-| Firmer Stuffing VIII | 81 | +25 % Schlagkraft | 5 | 9,1Sp → 46Sp | – | Firmer Stuffing VII | Zahl |
-| Bubble Pillow | 85 | Neues Kissen: fängt Gegner in Blasen, die andere mitnehmen | 1 | 160Sp | 17 | Pufferfish Pillow | ★ Gefühl |
-| Quick Wrists V | 92 | +8 % Schlagtempo | 4 | 26Oc → 110Oc | – | Quick Wrists IV | Zahl |
-| Firmer Stuffing IX | 94 | +25 % Schlagkraft | 5 | 130Oc → 640Oc | – | Firmer Stuffing VIII | Zahl |
-| Long Pillowcase V | 100 | +10 % Schlagbreite und Reichweite | 3 | 11No → 31No | – | Long Pillowcase IV | Zahl |
-| Third Filling | 101 | Drei Kissen ineinander tragen: alle wirken | 1 | 35No | 20 | Second Filling | ★ Gefühl |
-| Firmer Stuffing X | 108 | +25 % Schlagkraft | 5 | 2,9Dc → 15Dc | – | Firmer Stuffing IX | Zahl |
-| Pillow Fort | 112 | Kissen stapeln eine Burg, die mitwächst und mitschlägt | 1 | 66Dc | 20 | Body Pillow | ★ Gefühl |
-| Every Pillow at Once | 116 | Jeder WHUMP wechselt den Kissentyp und behält das Material | 1 | 780Dc | 23 | Bubble Pillow | ★ Gefühl |
+| Firmer Stuffing | Start | Du haust 50 % fester. Frets brauchen weniger Schläge | 4 | 9 → 44 | – | – | Zahl |
+| Corner Hit | Start | Manche Schläge werden zum „WHUMP“: dreifacher Schaden. Chance +8 % | 4 | 14 → 71 | – | Firmer Stuffing | ★ Gefühl |
+| First Filling | Start | Trag nachts ein eigenes Kissen. Je nach Füllung kann dein Schlag etwas anderes. Mit Fluff fliegen Frets weg und rammen andere | 3 | 14 → 42 | – | Corner Hit | ★ Gefühl |
+| Quick Wrists | Start | Du schlägst 8 % schneller zu | 4 | 9 → 37 | – | First Filling | Zahl |
+| Long Pillowcase | 2 | Dein Schlag reicht 10 % weiter | 3 | 53 → 150 | – | Quick Wrists | Zahl |
+| Big Windup | 3 | Halte gedrückt (Maus, F oder Kringel-Knopf) und lass los: ein Schlag rund um dich herum | 1 | 200 | 1 | Long Pillowcase | ★ Gefühl |
+| Firmer Stuffing II | 7 | +25 % Schlagkraft | 5 | 2,3K → 12K | – | Firmer Stuffing | Zahl |
+| Firmer Stuffing ∞ | 9 | +12 % Schlagkraft, ohne Obergrenze | ∞ | 7,3K … ×2 | – | Firmer Stuffing II | Zahl |
+| Double Tap | 10 | Jeder 5. Schlag trifft doppelt. Mit jeder Stufe öfter: 5., 4., 3. | 3 | 21K → 60K | – | Firmer Stuffing II | ★ Gefühl |
+| Feather Burst | 13 | Ein WHUMP verschießt Federn (4, 6, 8), die weitere Frets treffen | 3 | 110K → 320K | 1 | Corner Hit | ★ Gefühl |
+| Thunderclap | 13 | Dein Rundumschlag zieht Beute heran und stößt Frets weg | 3 | 110K → 320K | – | Big Windup | ★ Gefühl |
+| Quick Wrists II | 14 | +8 % Schlagtempo | 4 | 120K → 490K | – | Quick Wrists | Zahl |
+| Firmer Stuffing III | 18 | +25 % Schlagkraft | 5 | 1,7M → 8,6M | – | Firmer Stuffing II | Zahl |
+| Pillow Throw | 19 | Wirft das Kissen (Rechtsklick oder Kissen-Knopf); es kommt zurück und trifft zweimal | 1 | 5,5M | 3 | First Filling | ★ Gefühl |
+| Long Pillowcase II | 20 | +10 % Schlagfläche | 3 | 6,9M → 20M | – | Long Pillowcase | Zahl |
+| Combo Yawn | 21 | Ab 15 Treffern ohne Pause gähnt Nod: Frets ringsum schlafen kurz ein | 3 | 21M → 62M | – | Double Tap | ★ Gefühl |
+| Twin Pillows | 27 | Zweites Kissen in der anderen Hand, aus eigenem Material, eigene Füllung | 1 | 1,1B | 6 | Pillow Throw | ★ Gefühl |
+| Critical Fluff | 28 | WHUMP macht +60 % Schaden | 4 | 1,3B → 5,3B | – | Feather Burst | Zahl |
+| Firmer Stuffing IV | 30 | +25 % Schlagkraft | 5 | 4,7B → 24B | – | Firmer Stuffing III | Zahl |
+| Quick Wrists III | 38 | +8 % Schlagtempo | 4 | 680B → 2,8T | – | Quick Wrists II | Zahl |
+| Second Filling | 40 | Zwei Kissen ineinander tragen: beide wirken | 1 | 3,5T | 8 | Third Pocket | ★ Gefühl |
+| Firmer Stuffing V | 42 | +25 % Schlagkraft | 8 | 7,2T → 120T | – | Firmer Stuffing IV | Zahl |
+| Long Pillowcase III | 45 | +10 % Schlagfläche | 3 | 42T → 120T | – | Long Pillowcase II | Zahl |
+| Aftershock | 48 | WHUMP-Opfer platzen und treffen Nachbarn | 3 | 680T → 2Qa | – | Thunderclap | ★ Gefühl |
+| Body Pillow | 51 | Neues Kissen: lang, langsam, fegt den halben Bildschirm | 1 | 4,3Qa | 10 | Aftershock | ★ Gefühl |
+| Firmer Stuffing VI | 55 | +25 % Schlagkraft | 12 | 8,9Qa → 360Qa | – | Firmer Stuffing V | Zahl |
+| Meteor Nap | 60 | Auf jeder neuen Ebene landet Nod als Einschlag | 1 | 64Qa | 10 | Twin Pillows | ★ Gefühl |
+| Quick Wrists IV | 64 | +8 % Schlagtempo | 4 | 850Qa → 3,5Qi | – | Quick Wrists III | Zahl |
+| Pufferfish Pillow | 67 | Neues Kissen: bläht sich bei Treffern auf und platzt | 1 | 13Qi | 13 | Body Pillow | ★ Gefühl |
+| Firmer Stuffing VII | 68 | +25 % Schlagkraft | 12 | 18Qi → 3,2Sx | – | Firmer Stuffing VI | Zahl |
+| Snore Choir | 70 | Traumhelfer schnarchen im Takt; Schläge im Takt sind WHUMPs | 1 | 130Qi | 14 | Helping Paws | ★ Gefühl |
+| Long Pillowcase IV | 72 | +10 % Schlagfläche | 3 | 380Qi → 1,1Sx | – | Long Pillowcase III | Zahl |
+| Loose Lining | 73 | Das Material im Kissen wechselt bei jedem WHUMP | 1 | 1,3Sx | 12 | Long Pillowcase IV | ★ Gefühl |
+| Echo Sleeper | 79 | Ein Echo wiederholt deine Schläge 2 s später | 3 | 340Sx → 990Sx | 6 | Loose Lining | ★ Gefühl |
+| Firmer Stuffing VIII | 80 | +25 % Schlagkraft | 12 | 590Sx → 100Sp | – | Firmer Stuffing VII | Zahl |
+| Bubble Pillow | 85 | Jeder vierte Treffer fängt einen Fret in einer Blase, die andere mitnimmt | 1 | 150Sp | 17 | Pufferfish Pillow | ★ Gefühl |
+| Quick Wrists V | 92 | +8 % Schlagtempo | 4 | 38Oc → 150Oc | – | Quick Wrists IV | Zahl |
+| Firmer Stuffing IX | 92 | +25 % Schlagkraft | 12 | 38Oc → 6,6No | – | Firmer Stuffing VIII | Zahl |
+| Long Pillowcase V | 100 | +10 % Schlagfläche | 3 | 2No → 5,8No | – | Long Pillowcase IV | Zahl |
+| Third Filling | 101 | Drei Kissen ineinander tragen: alle wirken | 1 | 8,3No | 20 | Second Filling | ★ Gefühl |
+| Firmer Stuffing X | 104 | +25 % Schlagkraft | 12 | 88No → 16Dc | – | Firmer Stuffing IX | Zahl |
+| Pillow Fort | 112 | Kissen stapeln eine Burg, die mitwächst und mitschlägt | 1 | 170Dc | 20 | Body Pillow | ★ Gefühl |
+| Every Pillow at Once | 116 | Jeder WHUMP wechselt den Kissentyp und behält das Material | 1 | 3,1e+3Dc | 23 | Bubble Pillow | ★ Gefühl |
+| Firmer Stuffing XI | 116 | +25 % Schlagkraft | 12 | 1,9e+3Dc → 3,4e+5Dc | – | Firmer Stuffing X | Zahl |
 
 ### Doze (Zeit & Bewegung)
 
 | Flicken | Ab | Wirkung | Level | Winks (erstes → letztes Level) | Perlen je Level | Braucht | Art |
 |---|---|---|---|---|---|---|---|
-| Deeper Breath | Start | +2 s Schlaf pro Nacht | 4 | 15 → 61 | – | Firmer Stuffing | Zahl |
-| Slipper Skates | 3 | +8 % Lauftempo | 3 | 160 → 410 | – | Deeper Breath | Zahl |
-| Soft Landing | 3 | +0,7 s Schlaf bei jeder neuen Ebene | 3 | 160 → 410 | – | Slipper Skates | Zahl |
-| Thick Pyjamas | 5 | Treffer kosten 12 % weniger Schlaf (Start: 1,5 s) | 4 | 780 → 3,2K | – | Soft Landing | Zahl |
-| Blanket Dash | 6 | Leertaste: kurzer Rutscher durch Gegner hindurch | 1 | 2,6K | 1 | Thick Pyjamas | ★ Gefühl |
-| Second Wind | 12 | Letzte 5 s: Nod wird schneller, die Musik auch | 3 | 330K → 950K | – | Blanket Dash | ★ Gefühl |
-| Deeper Breath II | 12 | +2 s Schlaf pro Nacht | 4 | 210K → 840K | – | Deeper Breath | Zahl |
-| Sliding Smack | 14 | Der Rutscher trifft alles auf dem Weg | 1 | 2,3M | 2 | Blanket Dash | ★ Gefühl |
-| Shortcut Hole | 16 | Schon besiegte Ebenen überspringen: Start 4, dann 3 Ebenen vor der nächsten neuen | 2 | 13M → 22M | 2 | Sliding Smack | ★ Gefühl |
-| Counting Sheep | 22 | Ein Schaf hüpft durchs Bild; triffst du es, gibt es Schlaf (im Mittel +0,6 s je Ebene und Level) | 3 | 820M → 2,4B | – | Shortcut Hole | ★ Gefühl |
-| Sleepwalk | 23 | Drei Sekunden ohne Treffer: Nod gleitet und zieht Schlaftrunkene mit | 1 | 1,5B | 4 | Sliding Smack | ★ Gefühl |
-| Snore Shield | 24 | Alle 12/10/8 s verpufft ein Treffer als Schnarch-Stoß | 3 | 2,8B → 8B | – | Sleepwalk | ★ Gefühl |
-| Slipper Skates II | 26 | +8 % Lauftempo | 3 | 7,5B → 19B | – | Slipper Skates | Zahl |
-| Deeper Breath III | 34 | +2 s Schlaf pro Nacht | 4 | 6,4T → 26T | – | Deeper Breath II | Zahl |
-| Night Express | 53 | Start noch näher an der nächsten neuen Ebene, übersprungene Beute zu 60 % gutgeschrieben | 3 | 930Qa → 2,7Qi | 3 | Shortcut Hole | ★ Gefühl |
-| Time Lint | 56 | Goldene Flusen lassen die Uhr 1 s stillstehen | 3 | 6,3Qi → 18Qi | – | Night Express | ★ Gefühl |
-| Slipper Skates III | 58 | +8 % Lauftempo | 3 | 14Qi → 36Qi | – | Slipper Skates II | Zahl |
-| Deeper Breath IV | 60 | +2 s Schlaf pro Nacht | 4 | 50Qi → 210Qi | – | Deeper Breath III | Zahl |
-| Deeper Breath V | 87 | +2 s Schlaf pro Nacht | 4 | 490Sp → 2Oc | – | Deeper Breath IV | Zahl |
-| Slipper Skates IV | 96 | +8 % Lauftempo | 3 | 580Oc → 1,5No | – | Slipper Skates III | Zahl |
-| Hold the Alarm | 97 | Einmal pro Nacht den Wecker festhalten: Zeit steht, Schläge laden sich auf | 1 | 1,9No | 19 | Slipper Skates IV | ★ Gefühl |
-| Dream Architect | 108 | Eigene Nächte bauen: Umgebung, Gegner und Regel wählen | 3 | 4,7Dc → 13Dc | – | Hold the Alarm | ★ Gefühl |
+| Deeper Breath | Start | Jede Nacht dauert 2 s länger | 4 | 9 → 37 | – | Firmer Stuffing | Zahl |
+| Slipper Skates | 3 | Du läufst 8 % schneller | 3 | 130 → 320 | – | Deeper Breath | Zahl |
+| Soft Landing | 3 | Jede neue Ebene schenkt dir 0,7 s Schlaf | 3 | 130 → 320 | – | Slipper Skates | Zahl |
+| Thick Pyjamas | 5 | Ein Treffer kostet 12 % weniger Schlaf (am Anfang 1,5 s) | 4 | 740 → 3K | – | Soft Landing | Zahl |
+| Blanket Dash | 6 | Rutsche ein Stück durch Frets hindurch (Leertaste oder Schuh-Knopf) | 1 | 2,1K | 1 | Thick Pyjamas | ★ Gefühl |
+| Second Wind | 12 | In den letzten 5 Sekunden der Nacht läufst du schneller | 3 | 63K → 180K | – | Blanket Dash | ★ Gefühl |
+| Deeper Breath II | 12 | +2 s Schlaf pro Nacht | 4 | 40K → 160K | – | Deeper Breath | Zahl |
+| Sliding Smack | 14 | Beim Rutschen triffst du alles, was im Weg steht | 1 | 190K | 2 | Blanket Dash | ★ Gefühl |
+| Shortcut Hole | 16 | Du darfst tiefer anfangen: 4 Ebenen vor deinem Rekord, auf Stufe 2 nur 3 davor | 2 | 680K → 1,1M | 2 | Sliding Smack | ★ Gefühl |
+| Counting Sheep | 22 | Ein Schaf hüpft durchs Bild; triffst du es, gibt es Schlaf (im Mittel +0,6 s je Ebene und Level) | 3 | 42M → 120M | – | Shortcut Hole | ★ Gefühl |
+| Sleepwalk | 23 | Drei Sekunden ohne Treffer: Nod gleitet und zieht Schlaftrunkene mit | 1 | 81M | 4 | Sliding Smack | ★ Gefühl |
+| Snore Shield | 24 | Alle 12/10/8 s verpufft ein Treffer als Schnarch-Stoß | 3 | 160M → 450M | – | Sleepwalk | ★ Gefühl |
+| Slipper Skates II | 26 | +8 % Lauftempo | 3 | 360M → 920M | – | Slipper Skates | Zahl |
+| Attic Slippers | 27 | Nod flitzt 12 % schneller über den Dachboden | 5 | 1,1B → 3,6B | – | Slipper Skates II | ★ Gefühl |
+| Deeper Breath III | 34 | +2 s Schlaf pro Nacht | 4 | 61B → 250B | – | Deeper Breath II | Zahl |
+| Night Express | 53 | Start noch näher an der nächsten neuen Ebene, übersprungene Beute zu 60 % gutgeschrieben | 3 | 7,9Qa → 23Qa | 3 | Shortcut Hole | ★ Gefühl |
+| Time Lint | 56 | Goldene Flusen lassen die Uhr 1 s stillstehen | 3 | 19Qa → 56Qa | – | Night Express | ★ Gefühl |
+| Slipper Skates III | 58 | +8 % Lauftempo | 3 | 22Qa → 56Qa | – | Slipper Skates II | Zahl |
+| Deeper Breath IV | 60 | +2 s Schlaf pro Nacht | 4 | 40Qa → 160Qa | – | Deeper Breath III | Zahl |
+| Deeper Breath V | 87 | +2 s Schlaf pro Nacht | 4 | 680Sp → 2,8Oc | – | Deeper Breath IV | Zahl |
+| Slipper Skates IV | 96 | +8 % Lauftempo | 3 | 270Oc → 700Oc | – | Slipper Skates III | Zahl |
+| Hold the Alarm | 97 | Einmal pro Nacht hält Nod den Wecker von selbst fest: Zeit steht, Schläge laden sich auf | 1 | 720Oc | 19 | Slipper Skates IV | ★ Gefühl |
+| Dream Architect | 108 | Eigene Nächte bauen: Umgebung, Frets und Regel wählen | 3 | 6,3Dc → 18Dc | – | Hold the Alarm | ★ Gefühl |
 
 ### Fluff (Beute)
 
 | Flicken | Ab | Wirkung | Level | Winks (erstes → letztes Level) | Perlen je Level | Braucht | Art |
 |---|---|---|---|---|---|---|---|
-| Static Cling | Start | +22 % Sammelradius; weniger Beute bleibt liegen | 4 | 15 → 61 | – | Firmer Stuffing | Zahl |
-| Fluffier Frets | 2 | +15 % Beute pro Gegner | 5 | 73 → 370 | – | Static Cling | Zahl |
-| Lucky Button | 4 | Selten fällt ein Knopf: 10× Beute in einem Stück | 3 | 570 → 1,6K | – | Fluffier Frets | ★ Gefühl |
-| Moonbead Eye | 6 | +25 % Mondperlen von Starken Gegnern | 3 | 1,6K → 4,1K | – | Lucky Button | Zahl |
-| Fluff Storm | 7 | Alle 40 Besiegten regnet es 3 s lang Beute | 3 | 5,3K → 15K | – | Moonbead Eye | ★ Gefühl |
-| Fluffier Frets II | 9 | +15 % Beute pro Gegner | 5 | 14K → 71K | – | Fluffier Frets | Zahl |
-| Fluffier Frets ∞ | 9 | +10 % Beute, ohne Obergrenze | ∞ | 14K … ×2 | – | Fluffier Frets II | Zahl |
-| Keen Nose | 11 | Wähle ein Material: Es fällt 25 % öfter | 3 | 120K → 360K | – | Fluffier Frets II | ★ Gefühl |
-| Snowball | 18 | Beute rollt als Ball hinter Nod her, wächst und überrollt Gegner | 1 | 56M | 3 | Fluff Storm | ★ Gefühl |
-| Fluffier Frets III | 20 | +15 % Beute pro Gegner | 5 | 150M → 760M | – | Fluffier Frets II | Zahl |
-| Lucky Button II | 22 | Knöpfe fallen 25 % öfter | 4 | 510M → 2,1B | – | Lucky Button | Zahl |
-| Bead String | 25 | Drei Starke in einer Nacht: eine Perle ist sicher | 3 | 5,1B → 15B | – | Moonbead Eye | ★ Gefühl |
-| Golden Lint | 31 | 1 von 200 Gegnern ist golden, flieht und platzt in viel Beute | 3 | 820B → 2,4T | – | Bead String | ★ Gefühl |
-| Lost & Found | 32 | Schaltet Keepsakes frei: sehr seltene Fundstücke mit eigener Wirkung | 1 | 1,9T | 6 | Bead String | ★ Gefühl |
-| Fluffier Frets IV | 32 | +15 % Beute pro Gegner | 5 | 1,2T → 6T | – | Fluffier Frets III | Zahl |
-| Moon Thread | 33 | Reine Perlen-Senke: +5 % Fundchance für Keepsakes je Level. Kostet 10 Perlen, danach je Level ×1,25 | ∞ | – | 10 … ×1,25 | Lost & Found | Komfort |
-| Avalanche | 42 | Der Beuteball teilt sich und rollt eigene Bahnen | 3 | 1,1Qa → 3,1Qa | 3 | Snowball | ★ Gefühl |
-| Fluffier Frets V | 44 | +15 % Beute pro Gegner | 5 | 2Qa → 10Qa | – | Fluffier Frets IV | Zahl |
-| Finder's Itch | 50 | +15 % Fundchance für Keepsakes | 5 | 84Qa → 550Qa | – | Lost & Found | Zahl |
-| Fluffier Frets VI | 57 | +15 % Beute pro Gegner | 5 | 7,5Qi → 38Qi | – | Fluffier Frets V | Zahl |
-| Fluffier Frets VII | 70 | +15 % Beute pro Gegner | 5 | 17Sx → 88Sx | – | Fluffier Frets VI | Zahl |
-| Fluffier Frets VIII | 83 | +15 % Beute pro Gegner | 5 | 30Sp → 150Sp | – | Fluffier Frets VII | Zahl |
-| Keepsake Shelf | 88 | +1 Platz für Fundstücke | 3 | 1,7Oc → 5Oc | – | Lost & Found | ★ Gefühl |
-| Fluffier Frets IX | 96 | +15 % Beute pro Gegner | 5 | 580Oc → 2,9No | – | Fluffier Frets VIII | Zahl |
-| Fluffier Frets X | 110 | +15 % Beute pro Gegner | 5 | 11Dc → 55Dc | – | Fluffier Frets IX | Zahl |
+| Static Cling | Start | Beute fliegt dir aus 22 % mehr Entfernung zu | 4 | 9 → 37 | – | Firmer Stuffing | Zahl |
+| Fluffier Frets | 2 | Jeder Fret lässt 15 % mehr Beute fallen | 5 | 53 → 270 | – | Static Cling | Zahl |
+| Lucky Button | 4 | Manchmal fällt ein Glücksknopf: zehnmal so viel Beute auf einmal | 3 | 490 → 1,4K | – | Fluffier Frets | ★ Gefühl |
+| Moonbead Eye | 6 | +25 % Mondperlen von starken Frets | 3 | 1,3K → 3,4K | – | Lucky Button | Zahl |
+| Fluff Storm | 7 | Nach je 40 besiegten Frets regnet es 3 s lang Beute | 3 | 3,7K → 11K | – | Moonbead Eye | ★ Gefühl |
+| Fluffier Frets II | 9 | +15 % Beute pro Fret | 5 | 7,3K → 37K | – | Fluffier Frets | Zahl |
+| Fluffier Frets ∞ | 9 | +10 % Beute, ohne Obergrenze | ∞ | 7,3K … ×2 | – | Fluffier Frets II | Zahl |
+| Keen Nose | 11 | Such dir ein Material aus. Es fällt 25 % öfter | 3 | 36K → 100K | – | Fluffier Frets II | ★ Gefühl |
+| Snowball | 18 | Beute rollt als Ball hinter Nod her, wächst und überrollt Frets | 1 | 2,7M | 3 | Fluff Storm | ★ Gefühl |
+| Fluffier Frets III | 20 | +15 % Beute pro Fret | 5 | 6,9M → 35M | – | Fluffier Frets II | Zahl |
+| Lucky Button II | 22 | Knöpfe fallen 25 % öfter | 4 | 42M → 170M | – | Lucky Button | ★ Gefühl |
+| Bead String | 25 | Drei Starke in einer Nacht: eine Perle ist sicher | 3 | 300M → 880M | – | Moonbead Eye | ★ Gefühl |
+| Loose Change | 27 | Kunden verlieren Winks auf dem Dachboden. Lauf darüber, dann gehören sie dir | 6 | 1,1B → 4,9B | – | Bead String | ★ Gefühl |
+| Golden Lint | 31 | 1 von 200 Frets ist golden, flieht und platzt in viel Beute | 3 | 14B → 41B | – | Bead String | ★ Gefühl |
+| Lost & Found | 32 | Ab jetzt lassen starke Frets seltene Fundstücke mit eigener Wirkung fallen | 1 | 27B | 6 | Bead String | ★ Gefühl |
+| Fluffier Frets IV | 32 | +15 % Beute pro Fret | 5 | 17B → 85B | – | Fluffier Frets III | Zahl |
+| Moon Thread | 33 | +5 % Fundchance für Fundstücke je Stufe, kostet nur Mondperlen | ∞ | – | 10 … ×1,25 | Lost & Found | Komfort |
+| Pearl Tea | 35 | Jeder fünfte erfüllte Wunsch bringt eine Mondperle extra, später öfter | 3 | 180B → 390B | – | Loose Change | ★ Gefühl |
+| Best Friends | 40 | Stammkunden mit fünf Herzen erzählen es weiter: Jeder hebt deinen Verkaufspreis um 1 % | 5 | 3,5T → 12T | – | Pearl Tea | ★ Gefühl |
+| Avalanche | 42 | Der Beuteball teilt sich und rollt eigene Bahnen | 3 | 11T → 33T | 3 | Snowball | ★ Gefühl |
+| Fluffier Frets V | 44 | +15 % Beute pro Fret | 8 | 23T → 400T | – | Fluffier Frets IV | Zahl |
+| Finder's Itch | 50 | +15 % Fundchance für Fundstücke | 5 | 2Qa → 13Qa | – | Lost & Found | Zahl |
+| Fluffier Frets VI | 63 | +15 % Beute pro Fret | 12 | 400Qa → 16Qi | – | Fluffier Frets V | Zahl |
+| Fluffier Frets VII | 76 | +15 % Beute pro Fret | 12 | 10Sx → 1,8Sp | – | Fluffier Frets VI | Zahl |
+| Fluffier Frets VIII | 88 | +15 % Beute pro Fret | 12 | 1,9Oc → 330Oc | – | Fluffier Frets VII | Zahl |
+| Keepsake Shelf | 88 | Je Level steht ein Fundstück auf dem Nähtisch und lockt Kunden an: +15 % Verkaufspreis, für seltene +25 % | 3 | 3Oc → 8,6Oc | – | Lost & Found | ★ Gefühl |
+| Fluffier Frets IX | 100 | +15 % Beute pro Fret | 12 | 2No → 350No | – | Fluffier Frets VIII | Zahl |
+| Fluffier Frets X | 112 | +15 % Beute pro Fret | 12 | 110Dc → 1,9e+4Dc | – | Fluffier Frets IX | Zahl |
+| Fluffier Frets XI | 124 | +15 % Beute pro Fret | 12 | 5,9e+5Dc → 1,0e+8Dc | – | Fluffier Frets X | Zahl |
 
 ### Stitchery (Werkstatt)
 
 | Flicken | Ab | Wirkung | Level | Winks (erstes → letztes Level) | Perlen je Level | Braucht | Art |
 |---|---|---|---|---|---|---|---|
-| Neat Stitches | Start | +15 % Verkaufspreis | 5 | 15 → 76 | – | Firmer Stuffing | Zahl |
-| Faster Needle | 3 | Kissen stopfen 20 % schneller | 4 | 160 → 660 | – | Neat Stitches | Zahl |
-| Perfect Knot | 5 | Ein Prachtkissen pro Nacht: im richtigen Moment klicken für doppelten Preis. Freiwillig | 3 | 1,2K → 3,6K | – | Faster Needle | ★ Gefühl |
-| Second Pocket | 6 | Das getragene Kissen wirkt mit zwei Materialien zugleich | 1 | 2,6K | – | Perfect Knot | ★ Gefühl |
-| Neat Stitches II | 8 | +15 % Verkaufspreis | 5 | 6,8K → 35K | – | Neat Stitches | Zahl |
-| Regulars | 9 | Stammkunden mit Wünschen; erfüllte Wünsche zahlen 2× | 4 | 23K → 110K | – | Neat Stitches II | ★ Gefühl |
-| Neat Stitches ∞ | 9 | +10 % Verkaufspreis, ohne Obergrenze | ∞ | 14K … ×2 | – | Neat Stitches II | Zahl |
-| Rag Mill | 15 | Macht überschüssiges Material von selbst 3:1 zu fehlendem. Nichts wird wertlos | 1 | 3,9M | – | Regulars | Komfort |
-| Helping Paws | 16 | Ein Traumhelfer stopft allein; Level 2 verkauft auch | 2 | 8,1M → 14M | 1 | Rag Mill | Komfort |
-| Third Pocket | 17 | Das getragene Kissen wirkt mit drei Materialien zugleich | 1 | 27M | 3 | Second Pocket | ★ Gefühl |
-| Neat Stitches III | 19 | +15 % Verkaufspreis | 5 | 72M → 370M | – | Neat Stitches II | Zahl |
-| Display Window | 20 | Ein Kissen ausstellen: Diese Sorte zahlt mehr, solange du wechselst | 4 | 240M → 1,2B | – | Neat Stitches III | ★ Gefühl |
-| Bulk Order | 23 | Großauftrag über mehrere Nächte, der auch alte Materialien braucht | 3 | 1,5B → 4,4B | – | Regulars | ★ Gefühl |
-| Neat Stitches IV | 31 | +15 % Verkaufspreis | 5 | 510B → 2,6T | – | Neat Stitches III | Zahl |
-| Second Machine | 34 | Stopfen läuft während der nächsten Nacht weiter | 1 | 6,4T | 6 | Helping Paws | Komfort |
-| Neat Stitches V | 43 | +15 % Verkaufspreis | 5 | 1,1Qa → 5,8Qa | – | Neat Stitches IV | Zahl |
-| Masterpiece | 44 | Sehr selten gelingt ein Meisterstück: verkaufen oder als dauerhaft als Waffe behalten | 3 | 3,2Qa → 9,1Qa | 4 | Neat Stitches V | ★ Gefühl |
-| Neat Stitches VI | 56 | +15 % Verkaufspreis | 5 | 4Qi → 20Qi | – | Neat Stitches V | Zahl |
-| Showpiece Rack | 58 | Zwei Prachtkissen pro Nacht, eines darf ein Geschenk sein: Stammkunden zahlen es später dreifach zurück | 1 | 23Qi | 12 | Perfect Knot | ★ Gefühl |
-| Neat Stitches VII | 69 | +15 % Verkaufspreis | 5 | 10Sx → 51Sx | – | Neat Stitches VI | Zahl |
-| Favourite Patch | 76 | Ein Flicken pro Level darf sein Maximum überschreiten | 3 | 730Sx → 2,1Sp | – | Neat Stitches VII | ★ Gefühl |
-| Row Bonus | 82 | Volle Flicken-Reihen geben doppelten Reihen-Bonus | 3 | 27Sp → 77Sp | – | Favourite Patch | ★ Gefühl |
-| Neat Stitches VIII | 82 | +15 % Verkaufspreis | 5 | 17Sp → 84Sp | – | Neat Stitches VII | Zahl |
-| Reversible Quilt | 91 | Die Decke umdrehen: zweites Muster mit eigenen Reihen-Boni | 1 | 19Oc | 15 | Neat Stitches VIII | ★ Gefühl |
-| Neat Stitches IX | 95 | +15 % Verkaufspreis | 5 | 280Oc → 1,4No | – | Neat Stitches VIII | Zahl |
-| Neat Stitches X | 109 | +15 % Verkaufspreis | 5 | 5,7Dc → 29Dc | – | Neat Stitches IX | Zahl |
+| Neat Stitches | Start | Kunden zahlen 15 % mehr | 5 | 9 → 46 | – | Firmer Stuffing | Zahl |
+| Faster Needle | 3 | Aus derselben Beute werden 8 % mehr Kissen | 4 | 130 → 520 | – | Neat Stitches | Zahl |
+| Perfect Knot | 5 | Ein teures Kissen wird zum Prachtkissen. Tippe im richtigen Moment und es bringt doppelt so viel. Je Stufe eins mehr | 3 | 1,2K → 3,4K | – | Faster Needle | ★ Gefühl |
+| Second Pocket | 6 | Dein getragenes Kissen bekommt eine zweite Füllung. Beide wirken zugleich | 1 | 2,1K | – | Perfect Knot | ★ Gefühl |
+| Neat Stitches II | 8 | +15 % Verkaufspreis | 5 | 4,1K → 21K | – | Neat Stitches | Zahl |
+| Regulars | 9 | Ein Kunde mehr darf sich etwas wünschen. Wünsche zahlen viel besser als der normale Verkauf | 4 | 12K → 58K | – | Neat Stitches II | ★ Gefühl |
+| Neat Stitches ∞ | 9 | +10 % Verkaufspreis, ohne Obergrenze | ∞ | 7,3K … ×2 | – | Neat Stitches II | Zahl |
+| Rag Mill | 15 | Zu viel von einem Material? 3 davon werden zu 1, das dir fehlt | 1 | 210K | – | Regulars | Komfort |
+| Helping Paws | 16 | Ein Helfer näht für dich mit. Auf Stufe 2 verkauft er auch | 2 | 420K → 720K | 1 | Rag Mill | Komfort |
+| Third Pocket | 17 | Das getragene Kissen wirkt mit drei Materialien zugleich | 1 | 1,4M | 3 | Second Pocket | ★ Gefühl |
+| Neat Stitches III | 19 | +15 % Verkaufspreis | 5 | 3,4M → 17M | – | Neat Stitches II | Zahl |
+| Display Window | 20 | Ein Kissen ausstellen: Diese Sorte zahlt mehr, solange du wechselst | 4 | 11M → 54M | – | Neat Stitches III | ★ Gefühl |
+| Bulk Order | 23 | Großauftrag über mehrere Nächte, der auch alte Materialien braucht | 3 | 81M → 230M | – | Regulars | ★ Gefühl |
+| Armful | 26 | Auf dem Dachboden greift Nod gleich mehrere Kissen oder Stoffe auf einmal | 4 | 580M → 1,4B | – | Bulk Order | ★ Gefühl |
+| Tip Jar | 28 | Auf dem Tresen steht ein Trinkgeldglas. Ist alles verkauft, kippst du es aus: +5 % der Einnahmen | 8 | 2,1B → 17B | – | Armful | ★ Gefühl |
+| Twin Needle | 29 | Die Nähmaschine macht mehrere Kissen gleichzeitig fertig | 3 | 3,9B → 7,7B | – | Armful | ★ Gefühl |
+| Guest Book | 31 | Stammkunden können ein Herz mehr sammeln. Jedes Herz: 5 % mehr Lohn für ihre Wünsche | 3 | 14B → 28B | – | Tip Jar | ★ Gefühl |
+| Neat Stitches IV | 31 | +15 % Verkaufspreis | 5 | 8,9B → 45B | – | Neat Stitches III | Zahl |
+| Smooth Pedal | 32 | Die Nähmaschine surrt: Sie näht 25 % schneller | 5 | 27B → 89B | – | Twin Needle | ★ Gefühl |
+| Big Backpack | 33 | Der Helfer trägt zwei Kissen mehr und läuft schneller | 5 | 51B → 170B | – | Twin Needle | ★ Gefühl |
+| Second Machine | 34 | Stopfen läuft während der nächsten Nacht weiter | 1 | 61B | 6 | Helping Paws | Komfort |
+| Golden Thread | 36 | Jeden Morgen ist ein Kissen aus Goldfaden. Es bringt 5 % der Einnahmen extra | 6 | 330B → 1,5T | – | Guest Book | ★ Gefühl |
+| Regulars II | 39 | Noch ein Kunde mehr darf sich etwas wünschen | 2 | 1,9T → 3,3T | – | Guest Book | ★ Gefühl |
+| Dinner Bell | 37 | Ein kleines Glöckchen am Tresen: Kunden greifen 25 % schneller zu | 5 | 600B → 2T | – | Golden Thread | ★ Gefühl |
+| Second Helper | 38 | Ein zweiter kleiner Bär zieht ein und trägt mit | 1 | 1,1T | 4 | Big Backpack | ★ Gefühl |
+| Neat Stitches V | 43 | +15 % Verkaufspreis | 8 | 13T → 220T | – | Neat Stitches IV | Zahl |
+| Night Porter | 42 | Was beim Schlafengehen noch herumliegt, nähen und verkaufen die Helfer für dich | 1 | 7,2T | 4 | Second Helper | Komfort |
+| Rush Hour | 43 | Liegen viele Kissen auf dem Tresen, kaufen mehrere Kunden auf einmal | 3 | 21T → 40T | – | Golden Thread | ★ Gefühl |
+| Masterpiece | 44 | Sehr selten gelingt ein Meisterstück: verkaufen oder dauerhaft als Waffe behalten | 3 | 37T → 110T | 4 | Neat Stitches V | ★ Gefühl |
+| Full Counter | 46 | Bunte Auswahl: Ab der fünften Kissensorte zahlen alle je Sorte 3 % mehr | 6 | 150T → 650T | – | Rush Hour | ★ Gefühl |
+| Neat Stitches VI | 58 | +15 % Verkaufspreis | 12 | 22Qa → 890Qa | – | Neat Stitches V | Zahl |
+| Showpiece Rack | 58 | Zwei Prachtkissen pro Nacht, eines als Geschenk: Stammkunden zahlen es später dreifach | 1 | 35Qa | 12 | Perfect Knot | ★ Gefühl |
+| Neat Stitches VII | 72 | +15 % Verkaufspreis | 12 | 380Qi → 68Sx | – | Neat Stitches VI | Zahl |
+| Favourite Patch | 76 | Je Level ein Liebling: Ein voller Flicken mit Zahlenwert darf zwei Stufen über sein Maximum | 3 | 17Sx → 48Sx | – | Neat Stitches VII | ★ Gefühl |
+| Row Bonus | 82 | Jede volle Reihe gibt je Level +2 % Beute und Verkaufspreis. Fünf Flicken eines Bereichs sind eine Reihe, volle leuchten golden | 3 | 7,1Sp → 20Sp | – | Favourite Patch | ★ Gefühl |
+| Neat Stitches VIII | 84 | +15 % Verkaufspreis | 12 | 33Sp → 5,8Oc | – | Neat Stitches VII | Zahl |
+| Reversible Quilt | 91 | Jede volle Reihe gibt +2 % mehr. Und du kannst die Decke umdrehen: Hinten geben die Reihen Schlagkraft statt Beute und Verkaufspreis | 1 | 37Oc | 15 | Neat Stitches VIII | ★ Gefühl |
+| Neat Stitches IX | 96 | +15 % Verkaufspreis | 12 | 270Oc → 48No | – | Neat Stitches VIII | Zahl |
+| Neat Stitches X | 108 | +15 % Verkaufspreis | 12 | 3,9Dc → 690Dc | – | Neat Stitches IX | Zahl |
+| Neat Stitches XI | 120 | +15 % Verkaufspreis | 12 | 3,3e+4Dc → 5,9e+6Dc | – | Neat Stitches X | Zahl |
 
 ### Frets (Gegner)
 
 | Flicken | Ab | Wirkung | Level | Winks (erstes → letztes Level) | Perlen je Level | Braucht | Art |
 |---|---|---|---|---|---|---|---|
-| Restless Night | 3 | +12 % Gegner | 4 | 160 → 660 | – | Firmer Stuffing | Zahl |
-| Big Frets | 5 | Starke Gegner erscheinen öfter; sie tragen Mondperlen | 3 | 1,2K → 3,6K | – | Restless Night | ★ Gefühl |
-| Bunched Up | 8 | Gegner kommen in Knäueln, ideal für breite Schläge | 3 | 11K → 32K | – | Big Frets | ★ Gefühl |
-| Thin Seams | 9 | Gegner haben 9 % weniger Leben | 4 | 14K → 58K | – | Bunched Up | Zahl |
-| Fret Parade | 15 | Einmal pro Nacht zieht eine Parade durchs Bild: dicht, bunt, lohnend | 1 | 6,2M | 2 | Thin Seams | ★ Gefühl |
-| Restless Night II | 17 | +12 % Gegner | 4 | 17M → 69M | – | Restless Night | Zahl |
-| Loose Threads | 18 | Ein markierter Gegner reißt beim Platzen seine Nachbarn mit auf | 1 | 56M | 3 | Restless Night II | ★ Gefühl |
-| Royal Chests | 25 | Truhen stehen jede Nacht wieder da: härter, reicher, und Frets eilen zur Verteidigung | 3 | 5,1B → 15B | 3 | Big Frets | ★ Gefühl |
-| Tangle | 29 | Gegner verknoten sich: Schaden springt über den Faden | 3 | 150B → 440B | – | Loose Threads | ★ Gefühl |
-| Restless Night III | 40 | +12 % Gegner | 4 | 230T → 930T | – | Restless Night II | Zahl |
-| Rare Breeds | 46 | Seltene Varianten mit eigenem Verhalten und eigener Beute | 3 | 10Qa → 30Qa | 4 | Big Frets | ★ Gefühl |
-| Overcrowded | 64 | Kein Nachschub-Limit mehr: Wer schnell genug ist, bekommt immer mehr | 1 | 1Sx | 10 | Restless Night II | ★ Gefühl |
-| Restless Night IV | 66 | +12 % Gegner | 4 | 2Sx → 8,4Sx | – | Restless Night III | Zahl |
-| Night Terror Pact | 94 | Freiwillige Erschwernisse wählen, jede erhöht die Beute | 5 | 200Oc → 1,7No | 8 | Restless Night IV | ★ Gefühl |
-| Restless Night V | 98 | +12 % Gegner | 4 | 2,5No → 10No | – | Restless Night IV | Zahl |
-| Unravel | 104 | Alle 100 Besiegten reißt ein Faden durchs Bild: alle Gegner hängen daran | 3 | 310No → 890No | 10 | Night Terror Pact | ★ Gefühl |
-
+| Loose Hinges | 1 | Die Falltür geht früher auf: 6 % weniger Frets nötig | 5 | 22 → 180 | – | Firmer Stuffing | Zahl |
+| Restless Night | 3 | Es kommen 12 % mehr Frets. Mehr Frets, mehr Beute | 4 | 130 → 520 | – | Firmer Stuffing | Zahl |
+| Big Frets | 5 | Starke Frets kommen öfter. Nur sie tragen Mondperlen | 3 | 1,2K → 3,4K | – | Restless Night | ★ Gefühl |
+| Bunched Up | 8 | Frets kommen in kleinen Gruppen. So triffst du viele mit einem Schlag | 3 | 6,6K → 19K | – | Big Frets | ★ Gefühl |
+| Loose Hinges II | 8 | Die Falltür geht früher auf: 6 % weniger Frets nötig | 5 | 4,1K → 35K | – | Loose Hinges | Zahl |
+| Thin Seams | 9 | Frets halten 9 % weniger aus | 4 | 7,3K → 30K | – | Bunched Up | Zahl |
+| Fret Parade | 15 | Einmal pro Nacht zieht eine lange Reihe bunter Frets vorbei. Viel Beute auf einen Haufen | 1 | 340K | 2 | Thin Seams | ★ Gefühl |
+| Loose Hinges III | 18 | Die Falltür geht früher auf: 6 % weniger Frets nötig | 4 | 1,7M → 8,4M | – | Loose Hinges II | Zahl |
+| Restless Night II | 17 | Es kommen 12 % mehr Frets. Ist das Zimmer voll, lässt jeder mehr Beute fallen | 4 | 850K → 3,5M | – | Restless Night | Zahl |
+| Loose Threads | 18 | Ein markierter Fret reißt alle neben sich mit, wenn er platzt | 1 | 2,7M | 3 | Restless Night II | ★ Gefühl |
+| Royal Chests | 25 | Truhen stehen jede Nacht wieder da: härter, reicher, und Frets eilen zur Verteidigung | 3 | 300M → 880M | 3 | Big Frets | ★ Gefühl |
+| Tangle | 29 | Frets verknoten sich: Schaden springt über den Faden | 3 | 3,9B → 11B | – | Loose Threads | ★ Gefühl |
+| Odd Jobs | 30 | Jede erledigte Aufgabe bringt eine Mondperle mehr | 3 | 7,5B → 16B | – | Royal Chests | ★ Gefühl |
+| Restless Night III | 40 | +12 % Frets. Ab dem Doppelten lässt jeder mehr Beute fallen | 4 | 2,2T → 9T | – | Restless Night II | Zahl |
+| Fetch! | 44 | Deine Mitbewohner sammeln verlorene Winks ein. Jeder ist ein Drittel mehr wert | 4 | 37T → 92T | – | Restless Night III + Loose Change | ★ Gefühl |
+| Rare Breeds | 46 | Seltene Varianten mit eigenem Verhalten und eigener Beute | 3 | 150T → 420T | 4 | Big Frets | ★ Gefühl |
+| Overcrowded | 64 | Viel mehr Frets auf einmal: Wer schnell genug ist, bekommt immer mehr | 1 | 1,4Qi | 10 | Restless Night II | ★ Gefühl |
+| Restless Night IV | 66 | +12 % Frets. Ab dem Doppelten lässt jeder mehr Beute fallen | 4 | 3,9Qi → 16Qi | – | Restless Night III | Zahl |
+| Night Terror Pact | 94 | Freiwillige Erschwernisse wählen, jede erhöht die Beute | 5 | 160Oc → 1,4No | 8 | Restless Night IV | ★ Gefühl |
+| Restless Night V | 98 | +12 % Frets. Ab dem Doppelten lässt jeder mehr Beute fallen | 4 | 740Oc → 3No | – | Restless Night IV | Zahl |
+| Unravel | 104 | Alle 100 Besiegten (höhere Stufen: früher) reißt ein Faden durchs Bild: alle Frets hängen daran | 3 | 140No → 410No | 10 | Night Terror Pact | ★ Gefühl |
 <!-- /QUILT -->
 
 ## 6. Keepsakes: extrem seltene Fundstücke
@@ -266,16 +331,16 @@ Starke Frets können ein Fundstück tragen. Weicher Pechschutz ab dem Erwartungs
 |---|---|---|---|---|
 | Lost Left Sock | Odd | 1 : 60 | 150 | Socklings lassen doppelt Beute fallen |
 | Bent Safety Pin | Odd | 1 : 60 | 150 | Der erste Schlag jeder Nacht ist ein WHUMP |
-| Night-Light Stub | Odd | 1 : 60 | 150 | Starke Gegner sind durch Wände und Nebel sichtbar, +10 % Mondperlen |
+| Night-Light Stub | Odd | 1 : 60 | 150 | Starke Frets lassen 10 % mehr Mondperlen fallen |
 | Chewed Pencil | Odd | 1 : 60 | 150 | Kundenwünsche zeigen ihren besten Preis vorab |
 | Warm Pebble | Odd | 1 : 60 | 150 | +3 s Schlaf in der ersten Ebene |
-| Squeaky Duck | Odd | 1 : 60 | 150 | Treffer, die dich erwischen, schubsen alle Gegner weg |
-| Marble of Marbles | Rare | 1 : 400 | 1.000 | Knöpfe rollen und schlagen Gegner um |
+| Squeaky Duck | Odd | 1 : 60 | 150 | Treffer, die dich erwischen, schubsen alle Frets weg |
+| Marble of Marbles | Rare | 1 : 400 | 1.000 | Knöpfe rollen und schlagen Frets um |
 | Borrowed Umbrella | Rare | 1 : 400 | 1.000 | Beute-Regen dauert doppelt so lang |
 | Half a Whistle | Rare | 1 : 400 | 1.000 | Das Schaf kommt immer zu zweit |
-| Unposted Letter | Rare | 1 : 400 | 1.000 | Jeder zehnte Kunde zahlt das Zehnfache |
+| Unposted Letter | Rare | 1 : 400 | 1.000 | Jeder zehnte Kunde zahlt das Vierfache |
 | Tin Moon | Rare | 1 : 400 | 1.000 | Rundumschläge ziehen Beute aus dem ganzen Bild an |
-| Tangled Kite | Rare | 1 : 400 | 1.000 | Der Rutscher hinterlässt eine Schnur, an der Gegner hängen bleiben |
+| Tangled Kite | Rare | 1 : 400 | 1.000 | Der Rutscher hinterlässt eine Schnur, an der Frets hängen bleiben |
 <!-- /KEEP -->
 
 ## 7. Die ersten 30 Minuten
@@ -284,13 +349,13 @@ Aus dem Modelllauf „normal“. Der erste echte Test entscheidet.
 <!-- START -->
 | Minute | Ebene geschafft | Neue Rezepte | Neue Mechaniken |
 |---|---|---|---|
-| 0-2 | 2 | Tiny Pillow, Puffy Pillow | – |
-| 2-5 | 3 | – | Corner Hit, First Filling |
-| 5-10 | 7 | Sock Pillow, Striped Bolster | Snooze Button |
-| 10-15 | 9 | – | Lucky Button, Big Windup, Perfect Knot, Big Frets, Second Pocket |
-| 15-20 | 9 | – | Blanket Dash, Fluff Storm |
-| 20-25 | 12 | Knitted Pillow, Cable-Knit Cushion | Bunched Up, Regulars |
-| 25-30 | 13 | – | Double Tap, Keen Nose |
+| 0-2 | 1 | Tiny Pillow | Corner Hit, First Filling |
+| 2-5 | 3 | Puffy Pillow | – |
+| 5-10 | 7 | Sock Pillow, Striped Bolster | Big Windup, Lucky Button, Perfect Knot |
+| 10-15 | 8 | – | Second Pocket, Big Frets, Fluff Storm, Blanket Dash, Bunched Up |
+| 15-20 | 9 | – | Regulars |
+| 20-25 | 12 | Knitted Pillow, Cable-Knit Cushion | Double Tap, Keen Nose, Second Wind |
+| 25-30 | 14 | – | Feather Burst, Thunderclap, Sliding Smack |
 <!-- /START -->
 
 Die allererste Minute ohne Menü und Text: Nod steht im Zimmer, drei Dust Bunnies wackeln heran, ein Klick genügt. Nach 20 Sekunden klingelt der Wecker, das erste Kissen wird verkauft, und genau ein Flicken ist schon bezahlbar.
@@ -315,22 +380,22 @@ Reine Spielzeit je Spielertyp:
 
 | | gemütlich | normal | geübt |
 |---|---|---|---|
-| Käufe in 30 min | 77 | 111 | 131 |
-| Ebene 2 geschafft | 5,4 min | 0,5 min | 0,5 min |
-| Ebene 6 geschafft | 18,1 min | 9,5 min | 8,2 min |
-| Ebene 11 geschafft | 38,1 min | 21,7 min | 14,4 min |
-| Ebene 16 geschafft | 57,7 min | 36,9 min | 31,6 min |
-| Ebene 21 geschafft | 84,5 min | 60,4 min | 50,4 min |
-| Welt 1 geschafft (Ebene 25) | 1,9 h | 81,3 min | 69,6 min |
-| Welt 2 geschafft (Ebene 50) | 9,0 h | 7,1 h | 6,1 h |
-| Welt 3 geschafft (Ebene 75) | 17,3 h | 13,4 h | 11,3 h |
-| Welt 4 geschafft (Ebene 100) | 27,1 h | 20,9 h | 17,7 h |
-| Welt 5 geschafft (Ebene 125) | 38,7 h | 30,0 h | 25,2 h |
-| längste Kaufpause bis 30 min | 1,0 min | 1,3 min | 1,2 min |
-| längste Kaufpause bis Ebene 125 | 24,1 min | 18,4 min | 15,1 min |
-| längste Zeit auf einer Ebene | 52,4 min | 43,4 min | 36,9 min |
-| längste Zeit ohne neue Mechanik | 3,3 h | 2,1 h | 1,9 h |
-| letzte neue Mechanik | 36,4 h | 28,1 h | 23,7 h |
+| Käufe in 30 min | 108 | 156 | 171 |
+| Ebene 2 geschafft | 5,8 min | 2,5 min | 1,9 min |
+| Ebene 6 geschafft | 13,9 min | 8,6 min | 6,2 min |
+| Ebene 11 geschafft | 38,1 min | 22,6 min | 17,1 min |
+| Ebene 16 geschafft | 70,5 min | 31,5 min | 26,4 min |
+| Ebene 21 geschafft | 1,9 h | 63,7 min | 46,3 min |
+| Welt 1 geschafft (Ebene 25) | 2,2 h | 69,9 min | 50,3 min |
+| Welt 2 geschafft (Ebene 50) | 3,6 h | 1,8 h | 85,7 min |
+| Welt 3 geschafft (Ebene 75) | 4,3 h | 2,3 h | 1,9 h |
+| Welt 4 geschafft (Ebene 100) | 4,6 h | 2,6 h | 2,2 h |
+| Welt 5 geschafft (Ebene 125) | 4,9 h | 2,9 h | 2,4 h |
+| längste Kaufpause bis 30 min | 1,1 min | 1,5 min | 1,5 min |
+| längste Kaufpause bis Ebene 125 | 4,9 min | 2,8 min | 2,6 min |
+| längste Zeit auf einer Ebene | 14,3 min | 13,8 min | 11,4 min |
+| längste Zeit ohne neue Mechanik | 27,3 min | 21,1 min | 21,0 min |
+| letzte neue Mechanik | 6,0 h | 4,1 h | 3,7 h |
 <!-- /SIM -->
 
 - **Was das Modell nicht weiß:** Mechaniken stehen mit geschätzten Faktoren darin. Material-Wirkungen, Fundstücke und Reihen-Boni fehlen, das echte Spiel wird dadurch eher schneller. Der simulierte Spieler kauft fast perfekt und spielt ohne Pause.
