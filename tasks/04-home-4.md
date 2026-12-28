@@ -14,6 +14,13 @@ Regeln wie bisher. Zuerst `claude/inspiring-einstein-0i56pt` einmischen (enthäl
 - [x] 5. Welt 3, nur mit `WORLDS` ab 3: Showpiece Rack (t19) mit Wahl Knoten oder Verschenken, fünf neue Kunden (Ebene 50 bis 70), fünf Tischsachen (Ebene 55 bis 75), Sätze und Werte für die fünf neuen Stoffe. t18, t20, f20, f21 sind Zahl-Flicken und waren schon da.
 
 
+### Funde aus Prüfrunde 2
+- [x] R3: Auf Karten mit Auswahl steht „Auftrennen“ am Handy oben neben der Stufe. Der Name des Zweigs entfällt dort.
+- [x] R4: Liegt unter dem Rand der Abrechnung noch etwas, steht dort „Wünsche und Großauftrag ▾“. Ein Tipp springt hin.
+- [x] R5: Öffnet sich die Auswahlleiste, rückt der Raum hoch. Nod, sein Kissen und der Helfer bleiben frei.
+- [x] R6: Die Decke räumt ihre Lauscher beim Verlassen selbst weg. Fünf Runden Decke → Werkstatt ohne Tastendruck: die Zahl bleibt gleich.
+- Angesehen bei 915×412 und 740×360, R3 bis R5 auch bei 1280×720.
+
 ### Welt 3: Entscheidungen, Prüfung, Offenes
 - Ein Geschenk kommt immer nach drei Nächten dreifach zurück, ohne Geschick. Der Knoten zahlt sofort, aber nur, wenn er sitzt. Das zweite Prachtkissen besteht aus den nächstteuersten Kissen (`showpiece(r, S, skip)`), Geschenke liegen in `st.gifts`.
 - Geprüft: 184 Tests grün, `test/home4.test.mjs` läuft von selbst auch mit `TTD_WORLDS=3`. Im Browser mit `?worlds=3` angesehen: 1280×720, 915×412, 740×360, Ebene 56 und 75, beide Wege der Karte, Dankeschön-Zeile. Mit `WORLDS = 2` die Werkstatt auf Ebene 50 bei 915×412 noch einmal angesehen: unverändert.
