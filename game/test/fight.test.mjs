@@ -17,7 +17,7 @@ test('w6 Big Windup: 0,7 s halten, Loslassen trifft rundum', () => {
   const a = run(N, .35, { x:0, y:0, charge:true }); assert.ok(N.nod.charge > .4 && N.nod.charge < .6); assert.equal(of(a, 'charge').length, 1);
   const b = run(N, .4, { x:0, y:0, charge:true }); assert.equal(N.nod.charge, 1); assert.equal(of(b, 'charge')[0].full, true); assert.equal(of([...a, ...b], 'spin').length, 0);
   const before = hits.map(e => e.hp); const c = run(N, .05); const [spin] = of(c, 'spin'); assert.ok(spin && spin.r > 140 && Number.isFinite(spin.x + spin.y));
-  hits.forEach((e, i) => assert.ok(before[i] - e.hp > M.dmg * 2.5, 'Treffer ' + i)); assert.equal(far.hp, 1e9); assert.equal(N.nod.charge, 0); });
+  hits.forEach((e, i) => assert.ok(before[i] - e.hp > M.dmg * 1.9, 'Treffer ' + i)); assert.equal(far.hp, 1e9); assert.equal(N.nod.charge, 0); });
 
 test('w6: zu früh losgelassen oder nicht gekauft passiert nichts', () => {
   const N = night({ w6:1 }); assert.equal(of([...run(N, .4, { x:0, y:0, charge:true }), ...run(N, .2)], 'spin').length, 0); assert.equal(N.nod.charge, 0);

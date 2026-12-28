@@ -1,7 +1,7 @@
 // Nods Können: Schlag, Rundumschlag (Big Windup) und Rutscher (Blanket Dash).
 import { M } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, PILLOW } from './pillow.js';
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
-export const WINDUP = { time:.7, hold:.15, radius:150, dmg:3, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
+export const WINDUP = { time:.7, hold:.15, radius:150, dmg:2.2, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
 export const DASH = { time:.18, speed:920, cd:1.4, safe:.3 };
 // Trefferhalt: kurz je Treffer, aber aus einem Vorrat, der nur langsam nachfüllt. So steht nie mehr als ein Achtel der Zeit still.
 export const STOP = { smack:.035, whump:.085, spin:.11, bank:.13, refill:.12, min:.02 };
