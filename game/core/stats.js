@@ -10,6 +10,8 @@ QUILT.forEach(n => { if (n.mark === 'Z' && /^(Firmer Stuffing|Quick Wrists|Long 
 'w6 d5 f3 n2 f5 n3 w8 w9 w10 d8 d6 n5 d9 n7 f8 w13 w16 d10 f11 d11 d12 f7'.split(' ').forEach(id => BUILT.add(id));
 'n8 w18 n9 w17 w21 w24 n11 f12 f13 f17'.split(' ').forEach(id => BUILT.add(id)); // Welt 2
 'n33 n34 t40 t41 t42 d30 f30 f31 f32 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39'.split(' ').forEach(id => BUILT.add(id)); // Dachboden ab Ebene 26 (home/attic.js)
+if (WORLDS > 2) 't43 t44 f33 n35 f34 w44 t45 d31 f35 n36 w45 t46 d32 t47 f36'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, Dachboden
+if (WORLDS > 4) 't48 f37 n37 t49 w46 f38 d33 t50 f39 t51 w47 f40 t52 d34 n38'.split(' ').forEach(id => BUILT.add(id)); // Welt 5, Dachboden
 if (WORLDS > 2) 't19'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, Werkstatt
 if (WORLDS > 2) 'w25 w27 w29 w32 d15 d16 s9 n12'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, erst wenn sie offen ist
 if (WORLDS > 3) 't21 t22 t24 f23'.split(' ').forEach(id => BUILT.add(id)); // Welt 4, Werkstatt
@@ -39,7 +41,7 @@ export function derive(q = {}) {
   // Das Zimmer fasst höchstens das Doppelte. Was darüber hinaus nachdrängt, macht jeden Fret wertvoller
   s.fluff *= Math.max(1, s.spawn / 2) ** .5;
   // Spielgefühl-Flicken: benannte Werte für Kampf und Werkstatt
-  s.crit = .08 * (q.w2 || 0); s.wear = q.w3 || 0; s.safe = Math.min(.8, s.safe);
+  s.crit = .08 * (q.w2 || 0) + .02 * ((q.w44 || 0) + (q.w46 || 0)); s.whump *= 1 + .3 * (q.w47 || 0); s.pick *= 1.15 ** (q.w45 || 0); s.time += (q.d31 || 0) + (q.d33 || 0); s.ftime += .3 * ((q.d32 || 0) + (q.d34 || 0)); s.wear = q.w3 || 0; s.safe = Math.min(.8, s.safe);
   s.night = Math.min(M.maxNight, M.sleep + s.time); s.over = Math.max(0, M.sleep + s.time - M.maxNight);
   s.knot = q.t3 || 0; s.regulars = (q.t6 || 0) + (q.t40 || 0); s.yield = 1 + .08 * (q.t2 || 0); // Werkstatt
   s.pockets = 1 + (q.t4 ? 1 : 0) + (q.t9 ? 1 : 0); s.mill = q.t7 || 0; s.paws = q.t8 || 0; s.window = q.t11 || 0; s.bulk = q.t13 || 0;
@@ -47,7 +49,9 @@ export function derive(q = {}) {
   s.rack = q.t19 || 0; // Werkstatt Welt 3: zweites Prachtkissen
   // Dachboden ab Ebene 26: Regeln in home/attic.js und home/loft-sim.js
   s.grab = 1 + (q.t30 || 0); s.tips = q.t31 || 0; s.needle = 1 + (q.t32 || 0); s.book = q.t33 || 0; s.load = 3 + 2 * (q.t34 || 0); s.golds = q.t35 || 0; s.bears = 1 + (q.t36 || 0); s.porter = q.t37 || 0; s.pedal = 1 + .25 * (q.t41 || 0); s.bell = 1 + .25 * (q.t42 || 0); s.rush = 1 + (q.t38 || 0); s.sorts = q.t39 || 0;
-  s.change = 2 * (q.f30 || 0); s.tea = q.f31 || 0; s.friends = q.f32 || 0; s.jobs = q.n33 || 0; s.fetch = q.n34 || 0; s.soles = 1 + .12 * (q.d30 || 0);
+  s.change = 2 * (q.f30 || 0); s.tea = q.f31 || 0; s.friends = q.f32 || 0; s.jobs = (q.n33 || 0) + (q.n38 || 0); s.fetch = q.n34 || 0; s.soles = 1 + .12 * (q.d30 || 0);
+  s.market = .25 * (q.t43 || 0); s.marketAt = 5 - (q.t48 || 0); s.ribbon = .1 * (q.t44 || 0); s.pig = .04 * ((q.f33 || 0) + (q.f37 || 0)); s.poster = q.n35 || 0; s.streak = .01 * (q.f34 || 0) + .005 * (q.f39 || 0); s.bird = .04 * (q.t45 || 0); s.treats = .01 * (q.f35 || 0); s.crooked = q.n36 || 0; s.touch = .02 * (q.t46 || 0); s.cards = .01 * (q.t47 || 0); s.pearls = .25 * (q.f36 || 0);
+  s.bounty = .2 * (q.n37 || 0); s.royalty = .3 * (q.t49 || 0); s.shine = .5 * (q.f38 || 0); s.scissors = .01 * (q.t50 || 0); s.spoon = .03 * (q.t51 || 0); s.oldies = q.f40 || 0; s.rainbow = .01 * (q.t52 || 0);
   // Welt 4: Reihen-Bonus. q.t24 = 1 heißt Vorderseite, 2 heißt umgedreht
   s.favs = q.t21 || 0; s.shelf = q.f23 || 0; s.row = ROW * ((q.t22 || 0) + (q.t24 ? 1 : 0)); if (s.row) { const k = 1 + s.row * rowsOf(q).filter(r => r.full).length; if (q.t24 === 2) s.dmg *= k * k; else { s.fluff *= k; s.value *= k; } }
   return s; }

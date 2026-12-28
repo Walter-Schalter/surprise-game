@@ -34,9 +34,9 @@ n30|Loose Hinges II|N|8|5|1.7|0|n0|xquota:-.06|Z|Die Falltür geht früher auf: 
 t6|Regulars|T|9|4|1.7|0|t5|xvalue:0.1|S|Ein Kunde mehr darf sich etwas wünschen. Wünsche zahlen viel besser als der normale Verkauf
 f6|Fluffier Frets II|F|9|5|1.5|0|f2|xfluff:.15|Z|+15 % Beute pro Fret
 n4|Thin Seams|N|9|4|1.6|0|n3|xdmg:0.1|Z|Frets halten 9 % weniger aus
-w15|Firmer Stuffing ∞|W|9|999|2|0|w7|xdmg:.12|Z|+12 % Schlagkraft, ohne Obergrenze
-f10|Fluffier Frets ∞|F|9|999|2|0|f6|xfluff:.10|Z|+10 % Beute, ohne Obergrenze
-t12|Neat Stitches ∞|T|9|999|2|0|t5|xvalue:.10|Z|+10 % Verkaufspreis, ohne Obergrenze
+w15|Firmer Stuffing ∞|W|9|99999|2|0|w7|xdmg:.12|Z|+12 % Schlagkraft, ohne Obergrenze
+f10|Fluffier Frets ∞|F|9|99999|2|0|f6|xfluff:.10|Z|+10 % Beute, ohne Obergrenze
+t12|Neat Stitches ∞|T|9|99999|2|0|t5|xvalue:.10|Z|+10 % Verkaufspreis, ohne Obergrenze
 w8|Double Tap|W|10|3|1.7|0|w7|xaspd:0.1|S|Jeder 5. Schlag trifft doppelt. Mit jeder Stufe öfter: 5., 4., 3.
 f7|Keen Nose|F|11|3|1.7|0|f6|xvalue:0.08|S|Such dir ein Material aus. Es fällt 25 % öfter
 d6|Second Wind|D|12|3|1.7|0|d5|xmove:0.05|S|In den letzten 5 Sekunden der Nacht läufst du schneller
@@ -112,25 +112,40 @@ t39|Full Counter|T|46|6|1.35|0|t38|xvalue:.05|S|Bunte Auswahl: Ab der fünften K
 w24|Aftershock|W|48|3|1.7|0|w10|xarea:0.12|S|WHUMP-Opfer platzen und treffen Nachbarn
 f19|Finder's Itch|F|50|5|1.6|0|f14|xkeep:0.15|Z|+15 % Fundchance für Fundstücke
 w25|Body Pillow|W|51|1|1|10|w24|xarea:0.35|S|Neues Kissen: lang, langsam, fegt den halben Bildschirm
+t43|Market Day|T|51|4|1.4|0|t40|xvalue:.05|S|Jeder fünfte Morgen ist Markttag: Preise +25 %
+t44|Gift Ribbon|T|52|6|1.4|0|t43|xvalue:.03|S|Wünsche mit Schleife: Stammkunden zahlen +10 %
 d15|Night Express|D|53|3|1.7|3|d9|xvalue:.01|S|Start noch näher an der nächsten neuen Ebene, übersprungene Beute zu 60 % gutgeschrieben
+f33|Piggy Bank|F|54|6|1.4|0|f32|xvalue:.05|S|Spart jeden Morgen 4 % extra, platzt nach fünf
 w26|Firmer Stuffing VI|W|55|12|1.4|0|w22|xdmg:.25|Z|+25 % Schlagkraft
+n35|Wanted Poster|N|55|3|1.5|0|n33|xbead:.05|S|Jede fünfte Aufgabe zahlt je Stufe einen Lohn mehr
 d16|Time Lint|D|56|3|1.7|0|d15|+ftime:0.5|S|Goldene Flusen lassen die Uhr 1 s stillstehen
+f34|Hot Streak|F|56|6|1.4|0|f33|xvalue:.05|S|Deine beste Trefferserie der Nacht spricht sich herum: je 10 Treffer 1 % mehr Verkaufspreis
+w44|Sharp Corners|W|57|5|1.5|0|w22|xdmg:.04|S|Spitze Ecken am Kissen: Chance auf WHUMP +2 %
 t18|Neat Stitches VI|T|58|12|1.4|0|t16|xvalue:.15|Z|+15 % Verkaufspreis
 f20|Fluffier Frets VI|F|63|12|1.4|0|f18|xfluff:.15|Z|+15 % Beute pro Fret
 t19|Showpiece Rack|T|58|1|1|12|t3|xvalue:0.2|S|Zwei Prachtkissen pro Nacht, eines als Geschenk: Stammkunden zahlen es später dreifach
 d17|Slipper Skates III|D|58|3|1.6|0|d13|xmove:.08|Z|+8 % Lauftempo
 w27|Meteor Nap|W|60|1|1|10|w17|xdmg:0.3|S|Auf jeder neuen Ebene landet Nod als Einschlag
 d18|Deeper Breath IV|D|60|4|1.6|0|d14|+time:2|Z|+2 s Schlaf pro Nacht
+t45|Early Bird|T|60|6|1.4|0|t44|xvalue:.04|S|Die ersten fünf Käufer legen zusammen 4 % drauf
+d31|Moon Lamp|D|61|4|1.5|0|d18|+time:1|S|Eine Mondlampe am Bett: Nod schläft 1 s länger
+f35|Pet Treats|F|62|5|1.4|0|n34|xvalue:.02|S|Ein voller Napf: Verkaufspreis +1 % je Mitbewohner
 n12|Overcrowded|N|64|1|1|10|n6|xspawn:0.25|S|Viel mehr Frets auf einmal: Wer schnell genug ist, bekommt immer mehr
 w28|Quick Wrists IV|W|64|4|1.6|0|w20|xaspd:.08|Z|+8 % Schlagtempo
+n36|Crooked Seams|N|65|4|1.4|0|n35|xvalue:.02|S|Kissen laufen öfter davon. Gefangen bringen sie mehr
 n13|Restless Night IV|N|66|4|1.6|0|n10|xspawn:.12|Z|+12 % Frets. Ab dem Doppelten lässt jeder mehr Beute fallen
+w45|Feather Duster|W|66|4|1.5|0|w44|xfluff:.02|S|Nod fegt Beute zusammen: Sammelradius +15 %
 w29|Pufferfish Pillow|W|67|1|1|13|w25|xdmg:0.35|S|Neues Kissen: bläht sich bei Treffern auf und platzt
 w30|Firmer Stuffing VII|W|68|12|1.6|0|w26|xdmg:.25|Z|+25 % Schlagkraft
+t46|Master's Touch|T|69|4|1.5|0|t17,t45|xvalue:.04|S|Meisterstücke gelingen öfter: Chance +2 % je Nacht
 t20|Neat Stitches VII|T|72|12|1.6|0|t18|xvalue:.15|Z|+15 % Verkaufspreis
 s9|Snore Choir|W|70|1|1|14|t8|xarea:0.3|S|Traumhelfer schnarchen im Takt; Schläge im Takt sind WHUMPs
+d32|Deep Breath|D|70|4|1.5|0|d31|+ftime:0.3|S|Tief durchatmen nach jeder Ebene: 0,3 s Schlaf zurück
+t47|Thank-You Cards|T|71|5|1.4|0|t46|xvalue:.03|S|Dankeskarten: Jedes Herz ist 1 % mehr Lohn wert
 f21|Fluffier Frets VII|F|76|12|1.6|0|f20|xfluff:.15|Z|+15 % Beute pro Fret
 w31|Long Pillowcase IV|W|72|3|1.7|0|w23|xarea:.10|Z|+10 % Schlagfläche
 w32|Loose Lining|W|73|1|1|12|w31|xdmg:0.35|S|Das Material im Kissen wechselt bei jedem WHUMP
+f36|Lost Pearls|F|73|4|1.5|0|f35|xbead:.1|S|Bei verlorenen Winks liegt manchmal eine Mondperle
 t21|Favourite Patch|T|76|3|1.7|0|t20|xdmg:0.2,xvalue:0.2|S|Je Level ein Liebling: Ein voller Flicken mit Zahlenwert darf zwei Stufen über sein Maximum
 w33|Echo Sleeper|W|79|3|1.7|6|w32|xaspd:0.18|S|Ein Echo wiederholt deine Schläge 2 s später
 w34|Firmer Stuffing VIII|W|80|12|1.6|0|w30|xdmg:.25|Z|+25 % Schlagkraft
@@ -151,19 +166,34 @@ d21|Hold the Alarm|D|97|1|1|19|d20|+time:8|S|Einmal pro Nacht hält Nod den Weck
 n15|Restless Night V|N|98|4|1.6|0|n13|xspawn:.12|Z|+12 % Frets. Ab dem Doppelten lässt jeder mehr Beute fallen
 w38|Long Pillowcase V|W|100|3|1.7|0|w31|xarea:.10|Z|+10 % Schlagfläche
 w39|Third Filling|W|101|1|1|20|w21|xdmg:0.6|S|Drei Kissen ineinander tragen: alle wirken
+t48|Grand Market|T|101|3|1.5|0|t47|xvalue:.06|S|Der Markttag kommt öfter: erst jeden vierten, dann jeden dritten, dann jeden zweiten Morgen
+f37|Fat Piggy|F|103|6|1.4|0|f36|xvalue:.05|S|Ein dickeres Sparschwein: jeden Morgen 4 % mehr
 n16|Unravel|N|104|3|1.7|10|n14|xdmg:0.3|S|Alle 100 Besiegten (höhere Stufen: früher) reißt ein Faden durchs Bild: alle Frets hängen daran
 d22|Dream Architect|D|108|3|1.7|0|d21|xfluff:0.5|S|Eigene Nächte bauen: Umgebung, Frets und Regel wählen
 w40|Firmer Stuffing X|W|104|12|1.6|0|w37|xdmg:.25|Z|+25 % Schlagkraft
+n37|Bounty Board|N|105|4|1.5|0|n36|xvalue:.03|S|Aufgaben zahlen auch Winks: 20 % eines üblichen Morgens
+t49|Royal Visit|T|106|5|1.4|0|t48|xvalue:.04|S|Jeden siebten Morgen legt hoher Besuch 30 % drauf
+w46|Sharper Corners|W|107|5|1.5|0|w45|xdmg:.04|S|Noch spitzere Ecken: Chance auf WHUMP +2 %
 t26|Neat Stitches X|T|108|12|1.6|0|t25|xvalue:.15|Z|+15 % Verkaufspreis
+f38|Shiny Winks|F|109|6|1.4|0|f37|xvalue:.05|S|Verlorene Winks glänzen heller und sind die Hälfte mehr wert
+d33|Star Lamp|D|110|4|1.5|0|d32|+time:1|S|Sterne um die Mondlampe: Nod schläft 1 s länger
+t50|Golden Scissors|T|111|6|1.4|0|t49|xvalue:.05|S|Jedes Goldkissen bringt noch 1 % der Einnahmen mehr
 f25|Fluffier Frets X|F|112|12|1.6|0|f24|xfluff:.15|Z|+15 % Beute pro Fret
 w41|Pillow Fort|W|112|1|1|20|w25|xarea:0.3|S|Kissen stapeln eine Burg, die mitwächst und mitschlägt
+f39|Roaring Streak|F|114|5|1.4|0|f38|xvalue:.04|S|Je 10 Treffer in Folge noch 0,5 % mehr Verkaufspreis
+t51|Silver Spoon|T|115|6|1.4|0|t50|xvalue:.03|S|Klingt im Trinkgeldglas: noch 3 % der Einnahmen
 w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kissentyp und behält das Material
 w43|Firmer Stuffing XI|W|116|12|1.6|0|w40|xdmg:.25|Z|+25 % Schlagkraft
+w47|Big Finish|W|117|5|1.5|0|w46|xdmg:.1|S|WHUMP trifft 30 % härter
+f40|Old Friends|F|118|5|1.4|0|f39|xvalue:.05|S|Jeder gute Freund hebt den Verkaufspreis um noch 1 %
+t52|Rainbow Counter|T|119|6|1.4|0|t51|xvalue:.05|S|Noch 1 % mehr je Sorte ab der fünften
 t27|Neat Stitches XI|T|120|12|1.6|0|t26|xvalue:.15|Z|+15 % Verkaufspreis
+d34|Fresh Air|D|121|4|1.5|0|d33|+ftime:0.3|S|Ein Fenster bleibt offen: noch 0,3 s Schlaf zurück je Ebene
+n38|Extra Shifts|N|122|3|1.5|0|n37|xbead:.05|S|Jede erledigte Aufgabe bringt noch eine Mondperle mehr
 f26|Fluffier Frets XI|F|124|12|1.6|0|f25|xfluff:.15|Z|+15 % Beute pro Fret
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
-export const PRICE = {"0":9,"5":740,"10":13000,"15":210000,"20":6900000,"25":190000000,"35":1.15e+11,"45":4.2e+13,"50":2e+15,"60":4e+16,"75":3.8e+21,"90":1.4e+28,"100":2e+30,"110":2.6e+34,"125":1.2e+39,"150":1.1e+46};
+export const PRICE = {"0":9,"5":740,"10":13000,"15":210000,"20":6900000,"25":190000000,"35":1.15e+11,"45":4.2e+13,"50":3e+15,"60":8e+17,"75":9.5e+22,"82":7.7e+24,"90":8.4e+28,"100":1.9e+31,"110":5.2e+36,"118":4e+38,"125":1.44e+41,"150":1.3e+48};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
 export const HP = {"1":26,"3":30,"5":48,"10":693.0,"15":9750.0,"20":158000.0,"25":285000.0,"35":9750000.0,"45":30000000.0,"50":615000000.0,"60":1950000000.0,"75":735000000000.0,"90":150000000000000.0,"100":2850000000000000.0,"110":1.2e+18,"125":6.52e+19,"150":4.2e+23};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
@@ -172,9 +202,13 @@ export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 export const QUOTA = [16, 24, 30, 36, 42], quotaAt = f => QUOTA[f - 1] ?? Math.min(60, QUOTA[4] + 3 * (f - 5)); // nach dem Video festgelegt
 export const crowd = f => Math.min(7, 1 + .12 * (f - 1)), capAt = f => Math.min(36, 13 + Math.round(f * 1.4)); // locker verteilt, der Raum ist nie leer
 export const nice = x => { if (x < 10) return Math.max(1, Math.round(x)); const p = 10 ** (Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };
-// Endlos-Flicken: bis Stufe DEEP.from (etwa Ebene 125) verdoppelt sich der Preis, danach wächst er im Takt der Beute, sonst stünde man auf den Endlos-Ebenen still
-export const DEEP = { from:120, g:1.27 };
+// Endlos-Flicken: bis Stufe DEEP.from verdoppelt sich der Preis. Ab Ebene DEEP.floor rechnet endless() unten
+export const DEEP = { from:120, g:1.27, floor:125, k:1.2, soft:1.3 };
 export const cost = (n, lvl) => n.moon ? 0 : nice(at(n.floor) * (n.mark === 'S' ? 1.6 : 1) * (n.max > 99 ? n.g ** Math.min(lvl, DEEP.from) * DEEP.g ** Math.max(0, lvl - DEEP.from) : n.g ** lvl));
+// Ab Ebene 125: Zu jeder Ebene gehört eine Stufe (pace), genau so viele, wie die Frets zäher werden. Eine Stufe auf dieser Höhe kostet einen festen Teil eines Morgens.
+// Wer zurückliegt, zahlt weniger, wer vorauskauft, mehr. norm = üblicher Morgen ohne die Endlos-Stufen für Beute und Preis, so lohnen sich diese beiden weiter. Weder Mauer noch Durchmarsch
+export const LEAD = Math.log(hpAt(151) / hpAt(150)) / Math.log(1.12), pace = best => DEEP.from + LEAD * Math.max(0, best - DEEP.floor);
+export const endless = (lvl, best, norm) => nice(DEEP.k * norm * 1.21 ** (pace(best) - DEEP.from) * DEEP.soft ** (lvl - pace(best)));
 export const open = (n, best) => best >= n.floor;
 export const beadCost = (n, lvl) => n.moon ? Math.ceil(10 * 1.25 ** lvl) : n.beads;
 // Grundwerte: sleep Schlaf in s, lootG Beute je Ebene, priceG Kissenpreis je Ebene (in Stufen durch neue Rezepte),

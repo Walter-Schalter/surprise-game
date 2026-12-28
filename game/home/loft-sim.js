@@ -17,9 +17,9 @@ export function stock(st, S, rnd = Math.random) {
   // Prachtkissen (Perfect Knot, t3): Sobald die Maschine es ausspuckt, läuft der Ring. Das zweite (Showpiece Rack, t19) wird ein Geschenk
   const best = showpiece(r, S), more = best && S.rack ? showpiece(r, S, best.n) : null; for (const [k, i] of [[best, 0], [more, 1]]) { const p = k && out.find(p => p.name === k.name && !p.knot); if (p) p.knot = i ? { extra:k.extra, who:Math.min(guests(st.best) - 1, Math.floor(rnd() * guests(st.best))) } : { extra:k.extra }; }
   // Trinkgeld wartet im Glas, verlorene Winks liegen auf dem Boden. Ohne Ware gibt es beides sofort
-  const jar = (st.loft?.jar || 0) + (out.length ? E.tips : 0), finds = out.length && E.coins ? Array.from({ length:S.change }, (_, i) => ({ x:Math.round(440 + (i + .15 + rnd() * .7) * 1420 / S.change), sum:E.coins })) : []; if (!out.length) st.coins += E.sum;
-  if (plain.length > 2 && oddToday(st, rnd)) { const p = plain[plain.length >> 1]; p.odd = Math.max(1, Math.round(r.sum * ODD.share)); }
-  st.loft = { pieces:[...old, ...out].sort((a, b) => (b.who !== undefined) - (a.who !== undefined) || rank(a.name) - rank(b.name)) }; if (jar) st.loft.jar = jar; if (finds.length) st.loft.finds = finds; return r; }
+  const jar = (st.loft?.jar || 0) + (out.length ? E.tips : 0), finds = out.length && E.coins ? Array.from({ length:S.change }, (_, i) => ({ x:Math.round(440 + (i + .15 + rnd() * .7) * 1420 / S.change), sum:E.coins })) : []; if (E.pearl && out.length) finds.push({ x:Math.round(500 + rnd() * 1300), bead:1, sum:0 }); if (!out.length) { st.coins += E.sum; st.beads += E.pearl; }
+  if (plain.length > 2 && oddToday(st, rnd)) { const p = plain[plain.length >> 1]; p.odd = Math.max(1, Math.round(r.sum * (ODD.share + .1 * (S.crooked || 0)))); }
+  st.loft = { pieces:[...old, ...out].sort((a, b) => (b.who !== undefined) - (a.who !== undefined) || rank(a.name) - rank(b.name)) }; if (jar) st.loft.jar = jar; if (finds.length) st.loft.finds = finds; if (out.length) { if (E.bird) st.loft.bird = { n:ATTIC.birds, sum:E.bird }; if (E.royal) st.loft.royal = E.royal; if (E.pig) st.loft.pig = E.pig; } return r; }
 const rank = name => RECIPES.findIndex(r => r[1] === name);
 
 // Was gerade unterwegs ist, liegt beim nächsten Mal wieder auf der Bank
@@ -42,7 +42,8 @@ export const carried = (L, i) => pieces(L).filter(p => p.s === 6 && (p.by || 0) 
 // Armful (t30): mehrere auf einmal
 function act(L, a) { for (let i = 0; i < L.grab; i++) grab(L, a); }
 function grab(L, a) { if (a === 'sew') { mv(L, 0, 3, 'load'); L.sewN = Math.max(count(L, 3), L.sewN); } if (a === 'take') mv(L, 1, 2, 'take'); if (a === 'put') { mv(L, 2, 4, 'put'); L.buyN = Math.max(count(L, 4), L.buyN); } }
-const buy = L => { const P = pieces(L), i = P.findIndex(p => p.s === 4), p = P[i]; P.splice(i, 1); L.st.coins += p.sum; const beads = p.full ? fulfil(L.st, p.who, p.bead) : 0; report(L.st, 'earn', p.sum); L.ev.push({ k:'sell', p, beads, last:!P.length }); if (!P.length) { const n = tips(L.st); if (n) L.ev.push({ k:'tips', n }); } };
+const buy = L => { const P = pieces(L), i = P.findIndex(p => p.s === 4), p = P[i]; P.splice(i, 1); L.st.coins += p.sum; const F = L.st.loft, B = F.bird, bird = B ? B.sum : 0, royal = F.royal || 0; if (B && !--B.n) delete F.bird; if (royal) delete F.royal; if (bird + royal) cash(L.st, bird + royal);
+  const beads = p.full ? fulfil(L.st, p.who, p.bead) : 0; report(L.st, 'earn', p.sum); L.ev.push({ k:'sell', p, beads, bird, royal, extra:bird + royal, last:!P.length }); if (!P.length) { const n = tips(L.st); if (n) L.ev.push({ k:'tips', n }); } };
 const cash = (st, n) => { st.coins += n; report(st, 'earn', n); return n; };
 // Alles verkauft: Das Trinkgeldglas wird ausgekippt
 const tips = st => { const n = st.loft?.jar || 0; if (n) { delete st.loft.jar; cash(st, n); } return n; };
@@ -55,10 +56,12 @@ export function auto(L, dt) {
   if (count(L, 3)) { if ((L.sewT += dt * (L.sew + L.helper)) >= pace(LOFT.sew, L.sewN)) { L.sewT = 0; for (let i = 0; i < L.needle && count(L, 3); i++) sewn(L); } } else { L.sewT = 0; L.sewN = 1; }
   if (count(L, 4)) { if ((L.buyT += dt * L.buy) >= pace(LOFT.buy, L.buyN)) { L.buyT = 0; for (let i = count(L, 4) >= ATTIC.full ? L.rush : 1; i > 0 && count(L, 4); i--) buy(L); } } else { L.buyT = LOFT.buy[0] - .5; L.buyN = 1; } }
 // Schlafen gehen: Maschine und Kunden machen fertig. Liefert, was dabei noch verdient wurde
-export function settle(st) { let sum = 0; const P = st.loft?.pieces || []; if (st.q.t37) for (const p of P) { if (p.s === 0 || p.s === 3) report(st, 'sew', p.n, p.name); p.s = 4; } for (const p of P) if (p.s === 4) { sum += p.sum; if (p.full) fulfil(st, p.who, p.bead); } else if (p.s === 3) { report(st, 'sew', p.n, p.name); p.s = 1; } home(P); report(st, 'earn', sum); if (P.length) st.loft.pieces = P.filter(p => p.s !== 4); st.coins += sum; for (const f of st.loft?.finds || []) sum += cash(st, f.sum); if (st.loft) delete st.loft.finds; return st.loft?.pieces?.length ? sum : sum + tips(st); }
+export function settle(st) { let sum = 0; const P = st.loft?.pieces || []; if (st.q.t37) for (const p of P) { if (p.s === 0 || p.s === 3) report(st, 'sew', p.n, p.name); p.s = 4; } for (const p of P) if (p.s === 4) { sum += p.sum; if (p.full) fulfil(st, p.who, p.bead); } else if (p.s === 3) { report(st, 'sew', p.n, p.name); p.s = 1; } home(P); report(st, 'earn', sum); if (P.length) st.loft.pieces = P.filter(p => p.s !== 4); st.coins += sum; for (const f of st.loft?.finds || []) { sum += cash(st, f.sum); st.beads += f.bead || 0; } if (st.loft) { const { bird, royal = 0, pig = 0 } = st.loft; sum += cash(st, (bird ? bird.n * bird.sum : 0) + royal + pig); for (const k of ['finds', 'bird', 'royal', 'pig']) delete st.loft[k]; } return st.loft?.pieces?.length ? sum : sum + tips(st); }
 
 // Einen verlorenen Wink aufheben. Auch die Mitbewohner können das (Fetch!, n34)
-export function pick(L, i) { const f = L.st.loft.finds.splice(i, 1)[0]; cash(L.st, f.sum); L.ev.push({ k:'find', x:f.x, n:f.sum }); }
+export function pick(L, i) { const f = L.st.loft.finds.splice(i, 1)[0]; cash(L.st, f.sum); L.st.beads += f.bead || 0; L.ev.push({ k:'find', x:f.x, n:f.sum, bead:f.bead }); }
+// Piggy Bank (f33): Ist es voll, genügt Vorbeilaufen
+export const PIG = 1488;
 
 // I: x -1..1 laufen, hold Knopf gedrückt, tap Knopf gerade gedrückt
 export function step(L, I, dt) {
@@ -72,6 +75,7 @@ export function step(L, I, dt) {
   if (I.hold && (a === 'sew' || a === 'take' || a === 'put')) { L.busy = a; L.held += dt; if ((L.wait -= dt) <= 0) { act(L, a); L.wait = L.gap; L.gap = Math.max(LOFT.last, L.gap * LOFT.speedup); } } else { L.busy = null; L.held = 0; L.wait = 0; L.gap = LOFT.first; }
   // Verlorene Winks: drüberlaufen genügt
   const F = L.st.loft?.finds; if (F) for (let i = F.length; i--;) if (Math.abs(F[i].x - L.x) < 36) pick(L, i);
+  const Y = L.st.loft; if (Y?.pig && Math.abs(L.x - PIG) < 60) { const n = Y.pig; delete Y.pig; cash(L.st, n); L.ev.push({ k:'pig', n }); }
   if (L.odd) run(L, dt); for (const b of L.bears) carry(L, b, dt); auto(L, dt); }
 // Fehlnaht: Das Kissen rennt von Nod weg, schlägt Haken und wird langsam müde. Entwischt es, legt es sich brav auf die Bank
 function run(L, dt) { const o = L.odd, d = o.x - L.x; o.t += dt; const lo = WORLD.x0 + 240, hi = WORLD.x1 - 20; if (o.x <= lo) o.f = 1; else if (o.x >= hi) o.f = -1; else if (Math.abs(d) < 170 && Math.sign(d) !== o.f && o.t > (o.turn || 0)) { o.f = Math.sign(d) || 1; o.turn = o.t + 1.1; } const tired = Math.max(.45, 1 - o.t / ODD.time * .6), pant = o.t % 3.4 > 2.7 ? .15 : 1; o.v = o.t < .8 ? 0 : ODD.v * tired * pant; o.x = Math.max(lo, Math.min(hi, o.x + o.f * o.v * dt)); o.walk += o.v * dt;

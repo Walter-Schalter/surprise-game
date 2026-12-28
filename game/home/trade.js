@@ -37,7 +37,7 @@ export const NIGHT2 = .1;
 export function overnight(st, S, made) { if (!S.night2 || !st.sewn) return 0; const R = recipes(st.best); let all = 0; for (const [name, k] of Object.entries(st.sewn)) { const r = R.find(r => r.name === name), n = Math.floor(k * NIGHT2 + .5); if (!r || n < 1) continue; const m = made.find(m => m.name === name); if (m) { m.n += n; m.early = n; } else made.push({ name, need:r.need, price:r.price, n, early:n }); all += n; } return all; }
 // Masterpiece (t17): je Stufe 4 % Chance je Nacht, nach dem 2,5-fachen des Erwartungswerts sicher (st.tries). Verkauft bringt es drei Nächte. Behalten kostet sein Material nie wieder etwas und First Filling wirkt damit eine Stufe höher. st.master = { Material: 1 }
 export const MASTER = { chance:.04, nights:3, sure:2.5 };
-export function masterpiece(st, S, made, base, rnd) { if (st.piece || !S.master || !(base > 0) || !made.length) return null; const p = MASTER.chance * S.master, dry = st.tries = (st.tries || 0) + 1; if (rnd() >= p && dry < MASTER.sure / p) return null; st.tries = 0; const own = st.master || {}, main = m => Object.keys(m.need).at(-1), L = [...made].sort((a, b) => b.price - a.price), m = L.find(m => !own[main(m)]) || L[0]; return { name:m.name, need:m.need, mat:main(m), pay:Math.ceil(nice(base * MASTER.nights)), known:!!own[main(m)] }; }
+export function masterpiece(st, S, made, base, rnd) { if (st.piece || !S.master || !(base > 0) || !made.length) return null; const p = MASTER.chance * S.master + (S.touch || 0), dry = st.tries = (st.tries || 0) + 1; if (rnd() >= p && dry < MASTER.sure / p) return null; st.tries = 0; const own = st.master || {}, main = m => Object.keys(m.need).at(-1), L = [...made].sort((a, b) => b.price - a.price), m = L.find(m => !own[main(m)]) || L[0]; return { name:m.name, need:m.need, mat:main(m), pay:Math.ceil(nice(base * MASTER.nights)), known:!!own[main(m)] }; }
 // Bis zur Entscheidung liegt es in st.piece, damit es beim Schließen des Spiels nicht verloren geht
 export function settle(st, keep) { const p = st.piece; if (!p) return false; st.piece = null; if (keep) (st.master ??= {})[p.mat] = 1; else { st.coins += p.pay; st.stats.earned += p.pay; } return true; }
 export const price = (st, m) => st.master?.[m] ? 0 : wearCost(m, st.best);
@@ -59,6 +59,6 @@ export function shelf(st) { const n = st.q.f23 || 0, own = KEEPSAKES.filter(k =>
 export function place(st, name) { if (!st.q.f23 || !(st.keep?.[name] > 0)) return false; st.shelf = [...shelf(st).filter(x => x !== name), name].slice(-st.q.f23); return true; }
 export const lure = st => shelf(st).reduce((a, x) => a + LURE[KEEPSAKES.find(k => k.name === x).rarity], 0);
 // Die Werte für Werkstatt und Decke: wie derive, dazu was am Spielstand hängt
-export function tuned(st) { const S = derive(st.q); S.value *= (1 + ATTIC.friend * S.friends * friends(st)) * (1 + lure(st)) * (1 + PET * (st.pets?.length || 0)); if (st.best >= WISHES) S.regulars++; return S; }
+export function tuned(st) { const S = derive(st.q); S.value *= (1 + ATTIC.friend * (S.friends + (S.oldies || 0)) * friends(st)) * (1 + lure(st)) * (1 + (PET + (S.treats || 0)) * (st.pets?.length || 0)); if (st.best >= WISHES) S.regulars++; return S; }
 // Ab dieser Ebene fragt immer ein Stammkunde etwas. Regulars (t6) macht mehr Platz auf dem Zettel
 export const WISHES = 2;

@@ -20,6 +20,9 @@ const yarn = (c, f = C.green, d = C.greenD) => part(c, el(0, 0, 12.500), { f, l:
 const coin = c => { part(c, el(0, 0, 10), { f:C.gold, l:C.ink, w:L, s:sh('M-12 5C2 7 6 1 8-10H14V14H-12Z', C.goldD) }); line(c, 'M-4.500 0Q0 4 4.500 0', C.woodD, 2); };
 const bead = (c, r = 7) => part(c, el(0, 0, r), { f:'#c4d9ea', l:C.ink, w:L, s:[[el(r * .4, r * .5, r * .9, r * .75), '#8facc9'], [el(-r * .35, -r * .35, r * .3, r * .22), '#fff']] });
 const slipper = c => part(c, 'M-16 7C-17 0-13-2-8-1C-4 0-3-9 5-9C13-8 17 1 16 6C15 10-15 11-16 7Z', { f:C.blue, l:C.ink, w:L, s:[['M-18 5H18V13H-18Z', C.blueD], [el(-9, 1, 6, 2.500), C.ink], ['M3-10C7-4 8 0 6 5', C.cream, 2]] });
+const bow = (c, x, y, f = C.red) => { for (const s of [-1, 1]) part(c, `M${x} ${y}C${x + s * 4} ${y - 8} ${x + s * 13} ${y - 8} ${x + s * 11} ${y}C${x + s * 12} ${y + 5} ${x + s * 4} ${y + 5} ${x} ${y}Z`, { f, l:C.ink, w:1.900 }); part(c, el(x, y, 3), { f, l:C.ink, w:1.700 }); };
+const pig = c => { for (const x of [-7, 6]) part(c, `M${x - 3} 8H${x + 3}V15H${x - 3}Z`, { f:C.roseD, l:C.ink, w:1.900 }); part(c, el(-1, 1, 14, 11), { f:'#dba0a6', l:C.ink, w:L, s:sh('M-16 5C0 9 9 3 11-10H18V16H-16Z', '#b97a84') }); part(c, 'M5-9L11-14L12-5Z', { f:'#dba0a6', l:C.ink, w:1.900 }); part(c, el(13, 1, 4.500, 4), { f:C.rose, l:C.ink, w:1.900 }); c.fillStyle = C.ink; c.fill(el(7, -3, 1.700)); line(c, 'M-6-9H1', C.ink, 2.600); line(c, 'M-15 0Q-19-3-16-6', C.ink, 2); };
+const burst2 = c => burst(c, '#ffd98a', 13);
 const zed = (c, col = C.plumD) => line(c, 'M-4-5H4L-4 5H4', col, 2.800);
 const swish = (c, col = C.ink) => line(c, 'M-17-6H-11M-18 0H-10M-17 6H-11', col, 2.200);
 const burst = (c, f = '#f6dd9c', r = 17) => { let d = ''; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283, q = i % 2 ? r * .68 : r; d += (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(1) + ' ' + (Math.sin(a) * q).toFixed(1); } part(c, d + 'Z', { f, l:C.ink, w:L }); };
@@ -137,6 +140,37 @@ const I = {
   'Rush Hour':c => { for (const [x, y, s] of [[-10, 3, .6], [0, 0, .6], [10, 3, .6]]) at(c, x, y, s, 0, bunny); line(c, 'M-17-10L-12-13M-4-15H4M17-10L12-13', C.red, 2.400); },
   'Fetch!':c => { at(c, -3, 1, .95, 0, bunny); at(c, 9, 9, .56, 0, coin); line(c, 'M12-12L15-15M15-7H18', C.goldD, 2); },
   'Full Counter':c => { for (const [x, y, f, d] of [[-10, 0, C.red, C.redD], [10, 0, C.green, C.greenD], [0, -8, C.gold, C.goldD]]) at(c, x, y, .5, 0, pil, f, d, C.cream); part(c, 'M-17 6H17V14H-17Z', { f:C.wood, l:C.ink, w:L, s:[['M-17 11H17', C.woodD, 1.600]] }); },
+  // Dachboden, Welt 3 und 5
+  'Market Day':c => { part(c, 'M-15-4H15V13H-15Z', { f:C.wood, l:C.ink, w:L }); part(c, 'M-17-13H17L15-3Q11 0 7.500-3Q4 0 0-3Q-4 0-7.500-3Q-11 0-15-3Z', { f:C.gold, l:C.ink, w:L, s:[['M-6-14V0M6-14V0', C.red, 4.500]] }); at(c, 0, 6, .6, 0, coin); },
+  'Gift Ribbon':c => { at(c, 0, 4, .95, 0, pil, C.rose, C.roseD, null); line(c, 'M0-5V14M-14 4H14', C.red, 3.200); bow(c, 0, -7); },
+  'Piggy Bank':c => { pig(c); },
+  'Wanted Poster':c => { part(c, 'M-12-15H12V14Q6 11 0 14Q-6 17-12 14Z', { f:C.cream, l:C.ink, w:L }); at(c, 0, 1, .62, 0, bunny); line(c, 'M-7-11H7', C.redD, 2.600); },
+  'Hot Streak':c => { part(c, 'M0-17C3-9 13-6 11 5C10 13 4 16 0 16C-6 16-12 12-11 4C-10-1-6-3-6-8C-2-7-1-11 0-17Z', { f:'#e0703a', l:C.ink, w:L }); part(c, 'M0-3C3 2 6 4 5 9C4 13-4 13-5 9C-6 5-1 3 0-3Z', { f:'#ffd98a', l:C.redD, w:1.600 }); },
+  'Sharp Corners':c => { burst(c, '#f6dd9c', 18); at(c, 0, 0, .72, -.14, pil); for (const [x, y] of [[-12, -8], [12, -7], [-12, 8], [12, 9]]) at(c, x, y, .34, 0, star, '#fff3c8'); },
+  'Early Bird':c => { part(c, 'M-11 5C-14-7-3-13 4-10C10-13 14-7 11-3C13 7 3 13-4 11C-12 13-15 10-17 5Z', { f:C.blue, l:C.ink, w:L, s:sh('M-14 8C0 10 7 4 9-6H18V16H-16Z', C.blueD) }); part(c, 'M11-7L18-4L11-2Z', { f:C.gold, l:C.ink, w:1.600 }); c.fillStyle = C.ink; c.fill(el(7, -6, 1.800)); line(c, 'M-2 11V16M3 11V16', C.goldD, 2); },
+  'Moon Lamp':c => { line(c, 'M0-18V-12', C.ink, 2.400); at(c, 0, -1, .92, 0, moon); line(c, 'M-15 12L-11 9M15 12L11 9M0 17V13', C.goldD, 2.200); },
+  'Pet Treats':c => { part(c, 'M-15 0H15L11 13Q0 16-11 13Z', { f:C.red, l:C.ink, w:L }); for (const [x, y] of [[-8, -3], [0, -6], [8, -3]]) part(c, el(x, y, 5.500, 4.500), { f:C.wood, l:C.ink, w:1.800 }); at(c, 0, 7, .45, 0, heart, C.cream); },
+  'Crooked Seams':c => { at(c, 0, -3, .9, -.12, pil); line(c, 'M-6 7L-9 15H-4M6 7L9 15H14', C.ink, 2.600); line(c, 'M-9-6L-5-2L-1-6L3-2L7-6', C.red, 2); },
+  'Feather Duster':c => { line(c, 'M-15 15L0 1', C.ink, 6); line(c, 'M-15 15L0 1', C.wood, 3); at(c, 4, -5, .8, -.5, feather); at(c, 8, 1, .8, .25, feather, C.rose, C.roseD); },
+  "Master's Touch":c => { at(c, 0, 5, .8, 0, pil, C.gold, C.goldD, C.cream); part(c, 'M-7-3L-9-13L-3.500-8L0-15L3.500-8L9-13L7-3Z', { f:C.gold, l:C.ink, w:L }); at(c, 13, -10, .42, 0, star, '#fff3c8'); },
+  'Deep Breath':c => { line(c, 'M-16-6H4C12-6 11-15 5-14M-16 1H11C18 1 17 10 10 9M-13 8H1C6 8 6 15 1 14', C.ink, 4.600); line(c, 'M-16-6H4C12-6 11-15 5-14M-16 1H11C18 1 17 10 10 9M-13 8H1C6 8 6 15 1 14', '#aacbe0', 2.200); },
+  'Thank-You Cards':c => { part(c, 'M-15-9H15V11H-15Z', { f:C.cream, l:C.ink, w:L }); line(c, 'M-14-8L0 3L14-8', C.ink, 1.800); at(c, 0, 4, .62, 0, heart); },
+  'Lost Pearls':c => { line(c, 'M-17 12H17M-17 6H-8M9 6H17', C.woodD, 2.600); at(c, 0, 0, 1.250, 0, bead); at(c, 11, -10, .42, 0, star, '#fff3c8'); },
+  'Grand Market':c => { for (const [x, y, s, f] of [[-9, -2, .62, C.blue], [9, 3, .72, C.red]]) at(c, x, y, s, 0, c => { part(c, 'M-12-2H12V13H-12Z', { f:C.wood, l:C.ink, w:L }); part(c, 'M-15-13H15L13-2Q8 1 4-2Q0 1-4-2Q-8 1-13-2Z', { f, l:C.ink, w:L, s:[['M-5-14V0M5-14V0', C.cream, 4]] }); }); },
+  'Fat Piggy':c => { at(c, 0, 1, 1.120, 0, pig); at(c, 0, -14, .5, 0, coin); },
+  'Bounty Board':c => { part(c, 'M-16-12H16V10H-16Z', { f:C.wood, l:C.ink, w:L }); part(c, 'M-12-8H-1V5H-12Z', { f:C.cream, l:C.ink, w:1.700 }); part(c, 'M2-8H12V5H2Z', { f:C.cream, l:C.ink, w:1.700 }); at(c, 7, -1, .4, 0, coin); at(c, -6.500, -1, .36, 0, bunny); line(c, 'M-10 10V16M10 10V16', C.ink, 3); },
+  'Royal Visit':c => { part(c, 'M-14 8L-16-9L-7-1L0-13L7-1L16-9L14 8Q0 12-14 8Z', { f:C.gold, l:C.ink, w:L, s:sh('M-16 6C2 6 8 0 9-14H18V14H-16Z', C.goldD) }); for (const x of [-8, 0, 8]) at(c, x, 5, .36, 0, bead); },
+  'Sharper Corners':c => { burst(c, '#f0a46a', 18); at(c, 0, 0, .74, .14, pil, C.red, C.redD, C.cream); for (const [x, y] of [[-12, -8], [12, -7], [-12, 8], [12, 9]]) at(c, x, y, .38, .3, star); },
+  'Shiny Winks':c => { at(c, 0, 2, 1.250, 0, coin); for (const [x, y, s] of [[-12, -9, .42], [12, -10, .5], [13, 10, .36]]) at(c, x, y, s, 0, star, '#fff3c8'); },
+  'Star Lamp':c => { at(c, 0, 1, .78, 0, moon); for (const [x, y, s] of [[-13, -8, .44], [12, -10, .5], [14, 6, .38], [-12, 11, .36]]) at(c, x, y, s, 0, star);  },
+  'Golden Scissors':c => { for (const s of [-1, 1]) { line(c, `M${s * 3} 3L${-s * 7}-16`, C.ink, 5.600); line(c, `M${s * 3} 3L${-s * 7}-16`, C.gold, 3); part(c, el(s * 7, 10, 5, 5.500), { l:C.ink, w:5.200 }); part(c, el(s * 7, 10, 5, 5.500), { l:C.gold, w:2.400 }); } },
+  'Roaring Streak':c => { for (const [x, y, s] of [[-7, 3, .72], [8, 2, .82]]) at(c, x, y, s, 0, c => { part(c, 'M0-17C3-9 13-6 11 5C10 13 4 16 0 16C-6 16-12 12-11 4C-10-1-6-3-6-8C-2-7-1-11 0-17Z', { f:x < 0 ? C.gold : '#e0703a', l:C.ink, w:L }); part(c, 'M0-3C3 2 6 4 5 9C4 13-4 13-5 9C-6 5-1 3 0-3Z', { f:'#fff0c0', l:C.redD, w:1.600 }); }); },
+  'Silver Spoon':c => { line(c, 'M-10 15L4-3', C.ink, 5.400); line(c, 'M-10 15L4-3', '#d8dbe4', 2.600); part(c, el(8, -8, 6.500, 8, .6), { f:'#d8dbe4', l:C.ink, w:L, s:[[el(6, -10, 2, 3.500, .6), '#fff']] }); at(c, -11, -7, .5, 0, coin); },
+  'Big Finish':c => { burst(c, '#e0703a', 19); burst2(c); at(c, 0, 0, .6, -.2, pil); },
+  'Old Friends':c => { at(c, -8, 2, .68, 0, bunny); at(c, 8, 2, .68, 0, bunny, C.gold, C.goldD); at(c, 0, -10, .55, 0, heart); line(c, 'M-4 9Q0 13 4 9', C.red, 2.400); },
+  'Rainbow Counter':c => { [C.red, C.gold, C.green, C.blue].forEach((f, i) => { line(c, `M${-15 + i * 3.6} 6A${15 - i * 3.6} ${15 - i * 3.6} 0 0 1 ${15 - i * 3.6} 6`, f, 3.400); }); part(c, 'M-17 6H17V13H-17Z', { f:C.wood, l:C.ink, w:L }); },
+  'Fresh Air':c => { part(c, 'M-12-15H12V13H-12Z', { f:'#5f6d8c', l:C.ink, w:L }); line(c, 'M0-14V12M-11-1H11', C.cream, 2.600); line(c, 'M-17 6H3C9 6 8-1 4 0', C.ink, 4.200); line(c, 'M-17 6H3C9 6 8-1 4 0', '#cfe3ef', 2); },
+  'Extra Shifts':c => { part(c, 'M-13-13H7L9 11H-12Z', { f:C.creamD, l:C.ink, w:L }); at(c, 3, 3, .92, .1, c => part(c, 'M-12-13H10L12 11H-11Z', { f:C.cream, l:C.ink, w:L })); line(c, 'M-4-3L-1 0L4-6', C.green, 2.400); at(c, 11, 11, .85, 0, bead); },
   'Unravel':c => { at(c, -4, -2, .85, 0, yarn); line(c, 'M5 6C12 12 6 17-2 14S12 4 18 10', C.greenD, 2.400); },
   'Snore Choir':c => { for (const [x, y, s] of [[-9, 4, .75], [9, 4, .75], [0, -1, .85]]) at(c, x, y, s, 0, bunny); at(c, -9, -13, .45, 0, zed); at(c, 11, -13, .45, 0, zed); },
 };
