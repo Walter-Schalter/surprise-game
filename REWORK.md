@@ -25,3 +25,11 @@ Bedienung: Handy Daumen links laufen, großer Knopf rechts zum Halten. PC Pfeile
 
 ## Danach, erst nach dem Ausprobieren
 Tempo neu eichen (alle Werte ab Ebene 1 ändern sich), die übrigen Räume und Welten auf denselben Stand bringen, die späteren Werkstatt-Sachen (Helfer, Aufträge, Prachtkissen) auf den Dachboden holen.
+
+## Festlegungen nach dem Video (28.12.)
+- **Kegel** wie gemessen, Grundtakt 1,3 s. PC: Maus zielt. Handy: linker Daumen läuft, Kegel zeigt in Laufrichtung; wer rechts zieht, zielt frei.
+- **Erste Nacht:** Raum mit rund 10 Sorgen, wenig Nachschub, jede braucht 3 Schläge, keine Angriffe auf Ebene 1 und 2. Die Uhr beginnt nach der ersten Besiegten.
+- **Nötige Besiegte:** Ebene 1: 16, 2: 24, 3: 30, 4: 36, 5: 42, danach +3 je Ebene bis 60. Flicken senken die Zahl und bringen mehr Sorgen in den Raum: Am Anfang bleibt man hängen, später rauscht man durch.
+- **Erste Flicken:** Kraft (3 → 2 → 1 Schläge), Reichweite, Nachschub, Zeit, Anzahl. Preise so, dass jeder Besuch 1 bis 3 Käufe bringt.
+- **Dachboden als kleine Fabrik:** Stoff einwerfen geht schnell, die Maschine näht dann allein, am Tresen kaufen die Kunden allein. Das läuft auch weiter, während man an der Decke steht.
+- **Neues Rezept** wird groß gefeiert (eigene Gestaltung: ein Kissen plumpst ins Bild).
