@@ -6,33 +6,33 @@ const parse = s => s.trim().split('\n').map(l => { const [id,name,br,floor,max,g
 export const QUILT = parse(`
 w1|Firmer Stuffing|W|0|5|1.5|0|-|xdmg:.25|Z|+25 % Schlagkraft
 w2|Corner Hit|W|0|4|1.7|0|w1|xdmg:0.09|S|8 % Chance je Level auf „WHUMP“: dreifacher Schaden und Wölkchen
-w3|First Filling|W|0|3|1.7|0|w2|xarea:0.07|S|Ein Kissen pro Nacht selbst tragen statt verkaufen. Sein Material bestimmt den Schlag. Fluff: Gegner fliegen weg und schaden allem, was sie rammen
+w3|First Filling|W|0|3|1.7|0|w2|xarea:0.07|S|Ein Kissen pro Nacht selbst tragen statt verkaufen. Sein Material bestimmt den Schlag. Fluff: Frets fliegen weg und schaden allem, was sie rammen
 w4|Quick Wrists|W|0|4|1.6|0|w3|xaspd:.08|Z|+8 % Schlagtempo
 d1|Deeper Breath|D|0|4|1.6|0|w1|+time:2|Z|+2 s Schlaf pro Nacht
 t1|Neat Stitches|T|0|5|1.5|0|w1|xvalue:.15|Z|+15 % Verkaufspreis
 f1|Static Cling|F|0|4|1.6|0|w1|xfluff:0.1|Z|+22 % Sammelradius; weniger Beute bleibt liegen
-s1|Snooze Button|S|2|1|1|0|w1|xfluff:0.14|S|Klingelt der Wecker: noch 5 s dranhängen? Beute ×1,5. Ein Treffer weckt dich: Snooze-Beute weg und 25 % der Nacht dazu
-w5|Long Pillowcase|W|2|3|1.7|0|w4|xarea:.10|Z|+10 % Schlagbreite und Reichweite
-f2|Fluffier Frets|F|2|5|1.5|0|f1|xfluff:.15|Z|+15 % Beute pro Gegner
+s1|Snooze Button|S|2|1|1|0|w1|xfluff:0.14|S|Klingelt der Wecker: noch 5 s dranhängen? Beute ×1,5. Aber ein Treffer weckt dich: Snooze-Beute weg, dazu ein Viertel der Nacht-Beute
+w5|Long Pillowcase|W|2|3|1.7|0|w4|xarea:.10|Z|+10 % Schlagfläche
+f2|Fluffier Frets|F|2|5|1.5|0|f1|xfluff:.15|Z|+15 % Beute pro Fret
 d2|Slipper Skates|D|3|3|1.6|0|d1|xmove:.08|Z|+8 % Lauftempo
-n1|Restless Night|N|3|4|1.6|0|w1|xspawn:.12|Z|+12 % Gegner
+n1|Restless Night|N|3|4|1.6|0|w1|xspawn:.12|Z|+12 % Frets
 t2|Faster Needle|T|3|4|1.6|0|t1|xcraft:0.2|Z|+8 % Kissen aus derselben Beute
 d3|Soft Landing|D|3|3|1.6|0|d2|+ftime:0.7|Z|+0,7 s Schlaf bei jeder neuen Ebene
 f3|Lucky Button|F|4|3|1.7|0|f2|xfluff:0.09|S|Selten fällt ein Knopf: 10× Beute in einem Stück
 w6|Big Windup|W|4|1|1|1|w5|xdmg:0.18|S|Gedrückt halten (Maus, F oder Kringel-Knopf) lädt einen Rundumschlag; loslassen räumt den Kreis frei
 t3|Perfect Knot|T|5|3|1.7|0|t2|xvalue:0.08|S|Eins der teuersten Kissen wird zum Prachtkissen: im richtigen Moment tippen für doppelten Preis. Je Stufe ein Kissen mehr. Freiwillig
-n2|Big Frets|N|5|3|1.7|0|n1|xbead:0.2,xfluff:0.05|S|Starke Gegner erscheinen öfter; sie tragen Mondperlen
+n2|Big Frets|N|5|3|1.7|0|n1|xbead:0.2,xfluff:0.05|S|Starke Frets erscheinen öfter; sie tragen Mondperlen
 d4|Thick Pyjamas|D|5|4|1.6|0|d3|+safe:0.12|Z|Treffer kosten 12 % weniger Schlaf (Start: 1,5 s)
-d5|Blanket Dash|D|6|1|1|1|d4|xmove:0.12|S|Kurzer Rutscher durch Gegner hindurch (Leertaste oder Schuh-Knopf)
+d5|Blanket Dash|D|6|1|1|1|d4|xmove:0.12|S|Kurzer Rutscher durch Frets hindurch (Leertaste oder Schuh-Knopf)
 t4|Second Pocket|T|6|1|1|0|t3|xvalue:0.2|S|Das getragene Kissen wirkt mit zwei Materialien zugleich
-f4|Moonbead Eye|F|6|3|1.6|0|f3|xbead:0.25|Z|+25 % Mondperlen von Starken Gegnern
+f4|Moonbead Eye|F|6|3|1.6|0|f3|xbead:0.25|Z|+25 % Mondperlen von starken Frets
 f5|Fluff Storm|F|7|3|1.7|0|f4|xfluff:0.1|S|Alle 40 Besiegten regnet es 3 s lang Beute
 w7|Firmer Stuffing II|W|7|5|1.5|0|w1|xdmg:.25|Z|+25 % Schlagkraft
-n3|Bunched Up|N|8|3|1.7|0|n2|xspawn:0.08,xarea:0.06|S|Gegner kommen in Knäueln, ideal für breite Schläge
+n3|Bunched Up|N|8|3|1.7|0|n2|xspawn:0.08,xarea:0.06|S|Frets kommen in Knäueln, ideal für breite Schläge
 t5|Neat Stitches II|T|8|5|1.5|0|t1|xvalue:.15|Z|+15 % Verkaufspreis
 t6|Regulars|T|9|4|1.7|0|t5|xvalue:0.1|S|Stammkunden mit Wünschen; erfüllte Wünsche zahlen 2×
-f6|Fluffier Frets II|F|9|5|1.5|0|f2|xfluff:.15|Z|+15 % Beute pro Gegner
-n4|Thin Seams|N|9|4|1.6|0|n3|xdmg:0.1|Z|Gegner haben 9 % weniger Leben
+f6|Fluffier Frets II|F|9|5|1.5|0|f2|xfluff:.15|Z|+15 % Beute pro Fret
+n4|Thin Seams|N|9|4|1.6|0|n3|xdmg:0.1|Z|Frets haben 9 % weniger Leben
 w15|Firmer Stuffing ∞|W|9|999|2|0|w7|xdmg:.12|Z|+12 % Schlagkraft, ohne Obergrenze
 f10|Fluffier Frets ∞|F|9|999|2|0|f6|xfluff:.10|Z|+10 % Beute, ohne Obergrenze
 t12|Neat Stitches ∞|T|9|999|2|0|t5|xvalue:.10|Z|+10 % Verkaufspreis, ohne Obergrenze
@@ -41,27 +41,27 @@ f7|Keen Nose|F|11|3|1.7|0|f6|xvalue:0.08|S|Wähle ein Material: Es fällt 25 % �
 s2|Five More Minutes|S|11|3|1.7|0|s1|xfluff:0.06|S|Bis zu 2/3/4-mal hintereinander snoozen, Beute ×2, ×2,5, ×3
 d6|Second Wind|D|12|3|1.7|0|d5|xmove:0.05|S|Letzte 5 s: Nod wird schneller, die Musik auch
 d7|Deeper Breath II|D|12|4|1.6|0|d1|+time:2|Z|+2 s Schlaf pro Nacht
-w9|Feather Burst|W|13|3|1.7|1|w2|xarea:0.12|S|WHUMP verschießt 4/6/8 Federn, die durch Gegner fliegen
-w10|Thunderclap|W|13|3|1.7|0|w6|xarea:0.08|S|Rundumschlag hinterlässt eine Druckwelle, die Beute zu dir und Gegner weg drückt
+w9|Feather Burst|W|13|3|1.7|1|w2|xarea:0.12|S|WHUMP verschießt 4/6/8 Federn, die durch Frets fliegen
+w10|Thunderclap|W|13|3|1.7|0|w6|xarea:0.08|S|Rundumschlag hinterlässt eine Druckwelle, die Beute heranzieht und Frets wegstößt
 d8|Sliding Smack|D|14|1|1|2|d5|xarea:0.1|S|Der Rutscher trifft alles auf dem Weg
 w11|Quick Wrists II|W|14|4|1.6|0|w4|xaspd:.08|Z|+8 % Schlagtempo
 s3|Warm Side|S|14|3|1.6|0|s2|xfluff:0.05|Z|Ein Snooze dauert +1 s
 n5|Fret Parade|N|15|1|1|2|n4|xspawn:0.12|S|Einmal pro Nacht zieht eine Parade durchs Bild: dicht, bunt, lohnend
 t7|Rag Mill|T|15|1|1|0|t6|xvalue:0.05|K|Macht überschüssiges Material von selbst 3:1 zu fehlendem. Nichts wird wertlos
 t8|Helping Paws|T|16|2|1.7|1|t7|xcraft:0.5|K|Ein Traumhelfer stopft allein; Level 2 verkauft auch
-d9|Shortcut Hole|D|16|2|1.7|2|d8|xvalue:.01|S|Schon besiegte Ebenen überspringen: Start 4, dann 3 Ebenen vor der nächsten neuen
+d9|Shortcut Hole|D|16|2|1.7|2|d8|xvalue:.01|S|Du darfst näher an deiner Bestmarke starten: 4, dann 3 Ebenen davor
 t9|Third Pocket|T|17|1|1|3|t4|xvalue:0.18,xdmg:0.12|S|Das getragene Kissen wirkt mit drei Materialien zugleich
-n6|Restless Night II|N|17|4|1.6|0|n1|xspawn:.12|Z|+12 % Gegner
-n7|Loose Threads|N|18|1|1|3|n6|xarea:0.15|S|Ein markierter Gegner reißt beim Platzen seine Nachbarn mit auf
-f8|Snowball|F|18|1|1|3|f5|xfluff:0.15|S|Beute rollt als Ball hinter Nod her, wächst und überrollt Gegner
+n6|Restless Night II|N|17|4|1.6|0|n1|xspawn:.12|Z|+12 % Frets
+n7|Loose Threads|N|18|1|1|3|n6|xarea:0.15|S|Ein markierter Fret reißt beim Platzen seine Nachbarn mit auf
+f8|Snowball|F|18|1|1|3|f5|xfluff:0.15|S|Beute rollt als Ball hinter Nod her, wächst und überrollt Frets
 w12|Firmer Stuffing III|W|18|5|1.5|0|w7|xdmg:.25|Z|+25 % Schlagkraft
 w13|Pillow Throw|W|19|1|1|3|w3|xaspd:0.15|S|Wirft das Kissen (Rechtsklick oder Kissen-Knopf); es kommt zurück und trifft zweimal
 t10|Neat Stitches III|T|19|5|1.5|0|t5|xvalue:.15|Z|+15 % Verkaufspreis
 t11|Display Window|T|20|4|1.7|0|t10|xvalue:0.09|S|Ein Kissen ausstellen: Diese Sorte zahlt mehr, solange du wechselst
 s4|Alarm Punch|S|20|1|1|3|s2|xarea:0.08|S|Wer den Wecker selbst trifft, löst einen Klingel-Stoß aus
-w14|Long Pillowcase II|W|20|3|1.7|0|w5|xarea:.10|Z|+10 % Schlagbreite und Reichweite
-f9|Fluffier Frets III|F|20|5|1.5|0|f6|xfluff:.15|Z|+15 % Beute pro Gegner
-w16|Combo Yawn|W|21|3|1.7|0|w8|xdmg:0.1|S|Ab 15 Treffern ohne Pause gähnt Nod: Gegner ringsum schlafen kurz ein
+w14|Long Pillowcase II|W|20|3|1.7|0|w5|xarea:.10|Z|+10 % Schlagfläche
+f9|Fluffier Frets III|F|20|5|1.5|0|f6|xfluff:.15|Z|+15 % Beute pro Fret
+w16|Combo Yawn|W|21|3|1.7|0|w8|xdmg:0.1|S|Ab 15 Treffern ohne Pause gähnt Nod: Frets ringsum schlafen kurz ein
 s5|Cold Side|S|21|3|1.7|0|s2|xdmg:0.07|S|Kissen umdrehen: Jeder Snooze lädt das nächste WHUMP sicher auf
 d10|Counting Sheep|D|22|3|1.7|0|d9|+ftime:0.6|S|Ein Schaf hüpft durchs Bild; triffst du es, gibt es Schlaf (im Mittel +0,6 s je Ebene und Level)
 f11|Lucky Button II|F|22|4|1.6|0|f3|xfluff:0.08|S|Knöpfe fallen 25 % öfter
@@ -73,35 +73,35 @@ n8|Royal Chests|N|25|3|1.7|3|n2|xbead:0.3|S|Truhen stehen jede Nacht wieder da: 
 d13|Slipper Skates II|D|26|3|1.6|0|d2|xmove:.08|Z|+8 % Lauftempo
 w17|Twin Pillows|W|27|1|1|6|w13|xaspd:0.35|S|Zweites Kissen in der anderen Hand, aus eigenem Material, eigene Füllung
 w18|Critical Fluff|W|28|4|1.6|0|w9|xdmg:0.16|Z|WHUMP macht +60 % Schaden
-n9|Tangle|N|29|3|1.7|0|n7|xarea:0.13|S|Gegner verknoten sich: Schaden springt über den Faden
+n9|Tangle|N|29|3|1.7|0|n7|xarea:0.13|S|Frets verknoten sich: Schaden springt über den Faden
 w19|Firmer Stuffing IV|W|30|5|1.5|0|w12|xdmg:.25|Z|+25 % Schlagkraft
-f13|Golden Lint|F|31|3|1.7|0|f12|xfluff:0.14|S|1 von 200 Gegnern ist golden, flieht und platzt in viel Beute
+f13|Golden Lint|F|31|3|1.7|0|f12|xfluff:0.14|S|1 von 200 Frets ist golden, flieht und platzt in viel Beute
 t14|Neat Stitches IV|T|31|5|1.5|0|t10|xvalue:.15|Z|+15 % Verkaufspreis
-f14|Lost & Found|F|32|1|1|6|f12|xvalue:0.1|S|Schaltet Keepsakes frei: sehr seltene Fundstücke mit eigener Wirkung
-f15|Fluffier Frets IV|F|32|5|1.5|0|f9|xfluff:.15|Z|+15 % Beute pro Gegner
-f16|Moon Thread|F|33|999|1|10|f14|xkeep:0.05|K|Reine Perlen-Senke: +5 % Fundchance für Keepsakes je Level. Kostet 10 Perlen, danach je Level ×1,25
+f14|Lost & Found|F|32|1|1|6|f12|xvalue:0.1|S|Ab jetzt lassen starke Frets seltene Fundstücke mit eigener Wirkung fallen
+f15|Fluffier Frets IV|F|32|5|1.5|0|f9|xfluff:.15|Z|+15 % Beute pro Fret
+f16|Moon Thread|F|33|999|1|10|f14|xkeep:0.05|K|+5 % Fundchance für Fundstücke je Stufe, kostet nur Mondperlen
 t15|Second Machine|T|34|1|1|6|t8|xcraft:0.6,xvalue:0.1|K|Stopfen läuft während der nächsten Nacht weiter
 d14|Deeper Breath III|D|34|4|1.6|0|d7|+time:2|Z|+2 s Schlaf pro Nacht
 s6|Overslept|S|36|3|1.7|0|s2|xfluff:0.09|S|Ab dem 3. Snooze können Starke doppelt tragen
-s7|Sweet Spot|S|38|3|1.7|0|s2|xvalue:0.08|S|Genau beim letzten Klingeln aufwachen: ganze Nacht +15/20/25 %
+s7|Sweet Spot|S|38|3|1.7|0|s2|xvalue:0.08|S|Snooze genau beim letzten Klingeln drücken: +15/20/25 % Beute für die ganze Nacht
 w20|Quick Wrists III|W|38|4|1.6|0|w11|xaspd:.08|Z|+8 % Schlagtempo
 w21|Second Filling|W|40|1|1|8|t9|xdmg:0.35|S|Zwei Kissen ineinander tragen: beide wirken
-n10|Restless Night III|N|40|4|1.6|0|n6|xspawn:.12|Z|+12 % Gegner
+n10|Restless Night III|N|40|4|1.6|0|n6|xspawn:.12|Z|+12 % Frets
 f17|Avalanche|F|42|3|1.7|3|f8|xfluff:0.16|S|Der Beuteball teilt sich und rollt eigene Bahnen
 w22|Firmer Stuffing V|W|42|5|1.5|0|w19|xdmg:.25|Z|+25 % Schlagkraft
 t16|Neat Stitches V|T|43|5|1.5|0|t14|xvalue:.15|Z|+15 % Verkaufspreis
 t17|Masterpiece|T|44|3|1.7|4|t16|xvalue:0.12|S|Sehr selten gelingt ein Meisterstück: verkaufen oder dauerhaft als Waffe behalten
-f18|Fluffier Frets V|F|44|5|1.5|0|f15|xfluff:.15|Z|+15 % Beute pro Gegner
-w23|Long Pillowcase III|W|45|3|1.7|0|w14|xarea:.10|Z|+10 % Schlagbreite und Reichweite
+f18|Fluffier Frets V|F|44|5|1.5|0|f15|xfluff:.15|Z|+15 % Beute pro Fret
+w23|Long Pillowcase III|W|45|3|1.7|0|w14|xarea:.10|Z|+10 % Schlagfläche
 n11|Rare Breeds|N|46|3|1.7|4|n2|xfluff:0.12|S|Seltene Varianten mit eigenem Verhalten und eigener Beute
 w24|Aftershock|W|48|3|1.7|0|w10|xarea:0.12|S|WHUMP-Opfer platzen und treffen Nachbarn
-f19|Finder's Itch|F|50|5|1.6|0|f14|xkeep:0.15|Z|+15 % Fundchance für Keepsakes
+f19|Finder's Itch|F|50|5|1.6|0|f14|xkeep:0.15|Z|+15 % Fundchance für Fundstücke
 w25|Body Pillow|W|51|1|1|10|w24|xarea:0.35|S|Neues Kissen: lang, langsam, fegt den halben Bildschirm
 d15|Night Express|D|53|3|1.7|3|d9|xvalue:.01|S|Start noch näher an der nächsten neuen Ebene, übersprungene Beute zu 60 % gutgeschrieben
 w26|Firmer Stuffing VI|W|55|5|1.5|0|w22|xdmg:.25|Z|+25 % Schlagkraft
 d16|Time Lint|D|56|3|1.7|0|d15|+ftime:0.5|S|Goldene Flusen lassen die Uhr 1 s stillstehen
 t18|Neat Stitches VI|T|56|5|1.5|0|t16|xvalue:.15|Z|+15 % Verkaufspreis
-f20|Fluffier Frets VI|F|57|5|1.5|0|f18|xfluff:.15|Z|+15 % Beute pro Gegner
+f20|Fluffier Frets VI|F|57|5|1.5|0|f18|xfluff:.15|Z|+15 % Beute pro Fret
 t19|Showpiece Rack|T|58|1|1|12|t3|xvalue:0.2|S|Zwei Prachtkissen pro Nacht, eines darf ein Geschenk sein: Stammkunden zahlen es später dreifach zurück
 d17|Slipper Skates III|D|58|3|1.6|0|d13|xmove:.08|Z|+8 % Lauftempo
 w27|Meteor Nap|W|60|1|1|10|w17|xdmg:0.3|S|Auf jeder neuen Ebene landet Nod als Einschlag
@@ -109,21 +109,21 @@ d18|Deeper Breath IV|D|60|4|1.6|0|d14|+time:2|Z|+2 s Schlaf pro Nacht
 s8|Deep Snooze|S|62|1|1|10|s6|xfluff:0.22|S|Der 4. Snooze öffnet das Mauseloch statt aufzuwecken
 n12|Overcrowded|N|64|1|1|10|n6|xspawn:0.25|S|Kein Nachschub-Limit mehr: Wer schnell genug ist, bekommt immer mehr
 w28|Quick Wrists IV|W|64|4|1.6|0|w20|xaspd:.08|Z|+8 % Schlagtempo
-n13|Restless Night IV|N|66|4|1.6|0|n10|xspawn:.12|Z|+12 % Gegner
+n13|Restless Night IV|N|66|4|1.6|0|n10|xspawn:.12|Z|+12 % Frets
 w29|Pufferfish Pillow|W|67|1|1|13|w25|xdmg:0.35|S|Neues Kissen: bläht sich bei Treffern auf und platzt
 w30|Firmer Stuffing VII|W|68|5|1.5|0|w26|xdmg:.25|Z|+25 % Schlagkraft
 t20|Neat Stitches VII|T|69|5|1.5|0|t18|xvalue:.15|Z|+15 % Verkaufspreis
 s9|Snore Choir|S|70|1|1|14|t8|xarea:0.3|S|Traumhelfer schnarchen im Takt; Schläge im Takt sind WHUMPs
-f21|Fluffier Frets VII|F|70|5|1.5|0|f20|xfluff:.15|Z|+15 % Beute pro Gegner
-w31|Long Pillowcase IV|W|72|3|1.7|0|w23|xarea:.10|Z|+10 % Schlagbreite und Reichweite
+f21|Fluffier Frets VII|F|70|5|1.5|0|f20|xfluff:.15|Z|+15 % Beute pro Fret
+w31|Long Pillowcase IV|W|72|3|1.7|0|w23|xarea:.10|Z|+10 % Schlagfläche
 w32|Loose Lining|W|73|1|1|12|w31|xdmg:0.35|S|Das Material im Kissen wechselt bei jedem WHUMP
 t21|Favourite Patch|T|76|3|1.7|0|t20|xdmg:0.2,xvalue:0.2|S|Je Level ein Liebling: Ein voller Flicken mit Zahlenwert darf zwei Stufen über sein Maximum
 w33|Echo Sleeper|W|79|3|1.7|6|w32|xaspd:0.18|S|Ein Echo wiederholt deine Schläge 2 s später
 w34|Firmer Stuffing VIII|W|81|5|1.5|0|w30|xdmg:.25|Z|+25 % Schlagkraft
 t22|Row Bonus|T|82|3|1.7|0|t21|xvalue:0.3,xfluff:0.3|S|Jede volle Reihe gibt je Level +2 % Beute und Verkaufspreis. Fünf Flicken eines Bereichs sind eine Reihe, volle leuchten golden
 t23|Neat Stitches VIII|T|82|5|1.5|0|t20|xvalue:.15|Z|+15 % Verkaufspreis
-f22|Fluffier Frets VIII|F|83|5|1.5|0|f21|xfluff:.15|Z|+15 % Beute pro Gegner
-w35|Bubble Pillow|W|85|1|1|17|w29|xaspd:0.4|S|Neues Kissen: fängt Gegner in Blasen, die andere mitnehmen
+f22|Fluffier Frets VIII|F|83|5|1.5|0|f21|xfluff:.15|Z|+15 % Beute pro Fret
+w35|Bubble Pillow|W|85|1|1|17|w29|xaspd:0.4|S|Neues Kissen: fängt Frets in Blasen, die andere mitnehmen
 d19|Deeper Breath V|D|87|4|1.6|0|d18|+time:2|Z|+2 s Schlaf pro Nacht
 f23|Keepsake Shelf|F|88|3|1.7|0|f14|xvalue:0.25|S|Je Level steht ein Fundstück auf dem Nähtisch und lockt Kunden an: +15 bis +60 % Verkaufspreis, je seltener, desto mehr
 t24|Reversible Quilt|T|91|1|1|15|t23|xvalue:0.4|S|Jede volle Reihe gibt +2 % mehr. Und du kannst die Decke umdrehen: Hinten geben die Reihen Schlagkraft statt Beute und Verkaufspreis
@@ -132,16 +132,16 @@ n14|Night Terror Pact|N|94|5|1.7|8|n13|xfluff:0.25|S|Freiwillige Erschwernisse w
 w37|Firmer Stuffing IX|W|94|5|1.5|0|w34|xdmg:.25|Z|+25 % Schlagkraft
 t25|Neat Stitches IX|T|95|5|1.5|0|t23|xvalue:.15|Z|+15 % Verkaufspreis
 d20|Slipper Skates IV|D|96|3|1.6|0|d17|xmove:.08|Z|+8 % Lauftempo
-f24|Fluffier Frets IX|F|96|5|1.5|0|f22|xfluff:.15|Z|+15 % Beute pro Gegner
+f24|Fluffier Frets IX|F|96|5|1.5|0|f22|xfluff:.15|Z|+15 % Beute pro Fret
 d21|Hold the Alarm|D|97|1|1|19|d20|+time:8|S|Einmal pro Nacht den Wecker festhalten: Zeit steht, Schläge laden sich auf
-n15|Restless Night V|N|98|4|1.6|0|n13|xspawn:.12|Z|+12 % Gegner
-w38|Long Pillowcase V|W|100|3|1.7|0|w31|xarea:.10|Z|+10 % Schlagbreite und Reichweite
+n15|Restless Night V|N|98|4|1.6|0|n13|xspawn:.12|Z|+12 % Frets
+w38|Long Pillowcase V|W|100|3|1.7|0|w31|xarea:.10|Z|+10 % Schlagfläche
 w39|Third Filling|W|101|1|1|20|w21|xdmg:0.6|S|Drei Kissen ineinander tragen: alle wirken
-n16|Unravel|N|104|3|1.7|10|n14|xdmg:0.3|S|Alle 100 Besiegten reißt ein Faden durchs Bild: alle Gegner hängen daran
-d22|Dream Architect|D|108|3|1.7|0|d21|xfluff:0.5|S|Eigene Nächte bauen: Umgebung, Gegner und Regel wählen
+n16|Unravel|N|104|3|1.7|10|n14|xdmg:0.3|S|Alle 100 Besiegten reißt ein Faden durchs Bild: alle Frets hängen daran
+d22|Dream Architect|D|108|3|1.7|0|d21|xfluff:0.5|S|Eigene Nächte bauen: Umgebung, Frets und Regel wählen
 w40|Firmer Stuffing X|W|108|5|1.5|0|w37|xdmg:.25|Z|+25 % Schlagkraft
 t26|Neat Stitches X|T|109|5|1.5|0|t25|xvalue:.15|Z|+15 % Verkaufspreis
-f25|Fluffier Frets X|F|110|5|1.5|0|f24|xfluff:.15|Z|+15 % Beute pro Gegner
+f25|Fluffier Frets X|F|110|5|1.5|0|f24|xfluff:.15|Z|+15 % Beute pro Fret
 w41|Pillow Fort|W|112|1|1|20|w25|xarea:0.3|S|Kissen stapeln eine Burg, die mitwächst und mitschlägt
 w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kissentyp und behält das Material
 s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten ist der Wecker selbst nur geträumt: Die Nacht beginnt neu, Beute bleibt
@@ -182,23 +182,23 @@ export const RARITY = { 'Odd':60, 'Rare':400, 'Fabled':3000, 'Once in a Dream':2
 export const KEEPSAKES = `
 Lost Left Sock|Odd|Socklings lassen doppelt Beute fallen
 Bent Safety Pin|Odd|Der erste Schlag jeder Nacht ist ein WHUMP
-Night-Light Stub|Odd|Starke Gegner sind durch Wände und Nebel sichtbar, +10 % Mondperlen
+Night-Light Stub|Odd|Starke Frets lassen 10 % mehr Mondperlen fallen
 Chewed Pencil|Odd|Kundenwünsche zeigen ihren besten Preis vorab
 Warm Pebble|Odd|+3 s Schlaf in der ersten Ebene
-Squeaky Duck|Odd|Treffer, die dich erwischen, schubsen alle Gegner weg
-Marble of Marbles|Rare|Knöpfe rollen und schlagen Gegner um
+Squeaky Duck|Odd|Treffer, die dich erwischen, schubsen alle Frets weg
+Marble of Marbles|Rare|Knöpfe rollen und schlagen Frets um
 Borrowed Umbrella|Rare|Beute-Regen dauert doppelt so lang
 Half a Whistle|Rare|Das Schaf kommt immer zu zweit
 Unposted Letter|Rare|Jeder zehnte Kunde zahlt das Zehnfache
 Tin Moon|Rare|Rundumschläge ziehen Beute aus dem ganzen Bild an
-Tangled Kite|Rare|Der Rutscher hinterlässt eine Schnur, an der Gegner hängen bleiben
+Tangled Kite|Rare|Der Rutscher hinterlässt eine Schnur, an der Frets hängen bleiben
 Third Slipper|Fabled|Du darfst zweimal direkt hintereinander rutschen
 Upside-Down Clock|Fabled|Die letzten 3 Sekunden jeder Nacht laufen doppelt so lang
 Grandmother's Thimble|Fabled|Ein Prachtkissen gelingt immer beim ersten Kissen
 Button of Everything|Fabled|Knöpfe zählen als jedes Material
-Snoring Seashell|Fabled|Alle 10 s zieht eine Welle Gegner zu einem Haufen
+Snoring Seashell|Fabled|Alle 10 s zieht eine Welle Frets zu einem Haufen
 Cloud on a String|Fabled|Eine Wolke folgt dir und wiederholt jeden fünften Schlag
-The Last Yawn|Once in a Dream|WHUMP gähnt durch das ganze Bild: Gegner schlafen ein, der nächste Schlag trifft alle
+The Last Yawn|Once in a Dream|WHUMP gähnt durch das ganze Bild: Frets schlafen ein, der nächste Schlag trifft alle
 Feather That Fell Up|Once in a Dream|Federn kehren um und treffen beliebig oft
 Patch from Nowhere|Once in a Dream|Ein Flicken auf der Decke zählt als jeder Nachbar
 `.trim().split('\n').map(l => { const [name, rarity, text] = l.split('|'); return { name, rarity, text }; });

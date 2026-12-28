@@ -11,3 +11,5 @@
 #hud .special b{font-size:22px;line-height:1.1;color:#ffd98a}
 #hud .special span{font:600 14px/1.3 var(--text)}
 @keyframes special{0%{opacity:0;transform:translate(-50%,-10px) scale(.9)}8%{opacity:1;transform:translate(-50%,0) scale(1.04)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+#pads{transition:opacity .15s}#pads.thin{opacity:.3} /* Nod steht darunter: Knöpfe werden durchsichtig, bleiben aber bedienbar */
+#hud .special::before{content:'';position:absolute;inset:-6px -34px -8px;z-index:-1;background:radial-gradient(closest-side,rgba(36,24,34,.82),rgba(36,24,34,.55) 62%,transparent)}
