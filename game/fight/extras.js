@@ -67,7 +67,7 @@ export function march(e, dt) { e.vx += (e.f * PARADE.speed - e.vx) * 6 * dt; e.v
 // Combo Yawn: alle 15 Treffer ohne Pause gähnt Nod, ringsum fallen die Augen zu
 export function yawn(N) {
   const n = N.nod, r = YAWN.radius + YAWN.more * N.S.yawn, t = YAWN.time + YAWN.plus * N.S.yawn;
-  for (const e of N.foes) if (near(e, n.x, n.y, r) && !set(N, e)) { e.stun = Math.max(e.stun, t); e.sleep = t; if (e.st !== 'walk') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
+  for (const e of N.foes) if (near(e, n.x, n.y, r) && !set(N, e)) { e.stun = Math.max(e.stun, t); e.sleep = Math.max(e.sleep, t); if (e.st !== 'walk') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
   N.ev.push({ k:'yawn', x:n.x, y:n.y - 50, r }); }
 
 // Snowball: die eingesammelte Beute rollt als Ball hinter Nod her und wächst

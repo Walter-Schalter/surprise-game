@@ -162,7 +162,7 @@ export function step(N, I) {
   if (N.chest?.call) { N.chest.call = false; for (const e of N.foes) e.guard = true; for (let i = 0; i < ROYAL.guards + ROYAL.more * N.S.royal; i++) spawn(N).guard = true; N.ev.push({ k:'guard', x:N.chest.x, y:N.chest.y }); }
   if (N.phase === 'over') return; // beim Aufschrecken aus dem Snooze endet alles sofort
   const boxed = !!N.chest?.on; // Truhenzeit: kein Nachschub
-  if (N.phase === 'play' && !boxed) { const g = group(N); N.spawnT += dt * M.spawn * N.S.spawn * BUNCH.spawn ** (N.S.bunch || 0) * crowd(N.floor) * (N.snooze ? 1.3 : 1) * (N.S.crowd ? 1 + Math.min(1, N.heat / 30) : 1) * N.tw.swarm * N.hard.spawn; while (N.spawnT >= g) { N.spawnT -= g; if (own(N) < (N.S.crowd ? CROWD : Math.min(N.tw.swarm > 1 ? SWARM : Infinity, N.cap * Math.min(2, N.S.spawn)))) spawnGroup(N); } if (own(N) < 3) N.spawnT += dt * 3; }
+  if (N.phase === 'play' && !boxed) { const g = group(N); N.spawnT += dt * M.spawn * N.S.spawn * BUNCH.spawn ** (N.S.bunch || 0) * crowd(N.floor) * (N.snooze ? 1.3 : 1) * (N.S.crowd ? 1 + Math.min(1, N.heat / 30) : 1) * N.tw.swarm * N.hard.spawn; while (N.spawnT >= g) { N.spawnT -= g; if (own(N) < most(N)) spawnGroup(N); } if (own(N) < 3) N.spawnT += dt * 3; }
   if (N.phase === 'play') rain(N, dt);
   if (N.phase === 'play') { sheep(N, dt); if (!boxed) parade(N, add); if (!boxed) column(N, add, dt); mark(N, dt); tangle(N, dt); }
   if (N.tw.alarm) alarmClock(N, dt);
@@ -183,6 +183,12 @@ function alarmClock(N, dt) {
   N.clock = { x, y, bonus:BONUS.secs }; N.ev.push({ k:'clock', x, y }); }
 
 export const CROWD = 140; // n12 Overcrowded: kein Nachschub-Limit mehr, nur diese Grenze, damit es flüssig bleibt
+export const MOST = 220;  // mehr sind nie im Zimmer, damit es flüssig bleibt
+// Höchstzahl im Zimmer. Eine Regel, die Gewimmel verspricht, bringt nie weniger als ohne sie
+export function most(N) {
+  const more = Math.min(2, N.S.spawn), plain = capAt(N.floor) * more;
+  const m = N.S.crowd ? CROWD : N.tw.swarm > 1 ? Math.max(plain, Math.min(SWARM, N.cap * more)) : plain;
+  return Math.min(MOST, m * N.hard.crowd); } // Pact Full House
 const own = N => N.foes.reduce((s, e) => s + !e.par, 0); // Frets im Zug zählen nicht zum Nachschub
 // Loose Threads: immer ein Fret trägt den losen Faden
 function mark(N, dt) {

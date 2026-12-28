@@ -44,3 +44,24 @@ Warnzeichen sichtbar.
 - **Chat 02:** `art/crowd.js` kappt den Warnpfeil bei 190 Punkten. Spät reicht der Satz weiter: Länge mit `e.boost * e.long`
   malnehmen (stehen beim Zielen fest), auch beim Bogen von Towelin und Downling. Und `e.doomed` (stürmt noch, platzt gleich)
   darf man sehen, etwa ein Flackern.
+
+## Nachtrag: Prüfer Runde 5 (U4 1–2 und U6)
+- **Full House:** hebt jetzt auch die Höchstzahl (×1,3, zusätzlich zum Nachschub). Volles Zimmer auf Ebene 99: 154 → 194 Frets
+  (mit Overcrowded), 196 → 225 (ohne). Nie mehr als 220 plus die Gruppe, die gerade dazukommt (`MOST`).
+- **Tiny Frets und andere Gewimmel-Regeln:** nie mehr weniger als ohne (vorher Grenze 150 statt bis 190).
+- **Backwards Day:** jeder Treffer zieht zu Nod. **Silent Night:** Frets schlafen, bis ein Treffer sie oder den Nachbarn weckt
+  (Weckkreis 170 statt 90). **False Morning:** auch die Einmal-Kräfte der Nacht sind wieder da.
+- **Texte** (`core/data.js`, nur Textspalte): Bubble Pillow, Hold the Alarm, Unravel, False Morning.
+- **Clockmoths** machen bei Border Patrol, Backwards Day und Copycats mit.
+
+**Gemessen** (Automat, vorher → nachher): gewöhnliche Nächte bitgleich (Welt 3 bis 5, bis Ebene 40). Mit Full House +4 % Beute
+und +4 % Ebenen je Minute. Backwards Day −6 % Beute, +12 % Tempo; Silent Night +3 % Beute, −6 % Tempo. Rechenzeit in den
+gewohnten Messnächten unverändert (133 µs); bei absichtlich randvollem Zimmer 190 bis 240 µs, wie schon vorher über 150.
+**Auffällig:** In Silent Night wird der Automat deutlich seltener getroffen (1,1 statt 2,7 je Minute), bei gleicher Zugabe.
+**Nicht geprüft:** Spielgefühl, Klang, echtes Handy.
+
+## Offen für den Orchestrator
+- **Overcrowded** (n12) ist selbst eine Grenze von 140 und damit kleiner als Restless Night allein (bis 190): Der Flicken bringt
+  spät **weniger** Frets. Nicht geändert, weil es jede späte Nacht verändert hätte (gemessen +13 % Rechenzeit, 151 µs, und mehr
+  Beute). Wenn gewünscht, ist es eine Zeile in `most()` in `fight/night.js`.
+- U4 3–5 (Restless-Night-Karte, Deeper Breath als Liebling, Keepsake Shelf) sind nicht angefasst.

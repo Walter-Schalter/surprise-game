@@ -75,11 +75,12 @@ export function toll(N, e, dt) { // läuft beim Gehen: erst warten, dann aushole
   return false; }
 
 // Clockmoth: springt im Takt 60 Punkte weiter, dazwischen steht sie still
-export function flit(N, e, dt, dx, dy, d) {
+export function flit(N, e, dt, dx, dy, d, ruled = false) { // ruled: (dx, dy) ist schon die Richtung der Traumregel
   if (e.flit > 0) { e.flit--; e.vx = e.fvx; e.vy = e.fvy; return; }
   e.vx = e.vy = 0; if (!e.jump) return;
-  let a = Math.atan2(dy, dx) + (N.rnd() - .5) * 1.8; if (d < MOTH.keep || e.rare || e.gold) a += (e.id % 2 ? 1 : -1) * 1.8;
-  const cx = Math.max(ARENA.x0, Math.min(ARENA.x1, e.x + Math.cos(a) * MOTH.hop)), cy = Math.max(ARENA.y0, Math.min(ARENA.y1, e.y + Math.sin(a) * MOTH.hop * .8));
+  let a = Math.atan2(dy, dx) + (N.rnd() - .5) * (ruled ? .3 : 1.8); if (!ruled && (d < MOTH.keep || e.rare || e.gold)) a += (e.id % 2 ? 1 : -1) * 1.8;
+  const far = MOTH.hop * (ruled ? Math.min(1, Math.hypot(dx, dy)) : 1); // Copycats: steht Nod, hüpft sie kaum
+  const cx = Math.max(ARENA.x0, Math.min(ARENA.x1, e.x + Math.cos(a) * far)), cy = Math.max(ARENA.y0, Math.min(ARENA.y1, e.y + Math.sin(a) * far * .8));
   e.flit = MOTH.steps; e.fvx = (cx - e.x) / (MOTH.steps * dt); e.fvy = (cy - e.y) / (MOTH.steps * dt); e.f = Math.sign(cx - e.x) || e.f;
   N.ev.push({ k:'flit', x:e.x, y:e.y - 20, x2:cx, y2:cy - 20 }); }
 

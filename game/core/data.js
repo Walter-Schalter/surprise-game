@@ -123,7 +123,7 @@ w34|Firmer Stuffing VIII|W|81|12|1.4|0|w30|xdmg:.25|Z|+25 % Schlagkraft
 t22|Row Bonus|T|82|3|1.7|0|t21|xvalue:0.3,xfluff:0.3|S|Jede volle Reihe gibt je Level +2 % Beute und Verkaufspreis. Fünf Flicken eines Bereichs sind eine Reihe, volle leuchten golden
 t23|Neat Stitches VIII|T|82|12|1.4|0|t20|xvalue:.15|Z|+15 % Verkaufspreis
 f22|Fluffier Frets VIII|F|83|12|1.4|0|f21|xfluff:.15|Z|+15 % Beute pro Fret
-w35|Bubble Pillow|W|85|1|1|17|w29|xaspd:0.4|S|Neues Kissen: fängt Frets in Blasen, die andere mitnehmen
+w35|Bubble Pillow|W|85|1|1|17|w29|xaspd:0.4|S|Jeder vierte Treffer fängt einen Fret in einer Blase, die andere mitnimmt
 d19|Deeper Breath V|D|87|4|1.6|0|d18|+time:2|Z|+2 s Schlaf pro Nacht
 f23|Keepsake Shelf|F|88|3|1.7|0|f14|xvalue:0.25|S|Je Level steht ein Fundstück auf dem Nähtisch und lockt Kunden an: +15 bis +60 % Verkaufspreis, je seltener, desto mehr
 t24|Reversible Quilt|T|91|1|1|15|t23|xvalue:0.4|S|Jede volle Reihe gibt +2 % mehr. Und du kannst die Decke umdrehen: Hinten geben die Reihen Schlagkraft statt Beute und Verkaufspreis
@@ -133,18 +133,18 @@ w37|Firmer Stuffing IX|W|94|12|1.4|0|w34|xdmg:.25|Z|+25 % Schlagkraft
 t25|Neat Stitches IX|T|95|12|1.4|0|t23|xvalue:.15|Z|+15 % Verkaufspreis
 d20|Slipper Skates IV|D|96|3|1.6|0|d17|xmove:.08|Z|+8 % Lauftempo
 f24|Fluffier Frets IX|F|96|12|1.4|0|f22|xfluff:.15|Z|+15 % Beute pro Fret
-d21|Hold the Alarm|D|97|1|1|19|d20|+time:8|S|Einmal pro Nacht den Wecker festhalten: Zeit steht, Schläge laden sich auf
+d21|Hold the Alarm|D|97|1|1|19|d20|+time:8|S|Einmal pro Nacht hält Nod den Wecker von selbst fest: Zeit steht, Schläge laden sich auf
 n15|Restless Night V|N|98|4|1.6|0|n13|xspawn:.12|Z|+12 % Frets
 w38|Long Pillowcase V|W|100|3|1.7|0|w31|xarea:.10|Z|+10 % Schlagfläche
 w39|Third Filling|W|101|1|1|20|w21|xdmg:0.6|S|Drei Kissen ineinander tragen: alle wirken
-n16|Unravel|N|104|3|1.7|10|n14|xdmg:0.3|S|Alle 100 Besiegten reißt ein Faden durchs Bild: alle Frets hängen daran
+n16|Unravel|N|104|3|1.7|10|n14|xdmg:0.3|S|Alle 100 Besiegten (höhere Stufen: früher) reißt ein Faden durchs Bild: alle Frets hängen daran
 d22|Dream Architect|D|108|3|1.7|0|d21|xfluff:0.5|S|Eigene Nächte bauen: Umgebung, Frets und Regel wählen
 w40|Firmer Stuffing X|W|108|12|1.4|0|w37|xdmg:.25|Z|+25 % Schlagkraft
 t26|Neat Stitches X|T|109|12|1.4|0|t25|xvalue:.15|Z|+15 % Verkaufspreis
 f25|Fluffier Frets X|F|110|12|1.4|0|f24|xfluff:.15|Z|+15 % Beute pro Fret
 w41|Pillow Fort|W|112|1|1|20|w25|xarea:0.3|S|Kissen stapeln eine Burg, die mitwächst und mitschlägt
 w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kissentyp und behält das Material
-s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten ist der Wecker selbst nur geträumt: Die Nacht beginnt neu, Beute bleibt
+s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten war der Wecker nur geträumt: Die Nacht beginnt neu, mit voller Uhr. Beute und Ebene bleiben
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
 export const PRICE = {"0":9,"5":100,"10":1100,"15":250000,"20":15000000,"25":1200000000,"35":430000000000,"45":42000000000000,"50":1500000000000000,"55":140000000000000000,"65":80000000000000000000,"75":1.7e+22,"85":6.6e+24,"95":1.8e+28,"105":2.6e+31,"115":2e+34,"125":2.5999999999999998e+36};

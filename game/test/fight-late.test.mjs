@@ -48,3 +48,22 @@ test('Gefahr: die Vorwarnung bleibt voll, und der Satz reicht bis zu Nod', () =>
   const N = night(null, 100); N.nod.x = 200; N.nod.y = 500; const e = free(N, 470, 500); let t = 0, seen = 0, hit = 0;
   for (; t < 3 && !hit; t += 1 / 60) { step(N, still); if (!seen && e.st === 'tell') seen = t; if (N.ev.some(v => v.k === 'ouch')) hit = t; N.ev.length = 0; }
   assert.ok(hit, 'kein Treffer'); assert.ok(hit - seen >= INFO.bunny.tell, String(hit - seen)); });
+
+const { most, CROWD, MOST, SWARM } = await import('../fight/night.js');
+const { ruleValues } = await import('../fight/rules.js');
+test('Full House: wirklich mehr Frets zugleich im Zimmer, auch mit Restless Night und Overcrowded', () => {
+  for (const extra of [{}, { n12:1 }]) { const q = { n1:4, n6:4, n10:4, n13:4, n15:4, n14:3, ...extra }, plain = createNight({ stats:derive(q), floor:99, best:98 }), full = createNight({ stats:derive(q), floor:99, best:98, pact:['crowd'] });
+    assert.ok(most(full) >= most(plain) * 1.15, most(full) + ' ' + most(plain)); assert.ok(most(full) <= MOST); } });
+
+test('Eine Gewimmel-Regel bringt nie weniger Frets als ohne sie', () => {
+  const max = { n1:4, n6:4, n10:4, n13:4, n15:4 };
+  for (const q of [{}, max, { n12:1 }, { ...max, n12:1 }]) for (const floor of [30, 64, 99]) { const stats = derive(q), plain = most(createNight({ stats, floor, best:floor - 1 }));
+    for (const twist of ['tiny']) assert.ok(most(createNight({ stats, floor, best:floor - 1, twist })) >= plain, twist + ' ' + floor); } });
+
+test('False Morning: die neue Nacht bringt auch die Einmal-Kräfte zurück', () => {
+  const N = night(null, 101); N.S = { ...N.S, falsemorn:100 }; N.held = N.alarmed = true; N.left = .01; const ev = run(N, .1); assert.ok(ev.some(e => e.k === 'falsemorning')); assert.ok(N.left > N.total - .2); assert.ok(!N.held && !N.alarmed); });
+
+test('Clockmoths machen bei den Lauf-Regeln mit', () => {
+  const hop = (rule, x, y) => { const N = night(null, 30); N.tw = ruleValues(rule); N.nod.x = 560; N.nod.y = 470; const e = dummy(N, x, y, 'clockmoth'); Object.assign(e, { stun:0, cd:1e9 }); run(N, 1.2); return { dx:e.x - x, dy:e.y - y }; };
+  const away = hop('backwards', 660, 470); assert.ok(away.dx > 40 && Math.abs(away.dy) < 30, JSON.stringify(away)); // flieht geradewegs, statt seitlich auszuweichen
+  const lane = hop('border', 640, 262); assert.ok(lane.dx > 40 && Math.abs(lane.dy) < 45, JSON.stringify(lane)); });        // oben am Rand entlang

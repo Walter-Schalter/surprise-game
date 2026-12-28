@@ -13,7 +13,7 @@ const done = N => N.snooze?.n || 0;
 export function timeUp(N) {
   const n = N.nod; N.left = 0; N.pt = 0; N.clock = null;
   // s10 False Morning: selten war der Wecker nur geträumt, die Nacht beginnt neu und die Beute bleibt (höchstens einmal)
-  if (N.S.falsemorn && !N.snooze && !N.woke && N.rnd() < FALSE.chance * N.S.falsemorn) { N.woke = true; N.left = N.total = N.S.night; N.ev.push({ k:'falsemorning', x:n.x, y:n.y - 60 }); return; }
+  if (N.S.falsemorn && !N.snooze && !N.woke && N.rnd() < FALSE.chance * N.S.falsemorn) { N.woke = true; N.left = N.total = N.S.night; N.alarmed = N.held = N.paraded = false; N.paradeAt += N.t; N.shieldT = N.strongs = 0; N.ev.push({ k:'falsemorning', x:n.x, y:n.y - 60 }); return; }
   if (done(N) && done(N) >= most(N.S)) return won(N);
   n.hold = n.charge = n.dash = n.dashT = n.vx = n.vy = n.kx = n.ky = n.hurt = 0; n.away = null; n.sw = 9; n.done = true; N.stop = 0; N.ev.push({ k:'alarm' }); // Nod steht still, solange es klingelt
   if (!most(N.S)) { N.phase = 'over'; return; }

@@ -61,7 +61,7 @@ test('Border Patrol: die Frets laufen im Kreis am Rand', () => {
 
 test('Backwards Day: Frets fliehen, Treffer ziehen sie heran', () => {
   const N = night('backwards'); N.nod.x = 500; N.nod.y = 500; const e = free(N, 620, 500); run(N, 1); assert.ok(Math.hypot(e.x - 500, e.y - 500) > 140);
-  const d = dummy(N, 700, 450); hurt(N, d, 1, { dx:1, src:'swing' }); assert.ok(d.kx < 0); const o = dummy(N, 700, 550); hurt(N, o, 1, { dx:1, src:'wave' }); assert.ok(o.kx > 0); });
+  const d = dummy(N, 700, 450); hurt(N, d, 1, { dx:1, src:'swing' }); assert.ok(d.kx < 0); const o = dummy(N, 700, 550); hurt(N, o, 1, { dx:1, src:'wave' }); assert.ok(o.kx < 0 && o.ky < 0); });
 
 test('Copycats: Frets laufen wie Nod', () => {
   const N = night('copycats'); N.nod.x = 300; N.nod.y = 600; const e = free(N, 700, 350); run(N, .8, { x:0, y:-1 }); assert.ok(e.y < 320, String(e.y)); const y = e.y; run(N, 1); assert.ok(Math.abs(e.y - y) < 40); });
@@ -72,7 +72,7 @@ test('Feather Flood: jeder Schlag schickt drei Federn', () => {
 test('Silent Night: Frets schlafen, der Treffer zählt doppelt und weckt die Nachbarn', () => {
   const N = night('silent'); const a = add(N, 'bunny', 400, 500), b = add(N, 'bunny', 450, 500), far = add(N, 'bunny', 900, 500); for (const e of [a, b, far]) Object.assign(e, { born:1, hp:100, max:100 });
   assert.ok(a.nap && a.sleep > 0); const x = a.x; run(N, 2); assert.ok(Math.abs(a.x - x) < 20); hurt(N, a, 10); assert.equal(a.hp, 80); assert.ok(!a.nap && !b.nap && far.nap); hurt(N, b, 10); assert.equal(b.hp, 90);
-  run(N, R.NAP.time); assert.ok(far.sleep <= 0 && far.stun <= 0); });
+  run(N, 30); assert.ok(far.sleep > 0 && far.stun > 0, 'schläft, bis man sie weckt'); hurt(N, far, 1); assert.ok(far.sleep <= 0); });
 
 test('Low Gravity: Getroffene schweben und treiben weit, Nod gleitet', () => {
   const N = night('lowgrav'), e = dummy(N, 500, 500); hurt(N, e, 1, { dx:1 }); run(N, .5); assert.ok(e.hop > 40); run(N, 1); assert.equal(e.hop, 0); assert.ok(e.x > 535, String(e.x));

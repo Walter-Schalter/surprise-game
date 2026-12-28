@@ -30,7 +30,7 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   if (!whump && N.soots.length && sooted(N, e)) dmg *= SOOT.ward;
   const keen = set(N, e); if (keen) { push = 0; if (dmg >= e.hp * .999) { dmg = e.hp * .999; if (!e.doomed) { e.doomed = true; N.kills++; } N.ev.push({ k:'ward', x:e.x, y:e.y - 30 * e.z }); } }
   const napping = e.nap && e.sleep > 0; if (napping) dmg *= NAP.dmg;
-  if (N.tw.backwards && (src === 'swing' || src === 'spin')) push = -push * BACK.pull; // Backwards Day: Treffer ziehen heran
+  if (N.tw.backwards && push > 0) { const qx = N.nod.x - e.x, qy = N.nod.y - e.y, q = Math.hypot(qx, qy) || 1; dx = qx / q; dy = qy / q; push *= BACK.pull; } // Backwards Day: jeder Treffer zieht heran
   e.hp -= dmg; e.hit = 1; const w = push * N.tw.push * INFO[e.k].light / (e.strong ? 2.6 : 1); e.kx += dx * w; e.ky += dy * w;
   // Everything Bounces: wer getroffen wird, fliegt los, prallt ab und rammt andere (Gerammte fliegen nicht weiter, sonst endet das nie)
   if (N.tw.bounce && src !== 'fly' && push > 0) { e.cork = Math.max(e.cork, FLING.cork); e.fly = Math.max(e.fly, FLING.time); e.flyDmg = Math.max(e.flyDmg, dmg * FLING.dmg); e.flown = new Set([e.id]); }

@@ -20,7 +20,7 @@ export const BORDER = { edge:44, lane:20, lanes:4, pace:1.35 };
 export const COPY = { still:.12, lean:.22, pace:1.45 };
 export const MIRROR = { dmg:.7 };
 export const FLOOD = { count:3, spread:.28, dmg:.35 };
-export const NAP = { time:10, wake:90, dmg:2 };
+export const NAP = { time:1e9, wake:170, dmg:2 };   // sie schlafen, bis ein Treffer sie oder den Nachbarn weckt
 export const FLOAT = { time:.9, high:70, fade:.93 };
 export const GOLDEN = { every:9, count:4, worth:6 };
 
@@ -70,4 +70,4 @@ export function rouse(N, from) {
 export function gilding(N, dt) {
   if ((N.goldT -= dt) > 0) return; N.goldT = GOLDEN.every;
   const free = N.foes.filter(e => e.born >= 1 && !e.strong && !e.gold && !e.rare && !e.par);
-  for (let i = 0; i < GOLDEN.count && free.length; i++) { const e = free.splice(N.rnd() * free.length | 0, 1)[0]; e.gold = true; e.worth = GOLDEN.worth; e.hp *= GOLD.hp; e.max *= GOLD.hp; e.nap = false; N.ev.push({ k:'gold', x:e.x, y:e.y - 30, id:e.id }); } }
+  for (let i = 0; i < GOLDEN.count && free.length; i++) { const e = free.splice(N.rnd() * free.length | 0, 1)[0]; e.gold = true; e.worth = GOLDEN.worth; e.hp *= GOLD.hp; e.max *= GOLD.hp; N.ev.push({ k:'gold', x:e.x, y:e.y - 30, id:e.id }); } }
