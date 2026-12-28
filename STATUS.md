@@ -11,7 +11,7 @@ Stand 28.12.2026
 - [ ] **Welt 5**: Vorgabe `tasks/welt-5.md`, Bau nach Welt 4 (`TTD_WORLDS=5`)
 - [ ] Danach: Endlos-Ebenen
 
-Stand im privaten Link: Commit `0b949b0`
+Stand im privaten Link: Commit `86bdd2d` (Welt 1 und 2)
 
 **Regeln für alle Bau-Chats:** `game/README.md` und `tasks/README.md`.
 

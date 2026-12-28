@@ -1,5 +1,5 @@
 // Nods Können: Schlag, Rundumschlag (Big Windup) und Rutscher (Blanket Dash).
-import { coil, sweep, fort, morph } from './world5.js';
+import { coil, sweep, fort, morph } from './world5.js'; import { mirror, flood } from './rules.js'; import { FEATHERS } from './air.js';
 import { M, MATERIALS } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, level, PILLOW } from './pillow.js'; import { hitProps, yawn, string, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe } from './world2.js'; import { bubble, charged, BUBBLE, ECHO } from './world4.js';
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
 export const WINDUP = { time:.7, hold:.15, radius:150, dmg:2.2, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
@@ -45,6 +45,8 @@ function swung(N) {
     const d = Math.hypot(e.x - n.x, dy) || 1;
     if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:n.f * .9, dy:dy / d * .5, push:(crit ? 620 : has(N, 'Fluff') ? PILLOW.Fluff.push : has(N, 'Cork') ? 420 : HITS.push) * kick, whump:crit })) { c++; got.push(e); } }
   onHits(N, got, dmg); onSwing(N, dmg); inner(N, got, dmg);
+  if (N.tw.mirror) mirror(N, reach, wide, dmg);
+  if (N.tw.feathers) flood(N, FEATHERS.speed, FEATHERS.life, FEATHERS.max);
   if (has(N, 'Springs')) coil(N, got, dmg);
   if (crit) sweep(N, s => { const dx = (s.x - n.x) * n.f; return dx > -60 && dx < reach + s.r * .5 && Math.abs(s.y - n.y) < wide + s.r * .5; });
   fort(N, dmg, got.length);

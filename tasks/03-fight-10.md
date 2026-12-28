@@ -1,0 +1,5 @@
+# 03 · Kampf & Effekte, zehnter Teil: Spannung spät im Spiel
+Hauptzweig zuerst einmischen.
+1. **Deine vier Verbesserungen bauen:** Cogling (Partner fliegt als Kreisel), Spongle (Platzen schadet Nachbarn, je voller, desto mehr), Velvet (WHUMP auf Gedämpfte löst weichen Ring aus), Linen (wischt Beute mit). Texte in `core/data.js`, `home/prep.js` (WHAT) und den Karten müssen danach stimmen. Welt 2 und 3 dürfen sich dadurch ändern, Beute und Tempo dort aber höchstens um 5 % (messen).
+2. **Gefahr auf späten Ebenen:** Mit vollem Ausbau wird der Automat ab 126 nie getroffen. Miss Treffer je Minute mit vollem, zur Ebene passendem Ausbau auf 40, 60, 80, 100, 120, 130, 160 (vorsichtig und sorglos). Ziel: sorglos überall 4 bis 12, vorsichtig 1 bis 4. Bis Ebene 40 nichts ändern. Mittel zuerst: mehr Frets gleichzeitig beim Ausholen (`N.maxBusy`), kürzere Pausen, Ausholen auch aus dem Schlaf nach kurzer Schonzeit. Jeder Angriff bleibt mit Vorwarnung und ausweichbar, nichts trifft aus dem Nichts, Treffer kosten weiter nur Zeit.
+3. Rechenzeit wie gehabt höchstens 150 µs je Schritt.
