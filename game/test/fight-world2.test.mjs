@@ -55,7 +55,7 @@ test('Kissen Beeswax: Getroffene kleben aneinander fest', () => {
 
 test('n8 Royal Chests: jede Nacht wieder, härter, reicher, Wachen eilen herbei', () => {
   assert.equal(night({}, { floor:5, best:20, chests:[5] }).chest, null);
-  for (const l of [1, 3]) { const N = night({ n8:l }, { floor:5, best:20, chests:[5] }); assert.equal(N.chest.max, Math.round(14 * (1 + ROYAL.hp * l))); assert.equal(N.chest.beads, 3 + l);
+  for (const l of [1, 3]) { const N = night({ n8:l }, { floor:5, best:20, chests:[5] }); assert.equal(N.chest.max, Math.round(8 * (1 + ROYAL.hp * l))); assert.equal(N.chest.beads, 3 + l);
     N.quota = 1; kill(N, dummy(N, 100, 690, 1)); N.foes = []; const old = dummy(N, 100, 690); old.stun = 0; const ev = run(N, .1); assert.equal(of(ev, 'guard').length, 1); assert.equal(N.foes.length, 1 + ROYAL.guards + ROYAL.more * l); assert.ok(old.guard);
     const d = Math.hypot(old.x - 640, old.y - 330); old.born = 1; run(N, 1.5); assert.ok(Math.hypot(old.x - 640, old.y - 330) < d - 80, 'eilt zur Truhe');
     N.loot = []; for (let i = 0, max = N.chest.max; i < max; i++) hitChest(N); assert.equal(N.loot.filter(x => x.m === 'bead').length, 3 + l); assert.deepEqual(N.chests, [5]); } });

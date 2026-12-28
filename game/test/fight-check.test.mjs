@@ -12,12 +12,12 @@ test('F2: die Truhe hält die Uhr höchstens 12 s an, ohne Nachschub, nie unter 
   run(N, 2); assert.ok(N.left < left - 1, 'danach läuft sie'); const b = run(N, left + 1); assert.equal(N.phase, 'over'); assert.ok(b.some(e => e.k === 'alarm')); assert.equal(N.left, 0);
   const O = createNight({ stats:derive({}), seed:5, floor:5 }); O.chest.on = true; O.left = .5; const e = add(O, 'bunny', O.nod.x, O.nod.y); Object.assign(e, { born:1, st:'rush', tx:0, ty:0 }); run(O, 1 / 60); assert.equal(O.left, 0); assert.equal(O.phase, 'over', 'ein Treffer ins Leere beendet die Nacht sofort'); });
 
-test('F9: Starke ab Ebene 2, kleine Truhe auf Ebene 3 mit 8 Treffern und 1 Perle', () => {
+test('F9: Starke ab Ebene 2, kleine Truhe auf Ebene 3 mit 4 Treffern und 1 Perle', () => {
   assert.equal(createNight({ stats:derive({}), seed:1, floor:1 }).strongAt, -1); assert.ok(createNight({ stats:derive({}), seed:1, floor:2 }).strongAt >= 0);
-  const N = quiet({ floor:3 }); assert.equal(N.chest.max, 8); assert.equal(N.chest.small, true); N.chest.on = true; for (let i = 0; i < 8; i++) hitChest(N);
+  const N = quiet({ floor:3 }); assert.equal(N.chest.max, 4); assert.equal(N.chest.small, true); N.chest.on = true; for (let i = 0; i < 8; i++) hitChest(N);
   assert.equal(N.chest, null); assert.equal(N.open, true); assert.equal(N.loot.filter(l => l.m === 'bead').length, 1); assert.deepEqual(N.chests, [3]);
   assert.equal(quiet({ floor:3, best:3 }).chest, null); assert.equal(quiet({ floor:3, chests:[3] }).chest, null);
-  const B = quiet({ floor:5 }); assert.equal(B.chest.max, 14); B.chest.on = true; for (let i = 0; i < 14; i++) hitChest(B); assert.equal(B.loot.filter(l => l.m === 'bead').length, 3); });
+  const B = quiet({ floor:5 }); assert.equal(B.chest.max, 8); B.chest.on = true; for (let i = 0; i < 8; i++) hitChest(B); assert.equal(B.loot.filter(l => l.m === 'bead').length, 3); });
 
 test('F11: bis Ebene 10 dauert jedes Ausholen mindestens 0,9 s, danach wie gewohnt', () => {
   const tell = floor => { const N = quiet({ floor }); N.chest = null; N.nod.cd = 1e9; const e = add(N, 'bunny', N.nod.x + 100, N.nod.y); Object.assign(e, { born:1, st:'tell', c:0 }); let i = 0; while (e.st === 'tell' && i < 300) { step(N, still); i++; } return i / 60; };

@@ -71,8 +71,11 @@ export function spawn(N, early) {
   else if (N.S.gold && !strong && R() < GOLD.chance * N.S.gold / N.tw.swarm) { e.gold = true; e.hp = e.max = e.max * GOLD.hp; N.ev.push({ k:'gold', x, y:y - 30, id:e.id }); }
   return e; }
 
+// Der engere Raum bringt mehr Treffer je Schlag: in den Ebenen 11 bis 49 halten die Frets dafür mehr aus, damit das Tempo bleibt
+export const tough = f => 1 + 3.5 * Math.min(1, Math.max(0, f - 10) / 12) * Math.min(1, Math.max(0, 50 - f) / 20);
+
 export function add(N, k, x, y, strong = false) {
-  const R = N.rnd, I = INFO[k], hp = hpAt(N.floor) * I.hp * N.tw.hp * N.hard.hp * N.S.thin * (N.floor > N.best - N.best % 5 ? N.soft : 1) * (strong ? 5 : 1);
+  const R = N.rnd, I = INFO[k], hp = hpAt(N.floor) * tough(N.floor) * I.hp * N.tw.hp * N.hard.hp * N.S.thin * (N.floor > N.best - N.best % 5 ? N.soft : 1) * (strong ? 5 : 1);
   const e = { id:N.ids++, soak:0, strokes:0, sopped:0, hide:0, hideCd:2, map:0, mapCd:1, chalkT:0, flip:0, k, x, y, px:x, py:y, vx:0, vy:0, ax:0, ay:0, f:R() < .5 ? -1 : 1, st:'walk', c:0, turn:0, cd:R.range(.8, 3) * (1 - LATE.soon * N.press), stun:0, p:R() * 6, hp, max:hp, hit:0, kx:0, ky:0, born:0, strong, huge:false, z:(strong ? 1.4 : 1) * N.tw.size, sleep:0, ballT:0, mark:false, par:false, slow:0, knot:0, knotT:0, shared:-1, tangle:false, drowsy:0, skid:0, cork:0, glue:0, glueT:0, air:0, sx:x, sy:y, jx:x, jy:y, boom:0, bounces:0, rare:false, rareT:0, guard:false, pack:0, dodge:0, faceT:0, curve:0, leap:0, lintT:0, bounced:false, tx:1, ty:0, fly:0, dead:false, seen:0,
     gold:false, worth:0, inside:false, flyDmg:0, flown:null,
     heap:0, heapCd:0, crowd:0, seeds:5, regrow:0, hx:x, hy:y, hold:0, mate:null, holdCd:0, puff:0, hops:0, hop:0, hopT:0, hopDmg:0, bub:false,

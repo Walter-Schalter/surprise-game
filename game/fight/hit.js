@@ -1,7 +1,7 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
 import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt, PILLOW, level, hushRing } from './pillow.js'; import { soot, sooted, ding, SOOT, UNRAVEL, top } from './world5.js'; import { rouse, BACK, NAP, FLOAT } from './rules.js'; import { set } from './late.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js'; import { SPECIAL } from './special.js'; import { HUGE, FLING, BONUS } from './twists.js'; import { scatter, HEAP } from './world4.js';
 // Der ganze Raum passt ins Bild, quer in knapp 4 s. Die Luke liegt in der Mitte, die Truhe daneben
-export const ARENA = { x0:176, x1:1104, y0:262, y1:686 }, HOLE = { x:640, y:455, r:44, stand:.3 }, CHEST = { x:772, y:392 };
+export const ARENA = { x0:176, x1:1104, y0:262, y1:686 }, HOLE = { x:640, y:455, r:44, stand:.45 }, CHEST = { x:772, y:392 };
 export const LUCKY_MORE = .25;                          // f11: Knöpfe fallen je Stufe 25 % öfter
 export const NOSE = .25;                                // f7: das gewählte Material je Stufe 25 % öfter
 export const RIP = { radius:130, dmg:1.2, again:2.5 };  // n7: Loose Threads
