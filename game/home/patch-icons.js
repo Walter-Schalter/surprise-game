@@ -119,16 +119,7 @@ const I = {
   'Overcrowded':c => { for (const [x, y] of [[-10, -8], [0, -9], [10, -8], [-5, 0], [6, 0], [-10, 9], [0, 9], [10, 9]]) at(c, x, y, .44, 0, bunny); },
   'Night Terror Pact':c => { part(c, 'M-11-14H11V14Q0 10-11 14Z', { f:C.cream, l:C.ink, w:L }); line(c, 'M-6-8H6M-6-3H4', C.greyD, 1.800); at(c, 3, 6, .4, 0, heart); },
   'Unravel':c => { at(c, -4, -2, .85, 0, yarn); line(c, 'M5 6C12 12 6 17-2 14S12 4 18 10', C.greenD, 2.400); },
-  'Snooze Button':c => { at(c, 0, 1, .95, 0, clock); at(c, 13, -13, .55, 0, zed); },
-  'Five More Minutes':c => { clock(c, 'M0-6V0H5'); digits(c, 5, 11, 10, .62, '#fff6e4', C.plumD); },
-  'Warm Side':c => { at(c, 0, 5, .9, 0, c => pil(c, C.gold, C.goldD, null)); line(c, 'M-7-7Q-4-10-7-13T-7-18M0-7Q3-10 0-13T0-18M7-7Q10-10 7-13T7-18', C.redD, 2.200); },
-  'Cold Side':c => { at(c, 0, 5, .9, 0, c => pil(c, '#c4d9ea', '#8facc9', null)); line(c, 'M0-18V-8M-4-15L4-11M4-15L-4-11', C.blueD, 2); },
-  'Alarm Punch':c => { at(c, 0, 0, 1, 0, burst); at(c, 0, 1, .66, 0, clock); },
-  'Overslept':c => { part(c, 'M-15 6A15 15 0 0 1 15 6Z', { f:C.gold, l:C.ink, w:L }); line(c, 'M-18 7H18M-12 12H12', C.ink, 2.200); at(c, 0, -3, .7, 0, zed); },
-  'Sweet Spot':c => { part(c, el(0, 0, 15), { f:C.cream, l:C.ink, w:L }); part(c, el(0, 0, 10), { f:C.plum, l:C.ink, w:1.800 }); part(c, el(0, 0, 4.500), { f:C.gold, l:C.ink, w:1.800 }); },
-  'Deep Snooze':c => { hole(c); at(c, 1, 5, .7, 0, zed); },
   'Snore Choir':c => { for (const [x, y, s] of [[-9, 4, .75], [9, 4, .75], [0, -1, .85]]) at(c, x, y, s, 0, bunny); at(c, -9, -13, .45, 0, zed); at(c, 11, -13, .45, 0, zed); },
-  'False Morning':c => { part(c, el(0, 0, 11), { f:C.gold, l:C.ink, w:L }); for (let i = 0; i < 8; i++) { const a = i * .785; line(c, `M${Math.cos(a) * 14} ${Math.sin(a) * 14}L${Math.cos(a) * 18} ${Math.sin(a) * 18}`, C.goldD, 2.800); } line(c, 'M-5-1Q-3 1-1-1M2-1Q4 1 6-1', C.ink, 1.800); }
 };
 const TIER = { II:2, III:3, IV:4, V:5, VI:6, VII:7, VIII:8, IX:9, X:10, XI:11 };
 export const family = name => name.replace(/ (?:[IVX]+|∞)$/, '');

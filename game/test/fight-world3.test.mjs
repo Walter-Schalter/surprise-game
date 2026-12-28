@@ -12,7 +12,6 @@ const { PILLOW } = await import('../fight/pillow.js');
 const { size, spin, PUFF, CHOIR, BODY } = await import('../fight/moves.js');
 const { starts } = await import('../fight/starts.js');
 const { MOTE, METEOR, mote } = await import('../fight/extras.js');
-const { DEEP } = await import('../fight/snooze.js');
 
 const still = { x:0, y:0 };
 const run = (N, secs, I = still) => { const ev = []; for (let i = 0; i < Math.round(secs * 60); i++) { step(N, typeof I === 'function' ? I(i) : I); ev.push(...N.ev); N.ev.length = 0; } return ev; };
@@ -79,7 +78,7 @@ test('Canvas-Kissen: nur im Laufen läuft eine Welle vor dem Schlag her', () => 
   const N = night({}, { wear:'Canvas' }); dummy(N, 720, 520); assert.equal(of(swing(N), 'wave').length, 0);
   const M = night({}, { wear:'Canvas' }); dummy(M, 700, 520); const far = dummy(M, 830, 520, 1000); M.nod.cd = 0; const ev = run(M, .2, { x:1, y:0 }); assert.equal(of(ev, 'wave').length, 1); assert.ok(far.hp < 1000); });
 
-const PATCHES = ['w25', 'w27', 'w29', 'w32', 'd15', 'd16', 's8', 's9', 'n12'];
+const PATCHES = ['w25', 'w27', 'w29', 'w32', 'd15', 'd16', 's9', 'n12'];
 test('Flicken ab Ebene 50: gebaut, sobald Welt 3 offen ist, und jeder ändert etwas', () => {
   for (const id of PATCHES) { const p = QUILT.find(x => x.id === id); assert.ok(p && p.floor >= 50 && p.floor <= 75, id); assert.ok(BUILT.has(id), id); assert.notDeepEqual(derive({ [id]:1 }), derive({}), id); }
   for (const p of QUILT) if ('WDSN'.includes(p.br) && p.floor >= 50 && p.floor <= 75) assert.ok(BUILT.has(p.id), 'fehlt: ' + p.id + ' ' + p.name); });
@@ -104,9 +103,6 @@ test('d15 Night Express: Start näher an der neuen Ebene, übersprungene Beute z
 test('d16 Time Lint: eine goldene Fluse hält die Uhr 1 s an', () => {
   const N = night({ d16:1 }); N.nod.cd = 1e9; N.moteT = 1e9; mote(N, N.nod.x, N.nod.y); const left = N.left; const ev = run(N, 2); assert.equal(of(ev, 'freeze').length, 1); assert.ok(Math.abs(left - N.left - (2 - MOTE.stop)) < .05); assert.equal(N.motes.length, 0);
   const M = night({ d16:1 }); M.nod.cd = 1e9; assert.ok(of(run(M, MOTE.every[1] + 1), 'mote').length >= 1); });
-test('s8 Deep Snooze: beim vierten Snooze geht das Mauseloch auf', () => {
-  const opened = q => { const N = night(q); const at = []; for (let i = 1; i <= DEEP; i++) { N.left = .01; run(N, .2); assert.equal(N.phase, 'ring'); N.foes = []; run(N, .05, { x:0, y:0, snooze:true }); at.push(N.open); } return at; };
-  assert.deepEqual(opened({ s1:1, s2:3, s8:1 }), [false, false, false, true]); assert.deepEqual(opened({ s1:1, s2:3 }), [false, false, false, false]); });
 test('s9 Snore Choir: Schläge im Takt sind WHUMPs', () => {
   const at = t => { const N = night({ s9:1 }); dummy(N, 720, 520); N.choirT = t; return swing(N); };
   assert.equal(of(at(CHOIR.every - .12), 'whump').length, 1); assert.equal(of(at(.4), 'whump').length, 0); assert.ok(of(run(night({ s9:1 }), 3), 'choir').length === 2); });

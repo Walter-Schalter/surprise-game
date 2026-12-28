@@ -18,8 +18,8 @@ app.night = () => { const st = app.st, S = derive(st.q); settle(st); const { wea
 // Die erste Nacht bringt immer genug für die erste Runde auf dem Dachboden und den ersten Flicken
 const STARTER = 4;
 app.end = () => { const N = app.N, st = app.st; app.mode = 'home'; hud.show(false); stage.classList.remove('play'); input.enabled = false; st.coins = Math.max(0, st.coins - N.fee); for (const [m, n] of Object.entries(N.bag)) st.mats[m] = (st.mats[m] || 0) + n; const was = st.best; st.beads += N.beads; st.best = Math.max(st.best, N.best); for (const n of N.found || []) st.keep[n] = (st.keep[n] || 0) + 1; if (N.dry) st.dry = N.dry; followStart(st); st.chests = N.chests; st.idle = st.best > was ? 0 : st.idle + 1; st.nights++; st.played += Math.round(N.t); st.stats.kills += N.killsAll; const few = st.nights === 1 && (st.mats.Fluff || 0) < STARTER; if (few) st.mats.Fluff = STARTER; showLoft(app, { was, found:N.found || [] }); if (few) app.toast('Unterm Bett lag noch Fluff', 'Das reicht für deine ersten Kissen.'); app.save(); app.sync?.check(); };
-// Freiwillig aufwachen. Beim Snoozen zählt das wie ein normales Ende, sonst ist die Nacht sofort vorbei.
-app.wake = () => { const N = app.N; N.left = 0; if (N.phase !== 'over' && !N.snooze?.left) { N.phase = 'over'; N.pt = 0; } };
+// Freiwillig aufwachen: Die Nacht ist sofort vorbei.
+app.wake = () => { const N = app.N; N.left = 0; if (N.phase !== 'over') { N.phase = 'over'; N.pt = 0; } };
 app.loft = () => { app.mode = 'home'; app.N = null; hud.show(false); stage.classList.remove('play'); input.enabled = false; showLoft(app); app.sync?.check(); };
 app.quilt = () => { app.mode = 'home'; app.N = null; hud.show(false); stage.classList.remove('play'); input.enabled = false; showQuilt(app); app.sync?.check(); };
 app.pause = p => { if (p && (app.mode !== 'night' || app.paused)) return; app.paused = p; sound.pause(p); if (p) showPause(app); else { screen.replaceChildren(); last = performance.now(); } };

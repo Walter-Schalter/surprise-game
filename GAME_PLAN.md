@@ -29,7 +29,7 @@ Du bist **Nod**, ein müder kleiner Wanderer. Sein Gesicht liegt im Schatten ein
 | Abschnitt | Dauer | Was passiert |
 |---|---|---|
 | Nacht | 20 s am Anfang, höchstens 60 s | Nod läuft, wohin du zeigst, und schlägt von selbst zu. Genug Frets besiegt: Das **Mauseloch** öffnet sich, dahinter liegt die nächste Ebene, +2 s Schlaf. Schlaf über 60 s wird zu mehr Beute |
-| Wecker | 1 Entscheidung | **Aufwachen** und alles sichern oder **Snooze**: 5 s dranhängen, wildere Gegner, mehr Beute. Ein Treffer weckt dich, dann ist die Snooze-Beute weg und 25 % der Nacht dazu |
+| Wecker | sofort | Der Wecker klingelt, die Nacht ist vorbei. Kein Nachschlag |
 | Werkstatt | höchstens 6 s | Ein Klick näht und verkauft alles nach dem besten Rezept. Freiwillig: ein Prachtkissen knoten oder ein Kissen selbst tragen |
 | Decke | beliebig | Flicken kaufen, Wirkung sofort sichtbar, weiter mit einem Klick |
 
@@ -256,20 +256,6 @@ Preis = Grundpreis der Ebene × Kostenfaktor^Level. „Ab“ ist die Ebene, die 
 | Restless Night V | 98 | +12 % Gegner | 4 | 2,5No → 10No | – | Restless Night IV | Zahl |
 | Unravel | 104 | Alle 100 Besiegten reißt ein Faden durchs Bild: alle Gegner hängen daran | 3 | 310No → 890No | 10 | Night Terror Pact | ★ Gefühl |
 
-### Snooze (Risiko)
-
-| Flicken | Ab | Wirkung | Level | Winks (erstes → letztes Level) | Perlen je Level | Braucht | Art |
-|---|---|---|---|---|---|---|---|
-| Snooze Button | 2 | Klingelt der Wecker: noch 5 s dranhängen? Beute ×1,5. Ein Treffer weckt dich: Snooze-Beute weg und 25 % der Nacht dazu | 1 | 120 | – | Firmer Stuffing | ★ Gefühl |
-| Five More Minutes | 11 | Bis zu 2/3/4-mal hintereinander snoozen, Beute ×2, ×2,5, ×3 | 3 | 120K → 360K | – | Snooze Button | ★ Gefühl |
-| Warm Side | 14 | Ein Snooze dauert +1 s | 3 | 1,5M → 3,7M | – | Five More Minutes | Zahl |
-| Alarm Punch | 20 | Wer den Wecker selbst trifft, löst einen Klingel-Stoß aus | 1 | 240M | 3 | Five More Minutes | ★ Gefühl |
-| Cold Side | 21 | Kissen umdrehen: Jeder Snooze lädt das nächste WHUMP sicher auf | 3 | 440M → 1,3B | – | Five More Minutes | ★ Gefühl |
-| Overslept | 36 | Ab dem 3. Snooze können Starke doppelt tragen | 3 | 41T → 120T | – | Five More Minutes | ★ Gefühl |
-| Sweet Spot | 38 | Genau beim letzten Klingeln aufwachen: ganze Nacht +15/20/25 % | 3 | 120T → 350T | – | Five More Minutes | ★ Gefühl |
-| Deep Snooze | 62 | Der 4. Snooze öffnet das Mauseloch statt aufzuwecken | 1 | 290Qi | 10 | Overslept | ★ Gefühl |
-| Snore Choir | 70 | Traumhelfer schnarchen im Takt; Schläge im Takt sind WHUMPs | 1 | 28Sx | 14 | Helping Paws | ★ Gefühl |
-| False Morning | 120 | Selten ist der Wecker selbst nur geträumt: Die Nacht beginnt neu, Beute bleibt | 1 | 5,4e+3Dc | 25 | Snore Choir | ★ Gefühl |
 <!-- /QUILT -->
 
 ## 6. Keepsakes: extrem seltene Fundstücke

@@ -33,27 +33,6 @@ test('d5: ein Druck im Trefferhalt geht nicht verloren', () => { const N = night
 
 const ring = (N) => { N.left = .001; return run(N, 1 / 60); };
 
-test('s1 Snooze: es klingelt 3 s, ohne Antwort endet die Nacht normal', () => {
-  const N = night({ s1:1 }); N.bag.Fluff = 40; const a = ring(N); assert.equal(N.phase, 'ring'); assert.equal(of(a, 'ring')[0].n, 1); assert.equal(of(a, 'alarm').length, 1);
-  run(N, 2.9); assert.equal(N.phase, 'ring'); const b = run(N, .2); assert.equal(N.phase, 'over'); assert.equal(of(b, 'alarm')[0].late, true); assert.equal(N.bag.Fluff, 40); assert.equal(N.snooze, null);
-  const O = night(); ring(O); assert.equal(O.phase, 'over'); });
-
-test('s1 Snooze: 5 s dranhängen, Beute 1,5-fach, überstanden bleibt alles', () => {
-  const N = night({ s1:1 }); N.bag.Fluff = 40; ring(N); const a = run(N, 1 / 60, { x:0, y:0, snooze:true }); assert.equal(of(a, 'snooze').length, 1); assert.equal(N.phase, 'play'); assert.equal(N.snooze.n, 1); assert.equal(N.left, 5);
-  const got = 100; N.nod.cd = 1e9; for (let i = 0; i < got; i++) dummy(N, N.nod.x + 60, N.nod.y, 1); run(N, 2.5); assert.ok(N.snooze.left < 2.6 && N.snooze.left > 2);
-  for (const e of [...N.foes]) hurt(N, e, 10); const dropped = N.loot.reduce((a, l) => a + l.n, 0); assert.ok(dropped > got * 1.35 && dropped < got * 1.65, `1,5-fach: ${dropped} von ${got}`); run(N, 1.5); const loot = N.snooze.bag.Fluff; assert.ok(loot > 0);
-  const b = run(N, 2); assert.equal(N.phase, 'over'); assert.equal(of(b, 'snoozeWon').length, 1); assert.equal(N.bag.Fluff, 40 + loot); });
-
-test('s1 Snooze: ein Treffer weckt, Snooze-Beute weg und ein Viertel der Nacht dazu', () => {
-  const N = night({ s1:1 }); N.bag.Fluff = 40; N.beads = 4; ring(N); run(N, 1 / 60, { x:0, y:0, snooze:true }); N.bag.Fluff += 9; N.snooze.bag.Fluff = 9; N.beads += 1; N.snooze.bag.bead = 1;
-  biter(N); const a = run(N, .05); assert.equal(N.phase, 'over'); assert.equal(N.bag.Fluff, 30); assert.equal(N.beads, 3); assert.equal(of(a, 'snoozeLost')[0].bag.Fluff, 19); assert.equal(N.loot.length, 0); });
-
-test('s1 Snooze: nur einmal je Nacht', () => { const N = night({ s1:1 }); ring(N); run(N, 1 / 60, { x:0, y:0, snooze:true }); run(N, 5.2); assert.equal(N.phase, 'over'); });
-
-test('s1: im Snooze bringt das Mauseloch keine Zeit', () => { const N = night({ s1:1 }); ring(N); run(N, 1 / 60, { x:0, y:0, snooze:true }); N.open = true; N.nod.x = 640; N.nod.y = 455; const f = N.floor; run(N, 1.4); assert.equal(N.floor, f + 1); assert.ok(N.left < 5, 'left ' + N.left); });
-
-test('s3 Warm Side: ein Snooze dauert je Stufe 1 s länger', () => { const N = night({ s1:1, s3:2 }); ring(N); run(N, 1 / 60, { x:0, y:0, snooze:true }); assert.equal(N.left, 7); });
-
 test('f3 Lucky Button: selten fällt ein einziges Stück mit zehnfacher Beute', () => {
   const N = night({ f3:3 }); let lucky = 0; const kills = 3000;
   for (let i = 0; i < kills; i++) { N.loot = []; const e = dummy(N, 300, 500, 1); hurt(N, e, 5); const ev = N.ev.splice(0); if (of(ev, 'lucky').length) { lucky++; assert.equal(N.loot.length, 1); assert.equal(N.loot[0].n, 10); assert.equal(N.loot[0].lucky, true); } }
@@ -134,8 +113,5 @@ test('Trefferhalt: schaukelt sich bei vielen Treffern nicht auf, Nod bleibt steu
 
 test('Serie: Stufen werden gemeldet, ein Treffer auf Nod beendet sie', () => {
   const N = night(); N.combo = 9; N.comboT = 9; dummy(N, 700, 520); const ev = run(N, .2); assert.equal(of(ev, 'combo')[0].n, 10); biter(N); run(N, .05); assert.equal(N.combo, 0); });
-
-test('s1: nach dem Snooze springt niemand sofort los, Nod steht beim Klingeln still', () => {
-  const N = night({ s1:1 }); run(N, .3, { x:1, y:0 }); const e = biter(N); e.x = 900; ring(N); assert.equal(N.nod.vx, 0); assert.equal(N.nod.sw > 1, true); run(N, 1 / 60, { x:0, y:0, snooze:true }); assert.equal(e.st, 'walk'); assert.ok(e.cd >= .9); });
 
 test('w6: Loslassen wirkt auch mitten im Trefferhalt sofort', () => { const N = night({ w6:1 }); run(N, .8, { x:0, y:0, charge:true }); N.stop = .1; assert.equal(of(run(N, 1 / 60), 'spin').length, 1); });

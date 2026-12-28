@@ -1,7 +1,7 @@
 // Welt 2: Frets, Pfützen, Mischung, Kissen-Wirkungen, Flicken bis Ebene 50 und Fundstücke. node --test game/test/fight-world2.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { createNight, step, add, hurt, BOX, ROYAL, RARE } from '../fight/night.js'; import { derive, BUILT } from '../core/stats.js'; import { QUILT, MATERIALS, KEEPSAKES, RARITY, WORLDS } from '../core/data.js';
-import { kill, hitChest, worth, drop } from '../fight/hit.js'; import { mix, KINDS, INFO } from '../fight/frets.js'; import { puddles, mired, worldOf } from '../fight/world2.js'; import { roll, odd, KEEP_BUILT } from '../fight/keepsakes.js'; import { SWEET } from '../fight/snooze.js';
+import { kill, hitChest, worth, drop } from '../fight/hit.js'; import { mix, KINDS, INFO } from '../fight/frets.js'; import { puddles, mired, worldOf } from '../fight/world2.js'; import { roll, odd, KEEP_BUILT } from '../fight/keepsakes.js'; 
 
 const still = { x:0, y:0 };
 const run = (N, secs, I = still) => { const ev = []; for (let i = 0; i < Math.round(secs * 60); i++) { step(N, typeof I === 'function' ? I(i) : I); ev.push(...N.ev); N.ev.length = 0; } return ev; };
@@ -66,16 +66,6 @@ test('n9 Tangle: Frets verheddern sich, Schaden springt über den Faden', () => 
   const N = night({ n9:2 }); N.nod.cd = 1e9; N.tangleT = 0; const a = dummy(N, 300, 500), b = dummy(N, 360, 500), c = dummy(N, 420, 500), far = dummy(N, 1100, 500); const ev = run(N, .05); assert.equal(of(ev, 'thread').length, 1); assert.ok(of(ev, 'thread')[0].pts.length >= 2);
   const tied = [a, b, c].filter(e => e.knotT > 0); assert.ok(tied.length >= 2); assert.ok(!(far.knotT > 0)); const [x, y] = tied; const hp = y.hp; hurt(N, x, 100); assert.ok(Math.abs(hp - y.hp - 40) < 1, 'Anteil auf Stufe 2: 40 %, gemessen ' + (hp - y.hp)); });
 
-test('s6 Overslept: ab dem 3. Snooze tragen Starke doppelt', () => {
-  const got = (n, q) => { const N = night(q, { seed:9 }); N.snooze = { n, bag:{}, chests:0 }; let sum = 0; for (let i = 0; i < 600; i++) { N.loot = []; N.foes = []; const e = dummy(N, 300, 500, 1); e.strong = true; hurt(N, e, 5); sum += N.loot.filter(l => l.m === 'Fluff').reduce((a, l) => a + l.n, 0); } return sum / 600; };
-  assert.ok(Math.abs(got(3, { s6:3 }) / got(3, {}) - 2) < .1); assert.ok(Math.abs(got(2, { s6:3 }) / got(2, {}) - 1) < .08); });
-
-test('s7 Sweet Spot: beim letzten Klingeln gedrückt zählt die ganze Nacht mehr', () => {
-  const press = (l, at) => { const N = night({ s1:1, s7:l }); N.bag.Fluff = 100; N.left = .001; run(N, 1 / 60); assert.equal(N.phase, 'ring'); run(N, at - 1 / 60); const ev = run(N, 1 / 60, { x:0, y:0, snooze:true }); return [N, of(ev, 'sweet')]; };
-  for (const [l, pct] of [[1, 15], [2, 20], [3, 25]]) { const [N, ev] = press(l, SWEET.from + .2); assert.equal(ev[0].pct, pct); assert.equal(N.bag.Fluff, 100 + pct); assert.equal(N.phase, 'play');
-    N.loot = []; let sum = 0; for (let i = 0; i < 500; i++) sum += drop(N, 300, 500, 'Fluff', 10).n; assert.ok(Math.abs(sum / 500 - 10 * 1.5 * (1 + pct / 100)) < .3); }
-  const [N, ev] = press(3, .5); assert.equal(ev.length, 0); assert.equal(N.bag.Fluff, 100); assert.equal(N.phase, 'play', 'snoozen geht trotzdem'); assert.equal(press(0, 2.3)[1].length, 0); });
-
 test('w17 Twin Pillows: im Wechsel mit eigener Füllung, schneller', () => {
   const N = night({ w3:1, w13:1, w17:1 }, { wear:'Fluff', off:'Sock' }); assert.equal(N.off, 'Sock'); const e = dummy(N, 720, 520); const seen = []; for (let i = 0; i < 4; i++) { e.x = 720; e.fly = 0; e.kx = 0; N.nod.cd = 0; const ev = run(N, .25); seen.push(of(ev, 'wrap').length ? 'S' : 'F'); } assert.ok(seen.join('') === 'SFSF' || seen.join('') === 'FSFS', seen.join('')); assert.deepEqual(N.wears, ['Fluff']);
   const count = q => { const M = night(q); const t = dummy(M, 720, 520); return of(run(M, 30, () => { t.x = 720; t.kx = 0; return still; }), 'swing').length; }; const fast = count({ w17:1 }) / count({}); assert.ok(fast > 1.2 && fast < 1.4, 'schneller: ' + fast);
@@ -120,6 +110,6 @@ test('alle Kampf-Flicken der Zweige W, D, S, N bis Ebene 50 sind gebaut', () => 
 
 test('eine volle Nacht in Welt 2 mit allem läuft sauber und gleich bei gleichem Startwert', () => {
   const play = () => { const q = {}; for (const n of QUILT) if (BUILT.has(n.id) && n.br !== 'T') q[n.id] = Math.min(n.max, 2); q.f14 = 1;
-    const N = createNight({ stats:derive(q), seed:21, floor:36, best:45, wear:['Popcorn', 'Cork', 'Beeswax'], keep:['Squeaky Duck'] }); N.S.dmg *= 2000; let i = 0; while (N.phase !== 'over' && i < 6000) { const a = i++ / 40; step(N, { x:Math.cos(a), y:Math.sin(a * 1.4), charge:i % 200 < 70, dash:i % 150 === 0, throw:i % 210 === 0, snooze:N.phase === 'ring' && N.pt > 2.2 }); N.ev.length = 0; assert.ok(Number.isFinite(N.nod.x + N.nod.y + N.left)); for (const e of N.foes) assert.ok(Number.isFinite(e.x + e.y + e.hp), e.k); }
+    const N = createNight({ stats:derive(q), seed:21, floor:36, best:45, wear:['Popcorn', 'Cork', 'Beeswax'], keep:['Squeaky Duck'] }); N.S.dmg *= 2000; let i = 0; while (N.phase !== 'over' && i < 6000) { const a = i++ / 40; step(N, { x:Math.cos(a), y:Math.sin(a * 1.4), charge:i % 200 < 70, dash:i % 150 === 0, throw:i % 210 === 0 }); N.ev.length = 0; assert.ok(Number.isFinite(N.nod.x + N.nod.y + N.left)); for (const e of N.foes) assert.ok(Number.isFinite(e.x + e.y + e.hp), e.k); }
     return [N.floor, N.killsAll, JSON.stringify(N.bag)]; };
   const a = play(); assert.ok(a[1] > 100, String(a)); assert.deepEqual(play(), a); });

@@ -18,7 +18,6 @@ export const STARS = { need:5, cool:1.5, r:100 };
 export const UNRAVEL = { need:100, less:15, time:1.2, hold:1 };                  // n16
 export const FORT = { r:90, grow:18, every:10, most:5, dmg:.2, more:.05 }; // w41
 export const FORMS = ['plain', 'body', 'twin', 'puffer'];               // w42
-export const FALSE = { chance:.1 };                                     // s10
 export const DREAM = { frets:3 };                                       // d22
 
 // d22 Dream Architect: eigene Nacht aus Umgebung (Welt 1..5) und bis zu drei Fret-Arten. Die Regel ist der Dream Twist (`twist`).

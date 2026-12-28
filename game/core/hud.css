@@ -1,9 +1,5 @@
 #pads .round{width:72px;height:72px;transition:transform .08s,opacity .15s;touch-action:none;box-shadow:none}
 #pads .round.on{transform:scale(.9);background:rgba(122,84,66,.95)}
-#ring{position:absolute;left:0;right:0;top:20%;display:grid;place-items:center;pointer-events:none}
-#ring button{pointer-events:auto;position:relative;overflow:hidden;padding:16px 34px 20px;font-size:26px;border-radius:24px;animation:ringing .22s infinite alternate}
-#ring small{display:block;font:600 14px/1.35 var(--text);margin-top:4px;max-width:330px}
-#ring i{position:absolute;left:0;right:0;bottom:0;height:7px;background:#b95845;transform-origin:0 50%}
 @keyframes ringing{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
 #hud .snz .track i{background:linear-gradient(#d3c4e4 0 34%,#8a76a3 34%)}
 #hud .special{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 42px);left:50%;transform:translateX(-50%);display:grid;justify-items:center;text-align:center;white-space:nowrap;text-shadow:0 1px 0 #2c1f28,0 0 6px #2c1f28,0 0 12px #2c1f28;animation:special 3.2s both}

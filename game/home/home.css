@@ -160,3 +160,5 @@
 @media(max-height:460px){#card.tight:has(.opts) .acts:has(.state){display:none}#card.tight:has(.opts):has(.state)>.own{grid-column:1/-1}.cast{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}.cast small{font-size:11px}}
 @media(max-height:380px){.places canvas{height:27px!important}.cast canvas{width:30px!important}.cast{gap:3px}.cast .pickme{padding:0 0 2px;min-height:44px}}
 @media(max-height:460px) and (min-height:381px){#twists .three h2 small{display:none}.places canvas{height:36px!important}}
+/* Drei Knöpfe neben „Nächste Nacht“: Die Schrift bricht um, statt aus dem Bild zu laufen */
+#go{grid-template-columns:minmax(0,1fr)}#go .launch.three .square{width:44px;min-width:44px;padding:0}#go .launch.three .big{min-width:0;white-space:normal;line-height:1.05;font-size:17px;padding:6px 8px}

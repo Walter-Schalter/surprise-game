@@ -89,7 +89,7 @@ export function bubbles(N, dt) {
 // Hold the Alarm (d21): einmal je Nacht bleibt die Uhr in der letzten Sekunde stehen, die Schläge laden sich auf
 export function hold(N, dt) {
   if (N.holdT > 0) N.holdT -= dt;
-  if (!N.S.hold || N.held || N.snooze || N.left > HOLD.at || N.left <= 0 || N.chest?.on) return;
+  if (!N.S.hold || N.held || N.left > HOLD.at || N.left <= 0 || N.chest?.on) return;
   N.held = true; N.holdT = HOLD.secs; N.holdN = 0; N.frozen += HOLD.secs; N.ev.push({ k:'hold', x:N.nod.x, y:N.nod.y - 70, secs:HOLD.secs }); }
 export const charged = N => N.holdT > 0 ? 1 + HOLD.per * Math.min(HOLD.most, N.holdN++) : 1;
 export const plain = N => M.dmg * N.S.dmg; // ein gewöhnlicher Schlag

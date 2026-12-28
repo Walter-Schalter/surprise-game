@@ -60,9 +60,6 @@ test('Eine Gewimmel-Regel bringt nie weniger Frets als ohne sie', () => {
   for (const q of [{}, max, { n12:1 }, { ...max, n12:1 }]) for (const floor of [30, 64, 99]) { const stats = derive(q), plain = most(createNight({ stats, floor, best:floor - 1 }));
     for (const twist of ['tiny']) assert.ok(most(createNight({ stats, floor, best:floor - 1, twist })) >= plain, twist + ' ' + floor); } });
 
-test('False Morning: die neue Nacht bringt auch die Einmal-Kräfte zurück', () => {
-  const N = night(null, 101); N.S = { ...N.S, falsemorn:100 }; N.held = N.alarmed = true; N.left = .01; const ev = run(N, .1); assert.ok(ev.some(e => e.k === 'falsemorning')); assert.ok(N.left > N.total - .2); assert.ok(!N.held && !N.alarmed); });
-
 test('Clockmoths machen bei den Lauf-Regeln mit', () => {
   const hop = (rule, x, y) => { const N = night(null, 30); N.tw = ruleValues(rule); N.nod.x = 560; N.nod.y = 470; const e = dummy(N, x, y, 'clockmoth'); Object.assign(e, { stun:0, cd:1e9 }); run(N, 1.2); return { dx:e.x - x, dy:e.y - y }; };
   const away = hop('backwards', 660, 470); assert.ok(away.dx > 40 && Math.abs(away.dy) < 30, JSON.stringify(away)); // flieht geradewegs, statt seitlich auszuweichen

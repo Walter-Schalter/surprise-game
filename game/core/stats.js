@@ -7,34 +7,34 @@ QUILT.forEach(n => { if (n.mark === 'Z' && /^(Firmer Stuffing|Quick Wrists|Long 
 't4 t7 t8 t9 t11 t13'.split(' ').forEach(id => BUILT.add(id)); // Werkstatt, Aufgabe 04 Teil 2
 't15 t17 f14 f16 f19'.split(' ').forEach(id => BUILT.add(id)); // Werkstatt, Aufgabe 04 Teil 3; f12, f13 und f17 erst mit ihrer Wirkung im Kampf
 // Kampf-Flicken (Aufgabe 03)
-'w6 d5 s1 s3 f3 n2 f5 n3 w8 w9 w10 d8 s2 d6 n5 d9 n7 f8 w13 s4 w16 s5 d10 f11 d11 d12 f7'.split(' ').forEach(id => BUILT.add(id));
-'n8 w18 n9 s6 s7 w17 w21 w24 n11 f12 f13 f17'.split(' ').forEach(id => BUILT.add(id)); // Welt 2
+'w6 d5 f3 n2 f5 n3 w8 w9 w10 d8 d6 n5 d9 n7 f8 w13 w16 d10 f11 d11 d12 f7'.split(' ').forEach(id => BUILT.add(id));
+'n8 w18 n9 w17 w21 w24 n11 f12 f13 f17'.split(' ').forEach(id => BUILT.add(id)); // Welt 2
 if (WORLDS > 2) 't19'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, Werkstatt
-if (WORLDS > 2) 'w25 w27 w29 w32 d15 d16 s8 s9 n12'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, erst wenn sie offen ist
+if (WORLDS > 2) 'w25 w27 w29 w32 d15 d16 s9 n12'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, erst wenn sie offen ist
 if (WORLDS > 3) 't21 t22 t24 f23'.split(' ').forEach(id => BUILT.add(id)); // Welt 4, Werkstatt
 if (WORLDS > 3) 'w33 w35 d21 n14'.split(' ').forEach(id => BUILT.add(id)); // Welt 4, Kampf
-if (WORLDS > 4) 'w39 n16 d22 w41 w42 s10'.split(' ').forEach(id => BUILT.add(id)); // Welt 5, Kampf
+if (WORLDS > 4) 'w39 n16 d22 w41 w42'.split(' ').forEach(id => BUILT.add(id)); // Welt 5, Kampf
 // Volle Reihen (t22, t24): alle gebauten Flicken einer Reihe sind aufgenäht. rowsOf(q) = [{ ids, full }]
 let ROWS = null; export function rowsOf(q) { if (!ROWS) { const R = {}; for (const n of QUILT) { const r = LAYOUT[n.id].row; if (r && BUILT.has(n.id)) (R[r] ??= []).push(n.id); } ROWS = Object.values(R); } return ROWS.map(ids => ({ ids, full:ids.every(id => q[id]) })); }
 export const ROW = .02;
 // Zahl-Flicken wirken wie in den Daten. Diese hier wirken im Spiel anders als im Modell:
-const REAL = { f1:(s, l) => { s.pick *= 1.22 ** l; }, s3:(s, l) => { s.snoozeTime += l; }, w18:(s, l) => { s.whump *= 1 + .6 * l; }, n4:(s, l) => { s.thin *= .91 ** l; } };
+const REAL = { f1:(s, l) => { s.pick *= 1.22 ** l; }, w18:(s, l) => { s.whump *= 1 + .6 * l; }, n4:(s, l) => { s.thin *= .91 ** l; } };
 export function derive(q = {}) {
-  const s = { dmg:1, aspd:1, area:1, move:1, fluff:1, value:1, spawn:1, bead:1, craft:1, keep:1, time:0, ftime:0, safe:0, pick:1, whump:3, thin:1, snoozeTime:5, quota:1, has:{} };
+  const s = { dmg:1, aspd:1, area:1, move:1, fluff:1, value:1, spawn:1, bead:1, craft:1, keep:1, time:0, ftime:0, safe:0, pick:1, whump:3, thin:1, quota:1, has:{} };
   for (const n of QUILT) { const l = q[n.id]; if (!l) continue; s.has[n.id] = l; if (REAL[n.id]) REAL[n.id](s, l); else if (n.mark === 'Z') for (const e of n.sim) e.op === 'x' ? s[e.key] *= (1 + e.v) ** l : s[e.key] += e.v * l; }
   // Kampf-Flicken: neue Fähigkeiten
-  s.windup = q.w6 || 0; s.dash = q.d5 || 0; s.snooze = q.s1 || 0;
+  s.windup = q.w6 || 0; s.dash = q.d5 || 0;
   s.lucky = q.f3 || 0; s.big = q.n2 || 0; s.storm = q.f5 || 0; s.bunch = q.n3 || 0; s.tap = q.w8 || 0;
-  s.fburst = q.w9 || 0; s.clap = q.w10 || 0; s.slide = q.d8 || 0; s.more = q.s2 || 0; s.wind = q.d6 || 0; s.parade = q.n5 || 0; s.shortcut = q.d9 || 0; s.rip = q.n7 || 0; s.ball = q.f8 || 0;
-  s.toss = q.w13 || 0; s.punch = q.s4 || 0; s.yawn = q.w16 || 0; s.cold = q.s5 || 0; s.sheep = q.d10 || 0; s.buttons = q.f11 || 0; s.glide = q.d11 || 0; s.shield = q.d12 || 0; s.keen = q.f7 || 0;
+  s.fburst = q.w9 || 0; s.clap = q.w10 || 0; s.slide = q.d8 || 0; s.wind = q.d6 || 0; s.parade = q.n5 || 0; s.shortcut = q.d9 || 0; s.rip = q.n7 || 0; s.ball = q.f8 || 0;
+  s.toss = q.w13 || 0; s.yawn = q.w16 || 0; s.sheep = q.d10 || 0; s.buttons = q.f11 || 0; s.glide = q.d11 || 0; s.shield = q.d12 || 0; s.keen = q.f7 || 0;
   // Kampf-Flicken Welt 2
-  s.royal = q.n8 || 0; s.tangle = q.n9 || 0; s.heavy = q.s6 || 0; s.sweet = q.s7 || 0; s.twin = q.w17 || 0; s.second = q.w21 || 0; s.after = q.w24 || 0; s.rare = q.n11 || 0;
+  s.royal = q.n8 || 0; s.tangle = q.n9 || 0; s.twin = q.w17 || 0; s.second = q.w21 || 0; s.after = q.w24 || 0; s.rare = q.n11 || 0;
   s.string = q.f12 || 0; s.gold = q.f13 || 0; s.split = q.f17 || 0; // f12, f13, f17 (gleiche Namen wie in der Werkstatt)
   // Kampf-Flicken Welt 3
-  s.body = q.w25 || 0; s.meteor = q.w27 || 0; s.puffer = q.w29 || 0; s.lining = q.w32 || 0; s.express = q.d15 || 0; s.mote = q.d16 || 0; s.deep = q.s8 || 0; s.choir = q.s9 || 0; s.crowd = q.n12 || 0;
+  s.body = q.w25 || 0; s.meteor = q.w27 || 0; s.puffer = q.w29 || 0; s.lining = q.w32 || 0; s.express = q.d15 || 0; s.mote = q.d16 || 0; s.choir = q.s9 || 0; s.crowd = q.n12 || 0;
   // Kampf-Flicken Welt 4
   s.echo = q.w33 || 0; s.bubble = q.w35 || 0; s.hold = q.d21 || 0; s.pact = q.n14 || 0;
-  s.third = q.w39 || 0; s.unravel = q.n16 || 0; s.architect = q.d22 || 0; s.fort = q.w41 || 0; s.forms = q.w42 || 0; s.falsemorn = q.s10 || 0;
+  s.third = q.w39 || 0; s.unravel = q.n16 || 0; s.architect = q.d22 || 0; s.fort = q.w41 || 0; s.forms = q.w42 || 0;
   // Das Zimmer fasst höchstens das Doppelte. Was darüber hinaus nachdrängt, macht jeden Fret wertvoller
   s.fluff *= Math.max(1, s.spawn / 2) ** .5;
   // Spielgefühl-Flicken: benannte Werte für Kampf und Werkstatt

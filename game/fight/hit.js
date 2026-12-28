@@ -1,5 +1,5 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
-import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt, PILLOW, level, hushRing } from './pillow.js'; import { soot, sooted, ding, SOOT, UNRAVEL, top } from './world5.js'; import { rouse, BACK, NAP, FLOAT } from './rules.js'; import { set } from './late.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js'; import { SPECIAL } from './special.js'; import { HUGE, FLING, BONUS } from './twists.js'; import { scatter, HEAP } from './world4.js';
+import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt, PILLOW, level, hushRing } from './pillow.js'; import { soot, sooted, ding, SOOT, UNRAVEL, top } from './world5.js'; import { rouse, BACK, NAP, FLOAT } from './rules.js'; import { set } from './late.js'; import { roll } from './keepsakes.js'; import { SPECIAL } from './special.js'; import { HUGE, FLING, BONUS } from './twists.js'; import { scatter, HEAP } from './world4.js';
 // Der ganze Raum passt ins Bild, quer in knapp 4 s. Die Luke liegt in der Mitte, die Truhe daneben
 export const ARENA = { x0:176, x1:1104, y0:262, y1:686 }, HOLE = { x:640, y:455, r:44, stand:.45 }, CHEST = { x:772, y:392 };
 export const LUCKY_MORE = .25;                          // f11: Knöpfe fallen je Stufe 25 % öfter
@@ -54,12 +54,11 @@ export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
   whump ||= !!e.whumped; e.dead = true; const S = N.S, I = INFO[e.k], from = N.loot.length; if (!e.doomed) N.kills++; N.killsAll++; // doomed zählt für die Ebene schon beim entscheidenden Treffer
   if (S.unravel && ++N.unravelN >= UNRAVEL.need - UNRAVEL.less * (S.unravel - 1)) { N.unravelN = 0; N.unravelDue = true; }
   // s6 Overslept: ab dem 3. Snooze tragen Starke mit Glück doppelt
-  const heavy = e.strong && S.heavy && N.snooze?.n >= 3 && N.rnd() < S.heavy / 3 ? 2 : 1;
-  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.gold ? e.worth || GOLD.loot : 1) * (N.special === 'Quiet Night' ? SPECIAL.quiet.loot : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * heavy * N.tw.loot * (e.huge ? HUGE.loot / 6 : 1) * N.hard.loot);
+  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.gold ? e.worth || GOLD.loot : 1) * (N.special === 'Quiet Night' ? SPECIAL.quiet.loot : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * N.tw.loot * (e.huge ? HUGE.loot / 6 : 1) * N.hard.loot);
   N.ev.push({ k:'pop', x:e.x, y:e.y, kind:e.k, strong:e.strong, z:e.z, dx, dy });
   if (S.lucky && N.rnd() < LUCKY.chance * S.lucky * (1 + LUCKY_MORE * S.buttons)) { const l = drop(N, e.x, e.y, I.mat, n * LUCKY.times, dx, { lucky:true }); N.ev.push({ k:'lucky', x:e.x, y:e.y - 20, m:I.mat, n:l.n }); }
   else { const pieces = Math.min(n, e.gold ? GOLD.pieces : e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx); }
-  if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead * BIG.bead ** S.big * N.odd.bead)) drop(N, e.x, e.y, 'bead', heavy, dx);
+  if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead * BIG.bead ** S.big * N.odd.bead)) drop(N, e.x, e.y, 'bead', 1, dx);
   if (e.rare && N.rnd() < .25 * N.odd.bead) drop(N, e.x, e.y, 'bead', 1, dx);
   if (src === 'mirror') for (let i = from; i < N.loot.length; i++) N.loot[i].pull = true; // Mirror Nod: Beute von drüben kommt angeflogen
   if (e.gold) N.ev.push({ k:'goldpop', x:e.x, y:e.y - 20 });
@@ -96,12 +95,10 @@ export function openHole(N) { N.open = true; N.ev.push({ k:'open', x:HOLE.x, y:H
 
 // Ein Beutestück fliegt aus (x, y) heraus und bleibt liegen. In der Snooze-Zeit zählt alles 1,5-fach und wird gemerkt.
 export function drop(N, x, y, m, n, dx = 0, extra) {
-  const R = N.rnd, a = R() * 6.283, d = R.range(16, 52), snz = !!N.snooze;
-  if (snz) n = chance(N, n * MULT[Math.min(MULT.length, N.snooze.n) - 1]);
+  const R = N.rnd, a = R() * 6.283, d = R.range(16, 52);
   if (N.bonus > 0 && m !== 'bead') n = chance(N, n * BONUS.loot); // Double Alarm: Zugabe
   if (m === N.nose) n = chance(N, n * (1 + NOSE * N.S.keen)); // Keen Nose
-  if (N.sweet && m !== 'bead') n = chance(N, n * (1 + N.sweet)); // Sweet Spot
-  const l = { m, n, x, y:y - 18, sx:x, sy:y - 18, gx:Math.max(ARENA.x0, Math.min(ARENA.x1, x + Math.cos(a) * d + dx * 26)), gy:Math.max(ARENA.y0, Math.min(ARENA.y1, y + Math.sin(a) * d * .6)), a:0, fly:0, r:R.range(-.5, .5), px:x, py:y - 18, snz,
+  const l = { m, n, x, y:y - 18, sx:x, sy:y - 18, gx:Math.max(ARENA.x0, Math.min(ARENA.x1, x + Math.cos(a) * d + dx * 26)), gy:Math.max(ARENA.y0, Math.min(ARENA.y1, y + Math.sin(a) * d * .6)), a:0, fly:0, r:R.range(-.5, .5), px:x, py:y - 18,
     lucky:!!extra?.lucky, rain:!!extra?.rain, dur:extra?.dur || 0, pull:false, vx:undefined, vy:undefined, struck:null, end:false }; // alle Felder von Anfang an, das rechnet schneller
   if (N.tw.magnet) l.pull = true;
   if (N.tw.lowgrav && !l.dur) l.dur = .9;

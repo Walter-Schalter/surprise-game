@@ -3,7 +3,7 @@
 import { bar, BPM, BEATS, LAYERS } from './music.js';
 import { WORLDS } from '../core/data.js';
 export function createSound(set) {
-  let ac, fx, verb, noise, music, musicBus, bell, timer, last = {}, pitch = 0, pitchT = 0, pops = 0, popT = 0, level = 1, world = 0, barNo = 0, beatNo = 0, beatT = 0, tempo = 1;
+  let ac, fx, verb, noise, music, musicBus, timer, last = {}, pitch = 0, pitchT = 0, pops = 0, popT = 0, level = 1, world = 0, barNo = 0, beatNo = 0, beatT = 0, tempo = 1;
   const S = { ready:false }, R = Math.random, vary = (x, p = .05) => x * (1 + (R() - .5) * 2 * p);
   const gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; if (to) g.connect(to); return g; };
   const filter = (type, f, to, q = .7) => { const b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
@@ -20,7 +20,7 @@ export function createSound(set) {
       const room = ac.createConvolver(); room.buffer = ir; const wet = gain(.55, S.vol); room.connect(wet); verb = filter('lowpass', 2600, room);
       const mroom = ac.createConvolver(); mroom.buffer = ir; const mwet = gain(.7, S.mvol); mroom.connect(mwet);
       musicBus = gain(1); music = filter('lowpass', 3200, musicBus); musicBus.connect(S.mvol); musicBus.connect(mroom);
-      bell = null; S.ready = true; S.volume(); beatT = ac.currentTime + .3; timer = setInterval(() => S.tick(), 200); S.tick();
+      S.ready = true; S.volume(); beatT = ac.currentTime + .3; timer = setInterval(() => S.tick(), 200); S.tick();
     } catch {} };
   S.volume = () => { if (S.vol) { S.vol.gain.value = (set.sound ?? .7) * .8; S.mvol.gain.value = (set.music ?? .6) * .55; } };
   S.pause = p => { if (ac) p ? ac.suspend() : ac.resume(); };
@@ -76,13 +76,11 @@ export function createSound(set) {
     sheep:k => { for (let i = 0; i < 5; i++) tone(vary(340, .03) - i * 6, 300 - i * 6, .09, .08 * k, { type:'triangle', at:i * .07, atk:.02 }); },
     sheepHit:k => { chord(440, [0, 4, 9], .08, .12 * k, .6); hush(800, 250, .12, .14 * k); },
     clock:k => { chime(740, .08 * k, .4, 0); chime(932, .06 * k, .35, .12); },
-    punch:k => { for (let i = 0; i < 4; i++) chime(vary(i % 2 ? 659 : 831, .006), .13 * k, .55, i * .08, .5); tone(110, 40, .5, .42 * k, { wet:.3 }); },
     parade:k => { [0, 4, 7, 4, 9, 7].forEach((s, i) => tone(294 * 2 ** (s / 12), 294 * 2 ** (s / 12), .2, .11 * k, { type:'triangle', at:i * .16, atk:.01, wet:.3 })); for (let i = 0; i < 6; i++) hush(500, 200, .07, .1 * k, { at:i * .16 }); },
     ball:k => { tone(vary(180), 320, .18, .14 * k, { atk:.05 }); hush(700, 1500, .16, .08 * k, { atk:.08 }); },
     snore:k => { hush(150, 700, .3, .3 * k, { atk:.2, q:3 }); hush(600, 120, .45, .26 * k, { at:.28, q:2 }); tone(95, 60, .4, .25 * k, { at:.26, type:'triangle' }); },
     mark:k => { tone(vary(700), 720, .16, .07 * k, { type:'triangle', atk:.05, wet:.4 }); },
     rip:k => { hush(vary(3000, .2), 600, .16, .22 * k, { type:'bandpass', q:1.4 }); tone(vary(200), 80, .18, .24 * k); },
-    cold:k => { chord(784, [0, 7, 14], .06, .07 * k, .8); },
     windUp:k => { hush(300, 1500, .8, .1 * k, { type:'bandpass', q:1, atk:.5 }); chord(392, [0, 5, 7], .1, .08 * k, .5); },
     glide:k => { hush(600, 1800, .6, .09 * k, { type:'bandpass', q:.8, atk:.35, wet:.3 }); },
     rare:k => { chord(988, [0, 4, 9, 16], .06, .06 * k, .7); },
@@ -97,7 +95,6 @@ export function createSound(set) {
     inner:k => { tone(vary(120), 60, .1, .2 * k, { atk:.01 }); hush(500, 200, .08, .1 * k); },
     wipe:k => { hush(vary(1400, .2), 2800, .16, .1 * k, { type:'bandpass', q:1.4, atk:.04 }); },
     guard:() => { chord(196, [0, 0, 7], .16, .14, .5); },
-    sweet:() => { chord(523, [0, 7, 12, 16, 19], .07, .12, 1); },
     keepsake:() => { chord(392, [0, 7, 12, 16, 19, 24], .11, .13, 1.6); hush(6000, 3000, 1.2, .03, { type:'highpass', atk:.3 }); },
     split:k => { tone(vary(240), 90, .2, .22 * k, { type:'triangle' }); hush(vary(900, .2), 300, .18, .16 * k, { type:'bandpass', q:1.1 }); },
     snag:k => { tone(vary(330), 520, .12, .1 * k, { type:'triangle', atk:.004 }); hush(vary(2200, .2), 1200, .08, .08 * k, { type:'bandpass', q:2 }); },
@@ -156,14 +153,10 @@ export function createSound(set) {
     fort:k => { tone(vary(120), 62, .14, .2 * k, { atk:.005 }); hush(700, 200, .1, .1 * k); },
     fortgrow:() => { chord(262, [0, 7, 12], .08, .1, .6); tone(90, 180, .25, .14, { type:'triangle', atk:.06 }); },
     form:k => { hush(400, 2000, .22, .12 * k, { type:'bandpass', q:1.2, atk:.09 }); chord(523, [0, 5, 9], .05, .06 * k, .4); },
-    falsemorning:() => { chord(440, [12, 7, 3, 0], .12, .1, .9); tone(220, 262, .9, .09, { type:'triangle', atk:.4, wet:.5 }); },
     special:() => { chord(587, [0, 4, 7, 11], .08, .08, .7); },
     alarm:() => { for (let i = 0; i < 6; i++) { chime(vary(i % 2 ? 784 : 988, .006), .14, .5, i * .12, .4); hush(3000, 1500, .03, .05, { at:i * .12 }); } },
     // Es klingelt 3 s lang leise weiter, bis man sich entscheidet
-    ring:() => { bell = gain(1, fx); for (let k = 0; k < 3; k++) for (let i = 0; i < 4; i++) chime(i % 2 ? 784 : 988, .09, .35, .75 + k * .8 + i * .11, .3, bell); },
     snooze:() => { tone(330, 165, .7, .2, { type:'triangle', atk:.12, wet:.4 }); hush(900, 200, .6, .12, { atk:.2 }); chord(262, [7, 4, 0], .14, .1, .8); },
-    snoozeWon:() => { chord(392, [0, 4, 7, 12, 16, 19], .085, .13, .9); },
-    snoozeLost:() => { tone(520, 98, .65, .32, { type:'triangle', wet:.35 }); hush(2000, 150, .5, .22); chord(330, [3, 0, -4], .16, .1, .5); },
     chestOn:() => { chord(294, [0, 7, 12], .1, .12, .7); },
     chestHit:k => { tone(vary(190), 110, .12, .42 * k, { type:'triangle' }); hush(vary(2200, .15), 700, .07, .2 * k, { type:'bandpass', q:2 }); },
     chestOpen:() => { chord(330, [0, 4, 7, 12, 16], .08, .15, 1.1); tone(100, 50, .5, .4); },
@@ -197,5 +190,5 @@ export function createSound(set) {
     else if (e.k === 'combo') S.play('combo', e.n >= 50 ? 1.5 : e.n >= 25 ? 1.25 : 1);
     else if (e.k === 'wind') { S.tempo(e.on ? 1.3 : 1); if (e.on) S.play('windUp'); }
     else if (e.k === 'glide') { if (e.on) S.play('glide'); }
-    else { if (e.k === 'alarm' || e.k === 'snoozeWon' || e.k === 'snoozeLost') S.tempo(1); if (e.k === 'alarm' && e.late) continue; if (bell && (e.k === 'snooze' || e.k === 'alarm')) { bell.gain.value = 0; bell = null; } S.play(e.k); } } };
+    else { if (e.k === 'alarm') S.tempo(1); S.play(e.k); } } };
   return S; }

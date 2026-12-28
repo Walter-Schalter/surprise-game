@@ -111,11 +111,6 @@ test('Every Pillow at Once: jeder WHUMP wechselt die Kissenart, die Füllung ble
   for (let i = 0; i < 4; i++) { near(N); N.sure = 1; swing(N); forms.push(N.form); if (N.form === 'body') assert.ok(size(N).reach > w0 * 1.5); N.foes = []; }
   assert.deepEqual(forms, ['body', 'twin', 'puffer', 'plain']); assert.deepEqual(N.wears, ['Silk']); });
 
-test('False Morning: selten beginnt die Nacht neu, höchstens einmal', () => {
-  let again = 0; for (let seed = 1; seed <= 400; seed++) { const N = createNight({ stats:derive({ s10:1 }), seed, floor:105 }); N.left = .001; step(N, still); if (N.woke) { again++; assert.equal(N.phase, 'play'); assert.equal(N.left, N.S.night); N.left = .001; step(N, still); assert.equal(N.phase, 'over'); } }
-  assert.ok(again > 20 && again < 65, String(again));
-  const M = createNight({ stats:derive({}), floor:105 }); M.left = .001; step(M, still); assert.equal(M.phase, 'over'); });
-
 test('Eine ganze Nacht in Welt 5 läuft durch, jedes Mal gleich', () => {
   const play = () => { const N = createNight({ stats:derive({ d5:1, w39:1, w21:1, w41:1, w42:1, n16:1 }), seed:9, floor:123, best:122, wear:'Bells' }); N.S.dmg = hpAt(123) / DATA.dmg; const ev = run(N, 14, i => ({ x:Math.sin(i / 60), y:Math.cos(i / 45) })); return [N.killsAll, N.foes.length, Math.round(N.nod.x), ev.length]; };
   const a = play(); assert.ok(a[0] > 20); assert.deepEqual(a, play()); });

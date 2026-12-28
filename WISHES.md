@@ -6,6 +6,7 @@ Stand: 28.12.2026. Neues Feedback kommt nach oben und geht immer vor.
 Der Besitzer hat eine Aufnahme geschickt (2-fache Geschwindigkeit, vorgespult) und möchte, dass mehrere Agenten sie Bild für Bild auswerten. Ergebnisse kommen in `design/CHEF_KNIGHT_NOTES.md`, das Video selbst nie ins Repo.
 
 ## Feedback
+- 28.12.2026, **zweiter Spieltest nach dem Umbau: „gefällt mir bislang richtig gut“.** Der Snooze (weiterschlafen, 1,5-fache Beute, etwas mehr Zeit) soll raus: **„Wenn run zu Ende, dann Ende.“** Ausgebaut samt allen Flicken, die daran hingen. Gefragt nach weiteren Ideen, Auswahl steht aus.
 - 28.12.2026, **erstes Ausprobieren (gilt vor allem Älteren):**
   - **Es fehlt ein eigener, begehbarer Ort.** Wie im Vorbild will der Besitzer dort von links nach rechts laufen, selbst herstellen und seine Kisten verkaufen. Bisher gibt es nur Decke, Startbildschirm und Dungeon; die Werkstatt ist „ein ganz normaler Bildschirm“, man muss nichts tun. Das geht am gewünschten Spielprinzip vorbei.
   - Spielgefühl „okay“. Gewünscht: ein sichtbarer **Kegel vor der Figur**, der die Reichweite zeigt. Er **schlägt ständig automatisch**, man muss sich passend dazu bewegen (Timing).
@@ -20,7 +21,7 @@ Der Besitzer hat eine Aufnahme geschickt (2-fache Geschwindigkeit, vorgespult) u
   - Ein unfassbar riesiger Skilltree, der immer Neuerungen bringt. Nach 5 Welten vielleicht eine neue Dimension mit anderem Setting, aber erst später.
   - Alle 5 Ebenen kommen neue Gegner **hinzu**. Rezepte bestehen dann aus mehreren Zutaten, die logisch aufeinander aufbauen. **Neue Welt alle 25 Ebenen.** Wann genau neue Rezepte kommen, entscheidet die Entwicklung.
   - Am liebsten PC und Handy, mit gemeinsamem Spielstand.
-  - Snooze und Kissen als Waffe: passt so.
+  - Kissen als Waffe: passt so. (Snooze passte zuerst auch, ist seit dem zweiten Spieltest raus.)
   - Die alten Figuren waren zu kantig und zusammengewürfelt. Stil in Richtung des Vorbilds.
 - 28.12.2026 (eingearbeitet):
   - **Kein Neustart** (Fall Deeper und Night Sky entfallen in dieser Form).

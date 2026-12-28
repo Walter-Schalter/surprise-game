@@ -1,6 +1,6 @@
 // Eine Nacht, nur Regeln, kein Bild. 60 feste Schritte je Sekunde. Alles Sichtbare und Hörbare erfährt es über N.ev.
 import { M, hpAt, quotaAt, capAt, crowd } from '../core/data.js'; import { rng } from '../core/rng.js'; import { INFO, act, mix, choose, lint, snagged, LINT } from './frets.js';
-import { ARENA, HOLE, CHEST, hurt, kill, drop, rain, BIG, GOLD } from './hit.js'; import { SWING, WINDUP, TWIN, STOP, strike, windup, dash, cone, inCone, period, CONE } from './moves.js'; import { timeUp, ringing, wake } from './snooze.js'; import { wears, PILLOW } from './pillow.js';
+import { ARENA, HOLE, CHEST, hurt, kill, drop, rain, BIG, GOLD } from './hit.js'; import { SWING, WINDUP, TWIN, STOP, strike, windup, dash, cone, inCone, period, CONE } from './moves.js'; import { wears, PILLOW } from './pillow.js';
 import { toss, shots, clap } from './air.js'; import { puddles, weather, mired, fogged, PUDDLE, CLOUD, brush } from './world2.js'; import { odd as oddOf, rare as rareOf } from './keepsakes.js'; import { pops } from './pillow.js'; import { sheep, parade, column, march, feedBall, roll, shield, moods, speed, tangle, strings, marbles, SHEEP, PARADE } from './extras.js';
 import { MATERIALS } from '../core/data.js'; import { pick as pickSpecial, SPECIAL } from './special.js'; import { separate } from './grid.js'; import { valuesOf, NONE, HUGE, FLING, BONUS } from './twists.js'; import { LATE, press } from './late.js'; import { envAt } from './deep.js'; import { ruleValues, choicesOf, ruleFor, gilding, NAP, FLOAT } from './rules.js'; import { pactOf } from './pact.js'; import { dreamOf, gearset, turn, later, lit, fortAt, TRAIL, BELL } from './world5.js'; import { swingset, sway, chutes, echoes, bubbles, hold, SWINGS } from './world4.js'; import { whirls, backswing, hopping, sailing } from './pillow.js';
 import { isles, tide, wet, drift, fade, onChalk, chalkMap, TIDE, CHALK } from './world3.js'; import { size, reline, BODY, CHOIR } from './moves.js'; import { planes } from './pillow.js'; import { motes, meteor, METEOR } from './extras.js';
@@ -20,8 +20,8 @@ export function createNight({ stats, floor = 1, seed = 1, best = 0, first = fals
   const hard = pactOf(pact, S.pact || 0);
   const N = { debut:first && floor === 1, tw, hard, twist:valuesOf(ruled || twist) === NONE ? null : ruled || twist, pick:twist, choices, rule:ruled, told:false, goldT:2, press:0, wx:0, wy:0, alarmed:false, bonus:0, S, floor, best, first:floor, wear, wears:wears(wear), gustC:0, chests:[...chests], t:0, left:S.night, total:S.night, phase:'play', pt:0, ev:[], foes:[], loot:[], bag:{}, beads:0, kills:0, killsAll:0, quota:0, open:false, stop:0, bank:STOP.bank, ids:1, busy:0, rnd:rng(seed), soft:.96 ** ease, chest:null, combo:0, comboT:0, beat:0,
     shots:[], wave:null, sheep:null, sheepT:0, clock:null, ball:null, ballN:0, paraded:false, paradeAt:0, shieldT:0, calm:0, wind:false, sure:0, markT:1,
-    nose:S.keen ? nose || MATERIALS.filter(m => m[2] <= best + 1).at(-1)[0] : null, off:null, keep:[...keep], dry:{ ...dry }, found:[], odd:{ ...oddOf(keep), ...rareOf(keep) }, twin:null, special:null, file:null, isles:[], tide:0, tideT:0, chalk:[], chalkMap:null, planes:[], maps:[], grip:0, puff:0, soaked:0, heat:0, motes:[], moteT:4, frozen:0, choirT:0, meteorT:0, reline:false, strings:[], balls:[], strongs:0, puddles:[], clouds:[], pops:[], tangleT:2, sweet:0, lint:[], area:S.area * BUNCH.area ** (S.bunch || 0), snooze:null, storm:0, stormK:0, rainT:0, plan:dreamOf(dream, S.architect, best), env:floor, gears:[], tock:1, gearT:0, soots:[], trails:[], coil:0, twice:null, chimes:[], stars:0, starCd:0, starDue:false, starAt:null, unravelN:0, unravelDue:false, fort:null, form:'plain', woke:false,
-    swings:0, seats:[], ride:0, chutes:[], whirls:[], echoes:[], bubbles:[], bubbleN:0, sail:0, back:null, held:false, holdT:0, holdN:0, want:{ dash:0, snooze:false, toss:0 },
+    nose:S.keen ? nose || MATERIALS.filter(m => m[2] <= best + 1).at(-1)[0] : null, off:null, keep:[...keep], dry:{ ...dry }, found:[], odd:{ ...oddOf(keep), ...rareOf(keep) }, twin:null, special:null, file:null, isles:[], tide:0, tideT:0, chalk:[], chalkMap:null, planes:[], maps:[], grip:0, puff:0, soaked:0, heat:0, motes:[], moteT:4, frozen:0, choirT:0, meteorT:0, reline:false, strings:[], balls:[], strongs:0, puddles:[], clouds:[], pops:[], tangleT:2, lint:[], area:S.area * BUNCH.area ** (S.bunch || 0), storm:0, stormK:0, rainT:0, plan:dreamOf(dream, S.architect, best), env:floor, gears:[], tock:1, gearT:0, soots:[], trails:[], coil:0, twice:null, chimes:[], stars:0, starCd:0, starDue:false, starAt:null, unravelN:0, unravelDue:false, fort:null, form:'plain',
+    swings:0, seats:[], ride:0, chutes:[], whirls:[], echoes:[], bubbles:[], bubbleN:0, sail:0, back:null, held:false, holdT:0, holdN:0, want:{ dash:0, toss:0 },
     nod:{ x:640, y:580, px:640, py:580, ux:1, uy:0, per:1, hatch:0, vx:0, vy:0, f:1, sw:9, cd:0, inv:0, hurt:0, done:true, kx:0, ky:0, hold:0, charge:0, dash:0, dashT:0, dashCd:0, safe:0, ddx:1, ddy:0, again:false, hand:0, away:null, tossCd:0, shield:false, glide:false, slid:null } };
   if (S.parade) N.paradeAt = N.rnd.range(PARADE.from, PARADE.to);
   const newest = () => MATERIALS.filter(m => m[2] <= best + 1).map(m => m[0]).reverse().find(m => !N.wears.includes(m)) || null;
@@ -97,8 +97,7 @@ function hitNod(N, e) {
   if (N.odd.duck) for (const o of N.foes) { const dx = o.x - n.x, dy = o.y - n.y, q = Math.hypot(dx, dy) || 1; o.kx += dx / q * 520; o.ky += dy / q * 360; } // Squeaky Duck
   N.calm = 0; const loss = 1.5 * N.hard.cost * (1 - N.S.safe); N.left = Math.max(0, N.left - loss); n.inv = 1.1; n.hurt = 1; const d = Math.hypot(n.x - e.x, n.y - e.y) || 1; n.kx = (n.x - e.x) / d * 330; n.ky = (n.y - e.y) / d * 240; N.combo = 0;
   e.blink = 1; N.ev.push({ k:'ouch', x:n.x, y:n.y - 60, loss, id:e.id, kind:e.k, from:{ x:e.x, y:e.y } });
-  if (N.bonus > 0) { N.left = Math.max(0, N.left - N.bonus); N.bonus = 0; N.ev.push({ k:'bonus', on:false, hit:true }); }
-  if (N.snooze) wake(N); }
+  if (N.bonus > 0) { N.left = Math.max(0, N.left - N.bonus); N.bonus = 0; N.ev.push({ k:'bonus', on:false, hit:true }); } }
 
 // Nod laufen lassen
 function move(N, I, dt) {
@@ -137,14 +136,12 @@ export function step(N, I) {
   // Tastendrücke merken, damit keiner im Trefferhalt verloren geht
   if (I.dash) { N.want.dash = .15; N.stop = 0; }
   if (I.throw) { N.want.toss = .15; N.stop = 0; }
-  if (I.snooze && N.phase === 'ring') N.want.snooze = true;
   if (n.charge >= 1 && !I.charge) N.stop = 0; // Loslassen wirkt sofort
   // Trefferhalt: Gegner und Beute stehen kurz, Nod bleibt steuerbar
   if (N.stop > 0) { N.stop -= dt; if (N.phase === 'play') move(N, I, dt); return; }
   N.t += dt; N.pt += dt; N.bank = Math.min(STOP.bank, N.bank + STOP.refill * dt);
   if (N.phase === 'over') return;
-  if (N.phase === 'ring') { collect(N, dt, false); ringing(N); return; } // fliegende Beute kommt noch an
-  if (N.phase === 'down') { n.x += (HOLE.x - n.x) * 9 * dt; n.y += (HOLE.y + 6 - n.y) * 9 * dt; collect(N, dt, true); if (N.pt > .75) { N.floor++; if (!N.snooze) { N.left = Math.min(Math.max(N.left, M.maxNight), N.left + 2 + N.S.ftime); N.total = Math.max(N.total, N.left); } N.phase = 'in'; N.pt = 0; enter(N, false); } return; }
+  if (N.phase === 'down') { n.x += (HOLE.x - n.x) * 9 * dt; n.y += (HOLE.y + 6 - n.y) * 9 * dt; collect(N, dt, true); if (N.pt > .75) { N.floor++; N.left = Math.min(Math.max(N.left, M.maxNight), N.left + 2 + N.S.ftime); N.total = Math.max(N.total, N.left); N.phase = 'in'; N.pt = 0; enter(N, false); } return; }
   if (N.phase === 'in') { if (N.pt > .45) { N.phase = 'play'; N.pt = 0; } }
   n.sw += dt; n.cd -= dt;
   move(N, I, dt);
@@ -163,7 +160,7 @@ export function step(N, I) {
   if (N.chest?.call) { N.chest.call = false; for (const e of N.foes) e.guard = true; for (let i = 0; i < ROYAL.guards + ROYAL.more * N.S.royal; i++) spawn(N).guard = true; N.ev.push({ k:'guard', x:N.chest.x, y:N.chest.y }); }
   if (N.phase === 'over') return; // beim Aufschrecken aus dem Snooze endet alles sofort
   const boxed = !!N.chest?.on; // Truhenzeit: kein Nachschub
-  if (N.phase === 'play' && !boxed) { const g = group(N); N.spawnT += dt * M.spawn * (N.debut && N.floor === 1 ? FIRST.refill : 1) * N.S.spawn * BUNCH.spawn ** (N.S.bunch || 0) * crowd(N.floor) * (N.snooze ? 1.3 : 1) * (N.S.crowd ? 1 + Math.min(1, N.heat / 30) : 1) * N.tw.swarm * N.hard.spawn; while (N.spawnT >= g) { N.spawnT -= g; if (own(N) < most(N)) spawnGroup(N); } if (own(N) < FIRST.never) N.spawnT += dt * 2; } // nie leer
+  if (N.phase === 'play' && !boxed) { const g = group(N); N.spawnT += dt * M.spawn * (N.debut && N.floor === 1 ? FIRST.refill : 1) * N.S.spawn * BUNCH.spawn ** (N.S.bunch || 0) * crowd(N.floor) * (N.S.crowd ? 1 + Math.min(1, N.heat / 30) : 1) * N.tw.swarm * N.hard.spawn; while (N.spawnT >= g) { N.spawnT -= g; if (own(N) < most(N)) spawnGroup(N); } if (own(N) < FIRST.never) N.spawnT += dt * 2; } // nie leer
   if (N.phase === 'play') rain(N, dt);
   if (N.phase === 'play') { sheep(N, dt); if (!boxed) parade(N, add); if (!boxed) column(N, add, dt); mark(N, dt); tangle(N, dt); }
   if (N.tw.alarm) alarmClock(N, dt);
@@ -174,7 +171,9 @@ export function step(N, I) {
   // Auf der offenen Luke stehen bleiben, dann geht es hinunter
   n.hatch = N.phase === 'play' && N.open && Math.hypot(n.x - HOLE.x, (n.y - HOLE.y) * CONE.flat) < HOLE.r ? n.hatch + dt : 0;
   if (n.hatch >= HOLE.stand) { n.hatch = 0; N.phase = 'down'; N.pt = 0; n.hold = n.charge = n.dash = n.dashT = 0; if (N.floor > N.best) N.best = N.floor; N.ev.push({ k:'down', floor:N.floor }); return; }
-  if (N.phase === 'play') { const resting = boxed && !N.snooze && (N.chest?.rest ?? 0) > 0; if (resting) N.chest.rest -= dt; else if (N.frozen > 0) N.frozen -= dt; else if (!N.debut || N.killsAll > 0) N.left = Math.max(0, N.left - dt); if (N.snooze) N.snooze.left = N.left; if (N.left <= 0) timeUp(N); } }
+  if (N.phase === 'play') { const resting = boxed && (N.chest?.rest ?? 0) > 0; if (resting) N.chest.rest -= dt; else if (N.frozen > 0) N.frozen -= dt; else if (!N.debut || N.killsAll > 0) N.left = Math.max(0, N.left - dt); if (N.left <= 0) timeUp(N); } }
+// Der Wecker klingelt: Die Nacht ist vorbei, ohne Nachschlag
+function timeUp(N) { const n = N.nod; N.left = N.pt = 0; N.clock = null; n.hold = n.charge = n.dash = n.dashT = n.vx = n.vy = n.kx = n.ky = n.hurt = 0; n.away = null; n.sw = 9; n.done = true; N.stop = 0; N.phase = 'over'; N.ev.push({ k:'alarm' }); }
 
 // Wer beim nächsten Schlag getroffen würde, bekommt einen weißen Rand
 function aimed(N) { const k = cone(N); for (const e of N.foes) e.aim = !e.dead && inCone(k, e.x, e.y, CONE.body * e.z); }
@@ -184,7 +183,7 @@ export const SWARM = 70; // Grenze bei Tiny Frets, damit es flüssig bleibt
 function alarmClock(N, dt) {
   if (N.phase !== 'play') return;
   if (N.bonus > 0 && (N.bonus -= dt) <= 0) { N.bonus = 0; N.ev.push({ k:'bonus', on:false }); }
-  if (N.alarmed || N.snooze || N.left > N.total / 2) return;
+  if (N.alarmed || N.left > N.total / 2) return;
   N.alarmed = true; let x, y, i = 0; do { x = N.rnd.range(ARENA.x0 + 80, ARENA.x1 - 80); y = N.rnd.range(ARENA.y0 + 60, ARENA.y1 - 40); } while (++i < 20 && Math.hypot(x - N.nod.x, y - N.nod.y) < 220);
   N.clock = { x, y, bonus:BONUS.secs }; N.ev.push({ k:'clock', x, y }); }
 
@@ -205,8 +204,8 @@ function mark(N, dt) {
   const e = free[free.length * N.rnd() | 0]; e.mark = true; N.ev.push({ k:'mark', x:e.x, y:e.y - 30, id:e.id }); }
 
 function foes(N, dt) {
-  const n = N.nod, wild = (N.snooze ? 1.4 : 1) * N.hard.speed, nerve = N.nerve, busy = N.maxBusy;
-  N.nerve = nerve * wild; N.maxBusy = busy + (N.snooze ? 2 : 0);
+  const n = N.nod, wild = N.hard.speed, nerve = N.nerve, busy = N.maxBusy;
+  N.nerve = nerve * wild;
   N.busy = 0; for (const e of N.foes) if (e.st === 'tell' || e.st === 'rush') N.busy++;
   N.maps.length = 0; for (const e of N.foes) if (e.k === 'atlas' && e.map > 0) N.maps.push(e);
   for (const e of N.foes) {
@@ -244,6 +243,5 @@ function collect(N, dt, all) {
 
 function take(N, l) {
   l.end = true; if (l.m === 'bead') N.beads += l.n; else N.bag[l.m] = (N.bag[l.m] || 0) + l.n;
-  if (l.snz && N.snooze) N.snooze.bag[l.m] = (N.snooze.bag[l.m] || 0) + l.n;
   feedBall(N);
   N.ev.push({ k:'pick', m:l.m, n:l.n, x:N.nod.x, y:N.nod.y - 40 }); }

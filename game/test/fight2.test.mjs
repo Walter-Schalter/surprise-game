@@ -10,7 +10,6 @@ const of = (ev, k) => ev.filter(e => e.k === k);
 const biter = N => { const e = dummy(N, N.nod.x, N.nod.y); Object.assign(e, { stun:0, st:'rush', c:0, tx:0, ty:0 }); return e; };
 const press = (b, x = 0, y = 0) => ({ x, y, [b]:true });
 const ring = N => { N.left = .001; return run(N, 1 / 60); };
-const snooze = N => run(N, 1 / 60, press('snooze'));
 
 test('alle Kampf-Flicken bis Ebene 24 sind gebaut', () => {
   const missing = QUILT.filter(n => n.floor <= 24 && n.br !== 'T' && !BUILT.has(n.id)).map(n => n.id + ' ' + n.name);
@@ -30,12 +29,6 @@ test('d8 Sliding Smack: der Rutscher trifft alles auf dem Weg, jeden einmal', ()
   assert.equal(of(ev, 'hit').filter(e => e.src === 'slide').length, 2); assert.ok(a.hp < 1e9 && b.hp < 1e9); assert.equal(c.hp, 1e9);
   const O = night({ d5:1 }); O.nod.cd = 1e9; const d = dummy(O, 710, 520); run(O, .3, i => i ? still : press('dash', 1)); assert.equal(d.hp, 1e9); });
 
-test('s2 Five More Minutes: bis zu 2/3/4-mal, Beute 1,5 / 2 / 2,5 / 3-fach', () => {
-  for (const l of [1, 2, 3]) { const N = night({ s1:1, s2:l }); let got = 0;
-    for (;;) { ring(N); if (N.phase !== 'ring') break; snooze(N); got++; } assert.equal(got, l + 1, 'Stufe ' + l); }
-  const N = night({ s1:1, s2:3 }); for (const want of [1.5, 2, 2.5, 3]) { ring(N); snooze(N); N.loot = []; for (let i = 0; i < 400; i++) hurt(N, dummy(N, 100, 690, 1), 5); const sum = N.loot.reduce((a, x) => a + x.n, 0) / 400; assert.ok(Math.abs(sum - want) < .12, `${want}-fach, gemessen ${sum}`); N.open = false; }
-  const O = night({ s1:1, s2:1 }); ring(O); const ev = snooze(O); O.bag.Fluff = 8; O.snooze.bag.Fluff = 8; const b = ring(O); assert.equal(of(b, 'ring')[0].n, 2); const c = run(O, 3.1); assert.equal(O.phase, 'over'); assert.equal(of(c, 'snoozeWon').length, 1); assert.equal(O.bag.Fluff, 8); });
-
 test('d6 Second Wind: in den letzten 5 s ist Nod schneller und die Musik erfährt es', () => {
   const walk = (q, left) => { const N = night(q); N.left = left; const ev = run(N, .5, { x:1, y:0 }); return [N.nod.x - 640, of(ev, 'wind')]; };
   const [slow] = walk({ d6:3 }, 20), [fast, ev] = walk({ d6:3 }, 4); assert.ok(fast > slow * 1.2); assert.equal(ev[0].on, true); assert.equal(walk({ d5:1 }, 4)[1].length, 0); });
@@ -47,18 +40,9 @@ test('w13 Pillow Throw: fliegt hinaus und zurück, trifft zweimal, solange haut 
   assert.equal(of(all, 'catch').length, 1); assert.equal(N.nod.away, null); assert.equal(all.filter(h => h.k === 'hit' && h.id === e.id && h.src === 'throw').length, 2); assert.equal(of([...a, ...b], 'swing').length, 0, 'ohne Kissen kein Schlag');
   assert.equal(of(run(N, .1, i => i ? still : press('throw', 1)), 'throw').length, 0, 'kurze Pause'); });
 
-test('s4 Alarm Punch: im Snooze steht ein Wecker, wer ihn trifft, löst einen Stoß aus', () => {
-  const N = night({ s1:1, s4:1 }); ring(N); const a = snooze(N); assert.equal(of(a, 'clock').length, 1); const c = N.clock; assert.ok(c);
-  const e = dummy(N, c.x + 150, c.y); N.nod.x = c.x - 60; N.nod.y = c.y; N.nod.cd = 0; const b = run(N, .3); assert.equal(of(b, 'punch').length, 1); assert.equal(N.clock, null); assert.ok(e.hp < 1e9);
-  const O = night({ s1:1 }); ring(O); snooze(O); assert.equal(O.clock, null); });
-
 test('w16 Combo Yawn: ab 15 Treffern ohne Pause schlafen Gegner ringsum ein', () => {
   const N = night({ w16:1 }); N.combo = 14; N.comboT = 9; dummy(N, 700, 520); const other = add(N, 'bunny', 560, 560); Object.assign(other, { born:1, hp:1e9, max:1e9, st:'tell', c:0, tx:1, ty:0 });
   const ev = run(N, .2); assert.equal(of(ev, 'yawn').length, 1); assert.ok(other.sleep > 1 && other.stun > 1); assert.equal(other.st, 'walk'); });
-
-test('s5 Cold Side: jeder Snooze lädt das nächste WHUMP sicher auf', () => {
-  const N = night({ s1:1, s5:2 }); ring(N); snooze(N); assert.equal(N.sure, 2); const e = dummy(N, 700, 520); const ev = run(N, 2.3, () => { e.x = 700; e.y = 520; e.kx = 0; return still; });
-  assert.equal(of(ev, 'whump').length, 2); assert.equal(N.sure, 0); });
 
 test('d10 Counting Sheep: ein Schaf hüpft durchs Bild, ein Treffer gibt Schlaf', () => {
   const N = night({ d10:2 }); const a = run(N, 1.6); assert.equal(of(a, 'sheep').length, 1); const s = N.sheep; assert.ok(s); N.nod.x = s.x + s.f * 40; N.nod.y = s.y; N.nod.cd = 0; const left = N.left;
@@ -99,12 +83,11 @@ test('f8 Snowball: die Beute rollt als Ball hinter Nod her, wächst und überrol
   for (let i = 0; i < 6; i++) drop(); const a = run(N, .6); assert.equal(of(a, 'ball').length, 1); const r = N.ball.r; for (let i = 0; i < 80; i++) drop(); run(N, .6); assert.ok(N.ball.r > r + 10);
   const e = dummy(N, N.nod.x + 120, N.nod.y); run(N, 1.5, { x:1, y:0 }); run(N, .8, { x:-1, y:0 }); assert.ok(e.hp < 1e9, 'überrollt'); });
 
-test('der Automat wirft und snoozt mehrmals', () => {
-  const N = night({ w13:1 }); dummy(N, 830, 520); dummy(N, 900, 520); const b = { react:.2 }; const I = think(N, b); assert.equal(I.throw, true); assert.ok(I.x > .99);
-  const O = night({ s1:1, s2:3 }); const c = { react:.2 }; let got = 0; ring(O); for (let i = 0; i < 6000 && O.phase !== 'over'; i++) { O.foes = []; step(O, think(O, c)); got += of(O.ev, 'snooze').length; O.ev.length = 0; } assert.equal(got, 4); });
-
 test('Wollfaden: ein Rundumschlag ins Knäuel vervielfacht den Schaden nicht', () => {
   const N = night({ w6:1 }, { wear:'Wool' }); N.nod.cd = 1e9; const pack = Array.from({ length:20 }, (_, i) => dummy(N, 600 + i * 4, 520));
   for (const e of pack) { e.knot = 7; e.knotT = 9; } run(N, .8, { x:0, y:0, charge:true }); const ev = run(N, .1);
   const hits = of(ev, 'hit'), spin = hits.filter(h => h.src === 'spin'); assert.equal(spin.length, 20); assert.ok(hits.length <= 40, `${hits.length} Treffer`);
   for (const e of pack) assert.ok(1e9 - e.hp < spin[0].dmg * 1.6, 'höchstens ein Mitschaden je Fret'); });
+
+test('der Automat wirft, wenn sich eine Reihe lohnt', () => {
+  const N = night({ w13:1 }); dummy(N, 830, 520); dummy(N, 900, 520); const I = think(N, { react:.2 }); assert.equal(I.throw, true); assert.ok(I.x > .99); });

@@ -1,7 +1,6 @@
 // Was sonst noch im Zimmer passiert: Schaf, Wecker, Parade, Gähnen, Schneeball, Schnarch-Schild, Schlafwandeln.
 import { M } from '../core/data.js'; import { hurt, ARENA, MARBLE } from './hit.js'; import { SPECIAL } from './special.js'; import { swat } from './world4.js'; import { set } from './late.js';
 export const SHEEP = { after:1.5, speed:185, secs:.75 };            // d10: je Stufe 0,75 s, getroffen wird es meistens
-export const CLOCK = { radius:340, dmg:1.5, push:820, stun:1.2 };    // s4
 export const PARADE = { count:22, speed:95, loot:2, hp:.6, from:5, to:9 }; // n5
 export const YAWN = { every:15, radius:200, more:30, time:1.2, plus:.4 };  // w16
 export const BALL = { from:4, min:14, grow:3.2, max:58, speed:340, again:.6 };  // f8
@@ -27,24 +26,17 @@ export function sheep(N, dt) {
   const s = N.sheep;
   if (s) { s.px = s.x; s.py = s.y; s.p += dt; s.x += s.f * SHEEP.speed * dt; if (s.x < ARENA.x0 - 60 || s.x > ARENA.x1 + 60) N.sheep = null; return; }
   if (N.twin) { if ((N.twin.t -= dt) <= 0) { hop(N, N.twin.f, N.twin.y); N.twin = null; } return; }
-  if (!N.S.sheep || N.sheepT <= 0 || N.snooze || (N.sheepT -= dt) > 0) return;
+  if (!N.S.sheep || N.sheepT <= 0 || (N.sheepT -= dt) > 0) return;
   const f = N.rnd() < .5 ? 1 : -1, y = N.rnd.range(ARENA.y0 + 60, ARENA.y1 - 80); hop(N, f, y);
   if (N.odd.whistle) N.twin = { f, y:y + (y > (ARENA.y0 + ARENA.y1) / 2 ? -60 : 60), t:WHISTLE }; } // das zweite Schaf kommt hinterher
 function hop(N, f, y) { const x = f > 0 ? ARENA.x0 - 40 : ARENA.x1 + 40; N.sheep = { x, y, px:x, py:y, f, p:0 }; N.ev.push({ k:'sheep', x, y }); }
 function catchSheep(N) {
-  const s = N.sheep; N.sheep = null; const secs = N.snooze ? 0 : SHEEP.secs * N.S.sheep; // im Snooze gibt es keine Zeit dazu
+  const s = N.sheep; N.sheep = null; const secs = SHEEP.secs * N.S.sheep;
   N.left = Math.min(Math.max(N.left, M.maxNight), N.left + secs); N.total = Math.max(N.total, N.left);
   N.ev.push({ k:'sheepHit', x:s.x, y:s.y - 30, secs }); }
 
-// Alarm Punch: in jeder Snooze-Zeit steht ein Wecker im Zimmer
-export function setClock(N) {
-  if (!N.S.punch) return; let x, y, i = 0; do { x = N.rnd.range(ARENA.x0 + 80, ARENA.x1 - 80); y = N.rnd.range(ARENA.y0 + 60, ARENA.y1 - 40); } while (++i < 20 && Math.hypot(x - N.nod.x, y - N.nod.y) < 220);
-  N.clock = { x, y }; N.ev.push({ k:'clock', x, y }); }
-function punch(N) {
-  const c = N.clock; N.clock = null;
-  if (c.bonus) { N.bonus = c.bonus; N.left += c.bonus; N.total = Math.max(N.total, N.left); N.ev.push({ k:'bonus', on:true, x:c.x, y:c.y - 20, secs:c.bonus }); return; } // Double Alarm
-  N.ev.push({ k:'punch', x:c.x, y:c.y - 20, r:CLOCK.radius });
-  for (const e of N.foes) if (near(e, c.x, c.y, CLOCK.radius)) { if (e.st !== 'walk' && !set(N, e)) { e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .9); } if (hurt(N, e, base(N) * CLOCK.dmg, { push:0, src:'punch', stun:CLOCK.stun })) shove(e, c.x, c.y, CLOCK.push); } }
+// Double Alarm: Wer den Wecker trifft, bekommt eine Zugabe
+function punch(N) { const c = N.clock; N.clock = null; N.bonus = c.bonus; N.left += c.bonus; N.total = Math.max(N.total, N.left); N.ev.push({ k:'bonus', on:true, x:c.x, y:c.y - 20, secs:c.bonus }); }
 
 // Fret Parade: einmal je Nacht marschiert ein bunter Zug quer durchs Zimmer
 export function parade(N, make) {

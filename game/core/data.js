@@ -1,7 +1,7 @@
 // Einzige Quelle für alle Zahlen. Plan-Tabellen und Simulation lesen beide hier.
 // Zeile: id|Name|Bereich|ab geschaffter Ebene|max. Level|Kostenfaktor je Level|Mondperlen je Level|braucht|Modellwirkung je Level|Marke|Wirkung
 // Marke: S = verändert das Spielgefühl, Z = Zahl, K = Komfort. Modellwirkung: x = (1+Wert)^Level, + = additiv. Mechaniken sind geschätzt.
-export const BRANCHES = { W:'Wallop (Schlag)', D:'Doze (Zeit & Bewegung)', F:'Fluff (Beute)', T:'Stitchery (Werkstatt)', N:'Frets (Gegner)', S:'Snooze (Risiko)' };
+export const BRANCHES = { W:'Wallop (Schlag)', D:'Doze (Zeit & Bewegung)', F:'Fluff (Beute)', T:'Stitchery (Werkstatt)', N:'Frets (Gegner)' };
 const parse = s => s.trim().split('\n').map(l => { const [id,name,br,floor,max,g,beads,req,sim,mark,text] = l.split('|'); return { id,name,br,floor:+floor,max:+max,g:+g,beads:+beads,req:req === '-' ? [] : req.split(','),mark,text,moon:name === 'Moon Thread',sim:sim.split(',').map(e => { const [k,v] = e.split(':'); return { op:k[0], key:k.slice(1), v:+v }; }) }; });
 export const QUILT = parse(`
 w1|Firmer Stuffing|W|0|4|1.7|0|-|xdmg:.5|Z|Du haust 50 % fester. Frets brauchen weniger Schläge
@@ -12,7 +12,6 @@ d1|Deeper Breath|D|0|4|1.6|0|w1|+time:2|Z|Jede Nacht dauert 2 s länger
 t1|Neat Stitches|T|0|5|1.5|0|w1|xvalue:.15|Z|Kunden zahlen 15 % mehr
 n0|Loose Hinges|N|1|5|1.7|0|w1|xquota:-.06|Z|Die Falltür geht früher auf: 6 % weniger Frets nötig
 f1|Static Cling|F|0|4|1.6|0|w1|xfluff:0.1|Z|Beute fliegt dir aus 22 % mehr Entfernung zu
-s1|Snooze Button|S|2|1|1|0|w1|xfluff:0.14|S|Wenn der Wecker klingelt, darfst du 5 s weiterschlafen. Beute zählt dann 1,5-fach. Wirst du getroffen, ist sie weg und ein Viertel der Nacht-Beute dazu
 w5|Long Pillowcase|W|2|3|1.7|0|w4|xarea:.10|Z|Dein Schlag reicht 10 % weiter
 f2|Fluffier Frets|F|2|5|1.5|0|f1|xfluff:.15|Z|Jeder Fret lässt 15 % mehr Beute fallen
 d2|Slipper Skates|D|3|3|1.6|0|d1|xmove:.08|Z|Du läufst 8 % schneller
@@ -40,14 +39,12 @@ f10|Fluffier Frets ∞|F|9|999|2|0|f6|xfluff:.10|Z|+10 % Beute, ohne Obergrenze
 t12|Neat Stitches ∞|T|9|999|2|0|t5|xvalue:.10|Z|+10 % Verkaufspreis, ohne Obergrenze
 w8|Double Tap|W|10|3|1.7|0|w7|xaspd:0.1|S|Jeder 5. Schlag trifft doppelt. Mit jeder Stufe öfter: 5., 4., 3.
 f7|Keen Nose|F|11|3|1.7|0|f6|xvalue:0.08|S|Such dir ein Material aus. Es fällt 25 % öfter
-s2|Five More Minutes|S|11|3|1.7|0|s1|xfluff:0.06|S|Du darfst öfter hintereinander weiterschlafen (2-, 3-, 4-mal). Die Beute zählt jedes Mal mehr: ×2, ×2,5, ×3
 d6|Second Wind|D|12|3|1.7|0|d5|xmove:0.05|S|In den letzten 5 Sekunden der Nacht läufst du schneller
 d7|Deeper Breath II|D|12|4|1.6|0|d1|+time:2|Z|+2 s Schlaf pro Nacht
 w9|Feather Burst|W|13|3|1.7|1|w2|xarea:0.12|S|Ein WHUMP verschießt Federn (4, 6, 8), die weitere Frets treffen
 w10|Thunderclap|W|13|3|1.7|0|w6|xarea:0.08|S|Dein Rundumschlag zieht Beute heran und stößt Frets weg
 d8|Sliding Smack|D|14|1|1|2|d5|xarea:0.1|S|Beim Rutschen triffst du alles, was im Weg steht
 w11|Quick Wrists II|W|14|4|1.6|0|w4|xaspd:.08|Z|+8 % Schlagtempo
-s3|Warm Side|S|14|3|1.6|0|s2|xfluff:0.05|Z|Weiterschlafen dauert 1 s länger
 n5|Fret Parade|N|15|1|1|2|n4|xspawn:0.12|S|Einmal pro Nacht zieht eine lange Reihe bunter Frets vorbei. Viel Beute auf einen Haufen
 n31|Loose Hinges III|N|18|4|1.7|0|n30|xquota:-.06|Z|Die Falltür geht früher auf: 6 % weniger Frets nötig
 t7|Rag Mill|T|15|1|1|0|t6|xvalue:0.05|K|Zu viel von einem Material? 3 davon werden zu 1, das dir fehlt
@@ -61,11 +58,9 @@ w12|Firmer Stuffing III|W|18|5|1.5|0|w7|xdmg:.25|Z|+25 % Schlagkraft
 w13|Pillow Throw|W|19|1|1|3|w3|xaspd:0.15|S|Wirft das Kissen (Rechtsklick oder Kissen-Knopf); es kommt zurück und trifft zweimal
 t10|Neat Stitches III|T|19|5|1.5|0|t5|xvalue:.15|Z|+15 % Verkaufspreis
 t11|Display Window|T|20|4|1.7|0|t10|xvalue:0.09|S|Ein Kissen ausstellen: Diese Sorte zahlt mehr, solange du wechselst
-s4|Alarm Punch|S|20|1|1|3|s2|xarea:0.08|S|Wer den Wecker selbst trifft, löst einen Klingel-Stoß aus
 w14|Long Pillowcase II|W|20|3|1.7|0|w5|xarea:.10|Z|+10 % Schlagfläche
 f9|Fluffier Frets III|F|20|5|1.5|0|f6|xfluff:.15|Z|+15 % Beute pro Fret
 w16|Combo Yawn|W|21|3|1.7|0|w8|xdmg:0.1|S|Ab 15 Treffern ohne Pause gähnt Nod: Frets ringsum schlafen kurz ein
-s5|Cold Side|S|21|3|1.7|0|s2|xdmg:0.07|S|Kissen umdrehen: Jeder Snooze lädt das nächste WHUMP sicher auf
 d10|Counting Sheep|D|22|3|1.7|0|d9|+ftime:0.6|S|Ein Schaf hüpft durchs Bild; triffst du es, gibt es Schlaf (im Mittel +0,6 s je Ebene und Level)
 f11|Lucky Button II|F|22|4|1.6|0|f3|xfluff:0.08|S|Knöpfe fallen 25 % öfter
 t13|Bulk Order|T|23|3|1.7|0|t6|xvalue:0.1|S|Großauftrag über mehrere Nächte, der auch alte Materialien braucht
@@ -85,8 +80,6 @@ f15|Fluffier Frets IV|F|32|5|1.5|0|f9|xfluff:.15|Z|+15 % Beute pro Fret
 f16|Moon Thread|F|33|999|1|10|f14|xkeep:0.05|K|+5 % Fundchance für Fundstücke je Stufe, kostet nur Mondperlen
 t15|Second Machine|T|34|1|1|6|t8|xcraft:0.6,xvalue:0.1|K|Stopfen läuft während der nächsten Nacht weiter
 d14|Deeper Breath III|D|34|4|1.6|0|d7|+time:2|Z|+2 s Schlaf pro Nacht
-s6|Overslept|S|36|3|1.7|0|s2|xfluff:0.09|S|Ab dem 3. Snooze können Starke doppelt tragen
-s7|Sweet Spot|S|38|3|1.7|0|s2|xvalue:0.08|S|Snooze genau beim letzten Klingeln drücken: +15/20/25 % Beute für die ganze Nacht
 w20|Quick Wrists III|W|38|4|1.6|0|w11|xaspd:.08|Z|+8 % Schlagtempo
 w21|Second Filling|W|40|1|1|8|t9|xdmg:0.35|S|Zwei Kissen ineinander tragen: beide wirken
 n10|Restless Night III|N|40|4|1.6|0|n6|xspawn:.12|Z|+12 % Frets. Ab dem Doppelten lässt jeder mehr Beute fallen
@@ -109,14 +102,13 @@ t19|Showpiece Rack|T|58|1|1|12|t3|xvalue:0.2|S|Zwei Prachtkissen pro Nacht, eine
 d17|Slipper Skates III|D|58|3|1.6|0|d13|xmove:.08|Z|+8 % Lauftempo
 w27|Meteor Nap|W|60|1|1|10|w17|xdmg:0.3|S|Auf jeder neuen Ebene landet Nod als Einschlag
 d18|Deeper Breath IV|D|60|4|1.6|0|d14|+time:2|Z|+2 s Schlaf pro Nacht
-s8|Deep Snooze|S|62|1|1|10|s6|xfluff:0.22|S|Der 4. Snooze öffnet die Falltür, statt dich zu wecken
 n12|Overcrowded|N|64|1|1|10|n6|xspawn:0.25|S|Viel mehr Frets auf einmal: Wer schnell genug ist, bekommt immer mehr
 w28|Quick Wrists IV|W|64|4|1.6|0|w20|xaspd:.08|Z|+8 % Schlagtempo
 n13|Restless Night IV|N|66|4|1.6|0|n10|xspawn:.12|Z|+12 % Frets. Ab dem Doppelten lässt jeder mehr Beute fallen
 w29|Pufferfish Pillow|W|67|1|1|13|w25|xdmg:0.35|S|Neues Kissen: bläht sich bei Treffern auf und platzt
 w30|Firmer Stuffing VII|W|68|12|1.6|0|w26|xdmg:.25|Z|+25 % Schlagkraft
 t20|Neat Stitches VII|T|72|12|1.6|0|t18|xvalue:.15|Z|+15 % Verkaufspreis
-s9|Snore Choir|S|70|1|1|14|t8|xarea:0.3|S|Traumhelfer schnarchen im Takt; Schläge im Takt sind WHUMPs
+s9|Snore Choir|W|70|1|1|14|t8|xarea:0.3|S|Traumhelfer schnarchen im Takt; Schläge im Takt sind WHUMPs
 f21|Fluffier Frets VII|F|76|12|1.6|0|f20|xfluff:.15|Z|+15 % Beute pro Fret
 w31|Long Pillowcase IV|W|72|3|1.7|0|w23|xarea:.10|Z|+10 % Schlagfläche
 w32|Loose Lining|W|73|1|1|12|w31|xdmg:0.35|S|Das Material im Kissen wechselt bei jedem WHUMP
@@ -147,7 +139,6 @@ t26|Neat Stitches X|T|108|12|1.6|0|t25|xvalue:.15|Z|+15 % Verkaufspreis
 f25|Fluffier Frets X|F|112|12|1.6|0|f24|xfluff:.15|Z|+15 % Beute pro Fret
 w41|Pillow Fort|W|112|1|1|20|w25|xarea:0.3|S|Kissen stapeln eine Burg, die mitwächst und mitschlägt
 w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kissentyp und behält das Material
-s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten war der Wecker nur geträumt: Die Nacht beginnt neu, mit voller Uhr. Beute und Ebene bleiben
 w43|Firmer Stuffing XI|W|116|12|1.6|0|w40|xdmg:.25|Z|+25 % Schlagkraft
 t27|Neat Stitches XI|T|120|12|1.6|0|t26|xvalue:.15|Z|+15 % Verkaufspreis
 f26|Fluffier Frets XI|F|124|12|1.6|0|f25|xfluff:.15|Z|+15 % Beute pro Fret
@@ -155,7 +146,7 @@ f26|Fluffier Frets XI|F|124|12|1.6|0|f25|xfluff:.15|Z|+15 % Beute pro Fret
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
 export const PRICE = {"0":9,"5":740,"10":13000,"15":210000,"20":6900000,"25":190000000,"35":64000000000,"45":7500000000000,"50":470000000000000,"60":5100000000000000,"75":470000000000000000000,"90":1.1999999999999999e+27,"100":1.7e+29,"110":2.2000000000000002e+33,"125":1e+38,"150":9.3e+44};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
-export const HP = {"1":26,"3":30,"5":48,"10":800,"15":13000,"20":210000,"25":380000,"35":13000000,"45":40000000,"50":820000000,"60":2600000000,"75":980000000000,"90":200000000000000,"100":3800000000000000,"110":1600000000000000000,"125":87000000000000000000,"150":5.6e+23};
+export const HP = {"1":26,"3":30,"5":48,"10":693.0,"15":9750.0,"20":158000.0,"25":285000.0,"35":9750000.0,"45":30000000.0,"50":615000000.0,"60":1950000000.0,"75":735000000000.0,"90":150000000000000.0,"100":2850000000000000.0,"110":1.2e+18,"125":6.52e+19,"150":4.2e+23};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 // Nötige Frets fürs Mauseloch, Andrang (Vielfaches von M.spawn) und Gedränge. Lieber viele, die schnell platzen, als wenige zähe.
@@ -213,6 +204,6 @@ Feather That Fell Up|Once in a Dream|Federn kehren um und treffen beliebig oft
 Patch from Nowhere|Once in a Dream|Ein Flicken auf der Decke zählt als jeder Nachbar
 `.trim().split('\n').map(l => { const [name, rarity, text] = l.split('|'); return { name, rarity, text }; });
 
-// Lage der Decke: der erste Flicken liegt in der Mitte, jeder der sechs Bereiche füllt einen Sechstel-Fächer nach außen. Je fünf Flicken eines Bereichs sind eine Reihe.
-export const LAYOUT = (() => { const dir = [[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]], first = QUILT[0].id, out = { [first]:{ q:0, r:0, row:null } };
-  Object.keys(BRANCHES).forEach((br, k) => { const a = dir[k], b = dir[(k + 2) % 6]; let d = 1, i = 0; QUILT.filter(n => n.br === br && n.id !== first).forEach((n, j) => { out[n.id] = { q:a[0] * d + b[0] * i, r:a[1] * d + b[1] * i, row:br + (Math.floor(j / 5) + 1) }; if (++i === d) { d++; i = 0; } }); }); return out; })();
+// Lage der Decke: der erste Flicken liegt in der Mitte, die Bereiche füllen Sechstel-Fächer nach außen. Wallop ist der größte und bekommt zwei davon, Ring für Ring. Je fünf Flicken eines Bereichs sind eine Reihe.
+export const LAYOUT = (() => { const dir = [[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]], fans = { W:[0, 5], D:[1], F:[2], T:[3], N:[4] }, first = QUILT[0].id, out = { [first]:{ q:0, r:0, row:null } };
+  for (const br of Object.keys(BRANCHES)) { const F = fans[br]; let d = 1, i = 0, f = 0; QUILT.filter(n => n.br === br && n.id !== first).forEach((n, j) => { const a = dir[F[f]], b = dir[(F[f] + 2) % 6]; out[n.id] = { q:a[0] * d + b[0] * i, r:a[1] * d + b[1] * i, row:br + (Math.floor(j / 5) + 1) }; if (++i === d) { i = 0; if (++f === F.length) { f = 0; d++; } } }); } return out; })();
