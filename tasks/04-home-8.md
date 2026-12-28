@@ -30,3 +30,10 @@ Nichts davon verändert Kampfwerte oder setzt je etwas zurück. Alles hinter `WO
 ## Geprüft
 - Ganzer Weg im Browser bei 1280×720, 915×412 und 740×360: Satz, Einladung, „Noch nicht“, Album, alle vier Szenen, Snooze, Abspann, Vorhang, Album danach. Traumbild, Teppichfeld und Album-Seiten bei 915×412 und 740×360.
 - Nicht geprüft: Klang, echtes Handy, Welt 5 im Kampf (Platzhalter-Frets), eine echte Nacht mit Traumbestellung (nur mit gesetzten Kissen).
+
+## Nachtrag: Dream Architect (`d22`) und Velvet
+- [x] Dritter Reiter „Traum bauen“ (`home/architect.js`): Zimmer (0 = wie die Ebene, dann 1 bis 5) und je Stufe eine Fret-Art. Sind alle Plätze belegt, macht der am längsten gewählte Fret Platz. Der Mond-Knopf bekommt eine Goldnaht, solange ein eigener Traum gilt.
+- [x] Velvet-Karte: „Mehr Schaden an Gedämpften“.
+- `st.dream` gehört dem Traumbau. Die Traumbestellungen heißen deshalb `st.visions`.
+- Geprüft bei 1280×720, 915×412 und 740×360: kein Rollen, nichts läuft über. In der Nacht kamen genau die gewählten Frets.
+- **Wunsch an Chat 02:** `art/view.js` nimmt das Zimmer aus der Ebene (`roomOf(N.floor)`, `roomOf(e.floor)`). Bei einem gebauten Traum muss es aus `N.env` kommen, sonst ändert sich nur die Weltregel und nicht das Bild. Für Welt 5 fehlen dort noch Zimmer und `LIGHTS`, eine Nacht ab Ebene 101 bricht deshalb beim Zeichnen ab.
