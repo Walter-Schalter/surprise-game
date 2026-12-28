@@ -33,6 +33,7 @@ Der Besitzer hat eine Aufnahme geschickt (2-fache Geschwindigkeit, vorgespult) u
 - 28.12.2026: **Keine Bosskämpfe.** Das Grundprinzip soll dem Vorbild entsprechen: neue Ebene erreichen, neue Zutat und neues Rezept freischalten, mehr Geld verdienen, Skilltree ausbauen.
 - 28.12.2026: Etwas Neues **alle 5 Ebenen** reicht, dann hat man länger etwas davon. Dazwischen werden Gegner stärker und lassen mehr Beute fallen. Dafür mehr Mühe beim Design.
 
+- 28.12.2026: Das Spiel darf über GitHub Pages öffentlich sein und sich als App installieren lassen.
 - 28.12.2026, Auswahl aus den Ideen (eingearbeitet):
   - **Der Dachboden wächst sichtbar mit** (großer Stand, zweite Nähmaschine, Helfer, der Kissen trägt).
   - **Kunden mit Charakter**: Stammkunden mit besonderen Wünschen, sodass man überlegt, was man näht.
