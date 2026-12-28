@@ -1,0 +1,5 @@
+# 03 · Kampf & Effekte, sechster Teil
+Regeln wie bisher, Hauptzweig zuerst einmischen.
+1. **Rechenzeit der Nacht.** Späte Ebenen mit 90 Frets, Federn und Ketten: `step()` profilieren und mindestens halbieren (Nachbarsuche über ein Raster, keine neuen Objekte je Schritt), gleiche Prüfsumme vorher und nachher. Hilft Handys und dem Eichen (`design/tune-real.mjs` braucht für 25 bis 50 zu lange).
+2. **Dream Twists** (Liste in `design/SPOILERS.md`): ab Ebene 30 freiwillig, jederzeit abschaltbar, höchstens einer aktiv. Nur die sechs, die mit den vorhandenen Bausteinen am meisten Spaß machen, dafür richtig gut. Reine Daten in `game/fight/twists.js` (`TWISTS = [{ id, name, text, floor }]`, Text deutsch und kurz), Übergabe als `twist` an `createNight`, Wirkung über benannte Werte, je ein Test. Jeder Twist muss die Spielweise ändern und sich lohnen, keiner darf der eine beste sein (mit dem Automaten messen, Beute je Minute zwischen 0,9 und 1,3 des normalen Spiels). Auswahl in der Werkstatt baut Chat 04 später.
+3. Danach pushen, kurz melden, Ende.
