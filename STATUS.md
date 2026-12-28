@@ -5,8 +5,8 @@ Stand 28.12.2026
 - [x] **Welt 2 (Ebene 26–50) spielbar und im privaten Link**, Tempo geeicht: Ebene 25 nach gut 2, Ebene 50 nach 6 bis 7 Stunden (Automat)
 - [x] Prüfer Runde 1 bis 3 abgearbeitet, Rest liegt bei der Werkstatt (`tasks/check.md`)
 - [x] Feinschliff: Schlaggefühl, Lesbarkeit im Gedränge, erste Stunde, Album, Ziele, Rechenzeit
-- [x] **Welt 3 (Ebene 51–75) spielbar und im privaten Link**, Tempo geeicht: Ebene 75 nach 9 bis 10 Stunden (Automat)
-- [x] **Welt 4, 5 und Endlos** gebaut (Bilder, Kampf, Werkstatt), noch ausgeschaltet (`?worlds=5`). Es fehlt das Tempo: `KEEP=<Pfad> LOG=1 TTD_WORLDS=4 node design/tune-real.mjs 75 100 1`, dann mit 5 `100 125 1`. Danach jeweils `WORLDS` in `core/data.js` erhöhen und den Link aktualisieren
+- [x] **Welt 3 und 4 (Ebene 51–100) spielbar und im privaten Link**, Tempo geeicht: Ebene 75 nach 9 bis 10, Ebene 100 nach 13 bis 14 Stunden (Automat)
+- [x] **Welt 5 und Endlos** gebaut (Bilder, Kampf, Werkstatt), noch ausgeschaltet (`?worlds=5`). Es fehlt das Tempo der Ebenen 100 bis 125 und danach. Dann `WORLDS` in `core/data.js` auf 5 und den Link aktualisieren
 - [x] Dream Twists (sechs freiwillige Regeln ab Ebene 30), im Link
 - [x] Späte Ebenen: mehr Gefahr, ruhigere Bilder, faire Warnungen
 - [ ] Endabnahme durch den Prüfer über alle Welten
