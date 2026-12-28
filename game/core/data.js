@@ -147,9 +147,9 @@ w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kis
 s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten war der Wecker nur geträumt: Die Nacht beginnt neu, mit voller Uhr. Beute und Ebene bleiben
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
-export const PRICE = {"0":9,"5":100,"10":1100,"15":250000,"20":15000000,"25":1200000000,"35":430000000000,"45":42000000000000,"50":2900000000000000,"60":700000000000000000,"65":17000000000000000000,"75":3.6e+21,"85":1.4e+24,"95":3.8e+27,"105":5.4e+30,"115":4.2e+33,"125":5.4e+35};
+export const PRICE = {"0":9,"5":100,"10":1100,"15":250000,"20":15000000,"25":1200000000,"35":430000000000,"45":42000000000000,"50":2900000000000000,"60":690000000000000000,"75":3.9e+21,"85":1.5e+24,"95":4.1e+27,"105":6.1e+30,"115":4.6e+33,"125":6.1e+35};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
-export const HP = {"1":5,"3":8,"5":13,"10":230,"15":4200,"20":56000,"25":190000,"35":3100000,"45":28000000,"50":85000000,"60":4300000000,"65":13000000000,"75":120000000000,"85":3100000000000,"95":120000000000000,"105":890000000000000,"115":13000000000000000,"125":130000000000000000};
+export const HP = {"1":5,"3":8,"5":13,"10":230,"15":4200,"20":56000,"25":190000,"35":3100000,"45":28000000,"50":85000000,"60":4300000000,"75":2800000000000,"85":72000000000000,"95":2800000000000000,"105":21000000000000000,"115":310000000000000000,"125":3100000000000000000};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 // Nötige Frets fürs Mauseloch, Andrang (Vielfaches von M.spawn) und Gedränge. Lieber viele, die schnell platzen, als wenige zähe.
@@ -165,7 +165,7 @@ export const M = { sleep:20, val:1, lootG:1.1, priceG:1.18, spawn:2.6, reach:.95
 // Rezepte von Welt 1: ab Ebene | Name | Zutaten. Jede Zutat stammt von den Frets, die es bis dahin gibt.
 // Gebaute Welten. Erst erhöhen, wenn Frets, Räume und Wirkungen der Welt fertig sind.
 // Zum Entwickeln umschaltbar: TTD_WORLDS=3 vor node, ?worlds=3 im Browser.
-export const WORLDS = +(globalThis.process?.env?.TTD_WORLDS || new URLSearchParams(globalThis.location?.search).get('worlds') || 2);
+export const WORLDS = +(globalThis.process?.env?.TTD_WORLDS || new URLSearchParams(globalThis.location?.search).get('worlds') || 3);
 // Material | Fret | ab Ebene | Kennung des Frets in fight/ und art/
 export const ALL_MATERIALS = [['Fluff', 'Dust Bunny', 1, 'bunny'], ['Sock', 'Sockling', 6, 'sock'], ['Wool', 'Woolly', 11, 'wool'], ['Feather', 'Downling', 16, 'down'], ['Button', 'Buttonbug', 21, 'button'],
   ['Linen', 'Towelin', 26, 'towelin'], ['Popcorn', 'Popper', 31, 'popper'], ['Lavender', 'Lavendling', 36, 'lavendling'], ['Cork', 'Corky', 41, 'corky'], ['Beeswax', 'Waxbee', 46, 'waxbee'],
