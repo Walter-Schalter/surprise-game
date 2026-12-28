@@ -40,7 +40,7 @@ test('s1 Snooze: es klingelt 3 s, ohne Antwort endet die Nacht normal', () => {
 
 test('s1 Snooze: 5 s dranhängen, Beute 1,5-fach, überstanden bleibt alles', () => {
   const N = night({ s1:1 }); N.bag.Fluff = 40; ring(N); const a = run(N, 1 / 60, { x:0, y:0, snooze:true }); assert.equal(of(a, 'snooze').length, 1); assert.equal(N.phase, 'play'); assert.equal(N.snooze.n, 1); assert.equal(N.left, 5);
-  let got = 0; for (let i = 0; i < 100; i++) dummy(N, N.nod.x + 60, N.nod.y, 1); got = 100; run(N, 2.5); assert.ok(N.snooze.left < 2.6 && N.snooze.left > 2);
+  const got = 100; N.nod.cd = 1e9; for (let i = 0; i < got; i++) dummy(N, N.nod.x + 60, N.nod.y, 1); run(N, 2.5); assert.ok(N.snooze.left < 2.6 && N.snooze.left > 2);
   for (const e of [...N.foes]) hurt(N, e, 10); const dropped = N.loot.reduce((a, l) => a + l.n, 0); assert.ok(dropped > got * 1.35 && dropped < got * 1.65, `1,5-fach: ${dropped} von ${got}`); run(N, 1.5); const loot = N.snooze.bag.Fluff; assert.ok(loot > 0);
   const b = run(N, 2); assert.equal(N.phase, 'over'); assert.equal(of(b, 'snoozeWon').length, 1); assert.equal(N.bag.Fluff, 40 + loot); });
 
