@@ -6,7 +6,7 @@ export const PENALTY = .25;    // so viel von der übrigen Nacht geht beim Aufsc
 export function timeUp(N) {
   const n = N.nod; N.left = 0; N.pt = 0;
   if (N.snooze) { N.phase = 'over'; N.ev.push({ k:'snoozeWon', x:n.x, y:n.y - 60, bag:{ ...N.snooze.bag } }); return; }
-  n.hold = n.charge = 0; N.ev.push({ k:'alarm' });
+  n.hold = n.charge = n.dash = n.dashT = n.vx = n.vy = n.kx = n.ky = n.hurt = 0; n.sw = 9; n.done = true; N.stop = 0; N.ev.push({ k:'alarm' }); // Nod steht still, solange es klingelt
   if (!N.S.snooze) { N.phase = 'over'; return; }
   N.phase = 'ring'; N.want.snooze = false; N.ev.push({ k:'ring', x:n.x, y:n.y - 60, n:1, secs:N.S.snoozeTime }); }
 
@@ -15,6 +15,7 @@ export function ringing(N) {
   if (N.want.snooze) {
     N.want.snooze = false; N.left = N.total = N.S.snoozeTime; N.phase = 'play'; N.pt = 0;
     N.snooze = { n:1, left:N.left, bag:{}, chests:N.chests.length };
+    for (const e of N.foes) if (e.st !== 'walk') { e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .9); } // fair: keiner springt schon beim Aufwachen
     N.ev.push({ k:'snooze', x:n.x, y:n.y - 60, n:1, secs:N.left });
   } else if (N.pt >= RING) { N.phase = 'over'; N.pt = 0; N.ev.push({ k:'alarm', late:true }); } } // late: nur die Anzeige räumt auf, kein zweites Klingeln
 

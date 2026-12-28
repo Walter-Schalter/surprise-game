@@ -134,3 +134,8 @@ test('Trefferhalt: schaukelt sich bei vielen Treffern nicht auf, Nod bleibt steu
 
 test('Serie: Stufen werden gemeldet, ein Treffer auf Nod beendet sie', () => {
   const N = night(); N.combo = 9; N.comboT = 9; dummy(N, 700, 520); const ev = run(N, .2); assert.equal(of(ev, 'combo')[0].n, 10); biter(N); run(N, .05); assert.equal(N.combo, 0); });
+
+test('s1: nach dem Snooze springt niemand sofort los, Nod steht beim Klingeln still', () => {
+  const N = night({ s1:1 }); run(N, .3, { x:1, y:0 }); const e = biter(N); e.x = 900; ring(N); assert.equal(N.nod.vx, 0); assert.equal(N.nod.sw > 1, true); run(N, 1 / 60, { x:0, y:0, snooze:true }); assert.equal(e.st, 'walk'); assert.ok(e.cd >= .9); });
+
+test('w6: Loslassen wirkt auch mitten im Trefferhalt sofort', () => { const N = night({ w6:1 }); run(N, .8, { x:0, y:0, charge:true }); N.stop = .1; assert.equal(of(run(N, 1 / 60), 'spin').length, 1); });

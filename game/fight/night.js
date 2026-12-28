@@ -72,11 +72,12 @@ export function step(N, I) {
   // Tastendrücke merken, damit keiner im Trefferhalt verloren geht
   if (I.dash) { N.want.dash = .15; N.stop = 0; }
   if (I.snooze && N.phase === 'ring') N.want.snooze = true;
+  if (n.charge >= 1 && !I.charge) N.stop = 0; // Loslassen wirkt sofort
   // Trefferhalt: Gegner und Beute stehen kurz, Nod bleibt steuerbar
   if (N.stop > 0) { N.stop -= dt; if (N.phase === 'play') move(N, I, dt); return; }
   N.t += dt; N.pt += dt; N.bank = Math.min(STOP.bank, N.bank + STOP.refill * dt);
   if (N.phase === 'over') return;
-  if (N.phase === 'ring') { ringing(N); return; }
+  if (N.phase === 'ring') { collect(N, dt, false); ringing(N); return; } // fliegende Beute kommt noch an
   if (N.phase === 'down') { n.x += (HOLE.x - n.x) * 9 * dt; n.y += (HOLE.y + 6 - n.y) * 9 * dt; collect(N, dt, true); if (N.pt > .75) { N.floor++; if (!N.snooze) { N.left = Math.min(Math.max(N.left, M.maxNight), N.left + 2 + N.S.ftime); N.total = Math.max(N.total, N.left); } N.phase = 'in'; N.pt = 0; enter(N, false); } return; }
   if (N.phase === 'in') { if (N.pt > .45) { N.phase = 'play'; N.pt = 0; } }
   n.sw += dt; n.cd -= dt;
