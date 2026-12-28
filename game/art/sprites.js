@@ -23,6 +23,8 @@ export function fillSheet(A) { const K = A.K, a = A.add;
   a('puff', -26, -26, 52, 52, c => part(c, cloud(0, 0, 17, 15.500, 7, .24), { f:'#efe3d6', l:'#8d7672', w:2.200, s:[[el(5, 8, 16, 11), '#d8c6bd']] })); a('bit', -9, -6, 18, 12, c => { c.fillStyle = '#fffaf0'; c.fill(el(0, 0, 7, 3)); });
   a('feather', -14, -14, 28, 28, FRETS.down.loot); a('spark', -8, -8, 16, 16, c => part(c, 'M0-7Q1-1 7 0Q1 1 0 7Q-1 1-7 0Q-1-1 0-7Z', { f:'#ffe49a' })); a('dot', -4, -4, 8, 8, c => { c.fillStyle = '#fff'; c.fill(el(0, 0, 3.500)); });
   a('warn', -12, -20, 24, 34, c => { part(c, 'M-5-15C-5-18 5-18 5-15L3 1H-3Z', { f:'#ffd27a', l:'#5e2b18', w:2.600 }); part(c, el(0, 7.500, 3.600), { f:'#ffd27a', l:'#5e2b18', w:2.400 }); });
+  // Risse aus Licht: liegen über einem Fret, der gleich platzt
+  a('cracks', -26, -26, 52, 52, c => { const d = 'M-1 1L5-7L3-13L10-22M-1 1L9 4L13 1L22 6M-1 1L1 10L-4 14L-1 23M-1 1L-9 5L-14 13M-1 1L-8-5L-10-13L-18-16M5-7L13-9M-8-5L-19-3M1 10L9 16'; ink(c, d, 'rgba(214,92,28,.55)', 5.200); ink(c, d, '#ffb54d', 3.200); ink(c, d, '#fff3c8', 1.300); });
   a('ring', -50, -50, 100, 100, c => { c.strokeStyle = '#fff3dc'; c.lineWidth = 5; c.stroke(el(0, 0, 45)); });
   // Ansage am Boden: weicher Keil in die Richtung, in die ein Fret gleich losgeht
   a('lane', -4, -22, 112, 44, c => { const g = c.createLinearGradient(0, 0, 104, 0); g.addColorStop(0, 'rgba(255,170,130,.15)'); g.addColorStop(.55, 'rgba(255,150,112,.75)'); g.addColorStop(1, 'rgba(255,196,160,1)'); c.fillStyle = g; c.fill(P('M2-9C30-12 58-13 78-13C76-17 79-20 84-17L101-3C104-1 104 1 101 3L84 17C79 20 76 17 78 13C58 13 30 12 2 9C-1 4-1-4 2-9Z')); });
