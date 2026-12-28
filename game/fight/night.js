@@ -20,7 +20,7 @@ export function createNight({ stats, floor = 1, seed = 1, best = 0, first = fals
   const choices = choicesOf(rule, floor), ruled = ruleFor(choices, floor); // Deep Nights: die Traumregel ersetzt den Twist
   const tw = ruled ? ruleValues(ruled) : valuesOf(twist), S = tw.aspd ? { ...stats, aspd:stats.aspd * tw.aspd, dmg:stats.dmg * tw.dmg, area:stats.area * tw.area } : stats; // Dream Twist, sonst unverändert
   const hard = pactOf(pact, S.pact || 0);
-  const N = { debut:first && floor === 1, treat:adopt ? null : treatOf(seed, nights, lastTreat), pet:cot(adopt), adopted:null, home:new Set(home), moon:null, march:null, split:null, luck:1, comboTop:0, tw, hard, twist:valuesOf(ruled || twist) === NONE ? null : ruled || twist, pick:twist, choices, rule:ruled, told:false, goldT:2, press:0, wx:0, wy:0, alarmed:false, bonus:0, S, floor, best, first:floor, wear, wears:wears(wear), gustC:0, chests:[...chests], t:0, left:S.night, total:S.night, phase:'play', pt:0, ev:[], foes:[], loot:[], bag:{}, beads:0, kills:0, killsAll:0, quota:0, open:false, stop:0, bank:STOP.bank, ids:1, busy:0, rnd:rng(seed), soft:.96 ** ease, chest:null, combo:0, comboT:0, beat:0,
+  const N = { debut:first && floor === 1, treat:adopt ? null : treatOf(seed, nights, lastTreat), pet:cot(adopt), adopted:null, home:new Set(home), moon:null, march:null, split:null, luck:1, rich:1, comboTop:0, tw, hard, twist:valuesOf(ruled || twist) === NONE ? null : ruled || twist, pick:twist, choices, rule:ruled, told:false, goldT:2, press:0, wx:0, wy:0, alarmed:false, bonus:0, S, floor, best, first:floor, wear, wears:wears(wear), gustC:0, chests:[...chests], t:0, left:S.night, total:S.night, phase:'play', pt:0, ev:[], foes:[], loot:[], bag:{}, beads:0, kills:0, killsAll:0, quota:0, open:false, stop:0, bank:STOP.bank, ids:1, busy:0, rnd:rng(seed), soft:.96 ** ease, chest:null, combo:0, comboT:0, beat:0,
     shots:[], wave:null, sheep:null, sheepT:0, clock:null, ball:null, ballN:0, paraded:false, paradeAt:0, shieldT:0, calm:0, wind:false, sure:0, markT:1,
     nose:S.keen ? nose || MATERIALS.filter(m => m[2] <= best + 1).at(-1)[0] : null, off:null, keep:[...keep], dry:{ ...dry }, found:[], odd:{ ...oddOf(keep), ...rareOf(keep) }, twin:null, special:null, file:null, isles:[], tide:0, tideT:0, chalk:[], chalkMap:null, planes:[], maps:[], grip:0, puff:0, soaked:0, heat:0, motes:[], moteT:4, frozen:0, choirT:0, meteorT:0, reline:false, strings:[], balls:[], strongs:0, puddles:[], clouds:[], pops:[], tangleT:2, lint:[], area:S.area * BUNCH.area ** (S.bunch || 0), storm:0, stormK:0, rainT:0, plan:dreamOf(dream, S.architect, best), env:floor, gears:[], tock:1, gearT:0, soots:[], trails:[], coil:0, twice:null, chimes:[], stars:0, starCd:0, starDue:false, starAt:null, unravelN:0, unravelDue:false, fort:null, form:'plain',
     swings:0, seats:[], ride:0, chutes:[], whirls:[], echoes:[], bubbles:[], bubbleN:0, sail:0, back:null, held:false, holdT:0, holdN:0, want:{ dash:0, toss:0 },
@@ -50,7 +50,7 @@ function enter(N, first) {
   const f = N.floor, id = ruleFor(N.choices, f); if (id !== N.rule) { retune(N, id); N.told = false; }
   if (N.rule && !N.told) { N.told = true; N.ev.push({ k:'rule', id:N.rule, x:640, y:200 }); } N.goldT = 2; N.quota = Math.ceil(quotaAt(f) * Math.max(.5, N.soft) * N.tw.quota * (N.S.quota ?? 1)); N.kills = 0; N.open = false; if (N.pet?.state === 'sleep') N.pet.state = 'left'; const carry = N.foes.filter(e => e.treat === 'gold' || e.treat === 'giant'); N.foes = []; N.loot = []; N.lint = []; N.clouds = []; N.pops = []; const env = N.env = N.plan?.world ? envAt(f, N.plan.world) : envAt(f); // Zimmer und Weltregel: d22 wählt selbst, ab 126 die erste der beiden Welten
   N.puddles = puddles(N, env, 640, 580); N.mix = N.plan?.frets.length ? N.plan.frets.map(k => [k, 1]) : mix(f, N.rnd); N.spawnT = 0; N.strongAt = f >= 2 ? 2 + Math.floor(N.rnd() * Math.min(6, N.quota * .5)) : -1; N.spawned = 0;
-  N.press = press(f); N.nerve = Math.min(1.5, .45 + f * .06); N.maxBusy = Math.min(f <= 10 ? 3 : 7, 1 + Math.floor(f / 3)) + Math.round(LATE.busy * N.press); N.maxBusy = Math.min(N.maxBusy, f <= 50 ? TAME.busy : TAME.more); N.cap = N.tw.swarm > 1 ? Math.min(SWARM, capAt(f) * N.tw.swarm) : capAt(f);
+  N.press = press(f); N.rich = dip(f) ? TAME.dip[3] : 1; N.nerve = Math.min(1.5, .45 + f * .06); N.maxBusy = Math.min(f <= 10 ? 3 : 7, 1 + Math.floor(f / 3)) + Math.round(LATE.busy * N.press); N.maxBusy = Math.min(N.maxBusy, f <= 50 ? TAME.busy : TAME.more); N.cap = N.tw.swarm > 1 ? Math.min(SWARM, capAt(f) * N.tw.swarm) : capAt(f);
   const box = f === BOX.small.floor ? BOX.small : f % 5 === 0 ? BOX.big : null, royal = N.S.royal || 0; // Royal Chests: jede Nacht wieder, härter und reicher
   if (box && (royal || f > N.best && !N.chests.includes(f))) { const hp = Math.round(box.hp * (1 + ROYAL.hp * royal)); N.chest = { x:CHEST.x, y:CHEST.y, hp, max:hp, beads:box.beads + royal, rich:1 + ROYAL.rich * royal, small:box === BOX.small, rest:BOX.rest, on:false, hit:0 }; } else N.chest = null;
   N.special = pickSpecial(f, N.special, !box, N.rnd); N.file = N.special === 'Parade' ? { t:SPECIAL.parade.at, n:0, f:N.rnd() < .5 ? 1 : -1, y:N.rnd.range(ARENA.y0 + 90, ARENA.y1 - 90) } : null;
@@ -74,10 +74,13 @@ export function spawn(N, early) {
   else if (N.S.gold && !strong && R() < GOLD.chance * N.S.gold / N.tw.swarm) { e.gold = true; e.hp = e.max = e.max * GOLD.hp; N.ev.push({ k:'gold', x, y:y - 30, id:e.id }); }
   return e; }
 
-// Leben je Ebene steht in HP (core/data.js). In Welt 2 und 5 (und tiefer) halten die Frets davon nur einen Teil aus,
-// sonst gibt es zu viele Nächte ohne neuen Flicken. In Welt 3 wächst der Anteil wieder auf voll, Welt 4 braucht
-// keinen Nachlass. Gemessen mit test/bot.mjs
-export const tough = f => f <= TAME.from || f > TAME.ease[1] && f <= TAME.again ? 1 : f > TAME.again ? TAME.hp : TAME.hp + (1 - TAME.hp) * Math.max(0, (f - TAME.ease[0]) / (TAME.ease[1] - TAME.ease[0]));
+// Leben je Ebene steht in HP (core/data.js). Ab Welt 2 halten die Frets davon nur einen Teil aus, sonst gibt es zu
+// viele Nächte ohne neuen Flicken (gemessen mit test/bot.mjs, Werte in TAME): Welt 2 und 5 (und tiefer) hp, Welt 3
+// beginnt bei low und wächst wieder auf voll, Welt 4 braucht nichts. An der zähen Stelle in Welt 5 (dip = von, bis,
+// Leben, Beute) halten sie noch weniger aus und lassen mehr fallen.
+export const tough = f => f <= TAME.from ? 1 : f <= 50 ? TAME.hp : f <= TAME.ease[1] ? TAME.low + (1 - TAME.low) * Math.max(0, (f - TAME.ease[0]) / (TAME.ease[1] - TAME.ease[0]))
+  : f <= TAME.again ? 1 : dip(f) ? TAME.dip[2] : TAME.hp;
+const dip = f => f >= TAME.dip[0] && f <= TAME.dip[1];
 
 export function add(N, k, x, y, strong = false) {
   const R = N.rnd, I = INFO[k], hp = hpAt(N.floor) * tough(N.floor) * I.hp * N.tw.hp * N.hard.hp * N.S.thin * (N.floor > N.best - N.best % 5 ? N.soft : 1) * (strong ? 5 : 1);
@@ -193,7 +196,7 @@ function alarmClock(N, dt) {
   N.clock = { x, y, bonus:BONUS.secs }; N.ev.push({ k:'clock', x, y }); }
 
 // Die allererste Nacht: wenige Frets, gemächlicher Nachschub, die Uhr wartet auf den ersten Erfolg
-export const TAME = { from:25, busy:3, more:4, hp:.55, ease:[55, 75], again:100 }; // höchstens so viele holen zugleich aus (bis Ebene 50, danach mehr), der Rest wartet
+export const TAME = { from:25, busy:3, more:4, hp:.55, low:.47, ease:[55, 75], again:100, dip:[111, 120, .38, 1.6] }; // höchstens so viele holen zugleich aus (bis Ebene 50, danach mehr), der Rest wartet
 export const FIRST = { start:13, cap:15, refill:.8, never:8 }, PEACE = 2;
 export const CROWD = 60; // n12 Overcrowded: kein Nachschub-Limit mehr, mindestens so viele, und immer mehr als ohne
 export const MOST = 240;  // mehr sind nie im Zimmer, damit es flüssig bleibt
