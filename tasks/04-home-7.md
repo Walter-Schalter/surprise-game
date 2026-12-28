@@ -21,3 +21,8 @@ Nur für Entwickler, dem Besitzer nichts davon erzählen. Hinter `TTD_WORLDS=5`,
 ## Wünsche
 - **Kampf:** Velvet zeigt auf der Karte „Dämpfung“ aus `dmg` und `more`. Ist damit etwas anderes gemeint, bitte melden.
 - **Bilder:** `FABRIC` und Beutestücke der fünf Stoffe fehlen noch, bis dahin schlichte Kissen.
+
+## Nachtrag: Auswahl für Night Terror Pact (`n14`)
+- [x] Zweiter Reiter „Pact“ im Fenster der Dream Twists, nur mit gekauftem `n14`. Höchstens so viele wie Stufen, abwählen geht immer. Fünf eigene Bilder, rote Zahl am Mond-Knopf.
+- Entscheidung: Die Beute wird so gezeigt, wie der Kampf sie rechnet, also malgenommen: +25 %, +56 %, +95 %, +144 %, +205 %.
+- Geprüft bei 1280×720, 915×412 und 740×360: nichts läuft über, kein Rollen nötig. Die gewählten Erschwernisse kommen in der Nacht an. Nicht geprüft: echtes Handy, Spielgefühl der Erschwernisse.
