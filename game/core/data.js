@@ -51,7 +51,7 @@ t7|Rag Mill|T|15|1|1|0|t6|xvalue:0.05|K|Macht überschüssiges Material von selb
 t8|Helping Paws|T|16|2|1.7|1|t7|xcraft:0.5|K|Ein Traumhelfer stopft allein; Level 2 verkauft auch
 d9|Shortcut Hole|D|16|2|1.7|2|d8|xvalue:.01|S|Du darfst näher an deiner Bestmarke starten: 4, dann 3 Ebenen davor
 t9|Third Pocket|T|17|1|1|3|t4|xvalue:0.18,xdmg:0.12|S|Das getragene Kissen wirkt mit drei Materialien zugleich
-n6|Restless Night II|N|17|4|1.6|0|n1|xspawn:.12|Z|+12 % Frets
+n6|Restless Night II|N|17|4|1.6|0|n1|xspawn:.12|Z|+12 % Frets. Ist das Zimmer voll, bringt jeder mehr Fluff
 n7|Loose Threads|N|18|1|1|3|n6|xarea:0.15|S|Ein markierter Fret reißt beim Platzen seine Nachbarn mit auf
 f8|Snowball|F|18|1|1|3|f5|xfluff:0.15|S|Beute rollt als Ball hinter Nod her, wächst und überrollt Frets
 w12|Firmer Stuffing III|W|18|5|1.5|0|w7|xdmg:.25|Z|+25 % Schlagkraft
@@ -86,7 +86,7 @@ s6|Overslept|S|36|3|1.7|0|s2|xfluff:0.09|S|Ab dem 3. Snooze können Starke doppe
 s7|Sweet Spot|S|38|3|1.7|0|s2|xvalue:0.08|S|Snooze genau beim letzten Klingeln drücken: +15/20/25 % Beute für die ganze Nacht
 w20|Quick Wrists III|W|38|4|1.6|0|w11|xaspd:.08|Z|+8 % Schlagtempo
 w21|Second Filling|W|40|1|1|8|t9|xdmg:0.35|S|Zwei Kissen ineinander tragen: beide wirken
-n10|Restless Night III|N|40|4|1.6|0|n6|xspawn:.12|Z|+12 % Frets
+n10|Restless Night III|N|40|4|1.6|0|n6|xspawn:.12|Z|+12 % Frets. Ist das Zimmer voll, bringt jeder mehr Fluff
 f17|Avalanche|F|42|3|1.7|3|f8|xfluff:0.16|S|Der Beuteball teilt sich und rollt eigene Bahnen
 w22|Firmer Stuffing V|W|42|8|1.5|0|w19|xdmg:.25|Z|+25 % Schlagkraft
 t16|Neat Stitches V|T|43|8|1.5|0|t14|xvalue:.15|Z|+15 % Verkaufspreis
@@ -109,7 +109,7 @@ d18|Deeper Breath IV|D|60|4|1.6|0|d14|+time:2|Z|+2 s Schlaf pro Nacht
 s8|Deep Snooze|S|62|1|1|10|s6|xfluff:0.22|S|Der 4. Snooze öffnet das Mauseloch statt aufzuwecken
 n12|Overcrowded|N|64|1|1|10|n6|xspawn:0.25|S|Kein Nachschub-Limit mehr: Wer schnell genug ist, bekommt immer mehr
 w28|Quick Wrists IV|W|64|4|1.6|0|w20|xaspd:.08|Z|+8 % Schlagtempo
-n13|Restless Night IV|N|66|4|1.6|0|n10|xspawn:.12|Z|+12 % Frets
+n13|Restless Night IV|N|66|4|1.6|0|n10|xspawn:.12|Z|+12 % Frets. Ist das Zimmer voll, bringt jeder mehr Fluff
 w29|Pufferfish Pillow|W|67|1|1|13|w25|xdmg:0.35|S|Neues Kissen: bläht sich bei Treffern auf und platzt
 w30|Firmer Stuffing VII|W|68|12|1.4|0|w26|xdmg:.25|Z|+25 % Schlagkraft
 t20|Neat Stitches VII|T|69|12|1.4|0|t18|xvalue:.15|Z|+15 % Verkaufspreis
@@ -134,7 +134,7 @@ t25|Neat Stitches IX|T|95|12|1.4|0|t23|xvalue:.15|Z|+15 % Verkaufspreis
 d20|Slipper Skates IV|D|96|3|1.6|0|d17|xmove:.08|Z|+8 % Lauftempo
 f24|Fluffier Frets IX|F|96|12|1.4|0|f22|xfluff:.15|Z|+15 % Beute pro Fret
 d21|Hold the Alarm|D|97|1|1|19|d20|+time:8|S|Einmal pro Nacht den Wecker festhalten: Zeit steht, Schläge laden sich auf
-n15|Restless Night V|N|98|4|1.6|0|n13|xspawn:.12|Z|+12 % Frets
+n15|Restless Night V|N|98|4|1.6|0|n13|xspawn:.12|Z|+12 % Frets. Ist das Zimmer voll, bringt jeder mehr Fluff
 w38|Long Pillowcase V|W|100|3|1.7|0|w31|xarea:.10|Z|+10 % Schlagfläche
 w39|Third Filling|W|101|1|1|20|w21|xdmg:0.6|S|Drei Kissen ineinander tragen: alle wirken
 n16|Unravel|N|104|3|1.7|10|n14|xdmg:0.3|S|Alle 100 Besiegten reißt ein Faden durchs Bild: alle Frets hängen daran
