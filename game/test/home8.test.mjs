@@ -1,0 +1,17 @@
+// Werkstatt Teil 7: Welt 5. Läuft mit und ohne TTD_WORLDS=5.
+import test from 'node:test'; import assert from 'node:assert/strict'; import { spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+import { fresh } from '../core/state.js'; import { BUILT, PATCH } from '../core/stats.js'; import { MATERIALS, RECIPES, WORLDS } from '../core/data.js'; import { sell, guests, GUESTS, recipes, effects } from '../home/workshop.js'; import { tuned } from '../home/trade.js'; import { GUEST } from '../home/guests.js'; import { DECOR, decor, arrived } from '../home/decor.js'; import { clothOf } from '../home/album.js'; import { WHAT } from '../home/prep.js';
+const rich = best => Object.assign(fresh(), { best, mats:Object.fromEntries(MATERIALS.filter(m => m[2] <= best).map(m => [m[0], 5000])) });
+
+test('Welt 5 bleibt zu, solange sie nicht offen ist, und ist sonst vollständig', () => { if (WORLDS < 5) { assert.ok(GUESTS.length <= 20); assert.ok(DECOR.every(d => d.floor <= 100)); assert.equal(clothOf(rich(40)).length, 2); return; }
+  assert.deepEqual([99, 100, 105, 110, 115, 120, 125, 300].map(guests), [20, 21, 22, 23, 24, 25, 25, 25]); assert.ok(GUEST.length >= GUESTS.length); assert.equal(new Set(GUESTS).size, 25); assert.deepEqual(DECOR.filter(d => d.floor > 100).map(d => d.floor), [105, 110, 115, 120, 125]); assert.equal(decor(125).length, 25); assert.equal(arrived(104, 110).length, 2); assert.equal(recipes(125).length, 50); for (const m of MATERIALS) assert.ok(WHAT[m[0]], m[0]); for (const id of ['t26', 'f25']) assert.ok(BUILT.has(id)); });
+
+test('Neat Stitches X und Fluffier Frets X zeigen und geben 15 % je Stufe', () => { for (const [id, key] of [['t26', 'value'], ['f25', 'fluff']]) { const st = rich(40), a = tuned(st)[key]; st.q = { [id]:1 }; assert.ok(Math.abs(tuned(st)[key] / a - 1.15) < 1e-9); assert.match(PATCH[id].text, /\+15 %/); assert.ok(effects(st, id).length); } });
+
+if (WORLDS > 4) test('Verkaufen auf Ebene 101 bis 125: Zahlen bleiben gesund, das Neue wird genäht', () => { for (const best of [101, 110, 125]) { const st = rich(best); st.q = { t6:4, t7:1, t11:4, t13:3 }; const r = sell(st, tuned(st), () => .5); assert.ok(Number.isFinite(r.sum) && r.sum > 0); assert.ok(Number.isFinite(st.coins)); assert.ok(Object.values(st.mats).every(x => Number.isFinite(x) && x >= 0)); assert.ok(r.made.some(m => RECIPES.find(x => x[1] === m.name)[0] > 100), String(best)); } });
+
+if (WORLDS > 4) test('Stoffseiten zeigen nur Bekanntes', () => { const P = clothOf(rich(50)); assert.equal(P.length, 3); assert.equal(P[2].items.filter(Boolean).length, 1); assert.equal(P[0].items.length, 6); assert.ok(P[0].items.every(Boolean)); const st = rich(107); st.master = { Springs:1 }; const L = clothOf(st)[4].items; assert.equal(L.filter(Boolean).length, 2); assert.ok(L[0].master && !L[1].master); assert.ok(clothOf(rich(125)).every(p => p.items.every(Boolean))); });
+
+test('First Filling: Karte der neuen Stoffe bleibt lesbar, auch ohne Werte aus dem Kampf', () => { for (const m of ['Springs', 'Velvet', 'Bells', 'Silk', 'Starthread']) { const st = Object.assign(rich(40), { wear:m, q:{ w3:1 } }), e = effects(st, 'w3'); assert.equal(e.length, 1); assert.doesNotMatch(JSON.stringify(e), /NaN|undefined/); } });
+
+if (WORLDS < 5) test('dieselben Tests mit offener Welt 5', () => { const r = spawnSync(process.execPath, ['--test', fileURLToPath(import.meta.url)], { env:{ ...process.env, TTD_WORLDS:'5', NODE_TEST_CONTEXT:'' }, encoding:'utf8' }); assert.equal(r.status, 0, r.stdout); });

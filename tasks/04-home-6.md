@@ -27,3 +27,9 @@ Nur für Entwickler, dem Besitzer nichts davon erzählen.
 ## Wünsche
 - **Kampf:** Die Karte von First Filling liest `PILLOW.Leaves`, `['Seed Down']`, `Rope` und `Rubber` mit `dmg` und `more`, `Sailcloth` mit `wide` und `more`. Heißen sie anders, bitte melden.
 - **Bilder:** Stoffe in `FABRIC` und Beutestücke der fünf Materialien. Bis dahin zeigt die Werkstatt schlichte Kissen.
+
+## Nachtrag: Prüfer Runde 3
+- [x] **S3:** Beim allerersten Verkauf erklärt ein Zettel einmal die Winks (`st.seen.winks`). Ältere Spielstände sehen ihn nicht. „Noch 5 Winks bis …“ trägt jetzt das Münzbild, bei Mondperlen die Perle.
+- [x] **S6:** Chewed Pencil zeigt bei jedem Wunsch den Preis (`offer`, dieselbe Zahl wird gezahlt). Unposted Letter: Jede verkaufte Sorte ist ein Kunde, gezählt über die Nächte (`st.queue`), jeder zehnte zahlt das Zehnfache. Der Aufschlag zählt nicht in Großaufträge, Wünsche und Meisterstücke hinein. Beide stehen in `KEEP_BUILT`, dazu die Zahl der Stücke in `fight-world2.test.mjs` angepasst.
+- [x] **S8:** Reiter „Schaufenster“, „Sichere Mondperlen“. „Gegner“ und „Keepsakes“ kommen in den Werkstatt-Texten nicht mehr vor.
+- **Zum Eichen:** Unposted Letter bringt nach seinem Text auf Dauer etwa +90 % Verkaufspreis. Das ist viel für „Rare“.

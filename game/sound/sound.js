@@ -24,7 +24,7 @@ export function createSound(set) {
     } catch {} };
   S.volume = () => { if (S.vol) { S.vol.gain.value = (set.sound ?? .7) * .8; S.mvol.gain.value = (set.music ?? .6) * .55; } };
   S.pause = p => { if (ac) p ? ac.suspend() : ac.resume(); };
-  S.music = (l, w = world) => { level = Math.max(1, Math.min(LAYERS, l | 0)); world = Math.max(0, Math.min(2, w | 0)); };
+  S.music = (l, w = world) => { level = Math.max(1, Math.min(LAYERS, l | 0)); world = Math.max(0, Math.min(4, w | 0)); };
   S.tempo = x => { tempo = x; }; // Second Wind: die Musik wird schneller
 
   // Ein Ton: Tonhöhe gleitet von f0 nach f1, weicher Einsatz, weiches Ausklingen
@@ -125,6 +125,22 @@ export function createSound(set) {
     meteor:() => { tone(520, 60, .22, .22, { atk:.02 }); tone(90, 30, .55, .7, { at:.12, wet:.3 }); hush(1600, 90, .45, .34, { at:.12, wet:.3 }); },
     huge:k => { tone(vary(75), 42, .6, .42 * k, { atk:.06, wet:.3 }); hush(500, 90, .5, .2 * k, { atk:.08 }); tone(vary(150), 110, .3, .1 * k, { type:'triangle', at:.12 }); },
     bonus:() => { chord(523, [0, 4, 7, 12], .06, .09, .6); tone(392, 784, .3, .07, { type:'triangle', atk:.05 }); },
+    // Welt 4
+    creak:k => { tone(vary(210, .06), 150, .5, .07 * k, { type:'triangle', atk:.2 }); tone(vary(320, .06), 240, .35, .04 * k, { type:'triangle', at:.35, atk:.12 }); hush(300, 900, .5, .08 * k, { type:'bandpass', q:1.6, atk:.3 }); },
+    swinghit:k => { tone(vary(140), 70, .2, .3 * k, { type:'triangle' }); hush(900, 200, .16, .18 * k); },
+    swingride:k => { hush(300, 2400, .55, .24 * k, { type:'bandpass', q:.9, atk:.2, wet:.3 }); tone(330, 660, .4, .08 * k, { atk:.08 }); },
+    scatter:k => { for (let i = 0; i < 5; i++) hush(vary(2600, .25), 1100, .09, .08 * k, { type:'bandpass', q:1.8, at:i * .03 }); },
+    chute:k => { hush(vary(1500, .15), 3200, .22, .07 * k, { type:'highpass', atk:.1 }); tone(vary(880, .05), 1180, .2, .035 * k, { atk:.06, wet:.4 }); },
+    swat:k => { hush(vary(2200, .2), 600, .07, .14 * k, { type:'bandpass', q:1.2 }); tone(vary(760, .06), 1100, .08, .06 * k); },
+    snap:k => { tone(vary(520, .08), 140, .09, .22 * k, { type:'triangle', atk:.002 }); hush(3400, 1200, .05, .12 * k, { type:'bandpass', q:2.4 }); },
+    plop:k => { tone(vary(130), 60, .18, .34 * k, { atk:.004 }); tone(vary(360, .1), 560, .12, .08 * k, { at:.04 }); },
+    hopland:k => { tone(vary(180), 90, .11, .2 * k, { type:'triangle' }); tone(vary(420, .1), 620, .08, .06 * k, { at:.03 }); },
+    whirl:k => { hush(900, 2600, .4, .1 * k, { type:'bandpass', q:2, atk:.18, wet:.3 }); },
+    backswing:k => { hush(vary(1400, .2), vary(500, .2), .13, .14 * k, { type:'bandpass', q:.9, atk:.05 }); },
+    echo:k => { hush(500, 1400, .2, .08 * k, { type:'bandpass', q:1.2, atk:.09, wet:.6 }); tone(vary(130), 70, .24, .14 * k, { wet:.6 }); },
+    bubble:k => { tone(vary(320, .1), 900, .22, .1 * k, { atk:.05, wet:.3 }); },
+    bubblepop:k => { tone(vary(900, .1), 240, .1, .22 * k, { atk:.002 }); hush(3000, 700, .12, .18 * k, { type:'bandpass', q:1 }); },
+    hold:k => { chord(392, [0, 7, 12, 19], .11, .1 * k, 1.1); tone(196, 196, 1.4, .08 * k, { type:'triangle', atk:.4, wet:.5 }); },
     special:() => { chord(587, [0, 4, 7, 11], .08, .08, .7); },
     alarm:() => { for (let i = 0; i < 6; i++) { chime(vary(i % 2 ? 784 : 988, .006), .14, .5, i * .12, .4); hush(3000, 1500, .03, .05, { at:i * .12 }); } },
     // Es klingelt 3 s lang leise weiter, bis man sich entscheidet
@@ -140,7 +156,7 @@ export function createSound(set) {
     buy:k => { chord(349, [0, 7, 12], .07, .14 * k, .45); hush(1400, 400, .12, .08 * k); },
     no:k => { tone(175, 140, .18, .16 * k, { type:'triangle', atk:.02 }); },
     tap:k => { tone(vary(480, .04), 360, .06, .18 * k, { type:'triangle', atk:.003 }); } };
-  const GAP = { thud:.08, pop:.035, pick:.035, smack:.04, tell:.12, swing:.06, rush:.1, wrap:.08, clank:.08, thread:.12, bounce:.1, flutter:.12, coin:.04, dust:.1, puff:.12, land:.1, boing:.1, wax:.15, popcorn:.08, stick:.12, inner:.08, wipe:.1, aftershock:.08, rare:.3, gone:.15, snag:.1, gold:.3, split:.3, splash:.12, squirt:.08, ward:.15, flip:.1, plane:.08, chalkburst:.08, map:.3, hide:.2 };
+  const GAP = { thud:.08, pop:.035, pick:.035, smack:.04, tell:.12, swing:.06, rush:.1, wrap:.08, clank:.08, thread:.12, bounce:.1, flutter:.12, coin:.04, dust:.1, puff:.12, land:.1, boing:.1, wax:.15, popcorn:.08, stick:.12, inner:.08, wipe:.1, aftershock:.08, rare:.3, gone:.15, snag:.1, gold:.3, split:.3, splash:.12, squirt:.08, ward:.15, flip:.1, plane:.08, chalkburst:.08, map:.3, hide:.2, creak:.6, swinghit:.2, scatter:.15, chute:.2, swat:.06, snap:.1, plop:.08, hopland:.08, whirl:.25, backswing:.07, echo:.1, bubble:.2 };
   S.names = Object.keys(T);
   S.play = (k, v = 1) => { if (!S.ready || !T[k] || !(set.sound > 0) || ac.state !== 'running') return; const n = ac.currentTime; if (n - (last[k] ?? -9) < (GAP[k] || 0)) return; last[k] = n; T[k](v); };
 

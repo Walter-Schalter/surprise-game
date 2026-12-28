@@ -3,7 +3,7 @@ import { KEEPSAKES, RARITY } from '../core/data.js';
 
 // Nur diese dürfen fallen: ihre Wirkung ist gebaut, und das Album zeigt den Wirkungstext.
 export const KEEP_BUILT = new Set(['Lost Left Sock', 'Bent Safety Pin', 'Night-Light Stub', 'Warm Pebble', 'Squeaky Duck',
-  'Marble of Marbles', 'Borrowed Umbrella', 'Half a Whistle', 'Tin Moon', 'Tangled Kite']);
+  'Marble of Marbles', 'Borrowed Umbrella', 'Half a Whistle', 'Tin Moon', 'Tangled Kite', 'Chewed Pencil', 'Unposted Letter']);
 
 // Ein starker Fret ist gefallen. keep = Namen im Besitz, dry = Fehlversuche je Seltenheit (wird hier hochgezählt), rnd = Zufall 0..1.
 // Weicher Pechschutz: bis zum Erwartungswert 1 zu E, danach steigt die Chance, beim 2,5-fachen ist der Fund sicher. mul = Fundchance.

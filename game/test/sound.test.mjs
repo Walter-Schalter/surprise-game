@@ -14,7 +14,7 @@ const start = () => { const f = fake(); globalThis.window = { AudioContext:funct
 const QUIET = ['hit', 'miss', 'spawn', 'double', 'floor', 'dust'];
 test('jedes Ereignis des Kampfs klingt', () => {
   const dir = new URL('../fight/', import.meta.url), names = new Set();
-  for (const f of ['night.js', 'hit.js', 'moves.js', 'snooze.js', 'pillow.js', 'frets.js', 'air.js', 'extras.js', 'world2.js', 'keepsakes.js', 'special.js', 'world3.js']) for (const m of readFileSync(new URL(f, dir), 'utf8').matchAll(/k:(?:crit \? )?'(\w+)'(?: : '(\w+)')?/g)) for (const n of m.slice(1)) if (n) names.add(n);
+  for (const f of ['night.js', 'hit.js', 'moves.js', 'snooze.js', 'pillow.js', 'frets.js', 'air.js', 'extras.js', 'world2.js', 'keepsakes.js', 'special.js', 'world3.js', 'world4.js', 'twists.js']) for (const m of readFileSync(new URL(f, dir), 'utf8').matchAll(/k:(?:crit \? )?'(\w+)'(?: : '(\w+)')?/g)) for (const n of m.slice(1)) if (n) names.add(n);
   assert.ok(names.size > 30, [...names].join());
   const { S, ac, count } = start();
   for (const n of names) { if (QUIET.includes(n)) continue; ac.currentTime += 5; const before = count(); S.events([{ k:n, n:25, floor:1, on:true }]); assert.ok(count() > before, 'kein Klang für ' + n); } });
@@ -23,4 +23,5 @@ test('Klänge der Werkstatt bleiben, Unbekanntes ist still', () => { const { S, 
 
 test('Schlaflied: jede Schicht fügt etwas hinzu, alle Noten passen in den Takt, jede Welt hat ihr eigenes Thema', () => {
   const song = w => Array.from({ length:BARS }, (_, i) => bar(i, 1, w)); assert.notDeepEqual(song(0), song(1)); assert.notDeepEqual(song(1), song(2)); assert.notDeepEqual(song(0), song(2));
-  for (const w of [0, 1, 2]) for (let i = 0; i < BARS; i++) { let was = 0; for (let l = 1; l <= LAYERS; l++) { const notes = bar(i, l, w); assert.ok(notes.length > was, `Takt ${i} Schicht ${l}`); was = notes.length; for (const n of notes) assert.ok(n.t >= 0 && n.t < BEATS && Number.isFinite(n.f) && n.g > 0 && n.g < .3, JSON.stringify(n)); } } });
+  assert.equal(new Set([0, 1, 2, 3, 4].map(w => JSON.stringify(song(w)))).size, 5);
+  for (const w of [0, 1, 2, 3, 4]) for (let i = 0; i < BARS; i++) { let was = 0; for (let l = 1; l <= LAYERS; l++) { const notes = bar(i, l, w); assert.ok(notes.length > was, `Takt ${i} Schicht ${l}`); was = notes.length; for (const n of notes) assert.ok(n.t >= 0 && n.t < BEATS && Number.isFinite(n.f) && n.g > 0 && n.g < .3, JSON.stringify(n)); } } });

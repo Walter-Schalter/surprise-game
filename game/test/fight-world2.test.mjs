@@ -101,7 +101,7 @@ test('Fundstücke: weicher Pechschutz, sicher beim 2,5-fachen, nie doppelt', () 
   let seed = 1; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; const keep = KEEPSAKES.filter(k => k.rarity !== 'Odd').map(k => k.name), dry = {}; let finds = 0, tries = 0; while (finds < 400 && tries < 1e5) { tries++; if (roll(keep, dry, rnd, 1, ALL)) finds++; } const mean = tries / finds; assert.ok(mean > 35 && mean < 65, 'im Mittel ' + mean); });
 
 test('Fundstücke: es fällt nur, was auch wirkt', () => {
-  assert.equal(KEEP_BUILT.size, 10); for (const n of KEEP_BUILT) assert.ok(KEEPSAKES.some(k => k.name === n), n); assert.ok(!KEEP_BUILT.has('Chewed Pencil') && !KEEP_BUILT.has('Unposted Letter'), 'Werkstatt-Wirkungen fehlen noch');
+  assert.equal(KEEP_BUILT.size, 12); for (const n of KEEP_BUILT) assert.ok(KEEPSAKES.some(k => k.name === n), n);
   const keep = [], dry = {}; for (let i = 0; i < 100000; i++) { const k = roll(keep, dry, () => 0); if (k) keep.push(k.name); } assert.deepEqual([...keep].sort(), [...KEEP_BUILT].sort()); });
 
 test('Fundstücke in der Nacht: nur mit Lost & Found, Ereignis und N.found', () => {

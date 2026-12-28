@@ -1,7 +1,7 @@
 // Verhalten der Frets. Jeder Fret ist ein kleiner Zustand mit Uhr: st = Zustand, c = Zeit darin.
 // Gemeinsam: warten → ausholen (sichtbare Warnung) → angreifen → verschnaufen. Rückgabe true = kann gerade treffen.
 // Jede Art läuft, zielt und greift auf ihre eigene Weise an.
-import { MATERIALS } from '../core/data.js'; import { LAND, puff, wax } from './world2.js'; import { CHALK, SPONGE, chalk, wet } from './world3.js';
+import { MATERIALS } from '../core/data.js'; import { LAND, puff, wax } from './world2.js'; import { CHALK, SPONGE, chalk, wet } from './world3.js'; import { blow, HEAP, CHUTE } from './world4.js';
 export const KINDS = MATERIALS.map(m => m[3]); // nur die Frets der gebauten Welten
 export const INFO = { // hp Leben, v Tempo, r Körper, near Abstand für Angriff, tell Warnzeit, rush Tempo und Dauer, rest Pause, sit Verschnaufen, n Beute, light Rückstoß
   bunny: { mat:'Fluff', hp:1, v:46, r:22, near:125, tell:.6, rush:300, len:.34, rest:2.6, sit:.45, light:1.15, n:1, hop:1 },  // hüpft in kleinen Gruppen
@@ -20,7 +20,16 @@ export const INFO = { // hp Leben, v Tempo, r Körper, near Abstand für Angriff
   chalkie: { mat:'Chalk', hp:1, v:66, r:20, near:230, tell:.65, rush:420, len:.55, rest:2.6, sit:.7, light:1.2, n:1 },        // zieht Striche, auf denen alles schneller ist
   paperduck: { mat:'Paper', hp:.8, v:70, r:21, near:240, tell:.7, rush:360, len:.7, rest:2.8, sit:.8, light:1.35, n:1 },     // gleitet, klappt bei Treffern um
   satchel: { mat:'Leather', hp:2.2, v:24, r:27, near:165, tell:.8, rush:320, len:.5, rest:3.2, sit:1, light:.55, n:1 },      // zieht sich zurück, schiebt Kleine vor sich her
-  atlas: { mat:'Canvas', hp:2, v:40, r:28, near:250, tell:.75, rush:400, len:.6, rest:3, sit:.9, light:.7, n:1 } };         // läuft seitwärts, klappt seine Karte auf
+  atlas: { mat:'Canvas', hp:2, v:40, r:28, near:250, tell:.75, rush:400, len:.6, rest:3, sit:.9, light:.7, n:1 },          // läuft seitwärts, klappt seine Karte auf
+  // Welt 4
+  leafling: { mat:'Leaves', hp:1, v:52, r:21, near:140, tell:.65, rush:340, len:.38, rest:2.6, sit:.7, light:1.35, n:1 },   // Zickzack, sammelt sich zu Haufen
+  dandel: { mat:'Seed Down', hp:1.2, v:34, r:23, near:330, tell:.85, rush:0, len:.4, rest:4, sit:1, light:1, n:1 },         // pustet Schirmchen
+  kitebat: { mat:'Sailcloth', hp:1.1, v:90, r:22, near:220, tell:.8, rush:450, len:.5, rest:2.8, sit:.9, light:1.1, n:1 }, // kreist an seiner Schnur, stürzt herab
+  ropeworm: { mat:'Rope', hp:1.6, v:42, r:23, near:150, tell:.7, rush:360, len:.55, rest:2.8, sit:.8, light:.85, n:1 },     // hängt sich an Nachbarn und schwingt
+  balloony: { mat:'Rubber', hp:1.4, v:38, r:26, near:240, tell:.9, rush:0, len:.8, rest:3.2, sit:.9, light:1.25, n:1 } };   // bläst sich auf, plumpst, federt
+export const BALLOON = { high:110, hops:[[.8, 110, 70], [.4, 52, 52], [.28, 24, 40]] }; // je Sprung: Dauer, Höhe, Ring beim Aufprall
+export const ROPE = { near:100, hold:46, whirl:72, spin:13 };
+export const KITE_BAT = { radius:80, far:260, creep:45 };
 export const DUCK = { flip:.8 };
 export const SATCHEL = { front:.35, hide:1.8, every:5, near:220, push:130, reach:56 };
 export const ATLAS = { open:2.5, every:6, near:120, ward:.5, lane:60 };
@@ -58,16 +67,33 @@ function walk(N, e, dt, dx, dy, d) {
   else if (e.k === 'satchel') { if (e.hide > 0) pace = 0; else if (e.hideCd <= 0 && d < SATCHEL.near) { e.hide = SATCHEL.hide; e.hideCd = SATCHEL.every; N.ev.push({ k:'hide', x:e.x, y:e.y - 20, id:e.id }); } else shove(N, e, dt); }
   else if (e.k === 'atlas') { ax = d < I.near * 2.2 ? Math.sign(dx) : Math.sign(e.ax) || 1; ay = Math.abs(dy) > ATLAS.lane * .6 ? Math.sign(dy) * .22 : 0; // immer seitwärts
     if (e.mapCd <= 0 && d < 320) { e.map = ATLAS.open; e.mapCd = ATLAS.every; N.ev.push({ k:'map', x:e.x, y:e.y - 30, id:e.id }); } }
+  else if (e.k === 'leafling') { const w = Math.sin(e.p * 4) > 0 ? .85 : -.85; ax += -e.ay * w; ay += e.ax * w; gather(N, e, dt); if (e.heap > HEAP.full) { ax = e.tx; ay = e.ty; pace = .35; } }
+  else if (e.k === 'dandel') { if (d < 210) { ax = -dx / d; ay = -dy / d; } if (e.seeds < CHUTE.seeds && (e.regrow += dt) >= CHUTE.regrow) { e.regrow = 0; e.seeds++; } }
+  else if (e.k === 'kitebat') { if (d > KITE_BAT.far) { e.hx += dx / d * KITE_BAT.creep * dt; e.hy += dy / d * KITE_BAT.creep * dt; }
+    const a = e.p * 1.7 + e.id, tx = e.hx + Math.cos(a) * KITE_BAT.radius - e.x, ty = e.hy + Math.sin(a) * KITE_BAT.radius * .6 - e.y, q = Math.hypot(tx, ty) || 1; ax = tx / q; ay = ty / q; pace = Math.min(2.2, q / 40); }
+  else if (e.k === 'ropeworm') { const m = mate(N, e, dt); if (m) { const a = e.p * 3.2 + e.id, tx = m.x + Math.cos(a) * ROPE.hold - e.x, ty = m.y + Math.sin(a) * ROPE.hold * .6 - e.y; e.vx += (tx * 7 - e.vx) * 8 * dt; e.vy += (ty * 7 - e.vy) * 8 * dt; ax = ay = 0; pace = 0; } }
+  else if (e.k === 'balloony') pace = .7 + Math.abs(Math.sin(e.p * 2.4)) * .5;
   // n11: seltene Frets laufen weg und verschwinden nach einer Weile wieder
   if (e.rare || e.gold) { if (d < 260) { ax = -dx / d; ay = -dy / d; } pace = 1.5; }
   // n8: Wachen eilen zur Truhe
   if (e.guard && N.chest?.on) { const cx = N.chest.x - e.x, cy = N.chest.y - e.y, q = Math.hypot(cx, cy); if (q > 150) { ax = cx / q; ay = cy / q; pace = 2.2; } else e.guard = false; }
-  e.vx += (ax * I.v * pace - e.vx) * 6 * dt; e.vy += (ay * I.v * pace - e.vy) * 6 * dt;
+  if (!(e.k === 'ropeworm' && e.hold)) { e.vx += (ax * I.v * pace - e.vx) * 6 * dt; e.vy += (ay * I.v * pace - e.vy) * 6 * dt; }
   if (e.k === 'button') { if (e.faceT <= 0 && Math.abs(dx) > 8 && Math.sign(dx) !== e.f) { e.f = Math.sign(dx); e.faceT = ARMOR.turn; } } // dreht sich träge
   else if (Math.abs(e.vx) > 6) e.f = Math.sign(e.vx);
   // Downling: weicht dem Ausholen aus
   if (e.k === 'down' && e.dodge <= 0 && N.nod.sw < .05 && d < DODGE.range) { e.dodge = DODGE.cd; if (N.rnd() < DODGE.chance) { const s = N.rnd() < .5 ? -1 : 1; e.kx += (-dx / d * .6 - dy / d * s) * DODGE.push; e.ky += (-dy / d * .6 + dx / d * s) * DODGE.push * .7; N.ev.push({ k:'flutter', x:e.x, y:e.y - 20, id:e.id }); } }
-  e.cd -= dt; if (e.cd <= 0 && !e.rare && !e.gold && !(e.hide > 0) && d < I.near && (e.k !== 'atlas' || Math.abs(dy) < ATLAS.lane) && N.busy < N.maxBusy) { N.busy++; e.st = 'tell'; e.c = 0; e.f = Math.sign(dx) || 1; e.faceT = ARMOR.turn; N.ev.push({ k:'tell', x:e.x, y:e.y, id:e.id }); } }
+  e.cd -= dt; if (e.cd <= 0 && !e.rare && !e.gold && !(e.hide > 0) && !(e.heap > HEAP.full) && (e.k !== 'dandel' || e.seeds > 0) && d < I.near && (e.k !== 'atlas' || Math.abs(dy) < ATLAS.lane) && N.busy < N.maxBusy) { N.busy++; e.st = 'tell'; e.c = 0; e.f = Math.sign(dx) || 1; e.faceT = ARMOR.turn; N.ev.push({ k:'tell', x:e.x, y:e.y, id:e.id }); } }
+
+// Leaflings, die nah beieinander sind, rücken zu einem Haufen zusammen (nur alle paar Schritte nachgesehen)
+function gather(N, e, dt) {
+  if ((e.heapCd -= dt) <= 0) { e.heapCd = .25; let c = 0, x = 0, y = 0; for (const o of N.foes) { if (o === e || o.k !== 'leafling' || o.dead) continue; const qx = o.x - e.x, qy = o.y - e.y; if (qx < HEAP.near && qx > -HEAP.near && qy < HEAP.near && qy > -HEAP.near) { c++; x += qx; y += qy; } }
+    e.crowd = c; if (c) { const q = Math.hypot(x, y) || 1; e.tx = x / q; e.ty = y / q * .7; } }
+  e.heap = e.crowd >= 2 ? Math.min(1, e.heap + dt * HEAP.join) : Math.max(0, e.heap - dt * 2); }
+// Ropeworm: der Nachbar, an dem er hängt. Ist keiner mehr da, sucht er ab und zu einen neuen.
+function mate(N, e, dt) {
+  if (e.mate && (e.mate.dead || e.mate.bub)) { e.mate = null; e.hold = 0; }
+  if (!e.mate && (e.holdCd -= dt) <= 0) { e.holdCd = 1; let bd = ROPE.near; for (const o of N.foes) { if (o === e || o.dead || o.k === 'ropeworm' || o.par || o.born < 1) continue; const d = Math.hypot(o.x - e.x, o.y - e.y); if (d < bd) { bd = d; e.mate = o; e.hold = o.id; } } }
+  return e.mate; }
 
 // Satchel Snail schiebt Kleinere vor sich her
 function shove(N, e, dt) { for (const o of N.foes) { const ahead = (o.x - e.x) * e.f; if (!(ahead > 0 && ahead < SATCHEL.reach) || o === e || o.dead || o.strong || o.par || o.k === 'satchel' || o.st === 'rush') continue; if (Math.abs(o.y - e.y) < 26) { o.x += e.f * SATCHEL.push * dt; o.x = Math.max(48, Math.min(1232, o.x)); } } }
@@ -77,6 +103,8 @@ function launch(N, e, d) {
   e.leap = Math.max(100, Math.min(270, d + 45)) / INFO.sock.len; // Sockling landet kurz hinter Nod
   e.bounces = 0; e.air = 0; e.sx = e.x; e.sy = e.y;
   if (e.k === 'lavendling') puff(N, e.x + e.tx * 20, e.y - 6, e.tx, e.ty);
+  if (e.k === 'dandel') blow(N, e, e.jx, e.jy);
+  e.hops = 0;
   N.ev.push({ k:'rush', x:e.x, y:e.y, kind:e.k }); }
 
 // true = kann in diesem Schritt treffen
@@ -86,7 +114,10 @@ function rush(N, e, dt) {
     e.air = Math.min(1, e.c / I.len); e.x = e.sx + (e.jx - e.sx) * e.air; e.y = e.sy + (e.jy - e.sy) * e.air; e.vx = e.vy = 0;
     if (e.c >= I.len) { e.st = 'rest'; e.c = 0; e.air = 0; e.boom = LAND.r; N.ev.push({ k:'land', x:e.x, y:e.y, r:LAND.r }); }
     return false; }
-  if (e.k === 'lavendling') { e.vx *= .8; e.vy *= .8; if (e.c >= I.len) { e.st = 'rest'; e.c = 0; } return false; } let v = I.rush * Math.min(1, (I.len - e.c) / I.len * 1.8 + .2);
+  if (e.k === 'balloony') return bounce(N, e);
+  if (e.k === 'ropeworm' && e.mate && !e.mate.dead) { // wirbelt am Seil um den Nachbarn
+    const a = e.c * ROPE.spin + e.id; e.x = e.mate.x + Math.cos(a) * ROPE.whirl; e.y = e.mate.y + Math.sin(a) * ROPE.whirl * .7; e.vx = e.vy = 0; if (e.c >= I.len) { e.st = 'rest'; e.c = 0; } return true; }
+  if (e.k === 'lavendling' || e.k === 'dandel') { e.vx *= .8; e.vy *= .8; if (e.c >= I.len) { e.st = 'rest'; e.c = 0; } return false; } let v = I.rush * Math.min(1, (I.len - e.c) / I.len * 1.8 + .2);
   if (e.k === 'sock') v = e.leap;                                   // ein Satz mit festem Ziel
   else if (e.k === 'down' || e.k === 'towelin') { const a = e.curve * dt, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } // Bogenflug
   else if (e.k === 'wool') {                                        // rollt geradeaus, prallt einmal ab
@@ -99,6 +130,14 @@ function rush(N, e, dt) {
   if (e.c >= I.len) { e.st = 'rest'; e.c = 0; if (e.k === 'sock') { e.vx = e.vy = 0; N.ev.push({ k:'dust', x:e.x, y:e.y }); } else if (e.k === 'waxbee') wax(N, e.x, e.y); }
   return true; }
 
+// Balloony: ein hoher Plumpser zum Ziel, dann federt er zweimal nach
+function bounce(N, e) {
+  const [len, high, r] = BALLOON.hops[e.hops], u = Math.min(1, e.c / len);
+  e.x = e.sx + (e.jx - e.sx) * u; e.y = e.sy + (e.jy - e.sy) * u; e.air = Math.sin(u * Math.PI) * high; e.vx = e.vy = 0;
+  if (u >= 1) { e.air = 0; e.boom = r; N.ev.push({ k:'plop', x:e.x, y:e.y, n:e.hops }); e.c = 0; e.sx = e.x; e.sy = e.y;
+    if (++e.hops >= BALLOON.hops.length) { e.st = 'rest'; e.hops = 0; e.puff = 0; } else { e.jx = Math.max(48, Math.min(1232, e.x + (e.jx - N.nod.x) * .2 + e.tx * 40)); e.jy = Math.max(240, Math.min(698, e.y + e.ty * 30)); } }
+  return false; }
+
 export function act(N, e, dt) {
   const I = INFO[e.k], nod = N.nod, dx = nod.x - e.x, dy = nod.y - e.y, d = Math.hypot(dx, dy) || 1; e.c += dt; e.dodge -= dt; e.faceT -= dt;
   if (e.k === 'spongle') { e.soak = Math.min(1, e.soak + dt / SPONGE.fill * (wet(N, e.x, e.y) ? SPONGE.wet : 1)); e.z = (e.strong ? 1.4 : 1) * (1 + SPONGE.big * e.soak); }
@@ -107,6 +146,7 @@ export function act(N, e, dt) {
   else if (e.k === 'chalkie' && Math.hypot(e.vx, e.vy) > 30 && (e.chalkT -= dt) <= 0) { e.chalkT = CHALK.every; chalk(N, e.x, e.y); }
   if (e.stun > 0) { e.stun -= dt; e.vx *= .86; e.vy *= .86; return false; }
   if (e.st === 'walk') { walk(N, e, dt, dx, dy, d); return false; }
+  if (e.k === 'balloony' && e.st !== 'rush') e.puff = e.st === 'tell' ? Math.min(1, e.c / I.tell) : Math.max(0, e.puff - dt * 2);
   if (e.st === 'tell') { e.c -= dt * (1 - 1 / (1 + LEARN.more * Math.max(0, LEARN.until - N.floor))); e.vx *= .8; e.vy *= .8; if (e.c < I.tell * .75) { e.tx = dx / d; e.ty = dy / d; e.f = Math.sign(dx) || 1; e.jx = nod.x; e.jy = nod.y; e.curve = (N.rnd() < .5 ? -1 : 1) * (e.k === 'towelin' ? 3.4 : 2.4); if (e.k === 'down' || e.k === 'towelin') { const a = -e.curve * I.len * .45, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } if (e.k === 'atlas') { e.tx = Math.sign(dx) || 1; e.ty = 0; } } if (e.c >= I.tell) launch(N, e, d); return false; }
   if (e.st === 'rush') return rush(N, e, dt);
   e.vx *= .85; e.vy *= .85; if (e.c > I.sit) { e.st = 'walk'; e.c = e.turn = 0; e.cd = I.rest * (.7 + N.rnd() * .6) / N.nerve; } return false; }
