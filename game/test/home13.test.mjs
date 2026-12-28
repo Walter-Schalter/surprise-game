@@ -1,0 +1,6 @@
+// Preisschilder auf der Decke liegen nie aufeinander
+import test from 'node:test'; import assert from 'node:assert/strict'; import { placeTags } from '../home/quilt-ui.js';
+const size = (t, k) => [Math.max(...t.split('\n').map(x => x.length)) * 8.6 + (k === 'new' ? 10 : 28), k === 'new' ? 18 : t.includes('\n') ? 37 : 22], k = z => Math.max(.92, Math.min(1.35, z)) / z, DX = 81.9, DY = 71.3;
+const field = z => { const L = []; for (let r = 0; r < 4; r++) for (let q = 0; q < 5; q++) { const x = (q + r / 2) * DX, y = r * DY; L.push({ x, y:y + 27, text:'68ab\n10', kind:'dim', rank:2 }); if (q % 2) L.push({ x, y:y - 41, text:'Neu', kind:'new', rank:3 }); } L[4].rank = 0; return placeTags(L, size, k(z)); };
+test('Preisschilder: bei keinem Zoom liegt eins auf dem anderen, das gewählte ist immer da', () => { for (let z = .63; z <= 2.2; z += .05) { const P = field(z); assert.ok(P.some(t => t.rank === 0)); for (const a of P) for (const b of P) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 - 3 * k(z) || Math.abs(a.y - b.y) >= (a.h + b.h) / 2 - 2 * k(z), `Zoom ${z.toFixed(2)}`); } });
+test('Preisschilder: ab der üblichen Handy-Nähe ist jeder Preis zu sehen, auch bei Nachbarn mit Mondperlen', () => { for (const z of [.82, .9, 1, 1.4, 2]) assert.equal(field(z).filter(t => t.kind === 'dim').length, 20, `Zoom ${z}`); });
