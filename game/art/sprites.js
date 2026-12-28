@@ -1,9 +1,9 @@
 // Alles, was einmal gezeichnet und dann nur bewegt wird.
-import { part, el, cloud, ink, GLYPH, P } from './pen.js'; import { nod, pillowBent, FABRIC, CAP_BENDS, CAPE, PILLOW, LOOKS, WAVES } from './nod.js'; import { FRETS, FACES, bead } from './frets.js'; import { bakeProps } from './props.js'; import { bakeChest } from './chest.js'; import { bakeTide } from './tide.js'; import { bakeSwings } from './swings.js'; import { MATERIALS, WORLDS } from '../core/data.js';
+import { part, el, cloud, ink, GLYPH, P } from './pen.js'; import { nod, pillowBent, FABRIC, CAP_BENDS, CAPE, PILLOW, LOOKS, WAVES } from './nod.js'; import { FRETS, FACES, bead } from './frets.js'; import { bakeProps } from './props.js'; import { bakeChest } from './chest.js'; import { bakeTide } from './tide.js'; import { bakeSwings } from './swings.js'; import { bakeGears } from './gears.js'; import { MATERIALS, WORLDS } from '../core/data.js';
 // Beute bekommt einen schmalen hellen Saum, damit sie auch zwischen vielen Frets auffällt
 function rim(c, K, fn) { const v = document.createElement('canvas'), n = v.width = v.height = Math.ceil(40 * K), q = v.getContext('2d'); for (let i = 0; i < 12; i++) { q.setTransform(K, 0, 0, K, (20 + Math.cos(i * .5236) * 1.15) * K, (20 + Math.sin(i * .5236) * 1.15) * K); fn(q); } q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#ecd9b0'; q.fillRect(0, 0, n, n); c.drawImage(v, -20, -20, 40, 40); fn(c); }
 // Rümpfe sehen in jeder Ebene einer Fünfergruppe etwas anders aus (stage), Verkleidungen gehören zu einer Welt (robe). Frets und Kissenstoffe werden erst gemalt, wenn eine Nacht sie braucht.
-const ROBES = [['dress', 1], ['swim', 2], ['play', 3]];
+const ROBES = [['dress', 1], ['swim', 2], ['play', 3], ['tock', 4]];
 export function fillSheet(A) { const K = A.K, a = A.add;
   a('foot', -14, -18, 32, 24, nod.foot); CAPE.forEach((v, i) => a('cape' + i, -60, -60, 120, 68, c => nod.cape(c, v))); for (const l of LOOKS) a('face-' + l, -36, -84, 72, 58, c => nod.face(c, l)); a('scarf', -34, -50, 68, 34, nod.scarf); for (let i = 0; i < WAVES; i++) a('scarf' + i, -56, -22, 68, 48, c => nod.scarfEnd(c, i));
   CAP_BENDS.forEach((b, i) => a('cap' + i, -98, -150, 146, 112, c => nod.cap(c, b))); a('hand', -12, -12, 24, 24, nod.hand); for (const f of Object.keys(FABRIC)) if (f === 'plain' || MATERIALS.some(m => m[0] === f)) A.group('pillow', 'pillow-' + f, () => PILLOW.forEach((b, i) => a('pillow-' + f + i, -16, -44, 96, 90, c => pillowBent(c, f, b))));
@@ -48,6 +48,6 @@ export function fillSheet(A) { const K = A.K, a = A.add;
   a('minus', -9, -5, 18, 10, c => { c.lineCap = 'round'; for (const [q, w] of [['#4a1c1c', 8], ['#f0917c', 3.600]]) { c.strokeStyle = q; c.lineWidth = w; c.stroke(P('M-4 0H4')); } });
   a('plus', -10, -10, 20, 20, c => { c.lineCap = 'round'; for (const [q, w] of [['#5e2b18', 8], ['#ffd27a', 3.600]]) { c.strokeStyle = q; c.lineWidth = w; c.stroke(P('M-5 0H5M0-5V5')); } });
   a('white', 0, 0, 8, 8, c => { c.fillStyle = '#fff'; c.fillRect(-2, -2, 12, 12); }); a('iris', -128, -128, 256, 256, c => { c.scale(.5, .5); c.fillStyle = '#0e090f'; c.fillRect(-260, -260, 520, 520); c.globalCompositeOperation = 'destination-out'; c.fill(el(0, 0, 200)); });
-  bakeProps(a); if (WORLDS > 2) bakeTide(a); if (WORLDS > 3) bakeSwings(a); }
+  bakeProps(a); if (WORLDS > 2) bakeTide(a); if (WORLDS > 3) bakeSwings(a); if (WORLDS > 4) bakeGears(a); }
 // Einzelbild für Menüs
 export function icon(fn, x0, y0, w, h, px = 64) { const k = Math.min(3, (devicePixelRatio || 1)) * px / Math.max(w, h), v = document.createElement('canvas'); v.width = w * k; v.height = h * k; v.style.width = px * w / Math.max(w, h) + 'px'; const c = v.getContext('2d'); c.scale(k, k); c.translate(-x0, -y0); fn(c); return v; }

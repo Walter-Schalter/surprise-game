@@ -1,0 +1,19 @@
+// Gangarten der Frets aus Welt 5, Aufbau wie in crowd4.js. DRAW liest zusätzlich Felder des Frets: spin, ring, tick.
+const PI = 3.1416, sin = Math.sin, cos = Math.cos, abs = Math.abs, cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+export const MOVE = {
+  // rollt; der Kranz dreht sich, das Gesicht wippt nur mit
+  cogling(m, st, u, wind, mv, p) { m.part = p * 3.2; if (st === 'walk') { m.air = abs(sin(p * 6)) * 2.4 * mv; m.rot = sin(p * 3) * .07 * mv; m.w = sin(p * 6) * 4 * mv; } else if (st === 'tell') { m.sy = 1 - wind * .14; m.rot = -.2 * wind; m.part = -p * (2 + u * 14); } else if (st === 'rush') { m.rot = .18; m.part = p * 16; m.air = 3; } else { m.rot = sin(p * 9) * .16 * (1 - u); m.part = p * (1 + (1 - u) * 6); } },
+  // hüpft wie ein weicher Ball
+  sootpuff(m, st, u, wind, mv, p) { const h = sin(p * 4.6), c = cos(p * 4.6); m.w = 0; if (st === 'walk') { m.air = Math.max(0, h) * 20 * mv; m.sy = 1 + (h > 0 ? c * .1 : h * .16) * mv + sin(p * 2.6) * .015; m.rot = h > 0 ? c * .1 * mv : 0; } else if (st === 'tell') { m.sy = 1 - wind * .3; } else if (st === 'rush') { m.air = sin(u * PI) * 46; m.sy = 1.12 - u * .16; m.rot = .24 - u * .3; } else { m.sy = .84 + u * .16 + sin(p * 9) * .03 * (1 - u); } },
+  // trippelt, schwingt beim Läuten immer weiter aus; part = Klöppel
+  bellbug(m, st, u, wind, mv, p) { m.w = sin(p * 12) * 3 * mv; m.part = sin(p * 6 - .8) * .3 * mv + sin(p * 2) * .05; if (st === 'walk') m.rot = sin(p * 6) * .09 * mv; else if (st === 'tell') { m.rot = sin(p * 15) * (.08 + u * .26); m.part = -sin(p * 15 - .6) * (.2 + u * .8); m.air = u * 5; } else if (st === 'rush') { m.rot = sin(u * PI * 4) * .4 * (1 - u * .5); m.part = -sin(u * PI * 4 - .5); m.sy = 1.05; } else { m.rot = sin(p * 9) * .14 * (1 - u); m.part = -sin(p * 9 - .5) * .4 * (1 - u); } },
+  // flattert; part = Flügelschlag
+  clockmoth(m, st, u, wind, mv, p) { m.w = 0; m.part = sin(p * 15); if (st === 'walk') { m.air = 24 + sin(p * 3) * 5 - m.part * 2; m.rot = sin(p * 3 + 1) * .08 + .05 * mv; } else if (st === 'tell') { m.air = 24 + wind * 16; m.rot = -.26 * wind; m.part = sin(p * 30); } else if (st === 'rush') { m.air = 40 * (1 - u) + 14; m.rot = .42 - u * .3; m.part = -.8; } else { m.air = 8 + u * 16; m.part = sin(p * 9) * .6; m.rot = sin(p * 5) * .08; } },
+  // tapst unter der Decke davon, Strahlen atmen; part = Größe der Strahlen
+  dawnling(m, st, u, wind, mv, p) { const h = abs(sin(p * 6)); m.part = 1 + sin(p * 2.2) * .04; m.w = sin(p * 6) * 4 * mv; if (st === 'walk') { m.air = h * 6 * mv; m.rot = sin(p * 6) * .06 * mv + .07 * mv; m.sy = 1 + (h - .5) * .05 * mv + sin(p * 2.2) * .015; } else if (st === 'tell') { m.sy = 1 - wind * .16; m.part = 1 - wind * .12 + u * .2; } else if (st === 'rush') { m.air = 8 + sin(u * PI) * 14; m.rot = .24; m.part = 1.12; } else m.sy = .94 + u * .06; } };
+const LEGS = [-20, -8, 8, 20];
+export const DRAW = {
+  cogling(D, S, T, m, face, e) { D(S.cogrim, 0, -34, 1, 1, e.spin ? e.spin * e.f : m.part); D(T.body, 0, 0); if (e.strong) D(T.boss, 0, 0); if (face) D(face, 0, 0); },
+  bellbug(D, S, T, m, face, e) { for (let i = 0; i < 4; i++) D(T.foot, LEGS[i], 1 - Math.max(0, i % 2 ? m.w : -m.w), i < 2 ? -1 : 1, 1); D(S.clapper, 0, -18, 1, 1, m.part); D(S.feeler, -14, -60, -1, 1, -.1 - m.part * .12); D(S.feeler, 14, -60, 1, 1, .1 - m.part * .12); D(T.body, 0, -6); if (e.strong) D(T.boss, 0, -6); if (face) D(face, 0, -6); },
+  clockmoth(D, S, T, m, face, e, t) { const w = .8 + m.part * .2, h = 1 + m.part * .05, a = e.tick ? e.tick * 2 * PI : e.p * 1.1; for (const q of [-1, 1]) { D(S.mothwing, q * 8, -38, q * w, h); const x = q * (8 + 25 * w), y = -38 - 14 * h; D(S.dialhands, x, y, w, 1.05, a); D(S.dialhands, x, y, w, .65, a * .083 + 1.9 + q); } D(T.body, 0, 0); if (e.strong) D(T.boss, 0, 0); if (face) D(face, 0, 0); },
+  dawnling(D, S, T, m, face, e) { D(S.sunrays, 0, -36, m.part, m.part, sin(e.p * 1.1) * .06); D(T.body, 0, 0); if (e.strong) D(T.boss, 0, 0); if (face) D(face, 0, 0); } };
