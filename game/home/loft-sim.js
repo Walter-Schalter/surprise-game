@@ -1,6 +1,6 @@
 // Der Dachboden als Regelwerk, ohne Bild. Nod wirft Stoff ein, holt die Kissen und trägt sie zum Stand. Die Maschine näht allein, die Kunden kaufen allein, auch während er an der Decke steht.
 // Zustand s eines Stücks: 0 Stoff, 3 in der Maschine, 1 auf der Bank, 2 auf Nods Kopf, 4 auf dem Tresen, 5 auf eigenen Beinen unterwegs (Fehlnaht), 6 beim Helfer. who = für diesen Stammkunden. Alles steht in st.loft und überlebt ein Neuladen.
-import { sell } from './workshop.js';
+import { sell, showpiece, knotHit, KNOT, guests } from './workshop.js'; import { give } from './trade.js';
 import { RECIPES } from '../core/data.js'; import { derive } from '../core/stats.js'; import { boost, has } from './grow.js'; import { report, yields } from './quests.js'; import { fulfil, ATTIC } from './attic.js'; import { ODD, oddToday } from './rare.js';
 export const WORLD = { w:2200, h:720, floor:600, x0:235, x1:2070 };
 // Mitten der Stationen. art/loft.js zeichnet sie an genau diesen Stellen
@@ -14,6 +14,8 @@ export function stock(st, S, rnd = Math.random) {
   // Was nicht an einem Kissen hängt (Geschenke, Großauftrag), kommt mit dem letzten Stück. Ohne Kissen gibt es das sofort
   const E = r.attic, rest = r.sum - E.sum - out.reduce((a, p) => a + p.sum, 0); if (rest) { if (out.length) out.at(-1).sum += rest; else st.coins += rest; }
   const plain = out.filter(p => p.who === undefined), fair = plain.length ? plain : out, G = Math.min(S.golds || 0, fair.length); for (let i = 0; i < G; i++) { const p = fair[Math.floor((i + .5) * fair.length / G)]; p.gold = true; p.sum += E.gold * (i ? 1 : 1 + S.golds - G); }
+  // Prachtkissen (Perfect Knot, t3): Sobald die Maschine es ausspuckt, läuft der Ring. Das zweite (Showpiece Rack, t19) wird ein Geschenk
+  const best = showpiece(r, S), more = best && S.rack ? showpiece(r, S, best.n) : null; for (const [k, i] of [[best, 0], [more, 1]]) { const p = k && out.find(p => p.name === k.name && !p.knot); if (p) p.knot = i ? { extra:k.extra, who:Math.min(guests(st.best) - 1, Math.floor(rnd() * guests(st.best))) } : { extra:k.extra }; }
   // Trinkgeld wartet im Glas, verlorene Winks liegen auf dem Boden. Ohne Ware gibt es beides sofort
   const jar = (st.loft?.jar || 0) + (out.length ? E.tips : 0), finds = out.length && E.coins ? Array.from({ length:S.change }, (_, i) => ({ x:Math.round(440 + (i + .15 + rnd() * .7) * 1420 / S.change), sum:E.coins })) : []; if (!out.length) st.coins += E.sum;
   if (plain.length > 2 && oddToday(st, rnd)) { const p = plain[plain.length >> 1]; p.odd = Math.max(1, Math.round(r.sum * ODD.share)); }
@@ -26,7 +28,7 @@ const REST = [SPOTS.bench - 60, SPOTS.bench - 170]; // hier warten die Helfer
 export function createLoft(st, { x = SPOTS.bed - 120, helper = 0 } = {}) {
   const S = derive(st.q);
   const P = st.loft?.pieces || []; home(P);
-  return { st, x, vx:0, f:-1, held:0, wait:0, gap:LOFT.first, spot:null, bend:0, bendV:0, walk:0, goal:null, all:Math.max(1, P.length), sewT:0, buyT:.6, sewN:1, buyN:1, helper, sew:boost(st, 'sew') * S.pedal, buy:boost(st, 'buy') * S.bell, v:LOFT.v * boost(st, 'walk') * S.soles, grab:S.grab, needle:S.needle, rush:S.rush, load:S.load, odd:null, bears:has(st, 'bear') ? REST.slice(0, S.bears).map((x, i) => ({ i, x, f:-1, walk:0, wait:i * .1, home:true })) : [], ev:[] }; }
+  return { st, x, vx:0, f:-1, held:0, wait:0, gap:LOFT.first, spot:null, bend:0, bendV:0, walk:0, goal:null, all:Math.max(1, P.length), knots:P.filter(p => p.knot && p.s !== 0 && p.s !== 3).map(p => ({ p, t:-.8 })), sewT:0, buyT:.6, sewN:1, buyN:1, helper, sew:boost(st, 'sew') * S.pedal, buy:boost(st, 'buy') * S.bell, v:LOFT.v * boost(st, 'walk') * S.soles, grab:S.grab, needle:S.needle, rush:S.rush, load:S.load, odd:null, bears:has(st, 'bear') ? REST.slice(0, S.bears).map((x, i) => ({ i, x, f:-1, walk:0, wait:i * .1, home:true })) : [], ev:[] }; }
 export const pieces = L => L.st.loft?.pieces || [];
 export const count = (L, s) => pieces(L).reduce((a, p) => a + (p.s === s), 0);
 export const near = L => { let best = null, bd = 1e9; for (const k in LOFT.reach) { const d = Math.abs(L.x - SPOTS[k]); if (d < LOFT.reach[k] && d < bd) { bd = d; best = k; } } return best; };
@@ -46,7 +48,9 @@ const cash = (st, n) => { st.coins += n; report(st, 'earn', n); return n; };
 const tips = st => { const n = st.loft?.jar || 0; if (n) { delete st.loft.jar; cash(st, n); } return n; };
 // Je mehr ansteht, desto flotter: ein voller Stapel dauert nie länger als rund 11 Sekunden
 const pace = ([slow, all], n) => Math.min(slow, all / Math.max(1, n));
-function sewn(L) { const p = pieces(L).find(p => p.s === 3); report(L.st, 'sew', p.n, p.name); if (p.odd && !L.odd && !L.away) { p.s = 5; L.odd = { p, x:SPOTS.sewer + 90, f:1, t:0, walk:0, v:0 }; L.ev.push({ k:'odd', p }); } else mv(L, 3, 1, 'made'); }
+function sewn(L) { const p = pieces(L).find(p => p.s === 3); report(L.st, 'sew', p.n, p.name); if (p.odd && !L.odd && !L.away) { p.s = 5; L.odd = { p, x:SPOTS.sewer + 90, f:1, t:0, walk:0, v:0 }; L.ev.push({ k:'odd', p }); } else mv(L, 3, 1, 'made'); if (p.knot) L.knots.push({ p, t:-.8 }); }
+// Der Knoten: Wer genau trifft, bekommt den Preis noch einmal, beim Geschenk legt der Kunde später das Dreifache hin. Daneben kostet nichts
+export function tie(L, late) { const K = L.knots[0]; if (!K || K.t < 0) return; L.knots.shift(); const k = K.p.knot, won = !late && knotHit(K.t); delete K.p.knot; if (won && k.who !== undefined) give(L.st, { name:K.p.name, extra:k.extra }, k.who); else if (won) { cash(L.st, k.extra); L.st.stats.earned += k.extra; } L.ev.push({ k:'tie', won, late:!!late, n:k.extra, who:k.who, name:K.p.name, u:K.t / KNOT.period % 1 }); }
 export function auto(L, dt) {
   if (count(L, 3)) { if ((L.sewT += dt * (L.sew + L.helper)) >= pace(LOFT.sew, L.sewN)) { L.sewT = 0; for (let i = 0; i < L.needle && count(L, 3); i++) sewn(L); } } else { L.sewT = 0; L.sewN = 1; }
   if (count(L, 4)) { if ((L.buyT += dt * L.buy) >= pace(LOFT.buy, L.buyN)) { L.buyT = 0; for (let i = count(L, 4) >= ATTIC.full ? L.rush : 1; i > 0 && count(L, 4); i--) buy(L); } } else { L.buyT = LOFT.buy[0] - .5; L.buyN = 1; } }
@@ -63,7 +67,8 @@ export function step(L, I, dt) {
   // Der Turm hängt beim Loslaufen zurück und schwingt nach
   L.bendV += (-L.bend * 60 - L.bendV * 5.5 - (L.vx - was) / dt * .012 * LOFT.lean * 10 - L.vx * .02) * dt; L.bend += L.bendV * dt; L.bend = Math.max(-1.4, Math.min(1.4, L.bend));
   L.spot = near(L); const a = action(L);
-  if ((a === 'quilt' || a === 'bed' || a === 'ask') && I.tap) L.ev.push({ k:a });
+  const K = L.knots[0]; if (K) { K.t += dt; if (I.tap) tie(L); else if (K.t > KNOT.period * 5) tie(L, true); }
+  if (!K && (a === 'quilt' || a === 'bed' || a === 'ask') && I.tap) L.ev.push({ k:a });
   if (I.hold && (a === 'sew' || a === 'take' || a === 'put')) { L.busy = a; L.held += dt; if ((L.wait -= dt) <= 0) { act(L, a); L.wait = L.gap; L.gap = Math.max(LOFT.last, L.gap * LOFT.speedup); } } else { L.busy = null; L.held = 0; L.wait = 0; L.gap = LOFT.first; }
   // Verlorene Winks: drüberlaufen genügt
   const F = L.st.loft?.finds; if (F) for (let i = F.length; i--;) if (Math.abs(F[i].x - L.x) < 36) pick(L, i);
