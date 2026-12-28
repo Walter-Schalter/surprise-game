@@ -30,10 +30,11 @@ function knot(N, list, round) {
   for (const e of group) { e.knot = id; e.knotT = P.time; if (!round) { const w = e.strong ? 2.6 : 1; e.kx = (cx - e.x) * 6 / w; e.ky = (cy - e.y) * 6 / w; } }
   N.ev.push({ k:'thread', id, pts:group.map(e => [e.x, e.y - 20 * e.z]) }); }
 
-// Schaden an einem Verknoteten springt am Faden weiter (aber nur einmal)
+// Schaden an einem Verknoteten springt am Faden weiter. Jeder bekommt ihn höchstens einmal je Schritt:
+// sonst vervielfacht ein Rundumschlag in ein großes Knäuel den Schaden mit der Zahl der Verknoteten.
 export function share(N, e, dmg) {
   if (!(e.knotT > 0)) return; const part = dmg * (PILLOW.Wool.share + PILLOW.Wool.more * level(N));
-  for (const o of N.foes) if (o !== e && !o.dead && o.knot === e.knot && o.knotT > 0) hurt(N, o, part, { push:0, src:'knot' }); }
+  for (const o of N.foes) if (o !== e && !o.dead && o.knot === e.knot && o.knotT > 0 && o.shared !== N.t) { o.shared = N.t; hurt(N, o, part, { push:0, src:'knot' }); } }
 
 function bounce(N, list, dmg, L) {
   const P = PILLOW.Button, seen = new Set(list.map(e => e.id)); let from = list[0]; const pts = [[from.x, from.y - 20]];

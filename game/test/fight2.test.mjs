@@ -1,6 +1,6 @@
 // Flicken bis Ebene 24: je einer mit eigenem Test. node --test game/test/fight2.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { createNight, step, add, hurt } from '../fight/night.js'; import { derive, BUILT, PATCH } from '../core/stats.js'; import { QUILT, M } from '../core/data.js'; import { starts } from '../fight/starts.js';
+import { createNight, step, add, hurt } from '../fight/night.js'; import { derive, BUILT, PATCH } from '../core/stats.js'; import { QUILT, M } from '../core/data.js'; import { starts } from '../fight/starts.js'; import { worth } from '../fight/hit.js'; import { think } from './bot.mjs';
 
 const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, ...o }); N.foes = []; N.spawnT = -1e9; N.paradeAt = q.n5 ? 0 : 1e9; N.sheepT = q.d10 ? N.sheepT : 0; N.ev.length = 0; return N; };
 const dummy = (N, x, y, hp = 1e9, k = 'bunny') => { const e = add(N, k, x, y); Object.assign(e, { born:1, stun:1e9, hp, max:hp, f:1 }); return e; };
@@ -67,7 +67,8 @@ test('d10 Counting Sheep: ein Schaf hüpft durchs Bild, ein Treffer gibt Schlaf'
 
 test('f11 Lucky Button II: Knöpfe fallen 25 % je Stufe öfter', () => {
   const count = q => { const N = night(q); let c = 0; for (let i = 0; i < 20000; i++) { N.loot = []; N.foes = []; hurt(N, dummy(N, 300, 500, 1), 5); c += of(N.ev, 'lucky').length; N.ev.length = 0; } return c; };
-  const a = count({ f3:1 }), b = count({ f3:1, f11:4 }); assert.ok(b / a > 1.6 && b / a < 2.5, `${a} → ${b}`); });
+  const a = count({ f3:1 }), b = count({ f3:1, f11:4 }); assert.ok(b / a > 1.6 && b / a < 2.5, `${a} → ${b}`);
+  assert.ok(Math.abs(worth(night({ f11:4 }), 100) - worth(night(), 100)) < 1e-9, 'sonst keine zusätzliche Beute'); });
 
 test('d11 Sleepwalk: nach 3 s ohne Treffer gleitet Nod und zieht Schlaftrunkene mit', () => {
   const N = night({ d11:1 }); N.nod.cd = 1e9; const e = dummy(N, 780, 520); const a = run(N, 2.8); assert.equal(of(a, 'glide').length, 0); assert.equal(e.x, 780); const b = run(N, .5); assert.equal(of(b, 'glide')[0].on, true); assert.equal(N.nod.glide, true); assert.ok(e.x < 765, 'mitgezogen ' + e.x);
@@ -97,3 +98,13 @@ test('f8 Snowball: die Beute rollt als Ball hinter Nod her, wächst und überrol
   const N = night({ f8:1 }); N.nod.cd = 1e9; const drop = () => N.loot.push({ m:'Fluff', n:1, x:640, y:520, sx:640, sy:520, gx:N.nod.x, gy:N.nod.y, a:1, fly:0, r:0, px:640, py:520 });
   for (let i = 0; i < 6; i++) drop(); const a = run(N, .6); assert.equal(of(a, 'ball').length, 1); const r = N.ball.r; for (let i = 0; i < 80; i++) drop(); run(N, .6); assert.ok(N.ball.r > r + 10);
   const e = dummy(N, N.nod.x + 120, N.nod.y); run(N, 1.5, { x:1, y:0 }); run(N, .8, { x:-1, y:0 }); assert.ok(e.hp < 1e9, 'überrollt'); });
+
+test('der Automat wirft und snoozt mehrmals', () => {
+  const N = night({ w13:1 }); dummy(N, 830, 520); dummy(N, 900, 520); const b = { react:.2 }; const I = think(N, b); assert.equal(I.throw, true); assert.ok(I.x > .99);
+  const O = night({ s1:1, s2:3 }); const c = { react:.2 }; let got = 0; ring(O); for (let i = 0; i < 6000 && O.phase !== 'over'; i++) { O.foes = []; step(O, think(O, c)); got += of(O.ev, 'snooze').length; O.ev.length = 0; } assert.equal(got, 4); });
+
+test('Wollfaden: ein Rundumschlag ins Knäuel vervielfacht den Schaden nicht', () => {
+  const N = night({ w6:1 }, { wear:'Wool' }); N.nod.cd = 1e9; const pack = Array.from({ length:20 }, (_, i) => dummy(N, 600 + i * 4, 520));
+  for (const e of pack) { e.knot = 7; e.knotT = 9; } run(N, .8, { x:0, y:0, charge:true }); const ev = run(N, .1);
+  const hits = of(ev, 'hit'), spin = hits.filter(h => h.src === 'spin'); assert.equal(spin.length, 20); assert.ok(hits.length <= 40, `${hits.length} Treffer`);
+  for (const e of pack) assert.ok(1e9 - e.hp < spin[0].dmg * 1.6, 'höchstens ein Mitschaden je Fret'); });
