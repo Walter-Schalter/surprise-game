@@ -1,9 +1,8 @@
 // Werkstatt: Beute wird zu Kissen, Kissen werden zu Winks. Höchstens sechs Sekunden, jederzeit abkürzbar.
-import { sell, wearable, wearCost, short } from './workshop.js'; import { icon } from '../art/sprites.js'; import { pillow } from '../art/nod.js'; import { lootIcon } from '../core/hud.js'; import { derive } from '../core/stats.js'; import { RECIPES, QUILT, cost } from '../core/data.js';
+import { sell, wearable, wearCost, short } from './workshop.js'; import { lootIcon } from '../core/hud.js'; import { derive } from '../core/stats.js'; import { RECIPES, QUILT, cost } from '../core/data.js';
+import { coin, pillowIcon } from './bits.js'; const top = need => Object.keys(need).at(-1);
 // Nach der ersten Nacht reicht es immer für den ersten Flicken.
 const M_GIFT = cost(QUILT.find(n => n.id === 'w1'), 0);
-export const pillowIcon = (mat, px = 74) => icon(c => pillow(c, mat), -10, -34, 86, 70, px); const top = need => Object.keys(need).at(-1);
-export const coin = (px = 24) => icon(c => { c.fillStyle = '#5e3b18'; c.beginPath(); c.arc(0, 0, 12, 0, 7); c.fill(); c.fillStyle = '#e8b64c'; c.beginPath(); c.arc(0, 0, 9.6, 0, 7); c.fill(); c.strokeStyle = '#a56f28'; c.lineWidth = 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(-5, 0); c.quadraticCurveTo(0, 5, 5, 0); c.stroke(); }, -13, -13, 26, 26, px);
 export function showWorkshop(app, { bag, beads, floor, was }) { const st = app.st, S = derive(st.q), first = st.nights === 1, r = sell(st, S); if (first && st.coins < M_GIFT) { r.gift = M_GIFT - st.coins; st.coins = M_GIFT; }
   const d = document.createElement('div'); d.className = 'shade'; const newRec = RECIPES.filter(x => x[0] <= st.best + 1 && x[0] > was + 1);
   d.innerHTML = `<div class="panel"><div class="row"><h2 class="grow">${floor > was + 1 || st.best > was ? `Ebene ${st.best} geschafft!` : 'Guten Morgen'}</h2><div class="row bagrow"></div></div><div class="shelf"></div><div class="row"><div class="sum row"></div><div class="grow"></div><button class="big" data-go>Zur Decke</button></div><div class="extra"></div></div>`; const $ = q => d.querySelector(q);

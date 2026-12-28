@@ -2,7 +2,7 @@
 import { QUILT, M } from './data.js';
 export const PATCH = Object.fromEntries(QUILT.map(n => [n.id, n]));
 // Nur gebaute Flicken erscheinen auf der Decke. Wer einen Flicken baut, trägt ihn hier ein.
-export const BUILT = new Set('w1 w2 w3 w4 w5 d1 d2 d3 d4 t1 t2 f1 f2 f4 n1 n4'.split(' '));
+export const BUILT = new Set('w1 w2 w3 w4 w5 d1 d2 d3 d4 t1 t2 f1 f2 f4 n1 n4 t3 t6'.split(' '));
 QUILT.forEach(n => { if (n.mark === 'Z' && /^(Firmer Stuffing|Quick Wrists|Long Pillowcase|Deeper Breath|Slipper Skates|Fluffier Frets|Neat Stitches|Restless Night)/.test(n.name)) BUILT.add(n.id); });
 // Kampf-Flicken (Aufgabe 03)
 'w6 d5 s1 s3 f3 n2 f5 n3 w8'.split(' ').forEach(id => BUILT.add(id));
@@ -16,4 +16,6 @@ export function derive(q = {}) {
   s.lucky = q.f3 || 0; s.big = q.n2 || 0; s.storm = q.f5 || 0; s.bunch = q.n3 || 0; s.tap = q.w8 || 0;
   // Spielgefühl-Flicken: benannte Werte für Kampf und Werkstatt
   s.crit = .08 * (q.w2 || 0); s.wear = q.w3 || 0; s.safe = Math.min(.8, s.safe);
-  s.night = Math.min(M.maxNight, M.sleep + s.time); s.over = Math.max(0, M.sleep + s.time - M.maxNight); return s; }
+  s.night = Math.min(M.maxNight, M.sleep + s.time); s.over = Math.max(0, M.sleep + s.time - M.maxNight);
+  s.knot = q.t3 || 0; s.regulars = q.t6 || 0; // Werkstatt
+  return s; }

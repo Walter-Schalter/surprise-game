@@ -30,17 +30,22 @@ html[data-input=touch] #pads{display:flex}
 #pads .round{width:68px;height:68px;font-size:13px}
 .shade{position:absolute;inset:0;background:rgba(14,9,15,.62);display:grid;place-items:center;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
-.panel{background:linear-gradient(#6d5157 0 8px,var(--wood) 8px);border:4px solid #2c1d1e;border-radius:22px;box-shadow:inset 0 0 0 3px #7a5a5f,0 14px 0 rgba(0,0,0,.35);padding:22px 24px 20px;width:min(860px,94vw);max-height:94vh;overflow:auto;animation:rise .28s cubic-bezier(.2,1.4,.4,1);touch-action:pan-y}
+.panel{background:var(--weave,none) 0 0/48px,#5a4550;border:5px solid #a5664c;outline:2px dashed rgba(240,214,180,.62);outline-offset:-14px;border-radius:24px 28px 25px 30px/28px 24px 30px 25px;box-shadow:0 0 0 3px #23161c,0 14px 0 rgba(0,0,0,.35);padding:26px 30px 24px;width:min(860px,94vw);max-height:94vh;overflow:auto;animation:rise .28s cubic-bezier(.2,1.4,.4,1);touch-action:pan-y;scrollbar-color:#a5664c transparent}
+.paper{position:relative;background:var(--paper,none) 0 0/256px,#ecdcbb;color:#3a2730;border-radius:5px 9px 6px 11px/9px 5px 11px 6px;box-shadow:inset 0 0 0 2px rgba(122,84,50,.28),0 3px 0 #8d6d4c,0 8px 14px rgba(10,4,8,.4);padding:16px}
 @keyframes rise{from{transform:translateY(24px) scale(.97);opacity:0}}
 h1,h2,h3{font-family:var(--head);font-weight:800;margin:0;line-height:1.1;text-wrap:balance}
 h1{font-size:clamp(38px,8vh,76px);color:var(--gold2);text-shadow:0 5px 0 #5e2b18,0 0 40px rgba(255,170,84,.35)}h2{font-size:26px}h3{font-size:19px}
 p{margin:6px 0}
-button{font:800 17px/1.1 var(--head);color:var(--ink);background:linear-gradient(#f3d791 0 45%,var(--gold2) 45%);border:3px solid #5e3b18;border-radius:16px;padding:12px 22px;min-height:46px;box-shadow:0 4px 0 #5e3b18;cursor:pointer;touch-action:manipulation}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 #5e3b18}
-button:focus-visible{outline:3px solid #fff6e4;outline-offset:2px}
-button.soft{background:#7a5a5f;color:var(--cream);border-color:#2c1d1e;box-shadow:0 4px 0 #2c1d1e}
-button:disabled{filter:grayscale(.7) brightness(.75);cursor:default}
-button.big{font-size:21px;padding:14px 30px}
+button{position:relative;font:800 17px/1.1 var(--head);color:#38222a;background:var(--weave,none) 0 0/48px,#ebb95c;border:3px solid #6d4218;border-radius:15px 18px 16px 19px/18px 15px 19px 16px;padding:12px 22px;min-height:48px;box-shadow:0 4px 0 #6d4218;cursor:pointer;touch-action:manipulation;transition:transform .08s,filter .12s}
+button:not(.round):after{content:"";position:absolute;inset:3px;border:1.5px dashed rgba(255,245,218,.85);border-radius:inherit;pointer-events:none}
+button:hover:not(:disabled){filter:brightness(1.07)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #6d4218}
+:focus-visible{outline:3px solid #fff6e4;outline-offset:3px}
+button.soft{background:var(--weave,none) 0 0/48px,#7d6078;color:var(--cream);border-color:#33222f;box-shadow:0 4px 0 #33222f}
+button.soft:not(.round):after{border-color:rgba(236,214,232,.42)}
+button:disabled{filter:grayscale(.5) brightness(.72);cursor:default}
+button.big{font-size:21px;padding:14px 30px;min-height:56px}
+button.square{width:48px;min-width:48px;padding:0;display:grid;place-items:center}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.grow{flex:1}
 #title{display:grid;justify-items:center;gap:14px;text-align:center;align-content:end;padding-bottom:7vh;height:100%;background:linear-gradient(transparent 40%,rgba(14,9,15,.72))}
 #toast{position:fixed;left:50%;top:17%;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;pointer-events:none;z-index:9}
@@ -49,5 +54,5 @@ button.big{font-size:21px;padding:14px 30px}
 @keyframes toast{0%{transform:translateY(16px) scale(.9);opacity:0}8%,82%{transform:none;opacity:1}100%{transform:translateY(-12px);opacity:0}}
 #turn{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;text-align:center;z-index:20;font-size:18px}#turn b{display:block;font:800 26px var(--head);color:var(--gold2)}
 @media(orientation:portrait) and (max-width:700px){#turn{display:grid}}
-@media(max-height:460px){.panel{padding:14px 18px 12px}h2{font-size:21px}#hud .floor{font-size:16px}#hud .bar{width:26vw}button{min-height:42px;padding:9px 18px}}
+@media(max-height:460px){.panel{padding:20px 24px 18px;outline-offset:-12px}h2{font-size:21px}#hud .floor{font-size:16px}#hud .bar{width:26vw}button{min-height:44px;padding:8px 18px}button.big{font-size:19px;min-height:50px;padding:10px 24px}button.square{width:46px;min-width:46px;padding:0}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
