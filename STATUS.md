@@ -6,7 +6,8 @@
 - Adoption (`fight/adopt.js`, `home/rare.js`): ab Ebene 5 selten, spätestens nach 45 Nächten. Im privaten Link. Damit ist die ganze Auswahl fertig, Feedback steht aus.
 - In Arbeit im Kampf-Chat (`claude/fight-03`): Der Riese soll sich auch auf Ebene 16 lohnen (Automat −7 %).
 - Tempo (Automat, mit Wünschen und Aufgaben): Ebene 5 nach 14, 10 nach 23, 25 nach 98 min, 4 % Nächte ohne Kauf.
-- Offen: Räume ab Welt 2 für den neuen Kampf umbauen, dort auch die rund 40 % Nächte ohne Kauf. Restliche Extras der alten Werkstatt auf den Dachboden. Falltür als Ziel-Bild oben rechts.
+- Vergeben (28.12. abends): spätere Welten auf den neuen Kampf bringen. Räume bei Chat 02 (`claude/art-02`), Kampf und Tempo bei Chat 03 (`claude/fight-03`), ein Push je Welt, ab Ebene 26.
+- Offen: Restliche Extras der alten Werkstatt auf den Dachboden. Falltür als Ziel-Bild oben rechts.
 
 Stand 28.12.2026
 - [x] Recherche, Plan, Grafikstil, Figuren abgenommen
