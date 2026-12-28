@@ -129,7 +129,7 @@ const I = {
   'Snore Choir':c => { for (const [x, y, s] of [[-9, 4, .75], [9, 4, .75], [0, -1, .85]]) at(c, x, y, s, 0, bunny); at(c, -9, -13, .45, 0, zed); at(c, 11, -13, .45, 0, zed); },
   'False Morning':c => { part(c, el(0, 0, 11), { f:C.gold, l:C.ink, w:L }); for (let i = 0; i < 8; i++) { const a = i * .785; line(c, `M${Math.cos(a) * 14} ${Math.sin(a) * 14}L${Math.cos(a) * 18} ${Math.sin(a) * 18}`, C.goldD, 2.800); } line(c, 'M-5-1Q-3 1-1-1M2-1Q4 1 6-1', C.ink, 1.800); }
 };
-const TIER = { II:2, III:3, IV:4, V:5, VI:6, VII:7, VIII:8, IX:9, X:10 };
+const TIER = { II:2, III:3, IV:4, V:5, VI:6, VII:7, VIII:8, IX:9, X:10, XI:11 };
 export const family = name => name.replace(/ (?:[IVX]+|∞)$/, '');
 export const hasIcon = name => !!I[family(name)];
 export function drawIcon(c, name) { const f = family(name), t = name.slice(f.length + 1); c.save(); c.lineCap = c.lineJoin = 'round'; (I[f] || (c => patch(c, C.gold)))(c);

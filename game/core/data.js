@@ -111,40 +111,43 @@ n12|Overcrowded|N|64|1|1|10|n6|xspawn:0.25|S|Kein Nachschub-Limit mehr: Wer schn
 w28|Quick Wrists IV|W|64|4|1.6|0|w20|xaspd:.08|Z|+8 % Schlagtempo
 n13|Restless Night IV|N|66|4|1.6|0|n10|xspawn:.12|Z|+12 % Frets. Ist das Zimmer voll, bringt jeder mehr Fluff
 w29|Pufferfish Pillow|W|67|1|1|13|w25|xdmg:0.35|S|Neues Kissen: bläht sich bei Treffern auf und platzt
-w30|Firmer Stuffing VII|W|68|12|1.4|0|w26|xdmg:.25|Z|+25 % Schlagkraft
-t20|Neat Stitches VII|T|69|12|1.4|0|t18|xvalue:.15|Z|+15 % Verkaufspreis
+w30|Firmer Stuffing VII|W|68|12|1.6|0|w26|xdmg:.25|Z|+25 % Schlagkraft
+t20|Neat Stitches VII|T|69|12|1.6|0|t18|xvalue:.15|Z|+15 % Verkaufspreis
 s9|Snore Choir|S|70|1|1|14|t8|xarea:0.3|S|Traumhelfer schnarchen im Takt; Schläge im Takt sind WHUMPs
-f21|Fluffier Frets VII|F|70|12|1.4|0|f20|xfluff:.15|Z|+15 % Beute pro Fret
+f21|Fluffier Frets VII|F|70|12|1.6|0|f20|xfluff:.15|Z|+15 % Beute pro Fret
 w31|Long Pillowcase IV|W|72|3|1.7|0|w23|xarea:.10|Z|+10 % Schlagfläche
 w32|Loose Lining|W|73|1|1|12|w31|xdmg:0.35|S|Das Material im Kissen wechselt bei jedem WHUMP
 t21|Favourite Patch|T|76|3|1.7|0|t20|xdmg:0.2,xvalue:0.2|S|Je Level ein Liebling: Ein voller Flicken mit Zahlenwert darf zwei Stufen über sein Maximum
 w33|Echo Sleeper|W|79|3|1.7|6|w32|xaspd:0.18|S|Ein Echo wiederholt deine Schläge 2 s später
-w34|Firmer Stuffing VIII|W|81|12|1.4|0|w30|xdmg:.25|Z|+25 % Schlagkraft
+w34|Firmer Stuffing VIII|W|81|12|1.6|0|w30|xdmg:.25|Z|+25 % Schlagkraft
 t22|Row Bonus|T|82|3|1.7|0|t21|xvalue:0.3,xfluff:0.3|S|Jede volle Reihe gibt je Level +2 % Beute und Verkaufspreis. Fünf Flicken eines Bereichs sind eine Reihe, volle leuchten golden
-t23|Neat Stitches VIII|T|82|12|1.4|0|t20|xvalue:.15|Z|+15 % Verkaufspreis
-f22|Fluffier Frets VIII|F|83|12|1.4|0|f21|xfluff:.15|Z|+15 % Beute pro Fret
+t23|Neat Stitches VIII|T|82|12|1.6|0|t20|xvalue:.15|Z|+15 % Verkaufspreis
+f22|Fluffier Frets VIII|F|83|12|1.6|0|f21|xfluff:.15|Z|+15 % Beute pro Fret
 w35|Bubble Pillow|W|85|1|1|17|w29|xaspd:0.4|S|Jeder vierte Treffer fängt einen Fret in einer Blase, die andere mitnimmt
 d19|Deeper Breath V|D|87|4|1.6|0|d18|+time:2|Z|+2 s Schlaf pro Nacht
 f23|Keepsake Shelf|F|88|3|1.7|0|f14|xvalue:0.25|S|Je Level steht ein Fundstück auf dem Nähtisch und lockt Kunden an: +15 bis +60 % Verkaufspreis, je seltener, desto mehr
 t24|Reversible Quilt|T|91|1|1|15|t23|xvalue:0.4|S|Jede volle Reihe gibt +2 % mehr. Und du kannst die Decke umdrehen: Hinten geben die Reihen Schlagkraft statt Beute und Verkaufspreis
 w36|Quick Wrists V|W|92|4|1.6|0|w28|xaspd:.08|Z|+8 % Schlagtempo
 n14|Night Terror Pact|N|94|5|1.7|8|n13|xfluff:0.25|S|Freiwillige Erschwernisse wählen, jede erhöht die Beute
-w37|Firmer Stuffing IX|W|94|12|1.4|0|w34|xdmg:.25|Z|+25 % Schlagkraft
-t25|Neat Stitches IX|T|95|12|1.4|0|t23|xvalue:.15|Z|+15 % Verkaufspreis
+w37|Firmer Stuffing IX|W|94|12|1.6|0|w34|xdmg:.25|Z|+25 % Schlagkraft
+t25|Neat Stitches IX|T|95|12|1.6|0|t23|xvalue:.15|Z|+15 % Verkaufspreis
 d20|Slipper Skates IV|D|96|3|1.6|0|d17|xmove:.08|Z|+8 % Lauftempo
-f24|Fluffier Frets IX|F|96|12|1.4|0|f22|xfluff:.15|Z|+15 % Beute pro Fret
+f24|Fluffier Frets IX|F|96|12|1.6|0|f22|xfluff:.15|Z|+15 % Beute pro Fret
 d21|Hold the Alarm|D|97|1|1|19|d20|+time:8|S|Einmal pro Nacht hält Nod den Wecker von selbst fest: Zeit steht, Schläge laden sich auf
 n15|Restless Night V|N|98|4|1.6|0|n13|xspawn:.12|Z|+12 % Frets. Ist das Zimmer voll, bringt jeder mehr Fluff
 w38|Long Pillowcase V|W|100|3|1.7|0|w31|xarea:.10|Z|+10 % Schlagfläche
 w39|Third Filling|W|101|1|1|20|w21|xdmg:0.6|S|Drei Kissen ineinander tragen: alle wirken
 n16|Unravel|N|104|3|1.7|10|n14|xdmg:0.3|S|Alle 100 Besiegten (höhere Stufen: früher) reißt ein Faden durchs Bild: alle Frets hängen daran
 d22|Dream Architect|D|108|3|1.7|0|d21|xfluff:0.5|S|Eigene Nächte bauen: Umgebung, Frets und Regel wählen
-w40|Firmer Stuffing X|W|108|12|1.4|0|w37|xdmg:.25|Z|+25 % Schlagkraft
-t26|Neat Stitches X|T|109|12|1.4|0|t25|xvalue:.15|Z|+15 % Verkaufspreis
-f25|Fluffier Frets X|F|110|12|1.4|0|f24|xfluff:.15|Z|+15 % Beute pro Fret
+w40|Firmer Stuffing X|W|108|12|1.6|0|w37|xdmg:.25|Z|+25 % Schlagkraft
+t26|Neat Stitches X|T|109|12|1.6|0|t25|xvalue:.15|Z|+15 % Verkaufspreis
+f25|Fluffier Frets X|F|110|12|1.6|0|f24|xfluff:.15|Z|+15 % Beute pro Fret
 w41|Pillow Fort|W|112|1|1|20|w25|xarea:0.3|S|Kissen stapeln eine Burg, die mitwächst und mitschlägt
 w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kissentyp und behält das Material
 s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten war der Wecker nur geträumt: Die Nacht beginnt neu, mit voller Uhr. Beute und Ebene bleiben
+w43|Firmer Stuffing XI|W|121|12|1.6|0|w40|xdmg:.25|Z|+25 % Schlagkraft
+t27|Neat Stitches XI|T|122|12|1.6|0|t26|xvalue:.15|Z|+15 % Verkaufspreis
+f26|Fluffier Frets XI|F|123|12|1.6|0|f25|xfluff:.15|Z|+15 % Beute pro Fret
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
 export const PRICE = {"0":9,"5":100,"10":1100,"15":250000,"20":15000000,"25":1200000000,"35":430000000000,"45":42000000000000,"50":2900000000000000,"60":690000000000000000,"75":3.9e+21,"85":1.5e+24,"95":4.1e+27,"105":6.1e+30,"115":4.6e+33,"125":6.1e+35};
