@@ -33,3 +33,14 @@ Nur für Entwickler.
 - Automat ab Start, Startwerte 1 bis 6, Mittel: Ebene 25 nach 101 statt 111 min (9 % schneller), Ebene 20 nach 60 statt 68
   (12 %), Nächte ohne Kauf 7 statt 10 %, Treffer je Durchlauf 21 statt 38. Die erste Welt ist also spürbar sanfter.
 - Behoben: seit dem Welt-2-Push verblassten viele Drachenschnüre nicht mehr (Zeile in `art/crowd.js` lag im Kommentar).
+
+## Nachtrag: zähe Stellen geglättet (Wunsch Orchestrator)
+- `TAME` in `fight/night.js`: Welt 3 beginnt bei Leben 0,47 (statt 0,55) und wächst bis Ebene 75 auf voll.
+  Ebene 111 bis 120: Leben 0,38 und Beute mal 1,6.
+- Gemessen, Kette ab Ebene 50, Startwerte 1 bis 6 (ersetzt die Zahlen der Welten 3 bis 5 oben):
+
+| Welt | Nächte ohne Kauf | Minuten für die Welt | früher zähe Fünfergruppe, alle Durchläufe zusammen |
+|---|---|---|---|
+| 3 | 2 bis 13 % | 73 bis 85 | 51 bis 55: 22 % (einzeln 8 bis 29 %) |
+| 4 | 9 bis 15 % | 153 bis 173 | 91 bis 95: 21 % |
+| 5 | 0 bis 11 % | 77 bis 84 | 116 bis 120: 22 % (einzeln 0 bis 45 %, nur 5 bis 11 Nächte je Durchlauf) |
