@@ -4,6 +4,7 @@ import { setClock } from './extras.js';
 export const RING = 3;         // so lange klingelt es, bevor die Nacht von selbst endet
 export const PENALTY = .25;    // so viel von der übrigen Nacht geht beim Aufschrecken zusätzlich verloren
 export const MULT = [1.5, 2, 2.5, 3]; // Beute beim 1., 2., 3., 4. Snooze
+export const SWEET = { from:2, to:2.9, bonus:[0, .15, .2, .25] }; // s7: beim dritten, letzten Klingeln drücken
 export const most = S => S.snooze ? 1 + Math.min(3, S.more) : 0;
 const done = N => N.snooze?.n || 0;
 
@@ -20,6 +21,7 @@ function won(N) { N.phase = 'over'; N.pt = 0; N.ev.push({ k:'snoozeWon', x:N.nod
 export function ringing(N) {
   const n = N.nod;
   if (N.want.snooze) {
+    if (N.S.sweet && !N.sweet && N.pt >= SWEET.from && N.pt <= SWEET.to) sweet(N);
     N.want.snooze = false; N.left = N.total = N.S.snoozeTime; N.phase = 'play'; N.pt = 0;
     N.snooze ||= { n:0, left:0, bag:{}, chests:N.chests.length }; N.snooze.n++; N.snooze.left = N.left;
     for (const e of N.foes) if (e.st !== 'walk') { e.st = 'walk'; e.c = e.turn = 0; e.cd = Math.max(e.cd, .9); } // fair: keiner springt schon beim Aufwachen
@@ -36,3 +38,9 @@ export function wake(N) {
   N.chests.length = z.chests; // eine im Snooze geöffnete Truhe steht wieder da
   N.loot = []; z.lost = lost; N.phase = 'over'; N.pt = 0; N.left = 0; N.clock = null;
   N.ev.push({ k:'snoozeLost', x:N.nod.x, y:N.nod.y - 60, bag:lost }); }
+
+// Sweet Spot: genau beim letzten Klingeln gedrückt, zählt die ganze Nacht mehr
+function sweet(N) {
+  N.sweet = SWEET.bonus[N.S.sweet];
+  for (const m of Object.keys(N.bag)) N.bag[m] += Math.floor(N.bag[m] * N.sweet);
+  N.ev.push({ k:'sweet', x:N.nod.x, y:N.nod.y - 80, pct:Math.round(N.sweet * 100) }); }

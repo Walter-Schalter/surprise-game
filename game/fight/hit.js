@@ -1,5 +1,5 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
-import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR } from './frets.js'; import { share } from './pillow.js'; import { MULT } from './snooze.js';
+import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR } from './frets.js'; import { share, burstAt } from './pillow.js'; import { roll } from './keepsakes.js'; import { MULT } from './snooze.js';
 export const ARENA = { x0:46, x1:1234, y0:238, y1:700 }, HOLE = { x:640, y:172 }, CHEST = { x:640, y:330 };
 export const LUCKY_MORE = .25;                          // f11: Knöpfe fallen je Stufe 25 % öfter
 export const NOSE = .25;                                // f7: das gewählte Material je Stufe 25 % öfter
@@ -24,19 +24,25 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   if (e.st !== 'rush' && !e.strong) { e.stun = Math.max(e.stun, stun || (whump ? .5 : .16)); if (e.st === 'tell') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
   N.ev.push({ k:'hit', x:e.x, y:e.y - 26 * e.z, dmg, whump, id:e.id, kind:e.k, src });
   if (src !== 'knot') share(N, e, dmg);
-  if (e.hp <= 0 && !e.dead) kill(N, e, dx, dy);
+  if (e.hp <= 0 && !e.dead) kill(N, e, dx, dy, src, whump);
   return true; }
 
-export function kill(N, e, dx = 0, dy = 0) {
+export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
   e.dead = true; const S = N.S, I = INFO[e.k]; N.kills++; N.killsAll++;
-  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1));
+  // s6 Overslept: ab dem 3. Snooze tragen Starke mit Glück doppelt
+  const heavy = e.strong && S.heavy && N.snooze?.n >= 3 && N.rnd() < S.heavy / 3 ? 2 : 1;
+  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * heavy);
   N.ev.push({ k:'pop', x:e.x, y:e.y, kind:e.k, strong:e.strong, z:e.z, dx, dy });
   if (S.lucky && N.rnd() < LUCKY.chance * S.lucky * (1 + LUCKY_MORE * S.buttons)) { const l = drop(N, e.x, e.y, I.mat, n * LUCKY.times, dx, { lucky:true }); N.ev.push({ k:'lucky', x:e.x, y:e.y - 20, m:I.mat, n:l.n }); }
   else { const pieces = Math.min(n, e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx); }
-  if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead * BIG.bead ** S.big)) drop(N, e.x, e.y, 'bead', 1, dx);
+  if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead * BIG.bead ** S.big * N.odd.bead)) drop(N, e.x, e.y, 'bead', heavy, dx);
+  if (e.rare && N.rnd() < .25 * N.odd.bead) drop(N, e.x, e.y, 'bead', 1, dx);
+  // f14 Lost & Found: Starke verlieren ab und zu ein Fundstück
+  if (e.strong && S.has.f14) { const k = roll(N.keep.concat(N.found), N.dry, N.rnd, S.keep * 1.05 ** (S.has.f16 || 0)); if (k) { N.found.push(k.name); N.ev.push({ k:'keepsake', name:k.name, rarity:k.rarity, x:e.x, y:e.y - 30 }); } }
+  burstAt(N, e, src, whump);
   if (S.storm && ++N.stormK >= STORM.every) { N.stormK = 0; N.storm = STORM.time; N.ev.push({ k:'storm', x:640, y:360, secs:STORM.time }); }
   if (e.mark) rip(N, e);
-  if (!N.open && N.kills >= N.quota) { if (N.chest) { if (!N.chest.on) { N.chest.on = true; N.ev.push({ k:'chestOn', x:N.chest.x, y:N.chest.y }); } } else openHole(N); } }
+  if (!N.open && N.kills >= N.quota) { if (N.chest) { if (!N.chest.on) { N.chest.on = true; N.chest.call = !!S.royal; N.ev.push({ k:'chestOn', x:N.chest.x, y:N.chest.y }); } } else openHole(N); } }
 
 // Loose Threads: der markierte Fret reißt beim Platzen seine Nachbarn mit auf
 function rip(N, e) {
@@ -60,6 +66,7 @@ export function drop(N, x, y, m, n, dx = 0, extra) {
   const R = N.rnd, a = R() * 6.283, d = R.range(16, 52), snz = !!N.snooze;
   if (snz) n = chance(N, n * MULT[Math.min(MULT.length, N.snooze.n) - 1]);
   if (m === N.nose) n = chance(N, n * (1 + NOSE * N.S.keen)); // Keen Nose
+  if (N.sweet && m !== 'bead') n = chance(N, n * (1 + N.sweet)); // Sweet Spot
   const l = { m, n, x, y:y - 18, sx:x, sy:y - 18, gx:Math.max(ARENA.x0, Math.min(ARENA.x1, x + Math.cos(a) * d + dx * 26)), gy:Math.max(ARENA.y0, Math.min(ARENA.y1, y + Math.sin(a) * d * .6)), a:0, fly:0, r:R.range(-.5, .5), px:x, py:y - 18, snz, ...extra };
   N.loot.push(l); return l; }
 
@@ -67,6 +74,6 @@ export function drop(N, x, y, m, n, dx = 0, extra) {
 export function hitChest(N, power = 1) {
   const b = N.chest; if (!b?.on) return false;
   b.hp -= power; b.hit = 1; N.ev.push({ k:'chestHit', x:b.x, y:b.y - 40, left:Math.max(0, b.hp) / b.max });
-  drop(N, b.x, b.y, INFO[N.mix[N.mix.length - 1][0]].mat, Math.max(1, Math.round(M.lootG ** (N.floor - 1) * fluff(N.S))), N.nod.f);
-  if (b.hp <= 0) { N.ev.push({ k:'chestOpen', x:b.x, y:b.y }); for (let i = 0; i < b.beads; i++) drop(N, b.x, b.y, 'bead', 1, (i - (b.beads - 1) / 2) * 1.5); N.chests.push(N.floor); N.chest = null; openHole(N); }
+  drop(N, b.x, b.y, INFO[N.mix[N.mix.length - 1][0]].mat, Math.max(1, Math.round(M.lootG ** (N.floor - 1) * fluff(N.S) * (b.rich || 1))), N.nod.f);
+  if (b.hp <= 0) { N.ev.push({ k:'chestOpen', x:b.x, y:b.y }); for (let i = 0; i < b.beads; i++) drop(N, b.x, b.y, 'bead', 1, (i - (b.beads - 1) / 2) * 1.5); if (!N.chests.includes(N.floor)) N.chests.push(N.floor); N.chest = null; openHole(N); }
   return true; }
