@@ -14,6 +14,50 @@
 
 Traumherrscher: Laundromaw (5), The Pantry King (10), Professor Undertow (15), Swingmother (20), The Auditor (25), The Ringer (30).
 
+## Farben als Füllung
+| Farbe | Wirkung | Resonanz (dreimal dieselbe) |
+|---|---|---|
+| Rose | Gegner fliegen weg und schaden allem, was sie rammen | Geflogene prallen dreimal ab und werden jedes Mal schneller |
+| Honey | Treffer kleben Gegner zusammen, der Klumpen teilt Schaden | Der Klumpen rollt und nimmt alle auf dem Weg mit |
+| Tide | Jeder dritte Schlag schickt eine Welle nach vorn | Jeder Schlag schickt eine Welle, sie kommt zurück |
+| Moss | Getroffene schlafen ein; der nächste Schlag auf Schlafende ist ein WHUMP | Schlaf steckt Nachbarn an |
+| Ink | Markiert Gegner; der dritte Fleck platzt | Platzen spritzt neue Flecken |
+| Ember | Jeder Schlag ohne Pause erhöht das Schlagtempo, bis zu +60 % | Bei voller Glut brennt eine Spur hinter Nod |
+| Hollow | Weniger Schläge, dafür mit fünffacher Wucht | Jeder Besiegte lädt den nächsten Schlag |
+| Prism | Übernimmt im Wechsel die Wirkung der anderen Farben | Zwei Wirkungen zugleich |
+
+## Die zwölf Rezepte
+| Nr. | Farben | Name | Wirkung zusätzlich |
+|---|---|---|---|
+| 1 | Rose + Honey + Tide | Surf Club | Der Klumpen reitet auf der Welle durch alle anderen |
+| 2 | Rose + Rose + Honey | Sticky Pinball | Fliegende sammeln beim Aufprall weitere Gegner ein |
+| 3 | Rose + Rose + Tide | Skipping Stone | Fliegende hüpfen über die Welle, jeder Hüpfer trifft |
+| 4 | Honey + Honey + Rose | Wrecking Bun | Der Klumpen hängt am Kissen und schwingt mit |
+| 5 | Honey + Honey + Tide | Syrup Tide | Die Welle bleibt liegen und bremst alle darin |
+| 6 | Tide + Tide + Rose | Undertow | Die Welle zieht erst heran, dann schleudert sie weg |
+| 7 | Moss + Rose + Tide | Lullaby Wave | Die Welle schläfert ein, was sie nicht besiegt |
+| 8 | Moss + Moss + Honey | Slumber Party | Ein Klumpen schläft gemeinsam und zählt als ein Ziel |
+| 9 | Ink + Honey + Rose | Blot Bomb | Ein Klumpen teilt sich seine Flecken und platzt zusammen |
+| 10 | Ink + Ink + Moss | Bad Memo | Schlafende bekommen von selbst Flecken |
+| 11 | Ember + Ember + Tide | Steam Whistle | Bei voller Glut trifft jede Welle doppelt so breit |
+| 12 | Ember + Ink + Moss | Night Shift | Platzende Flecken verlängern die Glut |
+
+## Die zwölf Dream Twists (Wahl nach Fall Deeper)
+| Twist | Regel | Belohnung |
+|---|---|---|
+| Everything Bounces | Gegner, Beute und Nod prallen vom Rand ab | +30 % Flausch |
+| Growing Pillow | Das Kissen wächst bis zum Klingeln, startet aber klein | +25 % Preis |
+| Tiny Frets | Doppelt so viele, halb so groß | +20 % Flausch |
+| One Huge Fret | Statt fünf Gegnern kommt manchmal ein riesiger | +40 % Perlen |
+| Lights Out | Nur Nods Laterne leuchtet; Angriffe leuchten selbst | +50 % Flausch |
+| Sleepy Clock | Die Uhr läuft langsamer, Gegner auch | +20 % Preis |
+| Double Alarm | Der Wecker klingelt schon zur Hälfte einmal: kurzer Bonus-Snooze | +35 % Snooze-Beute |
+| Magnet Moon | Beute kommt von selbst, Gegner auch | +30 % Flausch |
+| Slow Hands Hard Hits | Halbes Schlagtempo, dreifache Wucht | +25 % Preis |
+| Sheep Stampede | Eine Herde quert alle 15 s das Bild | +25 % Flausch |
+| Hungry Rug | Der Teppich frisst liegende Beute, gibt am Ende doppelt zurück | +30 % Preis |
+| No Snooze | Kein Snooze, dafür +8 s Schlaf | +60 % Hush |
+
 ## Geschichte in fünf Sätzen
 Nod sammelt Albträume für Kunden, die nicht schlafen können. Die Kunden erinnern sich nach und nach an denselben Schläfer. Der Schläfer ist Nod selbst, als Kind, der einen Morgen nicht erleben will. „Wake Up“ bedeutet jedes Mal, sich diesem Morgen einen Schritt zu nähern. Das Ende ist freiwillig und schließt das Endlosspiel nie ab.
 

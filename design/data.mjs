@@ -33,7 +33,7 @@ d5|Blanket Dash|D|3|1|1|1|d2|xmove:.12|S|Leertaste: kurzer Rutscher durch Gegner
 d6|Second Wind|D|4|3|1.8|0|d3|xmove:.05|S|Letzte 5 s: Nod wird schneller, die Musik auch
 d7|Deeper Breath II|D|5|5|1.6|0|d6|+time:2.5|Z|+2,5 s Schlaf pro Nacht
 d8|Sliding Smack|D|5|1|1|2|d5|xarea:.10|S|Der Rutscher trifft alles auf dem Weg
-d9|Shortcut Hole|D|5|2|2|2|d3|+start:1|S|Schon besiegte Ebenen überspringen: Start bis zu 2 Ebenen vor der tiefsten
+d9|Shortcut Hole|D|5|2|2|2|d3|+start:1|S|Schon besiegte Ebenen überspringen: Start 4, dann 3 Ebenen vor der nächsten neuen
 d10|Counting Sheep|D|6|3|1.8|0|d7|+ftime:.6|S|Ein Schaf hüpft durchs Bild; triffst du es, gibt es Schlaf (im Mittel +0,6 s je Ebene und Level)
 d11|Sleepwalk|D|7|1|1|4|d8|xmove:.15|S|Drei Sekunden ohne Treffer: Nod gleitet und zieht Schlaftrunkene mit
 d12|Snore Shield|D|7|3|1.8|0|d4|+safe:.10|S|Alle 12/10/8 s verpufft ein Treffer als Schnarch-Stoß
@@ -57,13 +57,13 @@ f14|Fluffier Frets ∞|F|6|999|2.1|0|f7|xfluff:.11|Z|+11 % Flausch, ohne Obergre
 f15|Finder's Itch|F|10|5|1.8|5|f12|xkeep:.15|Z|+15 % Fundchance für Keepsakes
 t1|Neat Stitches|T|1|5|1.6|0|w1|xvalue:.15|Z|+15 % Verkaufspreis
 t2|Faster Needle|T|2|4|1.6|0|t1|xcraft:.20|Z|Kissen stopfen 20 % schneller
-t3|Colour Blend|T|3|1|1|0|t1|xvalue:.20|S|Zwei Farben mischen: neue Sorten und mit Honey die zweite Füllung für Nod
+t3|Colour Blend|T|3|1|1|0|t1|xvalue:.20|S|Zwei Farben mischen: neue Sorten, und beide Farben wirken, wenn Nod das Kissen trägt
 t4|Perfect Knot|T|3|3|1.8|0|t2|xvalue:.08|S|Ein Prachtkissen pro Nacht: im richtigen Moment klicken für doppelten Preis. Freiwillig
 t5|Regulars|T|4|4|1.7|0|t3|xvalue:.10|S|Stammkunden mit Wünschen; erfüllte Wünsche zahlen 2×
 t6|Neat Stitches II|T|5|5|1.6|0|t4|xvalue:.18|Z|+18 % Verkaufspreis
 t7|Helping Paws|T|5|2|2|1|t2|xcraft:.5|K|Ein Traumhelfer stopft allein; Level 2 verkauft auch
 t8|Rag Mill|T|5|1|1|0|t3|xvalue:.05|K|Macht überschüssige Farben von selbst 3:1 zu fehlenden. Nichts wird wertlos
-t9|Third Pocket|T|6|1|1|3|t5|xvalue:.18,xdmg:.12|S|Drei Farben pro Kissen und damit alle Füllungs-Kombinationen
+t9|Third Pocket|T|6|1|1|3|t5|xvalue:.18,xdmg:.12|S|Drei Farben pro Kissen: Rezepte und Resonanz
 t10|Display Window|T|6|4|1.7|0|t6|xvalue:.09|S|Ein Kissen ausstellen: Diese Sorte zahlt mehr, solange du wechselst
 t11|Bulk Order|T|7|3|1.8|0|t7|xvalue:.10|S|Großauftrag über mehrere Nächte, der auch alte Farben braucht
 t12|Neat Stitches III|T|8|5|1.7|0|t10|xvalue:.17|Z|+17 % Verkaufspreis
@@ -89,7 +89,7 @@ s4|Cold Side|S|6|3|1.8|0|s2|xdmg:.07|S|Kissen umdrehen: Jeder Snooze lädt das n
 s5|Alarm Punch|S|6|1|1|3|s2|xarea:.08|S|Wer den Wecker selbst trifft, löst einen Klingel-Stoß aus
 s6|Overslept|S|8|3|1.9|0|s3|xfluff:.09|S|Ab dem 3. Snooze können Starke doppelt tragen
 s7|Sweet Spot|S|8|3|1.8|0|s4|xvalue:.08|S|Genau beim letzten Klingeln aufwachen: ganze Nacht +15/20/25 %
-s8|Deep Snooze|S|10|1|1|10|s6|xfluff:.22|S|Der 5. Snooze öffnet ein Loch statt aufzuwecken
+s8|Deep Snooze|S|10|1|1|10|s6|xfluff:.22|S|Der 4. Snooze öffnet ein Loch statt aufzuwecken
 u1|Loose Lining|U|10|1|1|12|w17|xdmg:.35|X|Kissenfüllung wechselt bei jedem WHUMP zur nächsten Farbe
 u2|Echo Sleeper|U|10|3|1.9|6|u1|xaspd:.18|X|Ein Echo wiederholt deine Schläge 2 s später
 u3|Night Terror Pact|U|11|5|1.8|8|u2|xfluff:.25|X|Freiwillige Erschwernisse wählen, jede erhöht die Beute
@@ -105,7 +105,7 @@ h2|Warm Bed|H|1|3|1.8|0|-|+time:3|Z|+3 s Schlaf für immer
 h3|Old Friends|H|1|5|1.6|0|-|xvalue:.4|Z|+40 % Verkaufspreis für immer
 h4|Pre-Stitched|H|2|4|1.8|0|h3|+pre:1|K|Decke startet mit allen Flicken der Ringe 1-2/3/4/5 auf Level 1, ohne Kosten
 h5|Showpiece Rack|H|2|1|1|0|h3|xvalue:.2|S|Zwei Prachtkissen pro Nacht, und eines darfst du verschenken: Stammkunden zahlen es später dreifach zurück
-h6|Second Filling|H|3|1|1|0|h1|xdmg:.35|S|Zwei Füllungen gleichzeitig aktiv
+h6|Second Filling|H|3|1|1|0|h1|xdmg:.35|S|Zwei Kissen ineinander tragen: beide Füllungen wirken
 h7|Familiar Dreams|H|3|3|1.9|0|h2|+start:1|K|Start 1 Ebene tiefer je Level
 h8|Fluff Heirloom|H|3|5|1.65|0|h1|xfluff:.4|Z|+40 % Flausch für immer
 h9|Body Pillow|H|4|1|1|0|h6|xarea:.35|S|Neues Kissen: lang, langsam, fegt den halben Bildschirm
@@ -118,7 +118,7 @@ h15|Row Bonus|H|7|3|2|0|h12|xvalue:.3,xfluff:.3|S|Fertige Flicken-Reihen geben d
 h16|Bubble Pillow|H|7|1|1|0|h10|xaspd:.4|S|Neues Kissen: fängt Gegner in Blasen, die andere mitnehmen
 h17|Slow Dawn|H|8|3|2|0|h11|+ftime:.8|Z|+0,8 s pro Sturz
 h18|Keepsake Shelf|H|8|3|2.2|0|h11|xvalue:.25|S|+1 Platz für Keepsakes
-h19|Third Filling|H|9|1|1|0|h16|xdmg:.6|S|Drei Füllungen gleichzeitig: alle Resonanzen offen
+h19|Third Filling|H|9|1|1|0|h16|xdmg:.6|S|Drei Kissen ineinander tragen: bis zu neun Farben auf einmal
 h20|Endless Hush|H|5|999|1.35|0|h8|xdmg:.18,xvalue:.18|Z|+18 % Schlagkraft und Preis, ohne Obergrenze
 `;
 const parse = s => s.trim().split('\n').map(l => {
@@ -178,3 +178,12 @@ const LATE = { u1:1, u2:1, u3:2, u4:2, u5:3, u6:4, u7:5 }; // nötige Wake Ups
 export const open = (n, st) => n.br === 'U' ? st.wakes >= LATE[n.id] : st.ever >= (RING[n.tier].floor || 0) && st.falls >= (RING[n.tier].falls || 0);
 export const beadCost = (n, lvl) => n.id === 'f16' ? Math.ceil(10 * 1.25 ** lvl) : n.beads;
 export const KEEPS = ['d9', 't3', 't7', 't8', 't13', 'f12', 's1']; // einmal gekauft, bleibt für immer (Level 1)
+
+// Grundwerte des Spiels: sleep = Schlaf in s, hp/hpG = Leben eines Frets und Wachstum je Ebene, val/valG = Winks je Flausch und Wachstum je Ebene,
+// spawn = Frets/s, dmg/aspd = Schlagkraft und Schläge/s, quota/quotaG = nötige Frets für das Loch (Ebene 1, + je weitere Ebene), craft = Werkstatt in s.
+export const M = { sleep:20, hp:7, hpG:1.52, val:.8, valG:1.36, spawn:2.6, reach:.95, dmg:4, aspd:2.2, craft:6, maxNight:60, quota:7, quotaG:3, fallFrom:20, wakeFrom:40, strong:.22 };
+export const PILLOW = { fluff:5, price:4, tip:3 }; // 5 Flausch = 1 Kissen = 4 Winks auf Ebene 1; der allererste Kunde gibt 3 Winks Trinkgeld
+// Lage der Decke: w1 in der Mitte, jeder der sechs Bereiche füllt einen Sechstel-Fächer nach Ringen von innen nach außen. Je fünf Flicken eines Bereichs sind eine Reihe.
+export const LAYOUT = (() => { const dir = [[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]], out = { w1:{ q:0, r:0, row:null } };
+  ['W','D','F','T','N','S'].forEach((br, k) => { const a = dir[k], b = dir[(k + 2) % 6]; let d = 1, i = 0;
+    QUILT.filter(n => n.br === br && n.id !== 'w1').sort((x, y) => x.tier - y.tier).forEach((n, j) => { out[n.id] = { q:a[0] * d + b[0] * i, r:a[1] * d + b[1] * i, row:br + (Math.floor(j / 5) + 1) }; if (++i === d) { d++; i = 0; } }); }); return out; })();

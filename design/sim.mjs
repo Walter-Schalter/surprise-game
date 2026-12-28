@@ -1,7 +1,7 @@
 // Tempo-Simulation: node design/sim.mjs [Stunden] [Profil] [--neu]   Modell, kein echtes Spiel.
 // Mechaniken wirken hier nur als geschätzte Faktoren; Fundstücke, Twists und Farb-Kombis fehlen ganz.
-import { QUILT, SKY, LUCID, cost, open, beadCost, KEEPS } from './data.mjs';
-export const M = { sleep:20, hp:7, hpG:1.52, val:.8, valG:1.36, spawn:2.6, reach:.95, dmg:4, aspd:2.2, craft:6, maxNight:60, quota:7, quotaG:3, fallFrom:20, wakeFrom:40, strong:.22 };
+import { M, QUILT, SKY, LUCID, cost, open, beadCost, KEEPS } from './data.mjs';
+export { M };
 export const PROFILES = { gemütlich:{ skill:.7, stall:900 }, normal:{ skill:1, stall:720 }, geübt:{ skill:1.25, stall:600 }, hektisch:{ skill:1, stall:240 } };
 function stats(st) {
   const m = { dmg:1,aspd:1,area:1,move:1,fluff:1,value:1,spawn:1,bead:1,craft:1,keep:1,hush:1 }, a = { time:0,ftime:0,safe:0,start:0,pre:0 };

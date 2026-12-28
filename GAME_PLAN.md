@@ -1,6 +1,6 @@
 # GAME PLAN – Thump Till Dawn
 
-Alle Zahlen sind Startwerte aus `design/data.mjs`, nachgerechnet mit `node design/sim.mjs`. Späte Inhalte stehen spoilergetrennt in `design/SPOILERS.md`.
+Alle Zahlen sind Startwerte aus `design/data.mjs`, nachgerechnet mit `node design/sim.mjs`. Dort stehen auch die Grundwerte (`M`), Kissenpreise (`PILLOW`) und die Lage jedes Flickens (`LAYOUT`). Späte Inhalte stehen spoilergetrennt in `design/SPOILERS.md`.
 
 ## 1. Ideen im Vergleich (1-10; Suchtfaktor und Ausbaubarkeit zählen doppelt)
 
@@ -38,14 +38,17 @@ Du bist **Nod**, ein kleiner Nachtwächter mit viel zu langer Zipfelmütze und e
 **In langen Nächten** kommt alle 10 bis 15 Sekunden etwas, auf das man reagiert: ein Starker, ein Knäuel, ein Loch, ein Angriff oder der Wecker.
 
 ### Der Dreh: Dein Produkt ist deine Waffe
-Etwa ab der dritten Nacht darfst du dein bestes Kissen verkaufen **oder** selbst tragen. Seine Farbe bestimmt, wie es schlägt:
+Sobald First Filling genäht ist (etwa Minute 2), darfst du jede Nacht dein bestes Kissen verkaufen **oder** selbst tragen. Seine Farbe bestimmt, wie es schlägt:
 
 | Farbe | Aus Welt | Füllung |
 |---|---|---|
 | Rose | 1 | Gegner prallen ab und werden selbst zu Geschossen |
 | Honey | 2 | Treffer kleben Gegner zusammen; der Klumpen teilt Schaden |
 | Tide | 3 | Jeder dritte Schlag schickt eine Welle nach vorn |
-| drei weitere | später | siehe Spoiler-Datei |
+| weitere | später | siehe Spoiler-Datei |
+
+**Begriffe:** Ein Kissen hat ein bis drei *Farben*. Trägt Nod es, ist es seine *Füllung*, und jede Farbe darin wirkt. Night-Sky-Sterne erlauben später zwei und drei Füllungen zugleich.
+**Preis:** 5 Flausch ergeben 1 Kissen, auf Ebene 1 für 4 Winks, je Ebene × 1,36. Rest-Flausch bleibt liegen. Das „beste“ Kissen ist das aus der tiefsten Ebene der Nacht; es zu tragen kostet genau seinen Verkaufspreis.
 
 Ab Third Pocket passen drei Farben in ein Kissen. **Resonanz:** Drei gleiche verstärken ihre Farbe extrem. **Zwölf ausgearbeitete Kombis** stehen als Rezepte im Album und haben je eine eigene Wirkung. Alle anderen Mischungen heißen ehrlich „einfache Mischung“ und addieren sich nur. Beispiel: Rose + Honey + Tide = Der geklebte Klumpen surft auf der Welle durch alle anderen.
 
@@ -55,15 +58,15 @@ Ab Third Pocket passen drei Farben in ein Kissen. **Resonanz:** Drei gleiche ver
 |---|---|---|---|
 | Flausch (je Welt eine Farbe) | jeder Fret | Kissen, Füllungen, Großaufträge | Rag Mill macht Überschuss von selbst zu fehlenden Farben; Großaufträge verlangen immer eine alte Farbe |
 | Winks | Verkauf | Flicken | endlose Flicken nehmen immer etwas an |
-| Mondperlen | Starke Frets, Herrscher | Mechanik-Flicken | **Auftrennen ist jederzeit kostenlos** und gibt 100 % zurück; jeder Herrscher gibt beim ersten Sieg je Durchlauf sicher 2; Überschuss fließt in Moon Thread (bessere Fundstück-Chance, ohne Obergrenze) |
+| Mondperlen | Starke Frets, Herrscher | Mechanik-Flicken | **Auftrennen ist jederzeit kostenlos** und gibt genau zurück, was wirklich bezahlt wurde; jeder Herrscher gibt beim ersten Sieg je Durchlauf sicher 2; Überschuss fließt in Moon Thread (bessere Fundstück-Chance, ohne Obergrenze) |
 | Hush | Fall Deeper | Night Sky | Umverteilen kostenlos, Vorschau vor jedem Neustart |
 
 **Nachtlicht:** Bleibt jemand im ersten Durchlauf drei Nächte auf derselben Ebene, sinkt die nötige Zahl Gegner um 10 % je Nacht, höchstens um 30 %. Das wird nicht als Schwäche angezeigt, nur Nods Laterne leuchtet heller.
 
-**Was bleibt nach Fall Deeper?** Mondperlen, Farben, Rezepte, Fundstücke, Album und Kissentypen. Dauerhaft genäht bleiben Snooze Button, Colour Blend, Helping Paws, Rag Mill, Second Machine, Shortcut Hole und Lost & Found. Perlen für einen Flicken zahlt man nur einmal, danach kostet er nur noch Winks. **Was geht?** Winks, Flausch und alle übrigen Flicken.
+**Was bleibt nach Fall Deeper?** Mondperlen, Farben, Rezepte, Fundstücke, Album und Kissentypen. Dauerhaft genäht bleiben Snooze Button, Colour Blend, Helping Paws, Rag Mill, Second Machine, Shortcut Hole und Lost & Found. Perlen für einen Flicken zahlt man nur einmal, danach kostet er nur noch Winks. Trennt man ihn auf, kommen die Perlen zurück und werden beim nächsten Mal wieder fällig. Nachgenähtes gibt nur die bezahlten 10 % zurück, Geschenktes nichts. **Was geht?** Winks, Flausch und alle übrigen Flicken.
 
 ## 5. Die Decke (Skilltree)
-Kein Baum mit Linien, sondern eine Flickendecke, die von der Mitte aus wächst. Gekaufte Flicken werden sichtbar angenäht, benachbarte schlagen auf. Fertige Fünfer-Reihen geben +5 % auf den Wert ihres Bereichs. Am Anfang ist genau **ein** Flicken sichtbar; nach dem ersten Kauf zeigen sich seine sechs Nachbarn. Pro Nacht kommt höchstens **ein** neuer Mechanik-Flicken dazu. „Was kann ich kaufen?“ leuchtet, Rechtsklick trennt auf, die Ansicht merkt sich Zoom und Ort. Reihe II, III und ∞ desselben Flickens ersetzen den alten sichtbar, statt neue Kästchen anzuhängen.
+Kein Baum mit Linien, sondern eine Flickendecke, die von der Mitte aus wächst. Gekaufte Flicken werden sichtbar angenäht, benachbarte schlagen auf. Jeder der sechs Bereiche wächst als eigener Fächer nach außen. Je fünf Flicken eines Bereichs bilden eine Reihe; ist sie voll, leuchtet sie und gibt +5 % auf den Wert ihres Bereichs. Am Anfang ist genau **ein** Flicken sichtbar; nach dem ersten Kauf zeigen sich die sechs nächsten. Pro Nacht kommt höchstens **ein** neuer Mechanik-Flicken dazu. „Was kann ich kaufen?“ leuchtet, Rechtsklick trennt auf, die Ansicht merkt sich Zoom und Ort. Reihe II, III und ∞ desselben Flickens ersetzen den alten sichtbar, statt neue Kästchen anzuhängen.
 
 Nach einem Neustart näht **ein Knopf** alles nach, was du schon einmal hattest, für 10 % des Preises. Neue Flicken öffnen sich in Ringen:
 
@@ -124,7 +127,7 @@ Kosten-Regel: Preis = Grundpreis × Kostenfaktor^Level. „Braucht“ bedeutet m
 | Second Wind · R4 | Letzte 5 s: Nod wird schneller, die Musik auch | 3 | 6K → 19K | – | Soft Landing | ★ Gefühl |
 | Deeper Breath II · R5 | +2,5 s Schlaf pro Nacht | 5 | 75K → 490K | – | Second Wind | Zahl |
 | Sliding Smack · R5 | Der Rutscher trifft alles auf dem Weg | 1 | 75K | 2 | Blanket Dash | ★ Gefühl |
-| Shortcut Hole · R5 | Schon besiegte Ebenen überspringen: Start bis zu 2 Ebenen vor der tiefsten | 2 | 75K → 150K | 2 | Soft Landing | ★ Gefühl |
+| Shortcut Hole · R5 | Schon besiegte Ebenen überspringen: Start 4, dann 3 Ebenen vor der nächsten neuen | 2 | 75K → 150K | 2 | Soft Landing | ★ Gefühl |
 | Counting Sheep · R6 | Ein Schaf hüpft durchs Bild; triffst du es, gibt es Schlaf (im Mittel +0,6 s je Ebene und Level) | 3 | 1,2M → 3,9M | – | Deeper Breath II | ★ Gefühl |
 | Sleepwalk · R7 | Drei Sekunden ohne Treffer: Nod gleitet und zieht Schlaftrunkene mit | 1 | 22M | 4 | Sliding Smack | ★ Gefühl |
 | Snore Shield · R7 | Alle 12/10/8 s verpufft ein Treffer als Schnarch-Stoß | 3 | 22M → 71M | – | Thick Pyjamas | ★ Gefühl |
@@ -159,13 +162,13 @@ Kosten-Regel: Preis = Grundpreis × Kostenfaktor^Level. „Braucht“ bedeutet m
 |---|---|---|---|---|---|---|
 | Neat Stitches · R1 | +15 % Verkaufspreis | 5 | 15 → 98 | – | Firmer Stuffing | Zahl |
 | Faster Needle · R2 | Kissen stopfen 20 % schneller | 4 | 48 → 200 | – | Neat Stitches | Zahl |
-| Colour Blend · R3 | Zwei Farben mischen: neue Sorten und mit Honey die zweite Füllung für Nod | 1 | 520 | – | Neat Stitches | ★ Gefühl |
+| Colour Blend · R3 | Zwei Farben mischen: neue Sorten, und beide Farben wirken, wenn Nod das Kissen trägt | 1 | 520 | – | Neat Stitches | ★ Gefühl |
 | Perfect Knot · R3 | Ein Prachtkissen pro Nacht: im richtigen Moment klicken für doppelten Preis. Freiwillig | 3 | 520 → 1,7K | – | Faster Needle | ★ Gefühl |
 | Regulars · R4 | Stammkunden mit Wünschen; erfüllte Wünsche zahlen 2× | 4 | 6K → 29K | – | Colour Blend | ★ Gefühl |
 | Neat Stitches II · R5 | +18 % Verkaufspreis | 5 | 75K → 490K | – | Perfect Knot | Zahl |
 | Helping Paws · R5 | Ein Traumhelfer stopft allein; Level 2 verkauft auch | 2 | 75K → 150K | 1 | Faster Needle | Komfort |
 | Rag Mill · R5 | Macht überschüssige Farben von selbst 3:1 zu fehlenden. Nichts wird wertlos | 1 | 75K | – | Colour Blend | Komfort |
-| Third Pocket · R6 | Drei Farben pro Kissen und damit alle Füllungs-Kombinationen | 1 | 1,2M | 3 | Regulars | ★ Gefühl |
+| Third Pocket · R6 | Drei Farben pro Kissen: Rezepte und Resonanz | 1 | 1,2M | 3 | Regulars | ★ Gefühl |
 | Display Window · R6 | Ein Kissen ausstellen: Diese Sorte zahlt mehr, solange du wechselst | 4 | 1,2M → 5,9M | – | Neat Stitches II | ★ Gefühl |
 | Bulk Order · R7 | Großauftrag über mehrere Nächte, der auch alte Farben braucht | 3 | 22M → 71M | – | Helping Paws | ★ Gefühl |
 | Neat Stitches III · R8 | +17 % Verkaufspreis | 5 | 350M → 2,9B | – | Display Window | Zahl |
@@ -201,7 +204,7 @@ Kosten-Regel: Preis = Grundpreis × Kostenfaktor^Level. „Braucht“ bedeutet m
 | Alarm Punch · R6 | Wer den Wecker selbst trifft, löst einen Klingel-Stoß aus | 1 | 1,2M | 3 | Five More Minutes | ★ Gefühl |
 | Overslept · R8 | Ab dem 3. Snooze können Starke doppelt tragen | 3 | 350M → 1,3B | – | Warm Side | ★ Gefühl |
 | Sweet Spot · R8 | Genau beim letzten Klingeln aufwachen: ganze Nacht +15/20/25 % | 3 | 350M → 1,1B | – | Cold Side | ★ Gefühl |
-| Deep Snooze · R10 | Der 5. Snooze öffnet ein Loch statt aufzuwecken | 1 | 120B | 10 | Overslept | ★ Gefühl |
+| Deep Snooze · R10 | Der 4. Snooze öffnet ein Loch statt aufzuwecken | 1 | 120B | 10 | Overslept | ★ Gefühl |
 <!-- /QUILT -->
 
 ## 6. Fall Deeper (Rebirth) und Night Sky
@@ -209,6 +212,7 @@ Kosten-Regel: Preis = Grundpreis × Kostenfaktor^Level. „Braucht“ bedeutet m
 - Du legst dich **im Traum** schlafen. Die Decke wird zusammengefaltet, ihre Flicken steigen als Sterne auf.
 - Gewinn: 6 + (Ebene − 20)^1,45 + Ebene ÷ 10. **Auf der Ziel-Ebene verdoppelt er sich.** Das Ziel ist immer der nächste noch nicht erreichte Herrscher. Es zählt nur Tiefe, nie Wartezeit.
 - Jedes Mal wählst du einen von drei **Dream Twists** (z. B. „Alles springt“, „Kissen wächst bis zum Klingeln“), später zwei zugleich.
+- **Tiefer starten:** Shortcut Hole, Night Express und Familiar Dreams addieren sich, aber nie weiter als bis zur zuletzt geschafften Ebene.
 - Was bleibt und was geht, steht in Abschnitt 4 und genauso im Spiel vor dem Bestätigen.
 
 <!-- SKY -->
@@ -219,7 +223,7 @@ Kosten-Regel: Preis = Grundpreis × Kostenfaktor^Level. „Braucht“ bedeutet m
 | Old Friends | +40 % Verkaufspreis für immer | 5 | 2 → 13 | – | Start | Zahl |
 | Pre-Stitched | Decke startet mit allen Flicken der Ringe 1-2/3/4/5 auf Level 1, ohne Kosten | 4 | 4 → 23 | – | Old Friends | Komfort |
 | Showpiece Rack | Zwei Prachtkissen pro Nacht, und eines darfst du verschenken: Stammkunden zahlen es später dreifach zurück | 1 | 4 | – | Old Friends | ★ Gefühl |
-| Second Filling | Zwei Füllungen gleichzeitig aktiv | 1 | 8 | – | Muscle Memory | ★ Gefühl |
+| Second Filling | Zwei Kissen ineinander tragen: beide Füllungen wirken | 1 | 8 | – | Muscle Memory | ★ Gefühl |
 | Familiar Dreams | Start 1 Ebene tiefer je Level | 3 | 8 → 29 | – | Warm Bed | Komfort |
 | Fluff Heirloom | +40 % Flausch für immer | 5 | 8 → 59 | – | Muscle Memory | Zahl |
 | Body Pillow | Neues Kissen: lang, langsam, fegt den halben Bildschirm | 1 | 14 | – | Second Filling | ★ Gefühl |
@@ -232,7 +236,7 @@ Kosten-Regel: Preis = Grundpreis × Kostenfaktor^Level. „Braucht“ bedeutet m
 | Bubble Pillow | Neues Kissen: fängt Gegner in Blasen, die andere mitnehmen | 1 | 65 | – | Pufferfish Pillow | ★ Gefühl |
 | Slow Dawn | +0,8 s pro Sturz | 3 | 110 → 420 | – | Moon Ladder | Zahl |
 | Keepsake Shelf | +1 Platz für Keepsakes | 3 | 110 → 510 | – | Moon Ladder | ★ Gefühl |
-| Third Filling | Drei Füllungen gleichzeitig: alle Resonanzen offen | 1 | 170 | – | Bubble Pillow | ★ Gefühl |
+| Third Filling | Drei Kissen ineinander tragen: bis zu neun Farben auf einmal | 1 | 170 | – | Bubble Pillow | ★ Gefühl |
 | Endless Hush | +18 % Schlagkraft und Preis, ohne Obergrenze | ∞ | 24 … ×1,35 | – | Fluff Heirloom | Zahl |
 <!-- /SKY -->
 
@@ -330,6 +334,7 @@ Danach etwa **ein** neuer Mechanik-Flicken pro Minute bis zum ersten Neustart, d
 
 - **Was das Modell nicht weiß:** Mechaniken wie Snowball oder Snooze stehen mit geschätzten Faktoren darin. Fundstücke, Füllungen, Twists und Reihen-Boni fehlen; das echte Spiel wird dadurch schneller. Der simulierte Spieler kauft außerdem fast perfekt.
 - **Regel für den Bau:** Jede Balance-Änderung läuft durch `node design/check.mjs`. Grenzen für alle vier Spielertypen: 60 bis 170 Käufe in 30 Minuten; Kaufpause am Anfang höchstens 2,5 Minuten, später 16 (gemütlich 17); erster Neustart zwischen 30 Minuten und 2 Stunden; höchstens 4 Stunden ohne neue Mechanik; Neues mindestens bis Stunde 14 (geübt 10, hektisch 8); Tiefe wächst bis Stunde 60.
+- **Der automatische Spieler im echten Spiel** hat vier Profile: gemütlich (reagiert nach 0,45 s), normal (0,3 s), geübt (0,2 s), hektisch (0,3 s, stürzt früh). Er läuft zum dichtesten Haufen, weicht angekündigten Angriffen aus und kauft immer das Billigste.
 - **Die Grenzen sind nachträglich gesetzt.** Sie bewachen den heutigen Stand vor Verschlechterung. Sie beweisen nicht, dass das Spiel Spaß macht.
 
 ## 12. Übersicht trotz Chaos
