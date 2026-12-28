@@ -22,7 +22,7 @@ export function createView(canvas, set) {
   V.toWorld = (x, y) => ({ x:V.x + (x - V.left) / V.scale, y:V.y + (y - V.top) / V.scale }); V.toScreen = (x, y) => ({ x:V.left + (x - V.x) * V.scale, y:V.top + (y - V.y) * V.scale });
   G.onRestore = () => { build(K); walls.lost(); };
   V.reset = () => { F.reset(); irisT = 0; calm = storm = lost = extra = 0; hero.reset(); things.reset(); box.reset(); sea.reset(); loft.reset(); };
-  V.events = ev => { for (const e of ev) if (e.k === 'floor') { irisT = 0; box.reset(); night = true; place = roomOf(e.floor); } else if (e.k === 'chestOn') box.woke(); else if (e.k === 'tidewarn') sea.warn(e.secs); else if (e.k === 'chestOpen') box.opened(e, box.royal); F.events(ev); };
+  V.events = ev => { for (const e of ev) if (e.k === 'floor') { irisT = 0; box.reset(); night = true; place = roomOf(e.floor); } else if (e.k === 'chestOn') box.woke(); else if (e.k === 'tidewarn') sea.warn(e.secs); else if (e.k === 'chestOpen') box.opened(e, box.royal); else if (e.k === 'pop') { const L = crowd.last; for (let i = 0; i < L.length; i += 2) if (Math.abs(L[i] - e.x) < 45 && Math.abs(L[i + 1] - e.y) < 45) { e.last = true; break; } } F.events(ev); };
 
   const full = (s, al, tint, add = 0) => { const zx = (V.w + 60) / s.w, zy = (V.h + 60) / s.h; G.at(s, V.x - 30 - s.x0 * zx, V.y - 30 - s.y0 * zy, zx, zy, 0, al, 0, add, tint); };
   function lights() { const L = LIGHTS[place]; for (let i = 0; i < L.flames.length; i++) { const [x, y, z] = L.flames[i], w = Math.sin(t * 8 + i * 2) + Math.sin(t * 13.7 + i) * .6; G.at(S['flame' + [0, 1, 2, 1][Math.floor(t * 9 + i * 1.7) % 4]], x, y, z, z * (.96 + w * .05)); G.at(S.glow, x, y - 12, 1.15 * z, 1.1 * z, 0, .07 + w * .035, 0, 1); } // der ruhige Teil des Scheins ist schon in den Raum gemalt
