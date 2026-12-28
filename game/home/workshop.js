@@ -31,6 +31,9 @@ export const KNOT = { period:1.500, goal:.72, hit:.085 }; // Ring schrumpft in 1
 export const knotHit = t => Math.abs((t / KNOT.period) % 1 - KNOT.goal) <= KNOT.hit;
 export function knot(st, piece, t) { if (!piece || piece.done) return false; piece.done = true; if (!knotHit(t)) return false; st.coins += piece.extra; st.stats.earned += piece.extra; return piece.won = true; }
 export const nextRecipe = best => { const r = RECIPES.find(r => r[0] > best + 1); return r && { floor:r[0], name:r[1], need:r[2] }; };
+// Die Erklärung zu den Winks fehlt noch, bis sie einmal lange genug zu sehen war. Wer schon viele Nächte spielt, kennt sie
+export const owesWinks = st => !st.seen.winks && st.nights <= 10 && st.stats.earned > 0;
+export const READ = 2500;
 export const winks = x => short(x) + (Math.floor(x) === 1 ? ' Wink' : ' Winks');
 export const level = (st, id) => st.q[id] || 0;
 export const visible = (st, n) => BUILT.has(n.id) && n.req.every(r => level(st, r) || !BUILT.has(r)) && (open(n, st.best) || n.floor <= st.best + 3);

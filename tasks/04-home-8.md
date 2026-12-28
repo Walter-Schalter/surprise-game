@@ -37,3 +37,7 @@ Nichts davon verändert Kampfwerte oder setzt je etwas zurück. Alles hinter `WO
 - `st.dream` gehört dem Traumbau. Die Traumbestellungen heißen deshalb `st.visions`.
 - Geprüft bei 1280×720, 915×412 und 740×360: kein Rollen, nichts läuft über. In der Nacht kamen genau die gewählten Frets.
 - **Wunsch an Chat 02:** `art/view.js` nimmt das Zimmer aus der Ebene (`roomOf(N.floor)`, `roomOf(e.floor)`). Bei einem gebauten Traum muss es aus `N.env` kommen, sonst ändert sich nur die Weltregel und nicht das Bild. Für Welt 5 fehlen dort noch Zimmer und `LIGHTS`, eine Nacht ab Ebene 101 bricht deshalb beim Zeichnen ab.
+
+## Nachtrag: Winks-Erklärung (T3 aus Prüfrunde 4)
+- [x] `st.seen.winks` wird erst gesetzt, wenn der Zettel 2,5 s zu sehen war. Wer die Werkstatt vorher verlässt, bekommt ihn auf der Decke, sonst in der nächsten Werkstatt. Nur bis zur zehnten Nacht, damit alte Stände ihn nicht mehr sehen.
+- Geprüft im Browser bei 915×412 (ganzer Ablauf) und 740×360 (Ansicht).
