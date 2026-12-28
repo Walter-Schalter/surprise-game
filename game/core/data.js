@@ -152,7 +152,7 @@ f26|Fluffier Frets XI|F|124|12|1.6|0|f25|xfluff:.15|Z|+15 % Beute pro Fret
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
 export const PRICE = {"0":9,"5":100,"10":1100,"15":250000,"20":15000000,"25":1200000000,"35":430000000000,"45":42000000000000,"50":2900000000000000,"60":100000000000000000,"75":2.5e+21,"90":6e+27,"100":1.2e+31,"110":2e+34,"125":1.4e+39};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
-export const HP = {"1":5,"3":8,"5":13,"10":230,"15":4200,"20":56000,"25":190000,"35":3100000,"45":28000000,"50":85000000,"60":2900000000,"75":2300000000000,"90":290000000000000,"100":4500000000000000,"110":72000000000000000,"125":4600000000000000000};
+export const HP = {"1":5,"3":8,"5":13,"10":230,"15":4200,"20":56000,"25":190000,"35":3100000,"45":28000000,"50":85000000,"60":2900000000,"75":2300000000000,"90":290000000000000,"100":4500000000000000,"110":260000000000000000,"125":110000000000000000000};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 // Nötige Frets fürs Mauseloch, Andrang (Vielfaches von M.spawn) und Gedränge. Lieber viele, die schnell platzen, als wenige zähe.

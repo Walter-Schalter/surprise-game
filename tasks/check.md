@@ -335,3 +335,13 @@ Gesehen: Die Spalte reicht über die ganze Höhe, das unterste Feld ist halb abg
 ### Nicht geprüft
 
 Echtes Handy, iPhone, Ton, Spielgefühl. Die hohen Ebenen wurden erreicht, indem ein Stand von Ebene 57 im Test angehoben wurde. First-Filling-Karten und Rezeptkarten der hohen Welten erschienen im Testlauf nicht. Der Wandteppich nach weiteren 25 echten Ebenen. Gruppenwechsel nur 130→131 und 140→141.
+
+## Auftrag Runde 6: Endabnahme
+Stand: Hauptzweig, mit `?worlds=5` und `TTD_WORLDS=5`. Inhalte nur für Entwickler, dem Besitzer nichts verraten.
+1. **Als neuer Spieler** die ersten 30 Minuten auf 915×412 mit Berührungen: verständlich, nichts verdeckt, kein toter Moment? Dasselbe kurz am PC (1280×720, Tastatur und Maus) und im Hochformat (Hinweis zum Drehen?).
+2. **Alle Funde der Runden 1 bis 5** noch einmal kurz nachsehen: wirklich behoben?
+3. **Neu seit Runde 5:** `e.doomed` und Warnpfeile fair? Flicken alle vier Ebenen ab 68, drei neue ab 121 (Bild, Text, Lage auf der Decke). Overcrowded, Full House, Restless Night: Text gleich Wirkung. Traumbestellung als Zettel.
+4. **Dauerlauf:** Automat im Browser 20 Minuten am Stück über mehrere Nächte: Seitenfehler, Speicher wächst, Bilder je Sekunde fallen ab?
+5. **Speichern:** Neuladen in der Nacht, in der Werkstatt, mitten im Verkauf. Nichts geht verloren, nichts wird doppelt gutgeschrieben.
+6. **Zahlen:** Kaufen, Auftrennen, Übertragen bei sehr großen Werten (über 1e40) auf Ebene 200 und 400: keine NaN, keine Unendlichkeit, lesbare Anzeige.
+Nur prüfen, nichts ändern. Bericht darunter als „Runde 6“, die fünf wichtigsten Funde melden.
