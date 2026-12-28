@@ -3,6 +3,15 @@
 Stand: 28.12.2026. Neues Feedback kommt nach oben und geht immer vor.
 
 ## Feedback
+- 28.12.2026, **erstes Ausprobieren (gilt vor allem Älteren):**
+  - **Es fehlt ein eigener, begehbarer Ort.** Wie im Vorbild will der Besitzer dort von links nach rechts laufen, selbst herstellen und seine Kisten verkaufen. Bisher gibt es nur Decke, Startbildschirm und Dungeon; die Werkstatt ist „ein ganz normaler Bildschirm“, man muss nichts tun. Das geht am gewünschten Spielprinzip vorbei.
+  - Spielgefühl „okay“. Gewünscht: ein sichtbarer **Kegel vor der Figur**, der die Reichweite zeigt. Er **schlägt ständig automatisch**, man muss sich passend dazu bewegen (Timing).
+  - **Gegnerangriffe sind nicht zu erkennen**, man wird getroffen und weiß nicht warum.
+  - **Die Karte ist zu groß für die Figur.** Sammeln sich Gegner unten rechts, schafft man es nicht dorthin und noch zur nächsten Ebene.
+  - **9 Gegner bis zur nächsten Ebene sind deutlich zu wenig.** Die Zahl soll steigen, und Flicken sollen schneller in die nächste Ebene bringen: am Anfang immer hart, zum Ende hin immer leichter.
+  - Verständnis in Ordnung, aber bei einigen Flicken waren Bedeutung und Nutzen unklar.
+  - Die Designs des Vorbilds sind deutlich besser, auch bei Größenverhältnissen und Details. Es soll **handgemacht** wirken.
+  - Ablauf: Erst schaut sich ein Agent einen kompletten Durchlauf von Chef Knight genau an und macht Notizen, **danach** wird das Spiel überarbeitet.
 - 28.12.2026, Held: **Gegner sind süß und bleiben.** Der bisherige Held gefällt nicht. Von vier Vorschlägen (`art-probe/heroes.png`) gefällt **A, der Schlummerschatten** (Gesicht im Schatten der Mütze, leuchtende Augen). Aus sechs Varianten (`art-probe/shades.png`) ist **Nummer 6, der müde Wanderer**, gewählt („all the way“). Nur die Mütze passte nicht; drei neue Mützen in `art-probe/nod.png`, davon ist **6a „okay“** und gilt. Um die Designs soll sich später ein eigener Chat noch genauer kümmern.
 - 28.12.2026, Antworten (eingearbeitet):
   - Ein unfassbar riesiger Skilltree, der immer Neuerungen bringt. Nach 5 Welten vielleicht eine neue Dimension mit anderem Setting, aber erst später.
