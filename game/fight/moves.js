@@ -31,7 +31,7 @@ export const period = N => 1 / (M.aspd * N.S.aspd * (N.S.twin || N.form === 'twi
 // Zählt Treffer zur Serie und hält das Bild ganz kurz an
 export function landed(N, c, stop) {
   if (!c) return;
-  const was = N.combo; N.combo += c; N.comboT = HITS.keep; freeze(N, stop);
+  const was = N.combo; N.combo += c; if (N.combo > N.comboTop) N.comboTop = N.combo; N.comboT = HITS.keep; freeze(N, stop);
   for (const m of HITS.miles) if (was < m && N.combo >= m) N.ev.push({ k:'combo', n:m, x:N.nod.x, y:N.nod.y - 80 });
   if (N.S.yawn && Math.floor(was / YAWN.every) < Math.floor(N.combo / YAWN.every)) yawn(N); }
 export function freeze(N, s) { const t = Math.min(s, N.bank); if (t >= STOP.min && t > N.stop) { N.bank -= t - Math.max(0, N.stop); N.stop = t; } }

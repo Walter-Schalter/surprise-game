@@ -64,7 +64,7 @@ function steer(N, e, dx, dy, d) {
   const lead = e.pack && N.foes.find(o => o.id === e.pack && !o.dead);
   if (lead) { const lx = lead.x - e.x, ly = lead.y - e.y, q = Math.hypot(lx, ly) || 1; if (q > 58) { e.ax = lx / q; e.ay = ly / q * .7; e.turn = e.c + .35; } else { e.ax = lead.ax; e.ay = lead.ay; e.turn = e.c + .3 + R() * .4; } return; }
   e.pack = 0;
-  const near = d < I.near * 2.2 && R() < N.nerve * CALM.hunt; let a = near || e.k === 'button' && R() < .7 ? Math.atan2(dy, dx) + (R() - .5) * (e.k === 'button' ? .6 : 1.2) : R() * 6.283; if (!near && calm(N, e)) a = inward(e, a); e.ax = Math.cos(a); e.ay = Math.sin(a) * .7; }
+  const near = d < I.near * 2.2 && R() < N.nerve * CALM.hunt; let a = near || e.k === 'button' && R() < .7 ? Math.atan2(dy, dx) + (R() - .5) * (e.k === 'button' ? .6 : 1.2) : R() * 6.283; if (!near && calm(N, e)) { a = inward(e, a); if (N.moon && R() < .75) a = Math.atan2((N.moon.y - e.y) * 1.4, N.moon.x - e.x) + (a % 1 - .5) * 1.2; } /* sie baden gern im Mondlicht */ e.ax = Math.cos(a); e.ay = Math.sin(a) * .7; }
 
 function walk(N, e, dt, dx, dy, d) {
   const I = INFO[e.k]; if (e.c > e.turn && e.k !== 'cogling') steer(N, e, dx, dy, d);
@@ -95,9 +95,11 @@ function walk(N, e, dt, dx, dy, d) {
   if (N.tw.border || N.tw.backwards || N.tw.copycat) { pace = ruleWalk(N, e, ax, ay, pace, dx, dy, d); ax = N.wx; ay = N.wy; } // Traumregeln, die das Laufen ändern
   // n11: seltene Frets laufen weg und verschwinden nach einer Weile wieder
   if (e.rare || e.gold) { if (d < 260) { ax = -dx / d; ay = -dy / d; } pace = 1.5; }
+  // Goldener Ausreißer: flitzt vor Nod davon und biegt vor der Wand ab, statt in der Ecke zu hängen
+  if (e.treat === 'gold') { const wx = e.x < ARENA.x0 + 100 ? 1 : e.x > ARENA.x1 - 100 ? -1 : 0, wy = e.y < ARENA.y0 + 70 ? 1 : e.y > ARENA.y1 - 70 ? -1 : 0, x = ax + wx * 1.5, y = ay + wy * 1.5, q = Math.hypot(x, y) || 1; ax = x / q; ay = y / q; pace = d < 190 ? 2.4 : 1.6; }
   // n8: Wachen eilen zur Truhe
   if (e.guard && N.chest?.on) { const cx = N.chest.x - e.x, cy = N.chest.y - e.y, q = Math.hypot(cx, cy); if (q > 150) { ax = cx / q; ay = cy / q; pace = 2.2; } else e.guard = false; }
-  if (!(e.k === 'ropeworm' && e.hold) && e.k !== 'clockmoth') { const slow = calm(N, e); if (slow) { if (e.x < ARENA.x0 + 46 && ax < 0 || e.x > ARENA.x1 - 46 && ax > 0) { ax = -ax; e.ax = -e.ax; } if (e.y < ARENA.y0 + 36 && ay < 0 || e.y > ARENA.y1 - 36 && ay > 0) { ay = -ay; e.ay = -e.ay; } } /* an der Wand kehren sie um */ const v = I.v * pace * (slow ? CALM.pace : 1); e.vx += (ax * v - e.vx) * 6 * dt; e.vy += (ay * v - e.vy) * 6 * dt; }
+  if (!(e.k === 'ropeworm' && e.hold) && e.k !== 'clockmoth') { const slow = calm(N, e); if (slow && N.moon) pace *= 1.35; if (slow) { if (e.x < ARENA.x0 + 46 && ax < 0 || e.x > ARENA.x1 - 46 && ax > 0) { ax = -ax; e.ax = -e.ax; } if (e.y < ARENA.y0 + 36 && ay < 0 || e.y > ARENA.y1 - 36 && ay > 0) { ay = -ay; e.ay = -e.ay; } } /* an der Wand kehren sie um */ const v = I.v * pace * (slow ? CALM.pace : 1); e.vx += (ax * v - e.vx) * 6 * dt; e.vy += (ay * v - e.vy) * 6 * dt; }
   if (e.k === 'button') { if (e.faceT <= 0 && Math.abs(dx) > 8 && Math.sign(dx) !== e.f) { e.f = Math.sign(dx); e.faceT = ARMOR.turn; } } // dreht sich träge
   else if (Math.abs(e.vx) > 6) e.f = Math.sign(e.vx);
   // Downling: weicht dem Ausholen aus

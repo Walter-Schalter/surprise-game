@@ -45,12 +45,12 @@ export function parade(N, make) {
   for (let i = 0; i < PARADE.count; i++) { const x = (f > 0 ? ARENA.x0 : ARENA.x1) - f * (20 + i * 30), e = make(N, kinds[i % kinds.length], x, y + (i % 2 ? 26 : -26)); Object.assign(e, { par:true, f, hp:e.hp * PARADE.hp, max:e.max * PARADE.hp, born:1 }); }
   N.ev.push({ k:'parade', x:f > 0 ? ARENA.x0 : ARENA.x1, y, dir:f }); }
 // Besonderheit „Parade“: einer nach dem anderen kommt aus der einen Wand und verschwindet in der anderen
-export function column(N, make, dt) {
-  const q = N.file; if (!q || (q.t -= dt) > 0) return;
+export function column(N, make, dt, q = N.file, count = SPECIAL.parade.count) {
+  if (!q || (q.t -= dt) > 0) return;
   q.t += SPECIAL.parade.step; const x = q.f > 0 ? ARENA.x0 : ARENA.x1, kinds = N.mix.map(m => m[0]), e = make(N, kinds[q.n % kinds.length], x, q.y + (q.n % 2 ? 26 : -26));
   Object.assign(e, { par:true, inside:true, f:q.f, hp:e.hp * PARADE.hp, max:e.max * PARADE.hp });
   if (!q.n) N.ev.push({ k:'parade', x, y:q.y, dir:q.f });
-  if (++q.n >= SPECIAL.parade.count) N.file = null; }
+  if (++q.n >= count && q === N.file) N.file = null; }
 // Ein Fret im Zug läuft einfach geradeaus. false = er ist drüben wieder draußen
 export function march(e, dt) { e.vx += (e.f * PARADE.speed - e.vx) * 6 * dt; e.vy *= .9; e.x += (e.vx + e.kx) * dt; e.y += (e.vy + e.ky) * dt; e.kx *= .88; e.ky *= .88;
   if (!e.inside) return e.f > 0 ? e.x < ARENA.x1 + 40 : e.x > ARENA.x0 - 40;

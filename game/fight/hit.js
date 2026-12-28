@@ -1,5 +1,6 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
 import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt, PILLOW, level, hushRing } from './pillow.js'; import { soot, sooted, ding, SOOT, UNRAVEL, top } from './world5.js'; import { rouse, BACK, NAP, FLOAT } from './rules.js'; import { set } from './late.js'; import { roll } from './keepsakes.js'; import { SPECIAL } from './special.js'; import { HUGE, FLING, BONUS } from './twists.js'; import { scatter, HEAP } from './world4.js';
+import { spill, moonlit, TREAT } from './treats.js';
 // Der ganze Raum passt ins Bild, quer in knapp 4 s. Die Luke liegt in der Mitte, die Truhe daneben
 export const ARENA = { x0:176, x1:1104, y0:262, y1:686 }, HOLE = { x:640, y:455, r:44, stand:.45 }, CHEST = { x:772, y:392 };
 export const LUCKY_MORE = .25;                          // f11: Knöpfe fallen je Stufe 25 % öfter
@@ -32,6 +33,7 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   const keen = set(N, e); if (keen) { push = 0; if (dmg >= e.hp * .999) { dmg = e.hp * .999; if (!e.doomed) { e.doomed = true; e.whumped = whump; N.kills++; } N.ev.push({ k:'ward', x:e.x, y:e.y - 30 * e.z }); } }
   const napping = e.nap && e.sleep > 0; if (napping) dmg *= NAP.dmg;
   if (N.tw.backwards && push > 0) { const qx = N.nod.x - e.x, qy = N.nod.y - e.y, q = Math.hypot(qx, qy) || 1; dx = qx / q; dy = qy / q; push *= BACK.pull; } // Backwards Day: jeder Treffer zieht heran
+  if (e.treat === 'gold') { dmg = 1; if (e.hp > 1) spill(N, e, N.treat.pot * TREAT.gold.drops); } // immer genau drei Treffer, jeder wirft Beute ab
   e.hp -= dmg; e.hit = 1; const w = push * N.tw.push * INFO[e.k].light / (e.strong ? 2.6 : 1); e.kx += dx * w; e.ky += dy * w;
   // Everything Bounces: wer getroffen wird, fliegt los, prallt ab und rammt andere (Gerammte fliegen nicht weiter, sonst endet das nie)
   if (N.tw.bounce && src !== 'fly' && push > 0) { e.cork = Math.max(e.cork, FLING.cork); e.fly = Math.max(e.fly, FLING.time); e.flyDmg = Math.max(e.flyDmg, dmg * FLING.dmg); e.flown = new Set([e.id]); }
@@ -54,8 +56,11 @@ export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
   whump ||= !!e.whumped; e.dead = true; const S = N.S, I = INFO[e.k], from = N.loot.length; if (!e.doomed) N.kills++; N.killsAll++; // doomed zählt für die Ebene schon beim entscheidenden Treffer
   if (S.unravel && ++N.unravelN >= UNRAVEL.need - UNRAVEL.less * (S.unravel - 1)) { N.unravelN = 0; N.unravelDue = true; }
   // s6 Overslept: ab dem 3. Snooze tragen Starke mit Glück doppelt
-  const n = chance(N, worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.gold ? e.worth || GOLD.loot : 1) * (N.special === 'Quiet Night' ? SPECIAL.quiet.loot : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * N.tw.loot * (e.huge ? HUGE.loot / 6 : 1) * N.hard.loot);
+  const lit = moonlit(N, e.x, e.y), n = (lit ? 2 : 1) * chance(N, e.treat ? e.pot : worth(N, I.n) * (e.strong ? 6 : 1) * (e.par ? 2 : 1) * (e.rare ? 8 : 1) * (e.gold ? e.worth || GOLD.loot : 1) * (N.special === 'Quiet Night' ? SPECIAL.quiet.loot : 1) * (e.k === 'sock' ? N.odd.sockLoot : 1) * N.tw.loot * (e.huge ? HUGE.loot / 6 : 1) * N.hard.loot);
   N.ev.push({ k:'pop', x:e.x, y:e.y, kind:e.k, strong:e.strong, z:e.z, dx, dy });
+  if (lit) { N.treat.done = true; N.ev.push({ k:'moonpop', x:e.x, y:e.y - 24 }); }
+  if (e.treat === 'gold' || e.treat === 'giant' || e.treat === 'parade') { if (e.treat !== 'parade' || !N.treat.done) N.ev.push({ k:'treatDone', kind:e.treat, x:e.x, y:e.y - 30 }); N.treat.done = true; }
+  if (e.treat === 'giant') N.split = e; // zerfällt gleich (treats)
   if (S.lucky && N.rnd() < LUCKY.chance * S.lucky * (1 + LUCKY_MORE * S.buttons)) { const l = drop(N, e.x, e.y, I.mat, n * LUCKY.times, dx, { lucky:true }); N.ev.push({ k:'lucky', x:e.x, y:e.y - 20, m:I.mat, n:l.n }); }
   else { const pieces = Math.min(n, e.gold ? GOLD.pieces : e.strong ? 9 : 4); for (let i = 0; i < pieces; i++) drop(N, e.x, e.y, I.mat, Math.floor(n / pieces) + (i < n % pieces ? 1 : 0), dx); }
   if (e.strong && N.rnd() < Math.min(1, M.strong * S.bead * BIG.bead ** S.big * N.odd.bead)) drop(N, e.x, e.y, 'bead', 1, dx);

@@ -100,6 +100,16 @@ export function createSound(set) {
     snag:k => { tone(vary(330), 520, .12, .1 * k, { type:'triangle', atk:.004 }); hush(vary(2200, .2), 1200, .08, .08 * k, { type:'bandpass', q:2 }); },
     string:() => { chord(659, [0, 7, 12], .09, .11, 1); },
     gold:k => { chord(1175, [0, 7, 12, 19], .05, .05 * k, .8); },
+    // Überraschungen: jede hat ihren eigenen Auftritt
+    treat_gold:() => { [0, 4, 7, 12, 7, 12, 16, 19].forEach((s, i) => chime(784 * 2 ** (s / 12), .085, .35, i * .07, .5)); hush(5000, 8000, .5, .05, { type:'highpass', atk:.2 }); },
+    treat_moon:() => { for (const [i, s] of [0, 7, 11, 14].entries()) { tone(392 * 2 ** (s / 12), 392 * 2 ** (s / 12), 1.8, .07, { atk:.5, at:i * .18, wet:.7 }); } chime(1568, .05, 1.4, .7, .9); },
+    treat_giant:() => { tone(82, 98, .7, .5, { type:'triangle', atk:.18, wet:.4 }); tone(98, 73, .8, .5, { type:'triangle', atk:.1, at:.55, wet:.4 }); hush(220, 90, 1.2, .24, { atk:.4 }); },
+    treat_rain:() => { for (let i = 0; i < 16; i++) chime(523 * 2 ** (PENTA[i % 5] / 12 + Math.floor(i / 5) * .5), .06, .22, i * .09 + R() * .03, .5); },
+    treat_parade:() => { [0, 0, 7, 4, 7, 12].forEach((s, i) => { tone(330 * 2 ** (s / 12), 330 * 2 ** (s / 12), .18, .13, { type:'triangle', at:i * .14, atk:.012, wet:.3 }); hush(600, 240, .07, .11, { at:i * .14 }); }); },
+    treatDone:() => { chord(523, [0, 7, 12, 16, 19, 24], .06, .11, .9); tone(130, 60, .3, .3, { wet:.3 }); },
+    stompWarn:() => { tone(110, 180, 1.1, .16, { type:'triangle', atk:.7 }); hush(120, 500, 1.1, .12, { type:'bandpass', q:1.4, atk:.8 }); },
+    stomp:() => { tone(75, 28, .55, .85, { atk:.004, wet:.3 }); hush(700, 80, .4, .45, { wet:.3 }); tone(150, 60, .2, .2, { type:'triangle' }); },
+    moonpop:k => { chime(vary(1319, .02), .05 * k, .35, 0, .7); chime(vary(1976, .02), .03 * k, .3, .05, .7); },
     goldpop:() => { chord(523, [0, 4, 7, 12, 16, 19], .05, .14, .8); hush(5000, 2000, .5, .05, { type:'highpass', atk:.05 }); },
     // Welt 3 und ihre Flicken
     tidewarn:() => { for (let i = 0; i < 3; i++) chime(vary(587 - i * 88, .01), .07, .5, i * .5, .6); hush(300, 900, 1.8, .07, { atk:1.2, wet:.3 }); },
@@ -165,7 +175,7 @@ export function createSound(set) {
     buy:k => { chord(349, [0, 7, 12], .07, .14 * k, .45); hush(1400, 400, .12, .08 * k); },
     no:k => { tone(175, 140, .18, .16 * k, { type:'triangle', atk:.02 }); },
     tap:k => { tone(vary(480, .04), 360, .06, .18 * k, { type:'triangle', atk:.003 }); } };
-  const GAP = { flit:.14, chime:.09, ding:.18, soot:.2, sootaway:.15, silk:.12, fort:.3, twang:.2, thud:.08, pop:.035, pick:.035, smack:.04, tell:.12, swing:.06, rush:.1, wrap:.08, clank:.08, thread:.12, bounce:.1, flutter:.12, coin:.04, dust:.1, puff:.12, land:.1, boing:.1, wax:.15, popcorn:.08, stick:.12, inner:.08, wipe:.1, aftershock:.08, rare:.3, gone:.15, snag:.1, gold:.3, split:.3, splash:.12, squirt:.08, ward:.15, flip:.1, plane:.08, chalkburst:.08, map:.3, hide:.2, creak:.6, swinghit:.2, scatter:.15, chute:.2, swat:.06, snap:.1, plop:.08, hopland:.08, whirl:.25, backswing:.07, echo:.1, bubble:.2 };
+  const GAP = { moonpop:.09, flit:.14, chime:.09, ding:.18, soot:.2, sootaway:.15, silk:.12, fort:.3, twang:.2, thud:.08, pop:.035, pick:.035, smack:.04, tell:.12, swing:.06, rush:.1, wrap:.08, clank:.08, thread:.12, bounce:.1, flutter:.12, coin:.04, dust:.1, puff:.12, land:.1, boing:.1, wax:.15, popcorn:.08, stick:.12, inner:.08, wipe:.1, aftershock:.08, rare:.3, gone:.15, snag:.1, gold:.3, split:.3, splash:.12, squirt:.08, ward:.15, flip:.1, plane:.08, chalkburst:.08, map:.3, hide:.2, creak:.6, swinghit:.2, scatter:.15, chute:.2, swat:.06, snap:.1, plop:.08, hopland:.08, whirl:.25, backswing:.07, echo:.1, bubble:.2 };
   S.names = Object.keys(T);
   S.play = (k, v = 1) => { if (!S.ready || !T[k] || !(set.sound > 0) || ac.state !== 'running') return; const n = ac.currentTime; if (n - (last[k] ?? -9) < (GAP[k] || 0)) return; last[k] = n; T[k](v); };
 
@@ -190,5 +200,6 @@ export function createSound(set) {
     else if (e.k === 'combo') S.play('combo', e.n >= 50 ? 1.5 : e.n >= 25 ? 1.25 : 1);
     else if (e.k === 'wind') { S.tempo(e.on ? 1.3 : 1); if (e.on) S.play('windUp'); }
     else if (e.k === 'glide') { if (e.on) S.play('glide'); }
+    else if (e.k === 'treat') S.play('treat_' + e.kind);
     else { if (e.k === 'alarm') S.tempo(1); S.play(e.k); } } };
   return S; }
