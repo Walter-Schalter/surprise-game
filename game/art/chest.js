@@ -21,9 +21,11 @@ export function bakeChest(a) { for (const r of [0, 1]) { a('cbase' + r, -62, -48
   a('slit', -60, -12, 120, 24, c => { const g = c.createRadialGradient(0, 0, 2, 0, 0, 58); g.addColorStop(0, 'rgba(255,240,190,1)'); g.addColorStop(.6, 'rgba(255,214,130,.8)'); g.addColorStop(1, 'rgba(255,190,100,0)'); c.fillStyle = g; c.fill(el(0, 0, 57, 9)); });
   a('beam', -70, -150, 140, 152, c => { const g = c.createLinearGradient(0, -148, 0, 0); g.addColorStop(0, 'rgba(255,226,150,0)'); g.addColorStop(1, 'rgba(255,226,150,.8)'); c.fillStyle = g; for (const [x0, x1, u0, u1] of [[-46, -26, -66, -44], [-20, 6, -30, 2], [12, 30, 16, 44], [36, 48, 52, 68]]) c.fill(P(`M${x0} 0H${x1}L${u1}-148H${u0}Z`)); }); }
 const OPEN = 2.6; // so lange bleibt die offene Truhe stehen
-export function createChest(G) { let open = null, wake = 0, royal = false;
-  return { get open() { return open; }, get royal() { return royal; }, reset() { open = null; }, opened(e, fine) { open = { x:e.x, y:e.y, a:0, r:+!!fine }; }, update(dt) { wake = Math.max(0, wake - dt); if (open && (open.a += dt) > OPEN) open = null; }, woke() { wake = .6; },
-    draw(o, S, t) { const r = +!!o.royal, z = r ? 1.14 : 1.02, on = o.on, hit = o.hit || 0; royal = !!o.royal; G.at(S.shadow, o.x, o.y + 3, 1.85 * z, 1.7 * z);
+// Der Kampf erkennt Prunktruhen am größeren Inhalt (rich über 1)
+export const royal = b => !!b.royal || b.rich > 1;
+export function createChest(G) { let open = null, wake = 0, fine = false;
+  return { get open() { return open; }, get royal() { return fine; }, reset() { open = null; }, opened(e, grand) { open = { x:e.x, y:e.y, a:0, r:+!!grand }; }, update(dt) { wake = Math.max(0, wake - dt); if (open && (open.a += dt) > OPEN) open = null; }, woke() { wake = .6; },
+    draw(o, S, t) { const r = +royal(o), z = r ? 1.14 : 1.02, on = o.on, hit = o.hit || 0; fine = royal(o); G.at(S.shadow, o.x, o.y + 3, 1.85 * z, 1.7 * z);
       if (!on) { const br = Math.sin(t * 1.3) * .012, dim = 0xa89aa6; G.push(o.x, o.y, z * (1 - br), z * (1 + br)); G.spr(S['cbase' + r], 1, 0, 0, dim); G.at(S['clid' + r], 0, -39 - Math.max(0, br) * 60, 1, 1, 0, 1, 0, 0, dim); G.pop(); for (let i = 0; i < 2; i++) { const u = (t * .28 + i * .5) % 1; G.at(S.zed, o.x + 34 + u * 24, o.y - 78 * z - u * 34, .6 + u * .5, undefined, .12, Math.sin(u * PI) * .8); } return; }
       // wach: der Deckel klappert, Licht quillt heraus, bei jedem Treffer springt er höher. Fast leer wird sie immer unruhiger.
       const low = 1 - cl(o.hp / o.max), f = 13 + low * 12, beat = Math.max(0, Math.sin(t * f) * Math.sin(t * 2.6 + .6)), gap = 2 + beat * (6 + low * 7) + hit * 13 + (wake > 0 ? Math.sin(wake / .6 * PI) * 26 : 0), sh = Math.sin(t * 31) * (hit * 3 + low * 1.2), sq = 1 - hit * .13 + beat * .025;

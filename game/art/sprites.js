@@ -1,11 +1,11 @@
 // Alles, was einmal gezeichnet und dann nur bewegt wird.
-import { part, el, cloud, ink, GLYPH, P } from './pen.js'; import { nod, pillowBent, FABRIC, CAP_BENDS, CAPE, PILLOW, LOOKS, WAVES } from './nod.js'; import { FRETS, FACES, bead } from './frets.js'; import { bakeProps } from './props.js'; import { bakeChest } from './chest.js'; import { createAtlas } from '../core/gl.js';
+import { part, el, cloud, ink, GLYPH, P } from './pen.js'; import { nod, pillowBent, FABRIC, CAP_BENDS, CAPE, PILLOW, LOOKS, WAVES } from './nod.js'; import { FRETS, FACES, bead } from './frets.js'; import { bakeProps } from './props.js'; import { bakeChest } from './chest.js'; import { createAtlas } from '../core/gl.js'; import { MATERIALS } from '../core/data.js';
 export function bakeSprites(K, max) { const A = createAtlas(K, max), a = A.add;
   a('foot', -14, -18, 32, 24, nod.foot); CAPE.forEach((v, i) => a('cape' + i, -60, -60, 120, 68, c => nod.cape(c, v))); for (const l of LOOKS) a('face-' + l, -36, -84, 72, 58, c => nod.face(c, l)); a('scarf', -34, -50, 68, 34, nod.scarf); for (let i = 0; i < WAVES; i++) a('scarf' + i, -56, -22, 68, 48, c => nod.scarfEnd(c, i));
   CAP_BENDS.forEach((b, i) => a('cap' + i, -98, -150, 146, 112, c => nod.cap(c, b))); a('hand', -12, -12, 24, 24, nod.hand); for (const f of Object.keys(FABRIC)) PILLOW.forEach((b, i) => a('pillow-' + f + i, -16, -44, 96, 90, c => pillowBent(c, f, b)));
-  for (const [k, F] of Object.entries(FRETS)) { for (let s = 0; s < 5; s++) a(`${k}-b${s}`, -44, -82, 84, 88, c => F.body(c, s)); for (const l of FACES) a(`${k}-${l}`, -14, -72, 58, 70, c => F.face(c, l)); a(k + '-f', -14, -16, 30, 24, F.foot); a(k + '-boss', -44, -100, 84, 78, F.boss); }
+  for (const [k, F] of Object.entries(FRETS).slice(0, MATERIALS.length)) { for (let s = 0; s < 5; s++) a(`${k}-b${s}`, -44, -82, 84, 88, c => F.body(c, s)); for (const l of FACES) a(`${k}-${l}`, -14, -72, 58, 70, c => F.face(c, l)); a(k + '-f', -14, -16, 30, 24, F.foot); a(k + '-boss', -44, -100, 88, 110, F.boss); if (F.dress) a(k + '-dress', -40, -100, 80, 106, F.dress); if (F.bits) for (const [n, [x, y, w, h, fn]] of Object.entries(F.bits)) a(n, x, y, w, h, fn); }
   a('ear', -13, -34, 26, 44, FRETS.bunny.ear); a('wing', -30, -12, 42, 32, FRETS.down.wing); a('needles', -46, -82, 92, 50, FRETS.wool.back); a('tail', -6, -6, 52, 24, FRETS.wool.tail); for (let s = 0; s < 5; s++) a('yarn' + s, -28, -28, 56, 56, c => FRETS.wool.yarn(c, s));
-  const LOOT = { Fluff:'bunny', Sock:'sock', Wool:'wool', Feather:'down', Button:'button' }; for (const [m, k] of Object.entries(LOOT)) a('loot-' + m, -20, -20, 40, 40, FRETS[k].loot); a('loot-bead', -14, -14, 28, 28, bead);
+  for (const [m, , , k] of MATERIALS) a('loot-' + m, -20, -20, 40, 40, FRETS[k].loot); a('loot-bead', -14, -14, 28, 28, bead);
   bakeChest(a);
   // Effekte
   a('shadow', -40, -14, 80, 28, c => { c.fillStyle = 'rgba(16,8,16,.42)'; c.fill(el(0, 0, 36, 11)); });
