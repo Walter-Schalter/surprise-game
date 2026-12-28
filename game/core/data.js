@@ -152,6 +152,9 @@ export const PRICE = {"0":9,"5":100,"10":1300,"15":130000,"20":3200000,"25":2100
 export const HP = {"1":5,"3":8,"5":13,"10":230,"15":3900,"20":29000,"25":130000,"35":15000000,"45":130000000,"55":900000000,"65":7800000000,"75":73000000000,"85":1900000000000,"95":71000000000000,"105":550000000000000,"115":7900000000000000,"125":79000000000000000};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
+// Nötige Frets fürs Mauseloch, Andrang (Vielfaches von M.spawn) und Gedränge. Lieber viele, die schnell platzen, als wenige zähe.
+export const QUOTA = { 1:6, 5:12, 10:26, 15:52, 20:84, 25:115, 50:190, 125:320 }, quotaAt = f => curve(QUOTA, Math.min(f, 125));
+export const crowd = f => Math.min(3.2, 1 + .055 * (f - 1)), capAt = f => Math.min(95, 11 + f * 3.2);
 export const nice = x => { if (x < 10) return Math.max(1, Math.round(x)); const p = 10 ** (Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };
 export const cost = (n, lvl) => n.moon ? 0 : nice(at(n.floor) * (n.mark === 'S' ? 1.6 : 1) * n.g ** lvl);
 export const open = (n, best) => best >= n.floor;
@@ -161,7 +164,8 @@ export const beadCost = (n, lvl) => n.moon ? Math.ceil(10 * 1.25 ** lvl) : n.bea
 export const M = { sleep:20, val:1, lootG:1.1, priceG:1.18, spawn:2.6, reach:.95, dmg:4, aspd:2.2, craft:6, maxNight:60, quota:6, quotaG:1.5, quotaMax:75, strong:.22, last:125 };
 // Rezepte von Welt 1: ab Ebene | Name | Zutaten. Jede Zutat stammt von den Frets, die es bis dahin gibt.
 // Gebaute Welten. Erst erhöhen, wenn Frets, Räume und Wirkungen der Welt fertig sind.
-export const WORLDS = 1;
+// Zum Entwickeln umschaltbar: TTD_WORLDS=2 vor node, ?worlds=2 im Browser.
+export const WORLDS = +(globalThis.process?.env?.TTD_WORLDS || new URLSearchParams(globalThis.location?.search).get('worlds') || 1);
 // Material | Fret | ab Ebene | Kennung des Frets in fight/ und art/
 const ALL_MATERIALS = [['Fluff', 'Dust Bunny', 1, 'bunny'], ['Sock', 'Sockling', 6, 'sock'], ['Wool', 'Woolly', 11, 'wool'], ['Feather', 'Downling', 16, 'down'], ['Button', 'Buttonbug', 21, 'button'],
   ['Linen', 'Towelin', 26, 'towelin'], ['Popcorn', 'Popper', 31, 'popper'], ['Lavender', 'Lavendling', 36, 'lavendling'], ['Cork', 'Corky', 41, 'corky'], ['Beeswax', 'Waxbee', 46, 'waxbee']];
