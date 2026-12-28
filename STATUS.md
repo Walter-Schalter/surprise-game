@@ -11,7 +11,7 @@ Stand 28.12.2026
 - [x] Späte Ebenen: mehr Gefahr, ruhigere Bilder, faire Warnungen
 - [ ] Endabnahme durch den Prüfer über alle Welten
 
-Stand im privaten Link: Commit `86bdd2d` (Welt 1 und 2)
+Stand im privaten Link: Commit `c770fa0` (Welt 1 bis 3)
 
 **Regeln für alle Bau-Chats:** `game/README.md` und `tasks/README.md`.
 
