@@ -69,27 +69,46 @@ d12|Snore Shield|D|24|3|1.7|0|d11|+safe:0.1|S|Alle 12/10/8 s verpufft ein Treffe
 f12|Bead String|F|25|3|1.7|0|f4|xbead:0.25|S|Drei Starke in einer Nacht: eine Perle ist sicher
 n8|Royal Chests|N|25|3|1.7|3|n2|xbead:0.3|S|Truhen stehen jede Nacht wieder da: härter, reicher, und Frets eilen zur Verteidigung
 d13|Slipper Skates II|D|26|3|1.6|0|d2|xmove:.08|Z|+8 % Lauftempo
+d30|Attic Slippers|D|27|5|1.35|0|d13|xvalue:.01|S|Nod flitzt 12 % schneller über den Dachboden
 w17|Twin Pillows|W|27|1|1|6|w13|xaspd:0.35|S|Zweites Kissen in der anderen Hand, aus eigenem Material, eigene Füllung
+t30|Armful|T|26|4|1.35|0|t13|xvalue:.01|S|Auf dem Dachboden greift Nod gleich mehrere Kissen oder Stoffe auf einmal
+f30|Loose Change|F|27|6|1.35|0|f12|xvalue:.02|S|Kunden verlieren Winks auf dem Dachboden. Lauf darüber, dann gehören sie dir
 w18|Critical Fluff|W|28|4|1.6|0|w9|xdmg:0.16|Z|WHUMP macht +60 % Schaden
+t31|Tip Jar|T|28|8|1.35|0|t30|xvalue:.05|S|Auf dem Tresen steht ein Trinkgeldglas. Ist alles verkauft, kippst du es aus: +5 % der Einnahmen
 n9|Tangle|N|29|3|1.7|0|n7|xarea:0.13|S|Frets verknoten sich: Schaden springt über den Faden
+t32|Twin Needle|T|29|3|1.4|0|t30|xcraft:.1|S|Die Nähmaschine macht mehrere Kissen gleichzeitig fertig
 w19|Firmer Stuffing IV|W|30|5|1.5|0|w12|xdmg:.25|Z|+25 % Schlagkraft
+n33|Odd Jobs|N|30|3|1.45|0|n8|xbead:.1|S|Jede erledigte Aufgabe bringt eine Mondperle mehr
+t33|Guest Book|T|31|3|1.4|0|t31|xvalue:.02|S|Stammkunden können ein Herz mehr sammeln. Jedes Herz: 5 % mehr Lohn für ihre Wünsche
 f13|Golden Lint|F|31|3|1.7|0|f12|xfluff:0.14|S|1 von 200 Frets ist golden, flieht und platzt in viel Beute
 t14|Neat Stitches IV|T|31|5|1.5|0|t10|xvalue:.15|Z|+15 % Verkaufspreis
 f14|Lost & Found|F|32|1|1|6|f12|xvalue:0.1|S|Ab jetzt lassen starke Frets seltene Fundstücke mit eigener Wirkung fallen
 f15|Fluffier Frets IV|F|32|5|1.5|0|f9|xfluff:.15|Z|+15 % Beute pro Fret
 f16|Moon Thread|F|33|999|1|10|f14|xkeep:0.05|K|+5 % Fundchance für Fundstücke je Stufe, kostet nur Mondperlen
+t41|Smooth Pedal|T|32|5|1.35|0|t32|xcraft:.1|S|Die Nähmaschine surrt: Sie näht 25 % schneller
+t34|Big Backpack|T|33|5|1.35|0|t32|xcraft:.1|S|Der Helfer trägt zwei Kissen mehr und läuft schneller
 t15|Second Machine|T|34|1|1|6|t8|xcraft:0.6,xvalue:0.1|K|Stopfen läuft während der nächsten Nacht weiter
 d14|Deeper Breath III|D|34|4|1.6|0|d7|+time:2|Z|+2 s Schlaf pro Nacht
+f31|Pearl Tea|F|35|3|1.45|0|f30|xbead:.1|S|Jeder fünfte erfüllte Wunsch bringt eine Mondperle extra, später öfter
+t35|Golden Thread|T|36|6|1.35|0|t33|xvalue:.05|S|Jeden Morgen ist ein Kissen aus Goldfaden. Es bringt 5 % der Einnahmen extra
 w20|Quick Wrists III|W|38|4|1.6|0|w11|xaspd:.08|Z|+8 % Schlagtempo
+t40|Regulars II|T|39|2|1.7|0|t33|xvalue:0.1|S|Noch ein Kunde mehr darf sich etwas wünschen
+t42|Dinner Bell|T|37|5|1.35|0|t35|xvalue:.01|S|Ein kleines Glöckchen am Tresen: Kunden greifen 25 % schneller zu
+t36|Second Helper|T|38|1|1|4|t34|xcraft:.2|S|Ein zweiter kleiner Bär zieht ein und trägt mit
 w21|Second Filling|W|40|1|1|8|t9|xdmg:0.35|S|Zwei Kissen ineinander tragen: beide wirken
 n10|Restless Night III|N|40|4|1.6|0|n6|xspawn:.12|Z|+12 % Frets. Ab dem Doppelten lässt jeder mehr Beute fallen
+f32|Best Friends|F|40|5|1.35|0|f31|xvalue:.05|S|Stammkunden mit fünf Herzen erzählen es weiter: Jeder hebt deinen Verkaufspreis um 1 %
 f17|Avalanche|F|42|3|1.7|3|f8|xfluff:0.16|S|Der Beuteball teilt sich und rollt eigene Bahnen
 w22|Firmer Stuffing V|W|42|8|1.5|0|w19|xdmg:.25|Z|+25 % Schlagkraft
 t16|Neat Stitches V|T|43|8|1.5|0|t14|xvalue:.15|Z|+15 % Verkaufspreis
+t37|Night Porter|T|42|1|1|4|t36|xvalue:.01|K|Was beim Schlafengehen noch herumliegt, nähen und verkaufen die Helfer für dich
+t38|Rush Hour|T|43|3|1.4|0|t35|xvalue:.01|S|Liegen viele Kissen auf dem Tresen, kaufen mehrere Kunden auf einmal
 t17|Masterpiece|T|44|3|1.7|4|t16|xvalue:0.12|S|Sehr selten gelingt ein Meisterstück: verkaufen oder dauerhaft als Waffe behalten
 f18|Fluffier Frets V|F|44|8|1.5|0|f15|xfluff:.15|Z|+15 % Beute pro Fret
+n34|Fetch!|N|44|4|1.35|0|n10,f30|xvalue:.02|S|Deine Mitbewohner sammeln verlorene Winks ein. Jeder ist ein Drittel mehr wert
 w23|Long Pillowcase III|W|45|3|1.7|0|w14|xarea:.10|Z|+10 % Schlagfläche
 n11|Rare Breeds|N|46|3|1.7|4|n2|xfluff:0.12|S|Seltene Varianten mit eigenem Verhalten und eigener Beute
+t39|Full Counter|T|46|6|1.35|0|t38|xvalue:.05|S|Bunte Auswahl: Ab der fünften Kissensorte zahlen alle je Sorte 3 % mehr
 w24|Aftershock|W|48|3|1.7|0|w10|xarea:0.12|S|WHUMP-Opfer platzen und treffen Nachbarn
 f19|Finder's Itch|F|50|5|1.6|0|f14|xkeep:0.15|Z|+15 % Fundchance für Fundstücke
 w25|Body Pillow|W|51|1|1|10|w24|xarea:0.35|S|Neues Kissen: lang, langsam, fegt den halben Bildschirm
@@ -144,7 +163,7 @@ t27|Neat Stitches XI|T|120|12|1.6|0|t26|xvalue:.15|Z|+15 % Verkaufspreis
 f26|Fluffier Frets XI|F|124|12|1.6|0|f25|xfluff:.15|Z|+15 % Beute pro Fret
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
-export const PRICE = {"0":9,"5":740,"10":13000,"15":210000,"20":6900000,"25":190000000,"35":64000000000,"45":7500000000000,"50":470000000000000,"60":5100000000000000,"75":470000000000000000000,"90":1.1999999999999999e+27,"100":1.7e+29,"110":2.2000000000000002e+33,"125":1e+38,"150":9.3e+44};
+export const PRICE = {"0":9,"5":740,"10":13000,"15":210000,"20":6900000,"25":190000000,"35":1.28e+11,"45":6e+13,"50":2.82e+15,"60":4e+16,"75":3.8e+21,"90":1.4e+28,"100":2e+30,"110":2.6e+34,"125":1.2e+39,"150":1.1e+46};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
 export const HP = {"1":26,"3":30,"5":48,"10":693.0,"15":9750.0,"20":158000.0,"25":285000.0,"35":9750000.0,"45":30000000.0,"50":615000000.0,"60":1950000000.0,"75":735000000000.0,"90":150000000000000.0,"100":2850000000000000.0,"110":1.2e+18,"125":6.52e+19,"150":4.2e+23};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };

@@ -30,4 +30,5 @@ old|Ruß sieht man darauf nicht, oder?|Schwarz schläft es sich am besten.`.spli
 export const styleOf = who => STYLE[WHO[who]?.style] || STYLE.calm;
 // Jeder erfüllte Wunsch ist ein Herz. Jedes Herz: 5 % mehr, höchstens fünf
 export const HEART = { max:5, pay:.05 };
-export const hearts = (st, who) => Math.min(HEART.max, st.hearts?.[who] || 0);
+export const heartsMax = st => HEART.max + (st.q?.t33 || 0); // Guest Book (t33): je Stufe eins mehr
+export const hearts = (st, who) => Math.min(heartsMax(st), st.hearts?.[who] || 0);

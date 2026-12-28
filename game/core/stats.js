@@ -9,6 +9,7 @@ QUILT.forEach(n => { if (n.mark === 'Z' && /^(Firmer Stuffing|Quick Wrists|Long 
 // Kampf-Flicken (Aufgabe 03)
 'w6 d5 f3 n2 f5 n3 w8 w9 w10 d8 d6 n5 d9 n7 f8 w13 w16 d10 f11 d11 d12 f7'.split(' ').forEach(id => BUILT.add(id));
 'n8 w18 n9 w17 w21 w24 n11 f12 f13 f17'.split(' ').forEach(id => BUILT.add(id)); // Welt 2
+'n33 n34 t40 t41 t42 d30 f30 f31 f32 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39'.split(' ').forEach(id => BUILT.add(id)); // Dachboden ab Ebene 26 (home/attic.js)
 if (WORLDS > 2) 't19'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, Werkstatt
 if (WORLDS > 2) 'w25 w27 w29 w32 d15 d16 s9 n12'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, erst wenn sie offen ist
 if (WORLDS > 3) 't21 t22 t24 f23'.split(' ').forEach(id => BUILT.add(id)); // Welt 4, Werkstatt
@@ -40,10 +41,13 @@ export function derive(q = {}) {
   // Spielgefühl-Flicken: benannte Werte für Kampf und Werkstatt
   s.crit = .08 * (q.w2 || 0); s.wear = q.w3 || 0; s.safe = Math.min(.8, s.safe);
   s.night = Math.min(M.maxNight, M.sleep + s.time); s.over = Math.max(0, M.sleep + s.time - M.maxNight);
-  s.knot = q.t3 || 0; s.regulars = q.t6 || 0; s.yield = 1 + .08 * (q.t2 || 0); // Werkstatt
+  s.knot = q.t3 || 0; s.regulars = (q.t6 || 0) + (q.t40 || 0); s.yield = 1 + .08 * (q.t2 || 0); // Werkstatt
   s.pockets = 1 + (q.t4 ? 1 : 0) + (q.t9 ? 1 : 0); s.mill = q.t7 || 0; s.paws = q.t8 || 0; s.window = q.t11 || 0; s.bulk = q.t13 || 0;
   s.night2 = q.t15 || 0; s.master = q.t17 || 0; s.finds = q.f14 || 0; s.luck = s.keep * 1.05 ** (q.f16 || 0); s.string = q.f12 || 0; s.gold = q.f13 || 0; s.split = q.f17 || 0; // Werkstatt und Fundstücke bis Ebene 50
   s.rack = q.t19 || 0; // Werkstatt Welt 3: zweites Prachtkissen
+  // Dachboden ab Ebene 26: Regeln in home/attic.js und home/loft-sim.js
+  s.grab = 1 + (q.t30 || 0); s.tips = q.t31 || 0; s.needle = 1 + (q.t32 || 0); s.book = q.t33 || 0; s.load = 3 + 2 * (q.t34 || 0); s.golds = q.t35 || 0; s.bears = 1 + (q.t36 || 0); s.porter = q.t37 || 0; s.pedal = 1 + .25 * (q.t41 || 0); s.bell = 1 + .25 * (q.t42 || 0); s.rush = 1 + (q.t38 || 0); s.sorts = q.t39 || 0;
+  s.change = 2 * (q.f30 || 0); s.tea = q.f31 || 0; s.friends = q.f32 || 0; s.jobs = q.n33 || 0; s.fetch = q.n34 || 0; s.soles = 1 + .12 * (q.d30 || 0);
   // Welt 4: Reihen-Bonus. q.t24 = 1 heißt Vorderseite, 2 heißt umgedreht
   s.favs = q.t21 || 0; s.shelf = q.f23 || 0; s.row = ROW * ((q.t22 || 0) + (q.t24 ? 1 : 0)); if (s.row) { const k = 1 + s.row * rowsOf(q).filter(r => r.full).length; if (q.t24 === 2) s.dmg *= k * k; else { s.fluff *= k; s.value *= k; } }
   return s; }

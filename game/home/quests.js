@@ -7,7 +7,7 @@ const NIGHTS = { kill:2.2, mat:2.4, sew:2.2, earn:2.5 }; // so viele übliche N�
 export const BIG = 5; // jede fünfte Aufgabe zahlt mehr
 export const round = x => { if (x < 10) return Math.max(1, Math.round(x)); const s = 10 ** Math.floor(Math.log10(x)) / 10 * (x / 10 ** Math.floor(Math.log10(x)) >= 3 ? 5 : 2); return Math.round(x / s) * s; };
 export const newest = st => { const L = MATERIALS.filter(m => m[2] <= Math.max(1, st.best) && (st.rate?.mats[m[0]] || 0) >= 1); return (L.at(-1) || MATERIALS[0])[0]; };
-export const payFor = (st, i) => (1 + Math.floor(st.best / 20)) * ((i + 1) % BIG ? 1 : 3);
+export const payFor = (st, i) => (1 + Math.floor(st.best / 20)) * ((i + 1) % BIG ? 1 : 3) + (st.q?.n33 || 0); // Odd Jobs (n33): je Stufe eine mehr
 function make(st, i) { const R = st.rate || { kills:12, mats:{ Fluff:8 }, sewn:{}, earn:20, combo:8 }, pay = payFor(st, i), q = (k, n, m) => ({ i, k, n, m, have:0, pay }), f = FIRST[i]; let L = f ? [f[0]] : ROUND.map((_, j) => ROUND[(i - FIRST.length + j) % ROUND.length]);
   for (const k of [...L, 'kill']) { if (k === 'kill') return q(k, Math.max(f?.[1] || 20, round(R.kills * (f ? 1 : NIGHTS.kill))));
     if (k === 'floor') { if (st.best >= 999) continue; return q(k, st.best + (f || st.best < 10 ? 1 : 2)); }
