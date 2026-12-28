@@ -2,6 +2,8 @@
 
 **Freigegeben am 28.12.2026:** bauen ohne Rückfrage, nach einem Limit weitermachen. Regeln für jede Phase: alte Tests bleiben grün, Neues wird im echten Browser gespielt und im Bild geprüft, dann gesichert und veröffentlicht. Feedback geht immer vor. Jeder Flicken bekommt beim Bau echte Spielwerte und einen Test gegen seinen Text. Welche Flicken zu einer Phase gehören, ergibt sich aus ihrer Ebene in `design/data.mjs`; `node design/check.mjs` prüft, dass keiner fehlt.
 
+**Stand 28.12.2026:** Phasen 1 bis 9 sind gebaut. Offen bleiben Rückmeldungen vom Ausprobieren und die Frage nach einer APK.
+
 ## Aufteilung auf Chats
 Phase 1 baut **dieser Chat allein**, damit das Fundament aus einem Guss ist. Danach arbeiten drei beschriftete Chats, jeder mit einer Aufgabe und eigenen Dateien. Dieser Chat führt zusammen, spielt durch und gibt frei.
 

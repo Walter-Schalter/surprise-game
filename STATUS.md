@@ -6,15 +6,16 @@ Stand 28.12.2026
 - [x] Prüfer Runde 1 bis 3 abgearbeitet, Rest liegt bei der Werkstatt (`tasks/check.md`)
 - [x] Feinschliff: Schlaggefühl, Lesbarkeit im Gedränge, erste Stunde, Album, Ziele, Rechenzeit
 - [x] **Welt 3 und 4 (Ebene 51–100) spielbar und im privaten Link**, Tempo geeicht: Ebene 75 nach 9 bis 10, Ebene 100 nach 13 bis 14 Stunden (Automat)
-- [x] **Welt 5 und Endlos** gebaut (Bilder, Kampf, Werkstatt), noch ausgeschaltet (`?worlds=5`). Es fehlt das Tempo der Ebenen 100 bis 125 und danach. Dann `WORLDS` in `core/data.js` auf 5 und den Link aktualisieren
+- [x] **Welt 5 (Ebene 101–125), Ende der Geschichte und Endlos-Ebenen spielbar und im privaten Link**, Tempo geeicht: Ebene 125 nach 16 bis 20 Stunden, danach 5 bis 15 Minuten je Ebene (Automat, vier volle Durchläufe)
 - [x] Dream Twists (sechs freiwillige Regeln ab Ebene 30), im Link
 - [x] Späte Ebenen: mehr Gefahr, ruhigere Bilder, faire Warnungen
-- [ ] Endabnahme durch den Prüfer über alle Welten
+- [x] Endabnahme durch den Prüfer (Runde 6), die fünf wichtigsten Funde behoben. Kleine Reste stehen in `tasks/check.md` (V6, V7 und „Weitere Reste“)
+- [ ] **Als Nächstes: Feedback des Besitzers abwarten und umsetzen**, danach die Frage, ob eine App zum Installieren nötig ist
 
-Stand im privaten Link: Commit `3d92604` (Welt 1 bis 4)
+Stand im privaten Link: Commit `9e6fcbc` (alle fünf Welten und endlos)
 
 **Regeln für alle Bau-Chats:** `game/README.md` und `tasks/README.md`.
 
-**Noch nicht geprüft:** Flüssigkeit auf einem echten Handy (Aufruf mit `?bench` zeigt Bilder je Sekunde mit 200 Frets), Abgleich zwischen zwei echten Geräten.
+**Noch nicht geprüft:** Flüssigkeit auf einem echten Handy (Aufruf mit `?bench` zeigt Bilder je Sekunde mit 200 Frets), Abgleich zwischen zwei echten Geräten, Safari und Firefox, Ton nach Gehör, Ausweichgefühl eines Menschen.
 
 **Werkzeuge:** `node design/check.mjs` (spielt bis Ebene 25), `node --test game/test/*.test.mjs`, `node game/test/bot.mjs 30 0.6`, `node game/test/shoot.cjs` (Bilder).
