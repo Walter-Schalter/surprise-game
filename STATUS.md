@@ -2,11 +2,14 @@
 Stand 28.12.2026
 - [x] Recherche, Plan, Grafikstil, Figuren abgenommen
 - [x] **Welt 1 (Ebene 1–25) komplett spielbar**, dazu Titelbild, Album, Abgleich im privaten Link. Tempo am echten Spiel geeicht (`node design/tune-real.mjs 5 25 1`)
-- [x] **Welt 2 (Ebene 26–50) zusammengesetzt:** Bilder, Kampf, Werkstatt. Tempo wird mit `node design/tune-real.mjs 10 50 1` geeicht
-- [ ] Prüfer Runde 2 (`tasks/check.md`)
-- [ ] Feinschliff: `tasks/03-fight-4.md`, `tasks/04-home-4.md`, `tasks/02-art-3.md` Punkt 1 und 2
-- [ ] **Welt 3** nach `tasks/welt-3.md`. `WORLDS` bleibt auf 2, zum Entwickeln `TTD_WORLDS=3` oder `?worlds=3`
-- [ ] Danach: Welten 4 und 5, Endlos-Ebenen
+- [x] **Welt 2 (Ebene 26–50) spielbar und im privaten Link**, Tempo geeicht: Ebene 25 nach gut 2, Ebene 50 nach 6 bis 7 Stunden (Automat)
+- [x] Prüfer Runde 1 und 2 abgearbeitet (`tasks/check.md`)
+- [x] Feinschliff: Schlaggefühl, Lesbarkeit im Gedränge, erste Stunde, Album, Ziele, Rechenzeit
+- [x] **Welt 3** gebaut (Bilder, Kampf, Werkstatt), noch ausgeschaltet. Es fehlt: Tempo 50 bis 75 eichen (`TTD_WORLDS=3 node design/tune-real.mjs 50 75 1`), dann `WORLDS` auf 3
+- [ ] **Welt 4** im Bau nach `tasks/welt-4.md` (`TTD_WORLDS=4`, `?worlds=4`)
+- [ ] Dream Twists: `tasks/03-fight-6.md`, Auswahl in der Werkstatt ist fertig (`app.twists` in `core/main.js` anschließen)
+- [ ] Prüfer Runde 3 auf Ebene 25 bis 50
+- [ ] Danach: Welt 5, Endlos-Ebenen
 
 **Regeln für alle Bau-Chats:** `game/README.md` und `tasks/README.md`.
 

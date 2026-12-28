@@ -1,5 +1,5 @@
 // Werkstatt-Regeln der späteren Flicken: Rag Mill, Display Window, Bulk Order, Taschen, Spürnase, Second Machine, Masterpiece, Fundstücke. Ohne Bild, getestet in test/home2 und home3.
-import { MATERIALS, KEEPSAKES, nice } from '../core/data.js'; import { recipes, sew, wearable, wearCost } from './workshop.js';
+import { MATERIALS, KEEPSAKES, nice } from '../core/data.js'; import { recipes, sew, wearable, wearCost } from './workshop.js'; import { derive } from '../core/stats.js';
 const ALL = MATERIALS.map(m => m[0]), worth = (made, boost) => made.reduce((a, m) => a + m.n * m.price * (boost[m.name] || 1), 0);
 // Rag Mill (t7): 3 überzählige Stücke werden 1 fehlendes. Gemahlen wird nur, wenn die Nacht dadurch mehr einbringt, zuerst das älteste Material. Was entsteht, wird nicht wieder gemahlen.
 export const MILL = 3;
@@ -23,7 +23,7 @@ export function newBulk(st, S, flow, sum, rnd) { const R = recipes(st.best), som
   const items = []; for (const m of [old, ...two]) { if (!m) continue; const r = pick(R.filter(r => Object.keys(r.need).at(-1) === m && some(r))), most = Math.min(...Object.entries(r.need).map(([k, n]) => (flow[k] || 0) / n)); if (most >= 1) items.push({ name:r.name, n:Math.max(1, Math.round(most * BULK.share)), got:0 }); } if (items.length < 2 || !(sum > 0)) return null;
   // Bezahlt wird mindestens, was das gebundene Material sonst eingebracht hätte. So lohnt sich der Auftrag immer.
   const less = { ...flow }; for (const i of items) for (const [m, k] of Object.entries(R.find(r => r.name === i.name).need)) less[m] = Math.max(0, less[m] - k * i.n / BULK.nights); const lost = (worth(sew(flow, st.best).made, {}) - worth(sew(less, st.best).made, {})) * BULK.nights, plain = Math.max(lost, items.reduce((a, i) => a + i.n * R.find(r => r.name === i.name).price, 0)) * S.value; return { house:pick(HOUSES), items, pay:Math.ceil(nice(plain + sum * BULK.bonus * S.bulk)), age:0 }; }
-export function deliver(st) { const o = st.bulk, R = recipes(st.best), add = o.items.map(() => 0); o.items.forEach((i, j) => { const r = R.find(r => r.name === i.name); if (!r) return; const n = Math.min(Math.ceil(i.n / BULK.nights), i.n - i.got, ...Object.entries(r.need).map(([m, k]) => Math.floor((st.mats[m] || 0) / k))); if (n > 0) { for (const [m, k] of Object.entries(r.need)) st.mats[m] -= n * k; i.got += n; add[j] = n; } });
+export function deliver(st) { const o = st.bulk, R = recipes(st.best), add = o.items.map(() => 0); o.items.forEach((i, j) => { const r = R.find(r => r.name === i.name); if (!r) return; const n = Math.min(Math.ceil(i.n / BULK.nights), i.n - i.got, ...Object.entries(r.need).map(([m, k]) => Math.floor((st.mats[m] || 0) / k))); if (n > 0) { for (const [m, k] of Object.entries(r.need)) st.mats[m] = Math.max(0, st.mats[m] - n * k); i.got += n; add[j] = n; } });
   o.age++; const full = o.items.every(i => i.got >= i.n), part = o.items.reduce((a, i) => a + i.got / i.n, 0) / o.items.length, done = full || o.age >= BULK.patience; return { order:o, add, done, full, pay:done ? Math.round(full ? o.pay : o.pay * part) : 0 }; }
 // Taschen (t4, t9): wie viele Materialien das getragene Kissen fasst. Mit einer Tasche bleibt st.wear ein einzelner Name.
 export const pockets = q => 1 + (q.t4 ? 1 : 0) + (q.t9 ? 1 : 0), worn = st => [].concat(st.wear || []).slice(0, pockets(st.q));
@@ -50,3 +50,10 @@ export const collect = (st, found = []) => found.flatMap((name, i) => { const k 
 export const GIFT = { nights:3, times:3 };
 export function give(st, piece, who) { if (!piece || piece.done) return false; piece.done = true; (st.gifts ??= []).push({ who, name:piece.name, pay:Math.ceil(nice(piece.extra * GIFT.times)), left:GIFT.nights }); return true; }
 export function thanks(st) { if (!st.gifts?.length) return []; for (const g of st.gifts) g.left--; const out = st.gifts.filter(g => g.left <= 0); st.gifts = st.gifts.filter(g => g.left > 0); return out; }
+// Keepsake Shelf (f23): je Stufe steht ein Fundstück auf dem Nähtisch und hebt den Verkaufspreis. st.shelf = gewählte Namen, freie Plätze füllt das seltenste
+export const LURE = { Odd:.15, Rare:.25, Fabled:.4, 'Once in a Dream':.6 };
+export function shelf(st) { const n = st.q.f23 || 0, own = KEEPSAKES.filter(k => (st.keep?.[k.name] || 0) > 0).map(k => k.name).reverse(), L = n ? (st.shelf || []).filter(x => own.includes(x)).slice(-n) : []; for (const x of own) if (L.length < n && !L.includes(x)) L.push(x); return L; }
+export function place(st, name) { if (!st.q.f23 || !(st.keep?.[name] > 0)) return false; st.shelf = [...shelf(st).filter(x => x !== name), name].slice(-st.q.f23); return true; }
+export const lure = st => shelf(st).reduce((a, x) => a + LURE[KEEPSAKES.find(k => k.name === x).rarity], 0);
+// Die Werte für Werkstatt und Decke: wie derive, dazu was am Spielstand hängt
+export function tuned(st) { const S = derive(st.q); S.value *= 1 + lure(st); return S; }

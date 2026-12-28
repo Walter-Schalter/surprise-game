@@ -1,5 +1,5 @@
 // Aus den gekauften Flicken werden hier die echten Spielwerte. Einzige Stelle, an der das passiert.
-import { QUILT, M, WORLDS } from './data.js';
+import { QUILT, M, WORLDS, LAYOUT } from './data.js';
 export const PATCH = Object.fromEntries(QUILT.map(n => [n.id, n]));
 // Nur gebaute Flicken erscheinen auf der Decke. Wer einen Flicken baut, trägt ihn hier ein.
 export const BUILT = new Set('w1 w2 w3 w4 w5 d1 d2 d3 d4 t1 t2 f1 f2 f4 n1 n4 t3 t6'.split(' '));
@@ -11,6 +11,10 @@ QUILT.forEach(n => { if (n.mark === 'Z' && /^(Firmer Stuffing|Quick Wrists|Long 
 'n8 w18 n9 s6 s7 w17 w21 w24 n11 f12 f13 f17'.split(' ').forEach(id => BUILT.add(id)); // Welt 2
 if (WORLDS > 2) 't19'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, Werkstatt
 if (WORLDS > 2) 'w25 w27 w29 w32 d15 d16 s8 s9 n12'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, erst wenn sie offen ist
+if (WORLDS > 3) 't21 t22 t24 f23'.split(' ').forEach(id => BUILT.add(id)); // Welt 4, Werkstatt
+// Volle Reihen (t22, t24): alle gebauten Flicken einer Reihe sind aufgenäht. rowsOf(q) = [{ ids, full }]
+let ROWS = null; export function rowsOf(q) { if (!ROWS) { const R = {}; for (const n of QUILT) { const r = LAYOUT[n.id].row; if (r && BUILT.has(n.id)) (R[r] ??= []).push(n.id); } ROWS = Object.values(R); } return ROWS.map(ids => ({ ids, full:ids.every(id => q[id]) })); }
+export const ROW = .02;
 // Zahl-Flicken wirken wie in den Daten. Diese hier wirken im Spiel anders als im Modell:
 const REAL = { f1:(s, l) => { s.pick *= 1.22 ** l; }, s3:(s, l) => { s.snoozeTime += l; }, w18:(s, l) => { s.whump *= 1 + .6 * l; }, n4:(s, l) => { s.thin *= .91 ** l; } };
 export function derive(q = {}) {
@@ -33,4 +37,6 @@ export function derive(q = {}) {
   s.pockets = 1 + (q.t4 ? 1 : 0) + (q.t9 ? 1 : 0); s.mill = q.t7 || 0; s.paws = q.t8 || 0; s.window = q.t11 || 0; s.bulk = q.t13 || 0;
   s.night2 = q.t15 || 0; s.master = q.t17 || 0; s.finds = q.f14 || 0; s.luck = s.keep * 1.05 ** (q.f16 || 0); s.string = q.f12 || 0; s.gold = q.f13 || 0; s.split = q.f17 || 0; // Werkstatt und Fundstücke bis Ebene 50
   s.rack = q.t19 || 0; // Werkstatt Welt 3: zweites Prachtkissen
+  // Welt 4: Reihen-Bonus. q.t24 = 1 heißt Vorderseite, 2 heißt umgedreht
+  s.favs = q.t21 || 0; s.shelf = q.f23 || 0; s.row = ROW * ((q.t22 || 0) + (q.t24 ? 1 : 0)); if (s.row) { const k = 1 + s.row * rowsOf(q).filter(r => r.full).length; if (q.t24 === 2) s.dmg *= k * k; else { s.fluff *= k; s.value *= k; } }
   return s; }
