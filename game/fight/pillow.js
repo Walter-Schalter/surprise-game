@@ -1,6 +1,6 @@
 // Das getragene Kissen: sein Material bestimmt, was ein Treffer zusätzlich tut. N.wears kann mehrere nennen.
 // Stufe von First Filling (w3) macht jede Wirkung etwas stärker.
-import { hurt } from './hit.js'; import { wipe } from './world2.js';
+import { hurt } from './hit.js'; import { wipe } from './world2.js'; import { seed, plain } from './world4.js';
 export const wears = w => Array.isArray(w) ? w.filter(Boolean) : w ? [w] : [];
 export const has = (N, m) => N.wears.includes(m);
 export const PILLOW = {
@@ -20,7 +20,13 @@ export const PILLOW = {
   Chalk:{ at:3, dmg:1.2, more:.3 },                        // der dritte Strich platzt
   Paper:{ speed:520, range:320, dmg:.3, more:.1 },         // Besiegte flattern als Flieger zum nächsten Fret
   Leather:{ wide:.12, more:.03, most:3 },                  // jeder Treffer macht den nächsten Schlag breiter
-  Canvas:{ len:220, half:64, dmg:.3, more:.1, push:520, min:60 } }; // Schlag im Laufen schiebt eine Welle
+  Canvas:{ len:220, half:64, dmg:.3, more:.1, push:520, min:60 }, // Schlag im Laufen schiebt eine Welle
+  // Welt 4
+  Leaves:{ time:.9, r:70, every:.3, dmg:.12, more:.05, most:4 },  // Laubkreis, der kurz weiter trifft
+  'Seed Down':{ dmg:.5, more:.2 },                                // Besiegte lassen Schirmchen steigen, die auf Starke fallen
+  Sailcloth:{ fill:1.6, wide:.35, more:.08 },                     // je länger Nod läuft, desto weiter der nächste Schlag
+  Rope:{ wait:.16, dmg:.3, more:.08 },                            // zweiter leichter Treffer in Gegenrichtung
+  Rubber:{ time:.45, high:46, r:62, dmg:.22, more:.07 } };        // Weggestoßene hüpfen und treffen, wo sie landen
 export const AFTER = { wait:.12, r:70, more:15, dmg:.25, plus:.15 }; // w24 Aftershock, je Stufe
 export const level = N => Math.max(1, N.S.wear);
 
@@ -38,6 +44,8 @@ export function onHits(N, list, dmg, round = false) {
   if (has(N, 'Beeswax')) stick(N, list, L);
   if (has(N, 'Sponge')) { const P = PILLOW.Sponge; for (const e of list) if (e.sopped > 0) { e.sopped = 0; N.pops.push({ x:e.x, y:e.y, t:0, r:P.r, dmg:dmg * (P.dmg + P.more * L), src:'sponge' }); } else e.sopped = P.time; }
   if (has(N, 'Chalk')) { const P = PILLOW.Chalk; for (const e of list) if (!e.dead && ++e.strokes >= P.at) { e.strokes = 0; N.ev.push({ k:'chalkburst', x:e.x, y:e.y - 24 * e.z }); hurt(N, e, dmg * (P.dmg + P.more * L), { push:0, src:'chalk' }); } }
+  if (has(N, 'Leaves')) whirl(N, list, dmg, L);
+  if (has(N, 'Rubber')) { const P = PILLOW.Rubber; for (const e of list) if (!e.dead && !e.strong && !(e.hopT > 0)) { e.hopT = P.time; e.hopDmg = dmg * (P.dmg + P.more * L); } }
   if (has(N, 'Wool')) knot(N, list, round);
   if (has(N, 'Button')) bounce(N, list, dmg, L); }
 
@@ -64,6 +72,7 @@ function bounce(N, list, dmg, L) {
 
 // Bei jedem Schlag, auch ins Leere: jeder dritte schickt mit Federkissen einen Stoß nach vorn
 export function onSwing(N, dmg) {
+  if (has(N, 'Rope')) { const P = PILLOW.Rope, n = N.nod; N.back = { t:P.wait, x:n.x, y:n.y, f:-n.f, dmg:dmg * (P.dmg + P.more * level(N)) }; }
   if (!has(N, 'Feather') || ++N.gustC % PILLOW.Feather.every) return;
   const P = PILLOW.Feather, n = N.nod;
   N.ev.push({ k:'gust', x:n.x, y:n.y - 30, f:n.f, len:P.len });
@@ -82,14 +91,39 @@ function stick(N, list, L) {
 // Beim Besiegen: Popcorn springt auf, Aftershock platzt. Was dadurch stirbt, platzt nicht noch einmal.
 export function burstAt(N, e, src, whump) {
   if (has(N, 'Paper') && src !== 'paper') plane(N, e);
+  if (has(N, 'Seed Down') && src !== 'seed') { const P = PILLOW['Seed Down']; seed(N, e, plain(N) * (P.dmg + P.more * level(N))); }
   if (src === 'popcorn' || src === 'after') return;
   if (has(N, 'Popcorn')) { const P = PILLOW.Popcorn; N.pops.push({ x:e.x, y:e.y, t:P.wait, r:P.r, dmg:e.max * (P.dmg + P.more * level(N)), src:'popcorn' }); }
   if (whump && N.S.after) N.pops.push({ x:e.x, y:e.y, t:AFTER.wait, r:AFTER.r + AFTER.more * N.S.after, dmg:e.max * (AFTER.dmg + AFTER.plus * N.S.after), src:'after' }); }
 export function pops(N, dt) {
   if (!N.pops.length) return;
-  for (const p of N.pops) { if ((p.t -= dt) > 0) continue; p.done = true; N.ev.push({ k:{ after:'aftershock', popcorn:'popcorn', sponge:'squirt' }[p.src], x:p.x, y:p.y - 20, r:p.r });
+  for (const p of N.pops) { if ((p.t -= dt) > 0) continue; p.done = true; N.ev.push({ k:{ after:'aftershock', popcorn:'popcorn', sponge:'squirt', hop:'hopland' }[p.src], x:p.x, y:p.y - 20, r:p.r });
     for (const o of N.foes) { if (o.dead || Math.hypot(o.x - p.x, (o.y - p.y) * 1.3) > p.r + o.z * 10) continue; const d = Math.hypot(o.x - p.x, o.y - p.y) || 1; hurt(N, o, p.dmg, { dx:(o.x - p.x) / d, dy:(o.y - p.y) / d * .6, push:260, src:p.src }); } }
   N.pops = N.pops.filter(p => !p.done); }
+
+// Leaves: an der Stelle der Getroffenen dreht sich kurz ein Laubkreis
+function whirl(N, list, dmg, L) {
+  const P = PILLOW.Leaves; if (N.whirls.length >= P.most) return;
+  let x = 0, y = 0; for (const e of list) { x += e.x; y += e.y; } x /= list.length; y /= list.length;
+  N.whirls.push({ x, y, r:P.r, t:P.time, tick:P.every, dmg:dmg * (P.dmg + P.more * L) }); N.ev.push({ k:'whirl', x, y:y - 16, r:P.r }); }
+export function whirls(N, dt) {
+  if (!N.whirls.length) return;
+  for (const w of N.whirls) { w.t -= dt; if ((w.tick -= dt) > 0) continue; w.tick += PILLOW.Leaves.every;
+    for (const e of N.foes) { const dx = e.x - w.x; if (e.dead || dx > w.r || dx < -w.r || Math.hypot(dx, (e.y - w.y) * 1.3) > w.r) continue; hurt(N, e, w.dmg, { push:0, src:'leaf' }); } }
+  if (N.whirls.some(w => w.t <= 0)) N.whirls = N.whirls.filter(w => w.t > 0); }
+// Rope: das Kissen schwingt nach und trifft leicht hinter Nod
+export function backswing(N, dt) {
+  const b = N.back; if (!b || (b.t -= dt) > 0) return; N.back = null;
+  const reach = 112 * Math.sqrt(N.area), wide = 62 * Math.sqrt(N.area); N.ev.push({ k:'backswing', x:b.x, y:b.y - 30, f:b.f });
+  for (const e of N.foes) { const dx = (e.x - b.x) * b.f; if (e.dead || dx < -10 || dx > reach + e.z * 16 || Math.abs(e.y - b.y) > wide + e.z * 8) continue; hurt(N, e, b.dmg, { dx:b.f, push:240, src:'rope' }); } }
+// Rubber: wer weggestoßen wurde, hüpft und trifft beim Landen die Umstehenden
+export function hopping(N, e, dt) {
+  const P = PILLOW.Rubber; e.hopT -= dt; if (e.hopT > 0) { e.hop = Math.sin((1 - e.hopT / P.time) * Math.PI) * P.high; return; }
+  e.hop = 0; N.pops.push({ x:e.x, y:e.y, t:0, r:P.r, dmg:e.hopDmg, src:'hop' }); }
+// Sailcloth: Laufen füllt das Segel, Stehen lässt es wieder sinken
+export function sailing(N, dt) {
+  if (!has(N, 'Sailcloth')) { N.sail = 0; return; }
+  const n = N.nod; N.sail = Math.hypot(n.vx, n.vy) > 110 ? Math.min(1, N.sail + dt / PILLOW.Sailcloth.fill) : Math.max(0, N.sail - dt * .7); }
 
 // Paper: aus dem Besiegten wird ein Flieger zum nächsten Fret
 function plane(N, from) {
