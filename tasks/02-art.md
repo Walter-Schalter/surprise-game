@@ -6,3 +6,28 @@
 3. **Frets.** Die Grundformen gefallen dem Besitzer („süß“) und bleiben. Bewegung je Art: hoppeln, kriechen, rollen, flattern, kippeln. Ausholen muss man auf einen Blick erkennen. Starke Fassung (`e.strong`) mit eigenem Merkmal, nicht nur größer.
 4. **Wirkungen darstellen** für neue Ereignisse aus Aufgabe 03 (Namen stehen dort): Rundumschlag, Rutscher, Snooze-Licht, Beuteregen, Knopf-Fund.
 5. Weiter mit 60 Bildern je Sekunde: alles Statische nur einmal zeichnen. Vorher und nachher `?bench` vergleichen, es darf nicht langsamer werden.
+
+## Stand 28.12.2026: alle fünf Punkte gebaut, dazu die Bilder für Kampf Teil 2
+- [x] **1 Nod:** neue Falten, Lichtkante, hellere Mütze (`nod.js`), Bewegung in `hero.js`. Umhang, Schal, Mützenzipfel und Kissen schwingen nach. Schritt mit Strecken und Stauchen, Schlag mit Ausholen, Durchziehen und Nachschwung. Blinzeln, Gähnen und kurzes Einnicken im Stand.
+- [x] **2 Räume:** fünf Orte in `room.js`, warmes Kerzenlicht gegen kühles Mondlicht. Neu gezeichnet wird nur beim Wechsel hinter der Blende (`roomOf(floor)`).
+- [x] **3 Frets:** eigener Gang je Art (`crowd.js`). Vor dem Angriff zeigt ein heller Keil am Boden die Richtung, dazu böse Augen und ein Ausrufezeichen. Starke tragen ein Merkmal: Fingerhut, Wäscheklammer, roter Schal, Eierschale, zweiter blauer Knopf.
+- [x] **4 Wirkungen:** `fx.js` für alle Ereignisse aus 03 (Rundumschlag, Rutscher, Snooze-Licht, Beuteregen, Knopf-Fund, Kissen-Materialien).
+- [x] **Zusatz, Kampf Teil 2:** `props.js` mit Schaf, Wecker im Zimmer, Beuteball, geworfenem Kissen, Federn, Schnarch-Blase, Partyhüten und losem Faden. Dazu Druckwelle, Gähnen, Schlafwandeln, Second Wind, Cold Side. Zweites und drittes Kissen hängen auf dem Rücken (`N.wears`).
+- [x] **5 Tempo:** weiterhin zwei Zeichenaufrufe. `?bench` mit 200 Frets, ohne Grafikkarte, gleiche Bildgröße: vorher 31,0 ms je Bild, nachher 26,7 ms. Die reine Rechenzeit stieg im Mittel von 0,39 auf 0,60 ms (Median 0,20 auf 0,24 ms).
+
+**Entscheidungen**
+- Steht ein Fret vor Nod, scheinen Mütze und Augen schwach durch, damit man ihn im Gedränge nicht verliert.
+- Treffen viele auf einmal, zeigen nur die ersten den vollen Effekt. Lebensbalken ohne frischen Treffer sind blasser.
+- Alle neuen Felder von `N` sind freiwillig: Das Bild läuft mit dem alten und mit dem neuen Kampf.
+
+**Geprüft:** Bilder angesehen in 1280×720 (auch doppelt scharf), 915×412 und 1024×768. Räume, Gangarten und Wirkungen einzeln, die meisten Wirkungen mit gestellten Ereignissen. Ein Automat spielte Ebene 21 mit allen 94 Flicken aus `claude/fight-03` samt Snooze: keine Fehler. Eine Nacht mit dem jetzigen Hauptstand lief ebenfalls ohne Fehler. Tests: 54 grün hier, 73 grün zusammen mit `claude/fight-03`. Sammelbild 4096×2164 bei doppelter Schärfe, erlaubt sind 4096.
+
+**Nicht geprüft:** echtes Handy, echte Grafikkarte, Safari und Firefox. Ein Raumwechsel braucht hier 0,04 bis 0,2 s hinter der schwarzen Blende, auf dem Handy vermutlich länger.
+
+**Offen:** Royal Chests (n8) hat noch kein eigenes Truhenbild. `node design/check.mjs` meldet weiter die Tempo-Abweichungen, die in `tasks/04-home.md` stehen; mit dem Bild haben sie nichts zu tun.
+
+**Wünsche an den Orchestrator**
+1. Beim Zusammenführen `claude/art-02` und `claude/fight-03` gemeinsam nehmen, dann sind die Flicken aus Teil 2 gleich sichtbar.
+2. Hinweistexte verdecken am Anfang einer Ebene manchmal das Mauseloch. Etwas tiefer setzen.
+3. Menüs können `figure(c, art, stufe, stark, blick)` aus `art/frets.js` für fertige Standbilder nutzen.
+4. Bitte einmal auf einem echten Handy `?bench` öffnen.

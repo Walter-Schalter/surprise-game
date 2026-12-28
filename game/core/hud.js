@@ -1,6 +1,6 @@
 // Anzeigen während der Nacht: Schlaf links, Mauseloch rechts, Beute darunter.
 import { icon } from '../art/sprites.js'; import { FRETS, bead } from '../art/frets.js'; import { part, el, ink } from '../art/pen.js'; import { MATERIALS } from './data.js'; import { short } from '../home/workshop.js'; import { pillow } from '../art/nod.js';
-const KIND = { Fluff:'bunny', Sock:'sock', Wool:'wool', Feather:'down', Button:'button' };
+const KIND = Object.fromEntries(MATERIALS.map(m => [m[0], m[3]]));
 export const lootIcon = (m, px = 26) => m === 'bead' ? icon(bead, -11, -11, 22, 22, px) : icon(FRETS[KIND[m]].loot, -14, -13, 28, 26, px);
 export const clockIcon = (px = 40) => icon(c => { part(c, 'M-18-18q-6-9 3-12q8 0 6 8ZM18-18q6-9-3-12q-8 0-6 8Z', { f:'#c58b4d', l:'#4e2f1c', w:2.5 }); part(c, el(0, 0, 21), { f:'#c58b4d', l:'#4e2f1c', w:3 }); part(c, el(0, 0, 14.5), { f:'#f3ead8', l:'#8a5a2b', w:2 }); ink(c, 'M0 0V-10M0 0H6', '#4e2f1c', 3); }, -26, -32, 52, 56, px);
 export const holeIcon = (px = 40) => icon(c => { part(c, 'M-22 20V-2C-22-30 22-30 22-2V20Z', { f:'#8b6350', l:'#2c1d1e', w:3 }); part(c, 'M-13 20V0C-13-19 13-19 13 0V20Z', { f:'#f0b765', l:'#2c1d1e', w:2 }); }, -26, -28, 52, 52, px);

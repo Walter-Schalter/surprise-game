@@ -160,8 +160,14 @@ export const beadCost = (n, lvl) => n.moon ? Math.ceil(10 * 1.25 ** lvl) : n.bea
 // spawn Frets/s, dmg/aspd Schlagkraft und Schläge/s, quota/quotaG nötige Frets fürs Mauseloch, craft Werkstatt in s, strong Chance auf Perle je Starkem.
 export const M = { sleep:20, val:1, lootG:1.1, priceG:1.18, spawn:2.6, reach:.95, dmg:4, aspd:2.2, craft:6, maxNight:60, quota:6, quotaG:1.5, quotaMax:75, strong:.22, last:125 };
 // Rezepte von Welt 1: ab Ebene | Name | Zutaten. Jede Zutat stammt von den Frets, die es bis dahin gibt.
-export const MATERIALS = [['Fluff', 'Dust Bunny', 1], ['Sock', 'Sockling', 6], ['Wool', 'Woolly', 11], ['Feather', 'Downling', 16], ['Button', 'Buttonbug', 21]];
-export const RECIPES = [[1, 'Tiny Pillow', { Fluff:1 }], [3, 'Puffy Pillow', { Fluff:3 }], [6, 'Sock Pillow', { Fluff:3, Sock:1 }], [8, 'Striped Bolster', { Fluff:4, Sock:3 }], [11, 'Knitted Pillow', { Fluff:4, Sock:1, Wool:2 }], [13, 'Cable-Knit Cushion', { Fluff:5, Sock:2, Wool:4 }], [16, 'Down Pillow', { Sock:2, Wool:2, Feather:4 }], [18, 'Winter Duvet', { Fluff:6, Wool:4, Feather:6 }], [21, 'Buttoned Cushion', { Sock:3, Wool:3, Feather:4, Button:2 }], [23, 'Royal Featherbed', { Fluff:8, Sock:4, Wool:4, Feather:8, Button:4 }]];
+// Gebaute Welten. Erst erhöhen, wenn Frets, Räume und Wirkungen der Welt fertig sind.
+export const WORLDS = 1;
+// Material | Fret | ab Ebene | Kennung des Frets in fight/ und art/
+const ALL_MATERIALS = [['Fluff', 'Dust Bunny', 1, 'bunny'], ['Sock', 'Sockling', 6, 'sock'], ['Wool', 'Woolly', 11, 'wool'], ['Feather', 'Downling', 16, 'down'], ['Button', 'Buttonbug', 21, 'button'],
+  ['Linen', 'Towelin', 26, 'towelin'], ['Popcorn', 'Popper', 31, 'popper'], ['Lavender', 'Lavendling', 36, 'lavendling'], ['Cork', 'Corky', 41, 'corky'], ['Beeswax', 'Waxbee', 46, 'waxbee']];
+export const MATERIALS = ALL_MATERIALS.slice(0, WORLDS * 5);
+export const RECIPES = [[1, 'Tiny Pillow', { Fluff:1 }], [3, 'Puffy Pillow', { Fluff:3 }], [6, 'Sock Pillow', { Fluff:3, Sock:1 }], [8, 'Striped Bolster', { Fluff:4, Sock:3 }], [11, 'Knitted Pillow', { Fluff:4, Sock:1, Wool:2 }], [13, 'Cable-Knit Cushion', { Fluff:5, Sock:2, Wool:4 }], [16, 'Down Pillow', { Sock:2, Wool:2, Feather:4 }], [18, 'Winter Duvet', { Fluff:6, Wool:4, Feather:6 }], [21, 'Buttoned Cushion', { Sock:3, Wool:3, Feather:4, Button:2 }], [23, 'Royal Featherbed', { Fluff:8, Sock:4, Wool:4, Feather:8, Button:4 }],
+  [26, 'Linen Pillow', { Linen:3 }], [28, 'Embroidered Cushion', { Linen:5, Button:2 }], [31, 'Popcorn Pillow', { Linen:2, Popcorn:4 }], [33, 'Movie Night Bolster', { Linen:3, Popcorn:5, Wool:2 }], [36, 'Lavender Sachet', { Linen:2, Lavender:4 }], [38, 'Sweet Dreams Cushion', { Linen:4, Lavender:5, Feather:4 }], [41, 'Cork Headrest', { Linen:3, Lavender:2, Cork:4 }], [43, 'Picnic Bolster', { Linen:4, Popcorn:4, Cork:4, Sock:3 }], [46, 'Honeycomb Pillow', { Linen:3, Cork:3, Beeswax:4 }], [48, 'Midnight Feast Bed', { Linen:6, Popcorn:4, Lavender:4, Cork:4, Beeswax:6, Fluff:6 }]].filter(r => r[0] <= WORLDS * 25);
 export const recipePrice = ([f, , need]) => nice(M.val * M.priceG ** (f - 1) * Object.values(need).reduce((a, b) => a + b, 0));
 // Keepsakes: Chance je besiegtem Starken. Weicher Pechschutz ab dem Erwartungswert, sicher beim 2,5-fachen.
 export const RARITY = { 'Odd':60, 'Rare':400, 'Fabled':3000, 'Once in a Dream':20000 };
