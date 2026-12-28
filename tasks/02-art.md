@@ -39,3 +39,4 @@
 - **Pfützen** dunkler, damit gelbe Frets davor auffallen.
 - **Geprüft:** alle 20 Räume mit laufendem Kampf in 915×412 (doppelt scharf) und in 1280×720, vier davon in 1024×768. **Nicht geprüft:** echtes Handy, echte Grafikkarte, Safari, Firefox.
 - **Wünsche an 03:** Deckel und Steinrand der Falltür je Welt einfärben. Bei 1024×768 bleibt unten ein schwarzer Streifen von etwa 20 Punkten, das war schon vorher so.
+- **Nachtrag, Räume 1 bis 5:** Wand und Einrichtung ebenfalls 30 Punkte tiefer, dazu Dinge am Rand (`game/art/sides1.js`). Teppiche, Farben und Licht unverändert. Das Maßband der Nähecke kommt jetzt aus einer Dose. Angesehen im laufenden Kampf in 915×412 (doppelt scharf) und 1280×720.
