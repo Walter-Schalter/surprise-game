@@ -63,7 +63,7 @@ export function createCrowd(G, sea) {
     if (K === 'dawnling') G.at(S.glow, x, y - 32 * z - air, 1.45 + Math.sin(t * 2.4 + e.id) * .06, undefined, 0, (busy ? .28 : .42) * b, 0, 1, 0xb0f0ff);
     if (K === 'bellbug' && (e.ring > 0 || st === 'tell')) { const q = cl(e.ring || u), h = y - 38 * z - air; for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { const o = (t * 2.4 + i * .5) % 1; G.at(S.arc, x + s * (30 + o * 18) * z, h, s * (.4 + o * .3), .4 + o * .3, 0, (1 - o) * q); } }
     if (m.lie && K === 'corky') air += 13 * m.lie;
-    if (!(sea?.level > .3 && sea.wet(x, y) > .5)) G.at(S.shadow, x, y + 1, 29 / 36 * z * (1 - air * .008), 29 / 36 * z * (1 - air * .008), 0, 1 - air * .012);
+    if (!e.carried && !(sea?.level > .3 && sea.wet(x, y) > .5)) G.at(S.shadow, x, y + 1, 29 / 36 * z * (1 - air * .008), 29 / 36 * z * (1 - air * .008), 0, 1 - air * .012);
     // War der Treffer schon genug, stürmt er nur noch zu Ende: Er glüht von innen, Licht bricht durch Risse, gleich platzt er
     const g = e.doomed ? .5 + .5 * Math.sin(t * 17 + e.id) : 0, dz = e.doomed ? 1 + .5 * cl(1 - age(e, t) * 6) : 1; if (e.doomed) G.at(S.glow, x, y - 28 * z - air, (1.35 + g * .2) * z / Z * dz, undefined, 0, (.85 + g * .15) * shine, 0, .75, 0x78d4ff);
     if (e.glueT > 0) G.at(S.wax, x, y + 1, .62 * z, .44 * z, 0, cl(e.glueT * 4)); if (e.skid > 0) for (let i = 0; i < 2; i++) G.at(S.streak, x - e.kx * .06, y - 2 + i * 7, .9, .8, Math.atan2(e.ky, e.kx), cl(e.skid * 4) * cl(Math.hypot(e.kx, e.ky) / 200) * .8);

@@ -5,7 +5,7 @@ const TAU = 6.2832, R = Math.random, cl = (x, a = 0, b = 1) => x < a ? a : x > b
 // Ruhe im späten Kampf: Fallen sehr viele Treffer je Sekunde (heat geht gegen 1), gilt je Bildart eine Obergrenze. Bei ruhigem Kampf ist heat 0 und nichts ändert sich
 const FULL = { star:5, burst:4, puff:22, bit:10, feather:24, dot:22, spark:28, hoop:6, ring:7, swoosh:3, arc:6, drop:14, tear:10, streak:8, tally:10, bubble:12, rays:4, wake:2, surf:3, chute:9, zed:8, scent:8 }, REST = 12;
 // Seltene, wichtige Augenblicke bleiben immer vollständig
-const KEY = new Set(['smack', 'whump', 'spin', 'ouch', 'chestOn', 'chestOpen', 'open', 'huge', 'bonus', 'clock', 'hold', 'guard', 'keepsake', 'rare', 'gold', 'goldpop', 'lucky', 'parade', 'unravel', 'meteor', 'starfall', 'freeze', 'sheepHit', 'treat', 'treatDone', 'stomp', 'fortgrow']);
+const KEY = new Set(['smack', 'whump', 'spin', 'ouch', 'chestOn', 'chestOpen', 'open', 'huge', 'bonus', 'clock', 'hold', 'guard', 'keepsake', 'rare', 'gold', 'goldpop', 'lucky', 'parade', 'unravel', 'meteor', 'starfall', 'freeze', 'sheepHit', 'treat', 'treatDone', 'adopt', 'stomp', 'fortgrow']);
 // Was sich im späten Kampf ständig wiederholt, zeigt sich dort nur noch so oft je Sekunde
 const OFTEN = { pop:16, spawn:6, dust:5, rush:6, pick:10, clank:6, boing:6, ward:5, squirt:5, chalkburst:4, popcorn:5, aftershock:4, hopland:5, soot:5, sootaway:4, chime:5, wrap:5, snag:4, flutter:3, flip:4, swat:5, scatter:4, chute:5, splash:4, bubblepop:4, plop:5, wax:4, stick:4 };
 export function createFx(G, set, hero, things, loft) {
@@ -24,6 +24,7 @@ export function createFx(G, set, hero, things, loft) {
     treat(e) { hero.wide(.3); const gold = e.kind === 'gold' || e.kind === 'rain', c = gold ? 0x90dcff : e.kind === 'moon' ? 0xffe8cc : 0xc0d8ff; for (let i = 0; i < 2; i++) add({ s:'ring', x:e.x, y:e.y - 20, L:.7, z:.4, grow:4 - i, fade:1, wait:i * .14, c }); spray('spark', 18, e.x, e.y - 30, 90, 260, 1, 1.8, { c }); if (e.kind === 'giant') { shake(7); spray('puff', 12, e.x, e.y, 120, 240, .6, .8, { flat:.5, off:40 }); } },
     treatDone(e) { shake(8); add({ s:'rays', x:e.x, y:e.y, L:1.2, z:1.1, grow:.6, vr:1.3, fade:1, add:.7 }); spray('spark', 22, e.x, e.y, 120, 320, 1, 2, { up:60, g:140 }); },
     stomp(e) { shake(11); hero.thump(1); const z = e.r / 100; for (let i = 0; i < 2; i++) add({ s:'hoop', x:e.x, y:e.y, L:.45, z:z * .45, grow:1.4, flat:.77, fade:1, wait:i * .07 }); spray('puff', 14, e.x, e.y, 150, 300, .55, .7, { flat:.6, off:40 }); },
+    adopt(e) { if (e.stage === 'take') { add({ s:'ring', x:e.x, y:e.y - 20, L:.6, z:.35, grow:3, fade:1, c:0xa8e0ff }); spray('spark', 12, e.x, e.y - 30, 60, 160, .8, 1.5, { c:0xb0e4ff, up:80 }); } else spray('puff', 5, e.x, e.y, 30, 70, .5, .6, { flat:.5, off:20 }); },
     moonpop(e) { spray('spark', 5, e.x, e.y, 30, 90, .6, 1.3, { c:0xffeedd, up:60 }); },
     open(e) { spray('spark', 14, e.x, e.y - 34, 60, 120, .7, 1.5); add({ s:'ring', x:e.x, y:e.y - 28, L:.5, z:.5, grow:2, fade:1, c:0x9cd8ff }); },
     chestOn(e) { shake(5); spray('puff', 9, e.x, e.y - 6, 70, 130, .5, .8, { flat:.4 }); spray('spark', 8, e.x, e.y - 50, 60, 140, .6, 1.4); }, chestHit(e) { shake(4); add({ s:'star', x:e.x, y:e.y, L:.18, z:1.2, r:R() * 6, big:.35 }); spray('bit', 3, e.x, e.y, 120, 220, .28, .8); },

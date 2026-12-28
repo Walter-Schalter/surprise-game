@@ -1,6 +1,6 @@
 // Treffen, Platzen, Beute. Alles, was Schaden macht, läuft durch hurt().
 import { M, QUILT } from '../core/data.js'; import { INFO, choose, ARMOR, SATCHEL, ATLAS, DUCK } from './frets.js'; import { splash } from './world3.js'; import { mote } from './extras.js'; import { share, burstAt, PILLOW, level, hushRing } from './pillow.js'; import { soot, sooted, ding, SOOT, UNRAVEL, top } from './world5.js'; import { rouse, BACK, NAP, FLOAT } from './rules.js'; import { set } from './late.js'; import { roll } from './keepsakes.js'; import { SPECIAL } from './special.js'; import { HUGE, FLING, BONUS } from './twists.js'; import { scatter, HEAP } from './world4.js';
-import { spill, moonlit, TREAT } from './treats.js';
+import { spill, moonlit, TREAT } from './treats.js'; import { lull } from './adopt.js';
 // Der ganze Raum passt ins Bild, quer in knapp 4 s. Die Luke liegt in der Mitte, die Truhe daneben
 export const ARENA = { x0:176, x1:1104, y0:262, y1:686 }, HOLE = { x:640, y:455, r:44, stand:.45 }, CHEST = { x:772, y:392 };
 export const LUCKY_MORE = .25;                          // f11: Knöpfe fallen je Stufe 25 % öfter
@@ -53,6 +53,7 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   return true; }
 
 export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
+  if (N.pet && lull(N, e)) { if (!e.doomed) N.kills++; N.killsAll++; return filled(N); } // er zählt als besiegt
   whump ||= !!e.whumped; e.dead = true; const S = N.S, I = INFO[e.k], from = N.loot.length; if (!e.doomed) N.kills++; N.killsAll++; // doomed zählt für die Ebene schon beim entscheidenden Treffer
   if (S.unravel && ++N.unravelN >= UNRAVEL.need - UNRAVEL.less * (S.unravel - 1)) { N.unravelN = 0; N.unravelDue = true; }
   // s6 Overslept: ab dem 3. Snooze tragen Starke mit Glück doppelt
@@ -78,7 +79,10 @@ export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
   if (S.crowd) N.heat++;
   if (S.storm && ++N.stormK >= STORM.every) { N.stormK = 0; N.storm = STORM.time * (N.odd.umbrella ? 2 : 1); N.ev.push({ k:'storm', x:640, y:360, secs:N.storm }); }
   if (e.mark) rip(N, e);
-  if (!N.open && N.kills >= N.quota) { if (N.chest) { if (!N.chest.on) { N.chest.on = true; N.chest.call = !!S.royal; N.ev.push({ k:'chestOn', x:N.chest.x, y:N.chest.y }); } } else openHole(N); } }
+  filled(N); }
+
+// Genug für diese Ebene: die Truhe wacht auf oder die Falltür geht auf
+function filled(N) { if (!N.open && N.kills >= N.quota) { if (N.chest) { if (!N.chest.on) { N.chest.on = true; N.chest.call = !!N.S.royal; N.ev.push({ k:'chestOn', x:N.chest.x, y:N.chest.y }); } } else openHole(N); } }
 
 // Loose Threads: der markierte Fret reißt beim Platzen seine Nachbarn mit auf
 function rip(N, e) {

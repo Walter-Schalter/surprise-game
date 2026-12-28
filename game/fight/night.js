@@ -5,6 +5,7 @@ import { toss, shots, clap } from './air.js'; import { puddles, weather, mired, 
 import { MATERIALS } from '../core/data.js'; import { pick as pickSpecial, SPECIAL } from './special.js'; import { separate } from './grid.js'; import { valuesOf, NONE, HUGE, FLING, BONUS } from './twists.js'; import { LATE, press } from './late.js'; import { envAt } from './deep.js'; import { ruleValues, choicesOf, ruleFor, gilding, NAP, FLOAT } from './rules.js'; import { pactOf } from './pact.js'; import { dreamOf, gearset, turn, later, lit, fortAt, TRAIL, BELL } from './world5.js'; import { swingset, sway, chutes, echoes, bubbles, hold, SWINGS } from './world4.js'; import { whirls, backswing, hopping, sailing } from './pillow.js';
 import { isles, tide, wet, drift, fade, onChalk, chalkMap, TIDE, CHALK } from './world3.js'; import { size, reline, BODY, CHOIR } from './moves.js'; import { planes } from './pillow.js'; import { motes, meteor, METEOR } from './extras.js';
 import { treatOf, treats, giant, TREAT } from './treats.js';
+import { cot, cradle } from './adopt.js';
 export { ARENA, HOLE, CHEST, hurt, kill, drop };
 export const DT = 1 / 60;
 const BUNCH = { area:1.06, spawn:1.08 }; // n3: Gegner kommen zu 3, 4 oder 5
@@ -15,11 +16,11 @@ export const RARE = { chance:.015, hp:1.5, stay:9, loot:8, bead:.25 }; // n11, j
 
 // nose = Material für Keen Nose, off = Material im zweiten Kissen (Twin Pillows); ohne Wahl das neueste, das es schon gibt.
 // keep = Namen der Fundstücke, die man besitzt, dry = Pechzähler je Seltenheit (nach der Nacht wieder speichern, dazu N.found).
-export function createNight({ stats, floor = 1, seed = 1, best = 0, first = false, wear = null, ease = 0, chests = [], nose = null, off = null, keep = [], dry = {}, twist = null, pact = null, dream = null, rule = null, nights = 0, lastTreat = null }) {
+export function createNight({ stats, floor = 1, seed = 1, best = 0, first = false, wear = null, ease = 0, chests = [], nose = null, off = null, keep = [], dry = {}, twist = null, pact = null, dream = null, rule = null, nights = 0, lastTreat = null, adopt = false, home = [] }) {
   const choices = choicesOf(rule, floor), ruled = ruleFor(choices, floor); // Deep Nights: die Traumregel ersetzt den Twist
   const tw = ruled ? ruleValues(ruled) : valuesOf(twist), S = tw.aspd ? { ...stats, aspd:stats.aspd * tw.aspd, dmg:stats.dmg * tw.dmg, area:stats.area * tw.area } : stats; // Dream Twist, sonst unverändert
   const hard = pactOf(pact, S.pact || 0);
-  const N = { debut:first && floor === 1, treat:treatOf(seed, nights, lastTreat), moon:null, march:null, split:null, comboTop:0, tw, hard, twist:valuesOf(ruled || twist) === NONE ? null : ruled || twist, pick:twist, choices, rule:ruled, told:false, goldT:2, press:0, wx:0, wy:0, alarmed:false, bonus:0, S, floor, best, first:floor, wear, wears:wears(wear), gustC:0, chests:[...chests], t:0, left:S.night, total:S.night, phase:'play', pt:0, ev:[], foes:[], loot:[], bag:{}, beads:0, kills:0, killsAll:0, quota:0, open:false, stop:0, bank:STOP.bank, ids:1, busy:0, rnd:rng(seed), soft:.96 ** ease, chest:null, combo:0, comboT:0, beat:0,
+  const N = { debut:first && floor === 1, treat:adopt ? null : treatOf(seed, nights, lastTreat), pet:cot(adopt), adopted:null, home:new Set(home), moon:null, march:null, split:null, comboTop:0, tw, hard, twist:valuesOf(ruled || twist) === NONE ? null : ruled || twist, pick:twist, choices, rule:ruled, told:false, goldT:2, press:0, wx:0, wy:0, alarmed:false, bonus:0, S, floor, best, first:floor, wear, wears:wears(wear), gustC:0, chests:[...chests], t:0, left:S.night, total:S.night, phase:'play', pt:0, ev:[], foes:[], loot:[], bag:{}, beads:0, kills:0, killsAll:0, quota:0, open:false, stop:0, bank:STOP.bank, ids:1, busy:0, rnd:rng(seed), soft:.96 ** ease, chest:null, combo:0, comboT:0, beat:0,
     shots:[], wave:null, sheep:null, sheepT:0, clock:null, ball:null, ballN:0, paraded:false, paradeAt:0, shieldT:0, calm:0, wind:false, sure:0, markT:1,
     nose:S.keen ? nose || MATERIALS.filter(m => m[2] <= best + 1).at(-1)[0] : null, off:null, keep:[...keep], dry:{ ...dry }, found:[], odd:{ ...oddOf(keep), ...rareOf(keep) }, twin:null, special:null, file:null, isles:[], tide:0, tideT:0, chalk:[], chalkMap:null, planes:[], maps:[], grip:0, puff:0, soaked:0, heat:0, motes:[], moteT:4, frozen:0, choirT:0, meteorT:0, reline:false, strings:[], balls:[], strongs:0, puddles:[], clouds:[], pops:[], tangleT:2, lint:[], area:S.area * BUNCH.area ** (S.bunch || 0), storm:0, stormK:0, rainT:0, plan:dreamOf(dream, S.architect, best), env:floor, gears:[], tock:1, gearT:0, soots:[], trails:[], coil:0, twice:null, chimes:[], stars:0, starCd:0, starDue:false, starAt:null, unravelN:0, unravelDue:false, fort:null, form:'plain',
     swings:0, seats:[], ride:0, chutes:[], whirls:[], echoes:[], bubbles:[], bubbleN:0, sail:0, back:null, held:false, holdT:0, holdN:0, want:{ dash:0, toss:0 },
@@ -47,7 +48,7 @@ function retune(N, id) {
 
 function enter(N, first) {
   const f = N.floor, id = ruleFor(N.choices, f); if (id !== N.rule) { retune(N, id); N.told = false; }
-  if (N.rule && !N.told) { N.told = true; N.ev.push({ k:'rule', id:N.rule, x:640, y:200 }); } N.goldT = 2; N.quota = Math.ceil(quotaAt(f) * Math.max(.5, N.soft) * N.tw.quota * (N.S.quota ?? 1)); N.kills = 0; N.open = false; const carry = N.foes.filter(e => e.treat === 'gold' || e.treat === 'giant'); N.foes = []; N.loot = []; N.lint = []; N.clouds = []; N.pops = []; const env = N.env = N.plan?.world ? envAt(f, N.plan.world) : envAt(f); // Zimmer und Weltregel: d22 wählt selbst, ab 126 die erste der beiden Welten
+  if (N.rule && !N.told) { N.told = true; N.ev.push({ k:'rule', id:N.rule, x:640, y:200 }); } N.goldT = 2; N.quota = Math.ceil(quotaAt(f) * Math.max(.5, N.soft) * N.tw.quota * (N.S.quota ?? 1)); N.kills = 0; N.open = false; if (N.pet?.state === 'sleep') N.pet.state = 'left'; const carry = N.foes.filter(e => e.treat === 'gold' || e.treat === 'giant'); N.foes = []; N.loot = []; N.lint = []; N.clouds = []; N.pops = []; const env = N.env = N.plan?.world ? envAt(f, N.plan.world) : envAt(f); // Zimmer und Weltregel: d22 wählt selbst, ab 126 die erste der beiden Welten
   N.puddles = puddles(N, env, 640, 580); N.mix = N.plan?.frets.length ? N.plan.frets.map(k => [k, 1]) : mix(f, N.rnd); N.spawnT = 0; N.strongAt = f >= 2 ? 2 + Math.floor(N.rnd() * Math.min(6, N.quota * .5)) : -1; N.spawned = 0;
   N.press = press(f); N.nerve = Math.min(1.5, .45 + f * .06); N.maxBusy = Math.min(f <= 10 ? 3 : 7, 1 + Math.floor(f / 3)) + Math.round(LATE.busy * N.press); N.cap = N.tw.swarm > 1 ? Math.min(SWARM, capAt(f) * N.tw.swarm) : capAt(f);
   const box = f === BOX.small.floor ? BOX.small : f % 5 === 0 ? BOX.big : null, royal = N.S.royal || 0; // Royal Chests: jede Nacht wieder, härter und reicher
@@ -163,7 +164,7 @@ export function step(N, I) {
   if (N.phase === 'over') return; // beim Aufschrecken aus dem Snooze endet alles sofort
   const boxed = !!N.chest?.on; // Truhenzeit: kein Nachschub
   if (N.phase === 'play' && !boxed) { const g = group(N); N.spawnT += dt * M.spawn * (N.debut && N.floor === 1 ? FIRST.refill : 1) * N.S.spawn * BUNCH.spawn ** (N.S.bunch || 0) * crowd(N.floor) * (N.S.crowd ? 1 + Math.min(1, N.heat / 30) : 1) * N.tw.swarm * N.hard.spawn; while (N.spawnT >= g) { N.spawnT -= g; if (own(N) < most(N)) spawnGroup(N); } if (own(N) < FIRST.never) N.spawnT += dt * 2; } // nie leer
-  if (N.phase === 'play') { rain(N, dt); treats(N, dt, add); }
+  if (N.phase === 'play') { rain(N, dt); treats(N, dt, add); cradle(N, dt); }
   if (N.phase === 'play') { sheep(N, dt); if (!boxed) parade(N, add); if (!boxed) column(N, add, dt); mark(N, dt); tangle(N, dt); }
   if (N.tw.alarm) alarmClock(N, dt);
   if (N.tw.golden && N.phase === 'play') gilding(N, dt);

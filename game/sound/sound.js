@@ -106,6 +106,9 @@ export function createSound(set) {
     treat_giant:() => { tone(82, 98, .7, .5, { type:'triangle', atk:.18, wet:.4 }); tone(98, 73, .8, .5, { type:'triangle', atk:.1, at:.55, wet:.4 }); hush(220, 90, 1.2, .24, { atk:.4 }); },
     treat_rain:() => { for (let i = 0; i < 16; i++) chime(523 * 2 ** (PENTA[i % 5] / 12 + Math.floor(i / 5) * .5), .06, .22, i * .09 + R() * .03, .5); },
     treat_parade:() => { [0, 0, 7, 4, 7, 12].forEach((s, i) => { tone(330 * 2 ** (s / 12), 330 * 2 ** (s / 12), .18, .13, { type:'triangle', at:i * .14, atk:.012, wet:.3 }); hush(600, 240, .07, .11, { at:i * .14 }); }); },
+    // Adoption: ganz leise, wie eine Spieluhr
+    adopt_sleep:() => { [12, 9, 7, 4].forEach((s, i) => chime(440 * 2 ** (s / 12), .06, .9, i * .24, .8)); hush(700, 260, .9, .05, { atk:.4 }); },
+    adopt_take:() => { [0, 7, 12, 16].forEach((s, i) => chime(523 * 2 ** (s / 12), .07, .8, i * .09, .7)); tone(180, 260, .2, .1, { atk:.05 }); },
     treatDone:() => { chord(523, [0, 7, 12, 16, 19, 24], .06, .11, .9); tone(130, 60, .3, .3, { wet:.3 }); },
     stompWarn:() => { tone(110, 180, 1.1, .16, { type:'triangle', atk:.7 }); hush(120, 500, 1.1, .12, { type:'bandpass', q:1.4, atk:.8 }); },
     stomp:() => { tone(75, 28, .55, .85, { atk:.004, wet:.3 }); hush(700, 80, .4, .45, { wet:.3 }); tone(150, 60, .2, .2, { type:'triangle' }); },
@@ -201,5 +204,6 @@ export function createSound(set) {
     else if (e.k === 'wind') { S.tempo(e.on ? 1.3 : 1); if (e.on) S.play('windUp'); }
     else if (e.k === 'glide') { if (e.on) S.play('glide'); }
     else if (e.k === 'treat') S.play('treat_' + e.kind);
+    else if (e.k === 'adopt') S.play('adopt_' + e.stage);
     else { if (e.k === 'alarm') S.tempo(1); S.play(e.k); } } };
   return S; }

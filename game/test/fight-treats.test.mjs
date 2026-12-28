@@ -60,3 +60,24 @@ test('wer mit laufender Jagd hinabsteigt, nimmt sie mit auf die nächste Ebene',
   for (const [nights, kind] of [[3, 'gold'], [8, 'giant']]) { const N = night({ nights }); play(N, N => N.foes.some(e => e.treat === kind)); const e = N.foes.find(e => e.treat === kind), hp = e.hp, pot = e.pot, floor = N.floor;
     N.open = true; N.nod.x = 640; N.nod.y = 455; e.x = 200; for (let i = 0; i < 600 && N.floor === floor; i++) { N.nod.x = 640; N.nod.y = 455; step(N, { x:0, y:0 }); N.ev.length = 0; }
     assert.ok(N.floor > floor, kind + ': nicht abgestiegen'); assert.ok(N.foes.includes(e), kind + ' fehlt'); assert.equal(e.hp, hp); assert.equal(e.pot, pot); } });
+
+const pet = (seed, over = {}) => night({ seed, adopt:true, nights:9, ...over });
+
+test('Adoption: nur wenn home/ es will, dann ohne Überraschung; ein normaler Fret schläft ein, frühestens nach 6 s', () => {
+  assert.equal(night({ nights:8 }).pet, null); const a = pet(1, { nights:8 }); assert.equal(a.treat, null);
+  for (let seed = 1; seed <= 6; seed++) { const N = pet(seed), seen = play(N), got = seen.filter(e => e.k === 'adopt');
+    assert.deepEqual(got.map(e => e.stage), ['sleep', 'take'], 'Startwert ' + seed); assert.ok(got[0].t >= 6); assert.equal(N.adopted, got[0].kind); assert.equal(N.pet.state, 'carry'); assert.ok(!N.foes.includes(N.pet.s)); } });
+
+test('Adoption: wer schon bei Nod wohnt, kommt nicht noch einmal; liegen lassen kostet nichts', () => {
+  const all = night(); const kinds = new Set(); play(all, () => false).forEach(e => e.kind && e.k === 'pop' && kinds.add(e.kind));
+  const N = pet(1, { home:[...kinds] }); play(N); assert.equal(N.adopted, null); assert.equal(N.pet.state, 'wait');
+  const M = pet(2); play(M, M => M.pet.state === 'sleep'); const s = M.pet.s, left = M.left; M.nod.x = s.x < 640 ? 1090 : 190;
+  for (let i = 0; i < 60; i++) { step(M, { x:0, y:0 }); M.ev.length = 0; } assert.equal(M.adopted, null); assert.ok(left - M.left < 1.1); });
+
+test('Adoption: der Schläfer zählt als besiegt und kann nicht mehr getroffen werden', () => {
+  const N = pet(3); let kills = 0; play(N, N => { if (N.pet.state !== 'sleep') kills = N.killsAll; return N.pet.state === 'sleep'; }); assert.ok(N.killsAll > kills); assert.ok(!N.foes.includes(N.pet.s)); });
+
+test('Adoption: er fährt mit durch die Falltür', () => {
+  const N = pet(4); play(N, N => N.pet.state === 'carry'); assert.equal(N.pet.state, 'carry'); const floor = N.floor, kind = N.adopted;
+  N.open = true; for (let i = 0; i < 600 && N.floor === floor; i++) { N.nod.x = 640; N.nod.y = 455; step(N, { x:0, y:0 }); N.ev.length = 0; }
+  assert.ok(N.floor > floor); assert.equal(N.pet.state, 'carry'); assert.equal(N.adopted, kind); });
