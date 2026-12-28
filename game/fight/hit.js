@@ -28,7 +28,7 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   if (!whump && e.k !== 'atlas' && N.maps.some(a => !a.dead && Math.hypot(a.x - e.x, (a.y - e.y) * 1.3) < ATLAS.near)) { dmg *= ATLAS.ward; N.ev.push({ k:'ward', x:e.x, y:e.y - 30 * e.z }); }
   if (e.hush > 0) dmg *= 1 + PILLOW.Velvet.dmg + PILLOW.Velvet.more * level(N); // Velvet: gedämpft steckt mehr ein
   if (!whump && N.soots.length && sooted(N, e)) dmg *= SOOT.ward;
-  const keen = set(N, e); if (keen) { push = 0; if (dmg >= e.hp * .999) { dmg = e.hp * .999; if (!e.doomed) { e.doomed = true; N.kills++; } N.ev.push({ k:'ward', x:e.x, y:e.y - 30 * e.z }); } }
+  const keen = set(N, e); if (keen) { push = 0; if (dmg >= e.hp * .999) { dmg = e.hp * .999; if (!e.doomed) { e.doomed = true; e.whumped = whump; N.kills++; } N.ev.push({ k:'ward', x:e.x, y:e.y - 30 * e.z }); } }
   const napping = e.nap && e.sleep > 0; if (napping) dmg *= NAP.dmg;
   if (N.tw.backwards && push > 0) { const qx = N.nod.x - e.x, qy = N.nod.y - e.y, q = Math.hypot(qx, qy) || 1; dx = qx / q; dy = qy / q; push *= BACK.pull; } // Backwards Day: jeder Treffer zieht heran
   e.hp -= dmg; e.hit = 1; const w = push * N.tw.push * INFO[e.k].light / (e.strong ? 2.6 : 1); e.kx += dx * w; e.ky += dy * w;
@@ -36,7 +36,7 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   if (N.tw.bounce && src !== 'fly' && push > 0) { e.cork = Math.max(e.cork, FLING.cork); e.fly = Math.max(e.fly, FLING.time); e.flyDmg = Math.max(e.flyDmg, dmg * FLING.dmg); e.flown = new Set([e.id]); }
   if (e.st !== 'rush' && !e.strong && !keen) { e.stun = Math.max(e.stun, stun || (whump ? .5 : .16)); if (e.st === 'tell') { e.st = 'walk'; e.c = e.turn = 0; e.cd = .8; } }
   N.ev.push({ k:'hit', x:e.x, y:e.y - 26 * e.z, dmg, whump, id:e.id, kind:e.k, src });
-  if (src !== 'knot') share(N, e, dmg);
+  if (src !== 'knot' && src !== 'last') share(N, e, dmg);
   if (e.gear && e.whirr > 0 && (src === 'swing' || src === 'spin')) top(N, e, dmg, dx, dy);
   if (whump && e.hush > 0) hushRing(N, e, dmg);
   if (napping) rouse(N, e);
@@ -50,7 +50,7 @@ export function hurt(N, e, dmg, { dx = 0, dy = 0, push = 260, whump = false, src
   return true; }
 
 export function kill(N, e, dx = 0, dy = 0, src = 'swing', whump = false) {
-  e.dead = true; const S = N.S, I = INFO[e.k], from = N.loot.length; if (!e.doomed) N.kills++; N.killsAll++; // doomed zählt für die Ebene schon beim entscheidenden Treffer
+  whump ||= !!e.whumped; e.dead = true; const S = N.S, I = INFO[e.k], from = N.loot.length; if (!e.doomed) N.kills++; N.killsAll++; // doomed zählt für die Ebene schon beim entscheidenden Treffer
   if (S.unravel && ++N.unravelN >= UNRAVEL.need - UNRAVEL.less * (S.unravel - 1)) { N.unravelN = 0; N.unravelDue = true; }
   // s6 Overslept: ab dem 3. Snooze tragen Starke mit Glück doppelt
   const heavy = e.strong && S.heavy && N.snooze?.n >= 3 && N.rnd() < S.heavy / 3 ? 2 : 1;

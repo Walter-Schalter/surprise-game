@@ -117,7 +117,7 @@ function stretch(N, e, d) {
 
 function launch(N, e, d) {
   e.st = 'rush'; e.c = 0; e.lintT = 0; e.bounced = false;
-  if (N.press) stretch(N, e, d);
+  if (N.press) d = Math.hypot(e.jx - e.x, e.jy - e.y); // Länge wie beim Festlegen der Richtung, sonst wäre der Pfeil kürzer als der Satz
   e.leap = Math.max(100, Math.min(270 * (1 + (LATE.far - 1) * N.press), d + 45)) / INFO.sock.len; // Sockling landet kurz hinter Nod
   e.bounces = 0; e.air = 0; e.sx = e.x; e.sy = e.y;
   if (e.k === 'lavendling') puff(N, e.x + e.tx * 20, e.y - 6, e.tx, e.ty);

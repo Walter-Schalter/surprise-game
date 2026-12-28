@@ -1,5 +1,5 @@
 // Was durch die Luft fliegt: Pillow Throw (w13), Feather Burst (w9) und die Druckwelle von Thunderclap (w10).
-import { M } from '../core/data.js'; import { hurt, hitChest, ARENA } from './hit.js'; import { onHits } from './pillow.js'; import { hitProps } from './extras.js';
+import { M } from '../core/data.js'; import { hurt, hitChest, ARENA } from './hit.js'; import { onHits } from './pillow.js'; import { set } from './late.js'; import { hitProps } from './extras.js';
 export const THROW = { range:340, out:.34, back:.3, cd:1.2, dmg:1.6, r:48, spin:19 };
 export const FEATHERS = { speed:640, life:.62, r:30, dmg:.7, max:48 }; // Anzahl 4/6/8
 export const CLAP = { wait:.16, radius:230, more:40, push:700, pull:220 };
@@ -49,6 +49,6 @@ export function clapLater(N) { if (N.S.clap) N.wave = { x:N.nod.x, y:N.nod.y, t:
 export function clap(N, dt) {
   const w = N.wave; if (!w || (w.t -= dt) > 0) return;
   N.wave = null; const k = 1 + .1 * N.S.clap;
-  for (const e of N.foes) { if (!near(e, w.x, w.y, w.r)) continue; const dx = e.x - w.x, dy = e.y - w.y, d = Math.hypot(dx, dy) || 1, v = CLAP.push * k / (e.strong ? 2.6 : 1); e.kx += dx / d * v; e.ky += dy / d * v * .7; if (!e.strong && e.st !== 'rush') e.stun = Math.max(e.stun, .4); }
+  for (const e of N.foes) { if (!near(e, w.x, w.y, w.r) || set(N, e)) continue; const dx = e.x - w.x, dy = e.y - w.y, d = Math.hypot(dx, dy) || 1, v = CLAP.push * k / (e.strong ? 2.6 : 1); e.kx += dx / d * v; e.ky += dy / d * v * .7; if (!e.strong && e.st !== 'rush') e.stun = Math.max(e.stun, .4); }
   for (const l of N.loot) if (near({ x:l.gx, y:l.gy }, w.x, w.y, w.r + CLAP.pull)) l.pull = true;
   N.ev.push({ k:'clap', x:w.x, y:w.y, r:w.r }); }
