@@ -15,3 +15,14 @@ Nur für Entwickler, dem Besitzer nichts davon erzählen. Leitidee: `design/SPOI
 - **Alte Frets**: dezente Verkleidung (Matschhose, Sandeimer als Helm, Pflaster). Mischung wie gehabt.
 - **Räume 16 bis 20** (Index 15 bis 19): Der Spielplatz steht kopf, Himmel unten, Wiese oben. Trotzdem gleiches Bilderbuch, Nacht und warmes Licht. Der Boden bleibt klar lesbar.
 - **Kissen-Wirkungen:** Leaves: Treffer wirbeln einen Laubkreis auf, der kurz weiter trifft. Seed Down: Besiegte lassen Schirmchen steigen, die auf Starke herabfallen. Sailcloth: je länger Nod läuft, desto weiter der nächste Schlag. Rope: das Kissen schwingt nach, ein zweiter leichter Treffer in Gegenrichtung. Rubber: Weggestoßene hüpfen und treffen, wo sie landen.
+
+## Felder zwischen Kampf und Bild (Vorschlag von Chat 02, gilt für beide)
+Fehlt ein Feld, wird nichts gezeichnet. Wer etwas ändern muss, ändert es hier und sagt Bescheid.
+- **Schaukel** `N.swings = [{ x, dir, u, y }]`: x = Spalte der Bahn, dir 1 = von hinten nach vorn, -1 umgekehrt, u = 0..1 im 6-s-Takt. u < 0,25 Bahn am Boden sichtbar, 0,25 bis 0,45 fegt sie durch, danach Ruhe. y = Ort des Sitzes (fehlt y, rechnet das Bild 250 → 720 aus u). Bahn etwa 130 breit. Ereignisse `swinghit { x, y }`, `swingride { x, y }`.
+- **leafling** `e.heap` 0..1, Ereignis `scatter { x, y }`
+- **dandel** `e.seeds` 5..0, `N.chutes = [{ x, y, h, own }]` (Bodenpunkt, Höhe, own = vom Kissen), Ereignis `chute { x, y }`
+- **kitebat** `e.hx`, `e.hy` = wo die Schnur am Boden hängt
+- **ropeworm** `e.hold` = id des Nachbarn, 0 = frei; Ereignis `snap { x, y }`
+- **balloony** `e.puff` 0..1, `e.air` = Höhe in Punkten; Ereignis `plop { x, y, n }` je Aufprall
+- **Kissen** Leaves `N.whirls = [{ x, y, r, t }]` (t = Restzeit) · Sailcloth `N.sail` 0..1 · Rope Ereignis `backswing { x, y, f }` · Rubber `e.hop` = Höhe, Ereignis `hopland { x, y, r }`
+- **First-Filling-Karte der Werkstatt** liest `PILLOW.Leaves`, `['Seed Down']`, `Rope`, `Rubber` mit `dmg` und `more`, `Sailcloth` mit `wide` und `more`
