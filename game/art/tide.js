@@ -1,8 +1,8 @@
 // Flut der dritten Welt: Wasser über dem ganzen Boden, ausgespart sind Inseln, Mauseloch und Truhe.
 // Vier Wasserstände werden je Ebene einmal gemalt und beim Steigen ineinander geblendet. So bleibt es im Spiel bei ein bis zwei großen Flächen.
-import { part, ink, el, P } from './pen.js';
+import { part, ink, el, P } from './pen.js'; import { LOW, cutEdge } from './edges.js'; import { lagoonSide } from './rooms3.js';
 const X = -200, Y = 160, W = 1680, H = 680, K = .5, STEPS = 4, TAU = 6.2832, cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
-const FLAT = 1.3, HOLE = { x:640, y:250, r:120 }, CHEST = 105; // wie in fight/world3.js
+const FLAT = 1.3, HOLE = { x:640, y:455, r:70 }, CHEST = 105; // wie in fight/world3.js
 // Rand einer trockenen Stelle, leicht gewellt; grow vergrößert sie, solange das Wasser noch niedrig steht
 function shore(o, i, grow) { let d = ''; for (let j = 0; j <= 22; j++) { const pt = a => { const q = o.r + grow + Math.sin(a * 5 + i * 2) * 4 + Math.sin(a * 3 + i) * 4; return [o.x + Math.cos(a) * q, o.y + Math.sin(a) * q / FLAT]; }, a = j / 22 * TAU, [x, y] = pt(a); if (!j) d = `M${x} ${y}`; else { const [mx, my] = pt(a - TAU / 44), [px, py] = pt(a - TAU / 22); d += `Q${mx * 2 - (px + x) / 2} ${my * 2 - (py + y) / 2} ${x} ${y}`; } } return d + 'Z'; }
 // Kreidezeichnung mitten auf der Insel: So sieht man auch bei Ebbe, wo es trocken bleibt
@@ -11,13 +11,13 @@ const SIGNS = [
   c => { ink(c, 'M0-26l7.500 16 17.500 2-13 12 3.500 17.500-15.500-8.500-15.500 8.500 3.500-17.500-13-12 17.500-2Z', '#fff', 3.2); },
   c => { ink(c, 'M-26 6H26L16 20H-16ZM0 6V-28M0-26L20 0H0M-4-20L-18 0H-4', '#fff', 3.2); },
   c => { ink(c, 'M-26 0C-14-18 10-18 20 0C10 18-14 18-26 0ZM20 0L34-13V13ZM-12-4V-3.500M-2-9Q5 0-2 9', '#fff', 3.2); }];
-function paint(isles, chest) {
+function paint(isles, chest, side) {
   const v = document.createElement('canvas'), w = W * K, h = H * K; v.width = w * 2; v.height = h * 2 + 160; const c = v.getContext('2d'), dry = [...isles, { ...HOLE }, ...(chest ? [{ x:chest.x, y:chest.y, r:CHEST }] : [])];
   for (let s = 0; s < STEPS; s++) { c.save(); c.translate(s % 2 * w, (s / 2 | 0) * h); c.beginPath(); c.rect(0, 0, w, h); c.clip(); c.scale(K, K); c.translate(-X, -Y);
-    const g = c.createLinearGradient(0, Y, 0, Y + H); g.addColorStop(0, 'rgba(74,132,154,.52)'); g.addColorStop(.5, 'rgba(66,122,150,.46)'); g.addColorStop(1, 'rgba(46,92,130,.6)'); c.fillStyle = g; let top = `M${X} 178`; for (let x = X; x < X + W; x += 60) top += 'q15-5 30 0t30 0'; c.fill(P(top + `V${Y + H}H${X}Z`)); ink(c, top, 'rgba(222,240,240,.5)', 3);
+    const g = c.createLinearGradient(0, Y, 0, Y + H); g.addColorStop(0, 'rgba(74,132,154,.52)'); g.addColorStop(.5, 'rgba(66,122,150,.46)'); g.addColorStop(1, 'rgba(46,92,130,.6)'); c.fillStyle = g; let top = `M${X} ${178 + (side ? LOW : 0)}`; for (let x = X; x < X + W; x += 60) top += 'q15-5 30 0t30 0'; c.fill(P(top + `V${Y + H}H${X}Z`)); ink(c, top, 'rgba(222,240,240,.5)', 3);
     c.strokeStyle = 'rgba(206,234,238,.16)'; c.lineWidth = 2.600; c.lineCap = 'round'; for (let i = 0; i < 70; i++) { const x = X + (i * 379 % W), y = 200 + (i * 223 % (H - 60)), q = 16 + i % 4 * 8; c.stroke(P(`M${x} ${y}q${q / 2} -6 ${q} 0t${q} 0`)); }
     const grow = (STEPS - 1 - s) * (STEPS - 1 - s) * 34 + (STEPS - 1 - s) * 20; dry.forEach((o, i) => { const q = o === dry[isles.length] ? 0 : grow; c.strokeStyle = 'rgba(196,232,234,.2)'; c.lineWidth = 26; c.lineJoin = 'round'; c.stroke(P(shore(o, i, q + 9))); c.strokeStyle = 'rgba(214,240,240,.3)'; c.lineWidth = 11; c.stroke(P(shore(o, i, q + 4))); });
-    c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; dry.forEach((o, i) => c.fill(P(shore(o, i, o === dry[isles.length] ? 0 : grow)))); c.globalCompositeOperation = 'source-over'; c.restore(); }
+    c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; dry.forEach((o, i) => c.fill(P(shore(o, i, o === dry[isles.length] ? 0 : grow)))); if (side) cutEdge(c, side, 5 + s * 3); c.globalCompositeOperation = 'source-over'; c.restore(); }
   // Kreideinseln und Schaumrand als eigene Bilder darunter
   isles.forEach((o, i) => { c.save(); c.translate(i * 200 + 100, h * 2 + 80); c.scale(.62, .62); const e = { x:0, y:0, r:o.r }; c.lineCap = c.lineJoin = 'round'; c.setLineDash([15, 11]); c.strokeStyle = 'rgba(250,244,230,.8)'; c.lineWidth = 3.600; c.stroke(P(shore(e, i, -12))); c.setLineDash([]); c.globalAlpha = .8; c.save(); c.scale(1, .82); SIGNS[i % 4](c); c.restore(); c.globalAlpha = 1; c.restore(); }); return v; }
 export function createTide(G) {
@@ -30,7 +30,7 @@ export function createTide(G) {
   T.warn = secs => { warn = secs || 2; };
   T.free = () => { key = ''; if (tex && G.gl.isTexture(tex)) G.free(tex); tex = null; };
   // Neue Ebene: einmal malen. Verschwindet die Truhe, wird erst bei der nächsten Ebbe neu gemalt
-  T.update = (N, dt) => { t += dt; warn = Math.max(0, warn - dt); on = !!N?.isles?.length; if (!on) { lvl = 0; T.level = 0; if (tex) T.free(); return; } lvl = N.tide || 0; T.level = lvl; const place = N.floor + ':' + N.isles[0].x + ':' + N.isles[0].y + ':' + N.isles.length, k = place + (N.chest ? 'c' : ''); if (k !== key && (place !== mark || !tex || lvl === 0)) { if (tex) G.free(tex); isles = N.isles; chest = N.chest ? { x:N.chest.x, y:N.chest.y } : null; const v = paint(isles, chest); sw = v.width; sh = v.height; tex = G.texture(v); key = k; mark = place; } };
+  T.update = (N, dt) => { t += dt; warn = Math.max(0, warn - dt); on = !!N?.isles?.length; if (!on) { lvl = 0; T.level = 0; if (tex) T.free(); return; } lvl = N.tide || 0; T.level = lvl; const place = N.floor + ':' + N.isles[0].x + ':' + N.isles[0].y + ':' + N.isles.length, k = place + (N.chest ? 'c' : ''); if (k !== key && (place !== mark || !tex || lvl === 0)) { if (tex) G.free(tex); isles = N.isles; chest = N.chest ? { x:N.chest.x, y:N.chest.y } : null; const v = paint(isles, chest, lagoonSide(N.env || N.floor)); sw = v.width; sh = v.height; tex = G.texture(v); key = k; mark = place; } };
   // Unter allen Figuren. Danach muss wieder das Sammelbild gewählt werden
   T.draw = main => { if (!on || !tex) return; const w = W * K, h = H * K; G.use(tex);
     const call = warn > 0 ? .5 + .5 * Math.sin(t * 9) : 0; isles.forEach((o, i) => { const q = 1 + call * .03; const X2 = Math.min(100, Math.ceil(o.r * .62)), Y2 = Math.min(80, Math.ceil(o.r / FLAT * .62)); G.at(cut(i * 200 + 100 - X2, h * 2 + 80 - Y2, X2 * 2, Y2 * 2, -X2 / .62, -Y2 / .62, X2 * 2 / .62, Y2 * 2 / .62), o.x, o.y, q, q, 0, .62 + call * .38); }); // nur so groß wie die Kreidezeichnung, der leere Rand kostet sonst Zeichenzeit

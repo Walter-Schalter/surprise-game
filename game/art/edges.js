@@ -19,3 +19,6 @@ export function tin(c, w, h, f, d, band, mark) { const a = w / 2; sh(c, 0, 2, w 
 export function heap(c, list, l = INK) { for (const [x, y, r, f, d] of list) part(c, cloud(x, y, r, r * .8, 6, .2, x), { f, l, w:2.400, s:[[el(x + r * .35, y + r * .4, r, r * .7), d]] }); }
 // Ganz vorn in den unteren Ecken: dunkle Umrisse mit schwachem Randlicht, tiefer als Nods Füße
 export const fore = (c, d, f = '#150d19', e = '#33253a') => part(c, d, { f, l:e, w:2.600 });
+// Rand eines Raums als Liste, damit das Wasser der dritten Welt die gleichen Dinge aussparen kann
+export function edge(c, { items, front }) { for (const [x, y, z, draw, f] of items) put(c, x, y, z, draw, f); for (const d of front) fore(c, d); }
+export function cutEdge(c, { items, front }, sink = 13) { for (const [x, y, z, draw, f] of items) { c.save(); c.beginPath(); c.rect(x - 200, y - 400, 400, 400 - sink); c.clip(); put(c, x, y, z, draw, f); c.restore(); } for (const d of front) fore(c, d); }
