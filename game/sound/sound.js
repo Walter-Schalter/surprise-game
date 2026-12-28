@@ -123,6 +123,8 @@ export function createSound(set) {
     mote:k => { chime(vary(1568, .01), .04 * k, .5, 0, .6); },
     freeze:() => { chord(1047, [0, 5, 12, 17], .03, .08, .9); tone(880, 870, .9, .04, { atk:.02, wet:.4 }); },
     meteor:() => { tone(520, 60, .22, .22, { atk:.02 }); tone(90, 30, .55, .7, { at:.12, wet:.3 }); hush(1600, 90, .45, .34, { at:.12, wet:.3 }); },
+    huge:k => { tone(vary(75), 42, .6, .42 * k, { atk:.06, wet:.3 }); hush(500, 90, .5, .2 * k, { atk:.08 }); tone(vary(150), 110, .3, .1 * k, { type:'triangle', at:.12 }); },
+    bonus:() => { chord(523, [0, 4, 7, 12], .06, .09, .6); tone(392, 784, .3, .07, { type:'triangle', atk:.05 }); },
     special:() => { chord(587, [0, 4, 7, 11], .08, .08, .7); },
     alarm:() => { for (let i = 0; i < 6; i++) { chime(vary(i % 2 ? 784 : 988, .006), .14, .5, i * .12, .4); hush(3000, 1500, .03, .05, { at:i * .12 }); } },
     // Es klingelt 3 s lang leise weiter, bis man sich entscheidet
