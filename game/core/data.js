@@ -191,7 +191,7 @@ Squeaky Duck|Odd|Treffer, die dich erwischen, schubsen alle Frets weg
 Marble of Marbles|Rare|Knöpfe rollen und schlagen Frets um
 Borrowed Umbrella|Rare|Beute-Regen dauert doppelt so lang
 Half a Whistle|Rare|Das Schaf kommt immer zu zweit
-Unposted Letter|Rare|Jeder zehnte Kunde zahlt das Zehnfache
+Unposted Letter|Rare|Jeder zehnte Kunde zahlt das Vierfache
 Tin Moon|Rare|Rundumschläge ziehen Beute aus dem ganzen Bild an
 Tangled Kite|Rare|Der Rutscher hinterlässt eine Schnur, an der Frets hängen bleiben
 Third Slipper|Fabled|Du darfst zweimal direkt hintereinander rutschen

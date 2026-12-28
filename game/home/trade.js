@@ -50,8 +50,8 @@ export const collect = (st, found = []) => found.flatMap((name, i) => { const k 
 export const GIFT = { nights:3, times:3 };
 export function give(st, piece, who) { if (!piece || piece.done) return false; piece.done = true; (st.gifts ??= []).push({ who, name:piece.name, pay:Math.ceil(nice(piece.extra * GIFT.times)), left:GIFT.nights }); return true; }
 export function thanks(st) { if (!st.gifts?.length) return []; for (const g of st.gifts) g.left--; const out = st.gifts.filter(g => g.left <= 0); st.gifts = st.gifts.filter(g => g.left > 0); return out; }
-// Unposted Letter: Jede verkaufte Sorte ist ein Kunde, gezählt über die Nächte (st.queue). Jeder zehnte zahlt das Zehnfache. Der Aufschlag steht für sich, damit Aufträge und Meisterstücke nicht mitwachsen
-export const TENFOLD = { every:10, pay:10 };
+// Unposted Letter: Jede verkaufte Sorte ist ein Kunde, gezählt über die Nächte (st.queue). Jeder zehnte zahlt das Vierfache. Der Aufschlag steht für sich, damit Aufträge und Meisterstücke nicht mitwachsen
+export const TENFOLD = { every:10, pay:4 };
 export function letter(st, made) { const lucky = []; if (!(st.keep?.['Unposted Letter'] > 0)) return { lucky, extra:0 }; for (const m of made) { st.queue = (st.queue || 0) + 1; if (st.queue >= TENFOLD.every) { st.queue = 0; lucky.push(m); } } return { lucky, extra:lucky.reduce((a, m) => a + m.sum * (TENFOLD.pay - 1), 0) }; }
 // Keepsake Shelf (f23): je Stufe steht ein Fundstück auf dem Nähtisch und hebt den Verkaufspreis. st.shelf = gewählte Namen, freie Plätze füllt das seltenste
 export const LURE = { Odd:.15, Rare:.25, Fabled:.4, 'Once in a Dream':.6 };
