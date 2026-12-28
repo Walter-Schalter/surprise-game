@@ -45,3 +45,7 @@ export function pack(st, S) { const L = S.wear ? worn(st) : [], fee = L.reduce((
 export const second = st => { const W = wearable(st.best), L = worn(st); return W.includes(st.off) ? st.off : [...W].reverse().find(m => !L.includes(m)) || W.at(-1); };
 // Fundstücke der Nacht für den Moment in der Werkstatt. Eingetragen hat sie schon app.end in st.keep, hier wird nur gelesen; n = das wievielte Stück es ist. Unbekannte Namen fallen weg
 export const collect = (st, found = []) => found.flatMap((name, i) => { const k = KEEPSAKES.find(k => k.name === name), later = found.slice(i + 1).filter(x => x === name).length; return k ? [{ ...k, n:Math.max(1, (st.keep?.[name] || 1) - later) }] : []; });
+// Showpiece Rack (t19): Das zweite Prachtkissen darf ein Geschenk sein. Der Stammkunde legt drei Nächte später das Dreifache seines Zuschlags auf die Theke. st.gifts = [{ who, name, pay, left }]
+export const GIFT = { nights:3, times:3 };
+export function give(st, piece, who) { if (!piece || piece.done) return false; piece.done = true; (st.gifts ??= []).push({ who, name:piece.name, pay:Math.ceil(nice(piece.extra * GIFT.times)), left:GIFT.nights }); return true; }
+export function thanks(st) { if (!st.gifts?.length) return []; for (const g of st.gifts) g.left--; const out = st.gifts.filter(g => g.left <= 0); st.gifts = st.gifts.filter(g => g.left > 0); return out; }

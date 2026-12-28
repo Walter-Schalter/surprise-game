@@ -9,6 +9,7 @@ QUILT.forEach(n => { if (n.mark === 'Z' && /^(Firmer Stuffing|Quick Wrists|Long 
 // Kampf-Flicken (Aufgabe 03)
 'w6 d5 s1 s3 f3 n2 f5 n3 w8 w9 w10 d8 s2 d6 n5 d9 n7 f8 w13 s4 w16 s5 d10 f11 d11 d12 f7'.split(' ').forEach(id => BUILT.add(id));
 'n8 w18 n9 s6 s7 w17 w21 w24 n11 f12 f13 f17'.split(' ').forEach(id => BUILT.add(id)); // Welt 2
+if (WORLDS > 2) 't19'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, Werkstatt
 if (WORLDS > 2) 'w25 w27 w29 w32 d15 d16 s8 s9 n12'.split(' ').forEach(id => BUILT.add(id)); // Welt 3, erst wenn sie offen ist
 // Zahl-Flicken wirken wie in den Daten. Diese hier wirken im Spiel anders als im Modell:
 const REAL = { f1:(s, l) => { s.pick *= 1.22 ** l; }, s3:(s, l) => { s.snoozeTime += l; }, w18:(s, l) => { s.whump *= 1 + .6 * l; }, n4:(s, l) => { s.thin *= .91 ** l; } };
@@ -31,4 +32,5 @@ export function derive(q = {}) {
   s.knot = q.t3 || 0; s.regulars = q.t6 || 0; s.yield = 1 + .08 * (q.t2 || 0); // Werkstatt
   s.pockets = 1 + (q.t4 ? 1 : 0) + (q.t9 ? 1 : 0); s.mill = q.t7 || 0; s.paws = q.t8 || 0; s.window = q.t11 || 0; s.bulk = q.t13 || 0;
   s.night2 = q.t15 || 0; s.master = q.t17 || 0; s.finds = q.f14 || 0; s.luck = s.keep * 1.05 ** (q.f16 || 0); s.string = q.f12 || 0; s.gold = q.f13 || 0; s.split = q.f17 || 0; // Werkstatt und Fundstücke bis Ebene 50
+  s.rack = q.t19 || 0; // Werkstatt Welt 3: zweites Prachtkissen
   return s; }
