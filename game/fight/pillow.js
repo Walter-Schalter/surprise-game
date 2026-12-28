@@ -128,7 +128,7 @@ export function whirls(N, dt) {
 // Rope: das Kissen schwingt nach und trifft leicht hinter Nod
 export function backswing(N, dt) {
   const b = N.back; if (!b || (b.t -= dt) > 0) return; N.back = null;
-  const reach = 112 * Math.sqrt(N.area), wide = 62 * Math.sqrt(N.area); N.ev.push({ k:'backswing', x:b.x, y:b.y - 30, f:b.f });
+  const reach = 180 * Math.sqrt(N.area), wide = 62 * Math.sqrt(N.area); N.ev.push({ k:'backswing', x:b.x, y:b.y - 30, f:b.f });
   for (const e of N.foes) { const dx = (e.x - b.x) * b.f; if (e.dead || dx < -10 || dx > reach + e.z * 16 || Math.abs(e.y - b.y) > wide + e.z * 8) continue; hurt(N, e, b.dmg, { dx:b.f, push:240, src:'rope' }); } }
 // Rubber: wer weggestoßen wurde, hüpft und trifft beim Landen die Umstehenden
 export function hopping(N, e, dt) {

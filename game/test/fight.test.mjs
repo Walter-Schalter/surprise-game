@@ -3,7 +3,7 @@ import test from 'node:test'; import assert from 'node:assert/strict';
 import { createNight, step, add, hurt, spawn, spawnGroup } from '../fight/night.js'; import { derive } from '../core/stats.js'; import { M } from '../core/data.js';
 
 // Leeres Zimmer ohne Nachschub, damit jeder Test nur seine eigenen Frets hat
-const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, ...o }); N.foes = []; N.spawnT = -1e9; N.ev.length = 0; return N; };
+const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, ...o }); N.foes = []; N.spawnT = -1e9; N.ev.length = 0; Object.assign(N.nod, { x:640, y:520, px:640, py:520 }); return N; };
 // Puppe: steht still, greift nicht an
 const dummy = (N, x, y, hp = 1e9, k = 'bunny') => { const e = add(N, k, x, y); Object.assign(e, { born:1, stun:1e9, hp, max:hp, f:1 }); return e; };
 const still = { x:0, y:0 };
@@ -50,7 +50,7 @@ test('s1 Snooze: ein Treffer weckt, Snooze-Beute weg und ein Viertel der Nacht d
 
 test('s1 Snooze: nur einmal je Nacht', () => { const N = night({ s1:1 }); ring(N); run(N, 1 / 60, { x:0, y:0, snooze:true }); run(N, 5.2); assert.equal(N.phase, 'over'); });
 
-test('s1: im Snooze bringt das Mauseloch keine Zeit', () => { const N = night({ s1:1 }); ring(N); run(N, 1 / 60, { x:0, y:0, snooze:true }); N.open = true; N.nod.x = 640; N.nod.y = 200; const f = N.floor; run(N, 1.4); assert.equal(N.floor, f + 1); assert.ok(N.left < 5, 'left ' + N.left); });
+test('s1: im Snooze bringt das Mauseloch keine Zeit', () => { const N = night({ s1:1 }); ring(N); run(N, 1 / 60, { x:0, y:0, snooze:true }); N.open = true; N.nod.x = 640; N.nod.y = 455; const f = N.floor; run(N, 1.4); assert.equal(N.floor, f + 1); assert.ok(N.left < 5, 'left ' + N.left); });
 
 test('s3 Warm Side: ein Snooze dauert je Stufe 1 s länger', () => { const N = night({ s1:1, s3:2 }); ring(N); run(N, 1 / 60, { x:0, y:0, snooze:true }); assert.equal(N.left, 7); });
 
@@ -84,7 +84,7 @@ test('w8 Double Tap: jeder 5./4./3. Schlag trifft zweimal', () => {
 const swingOnce = N => { const ev = run(N, .2); return ev; };
 
 test('Kissen Fluff: Getroffene fliegen und rammen andere', () => {
-  const N = night({ w3:1 }, { wear:'Fluff' }); const a = dummy(N, 700, 520), b = dummy(N, 810, 520); const ev = run(N, .6); assert.ok(a.x > 740, 'x ' + a.x); assert.ok(of(ev, 'hit').some(e => e.src === 'fly' && e.id === b.id), 'b gerammt'); });
+  const N = night({ w3:1 }, { wear:'Fluff' }); const a = dummy(N, 700, 520), b = dummy(N, 870, 520); const ev = [...run(N, .2)]; N.nod.cd = 1e9; b.x = 800; ev.push(...run(N, .4)); assert.ok(a.x > 740, 'x ' + a.x); assert.ok(of(ev, 'hit').some(e => e.src === 'fly' && e.id === b.id), 'b gerammt'); });
 
 test('Kissen Sock: Treffer wickelt ein, der Fret wird langsam und herangezogen', () => {
   const N = night({ w3:1 }, { wear:'Sock' }); const a = dummy(N, 736, 520); const ev = swingOnce(N); assert.equal(of(ev, 'wrap')[0].id, a.id); assert.ok(a.slow > 1); run(N, .3); assert.ok(a.x < 725, 'x ' + a.x);
@@ -95,11 +95,11 @@ test('Kissen Wool: Faden zieht Getroffene zusammen und reicht Schaden weiter', (
   const before = b.hp; hurt(N, a, 100); assert.ok(Math.abs(before - b.hp - 25) < 1e-9, String(before - b.hp)); });
 
 test('Kissen Feather: jeder dritte Schlag schickt einen Stoß weit nach vorn', () => {
-  const N = night({ w3:1 }, { wear:'Feather' }); const near = dummy(N, 700, 520), far = dummy(N, 900, 520); const ev = []; for (let i = 0; i < 90; i++) { near.x = 700; near.kx = 0; ev.push(...run(N, 1 / 60)); if (of(ev, 'gust').length) break; }
+  const N = night({ w3:1 }, { wear:'Feather' }); const near = dummy(N, 700, 520), far = dummy(N, 900, 520); const ev = []; for (let i = 0; i < 240; i++) { near.x = 700; near.kx = 0; ev.push(...run(N, 1 / 60)); if (of(ev, 'gust').length) break; }
   assert.equal(of(ev, 'gust').length, 1); assert.equal(of(ev, 'swing').length, 3); assert.ok(far.hp < 1e9); });
 
 test('Kissen Button: ein Knopf springt von Gegner zu Gegner', () => {
-  const N = night({ w3:1 }, { wear:'Button' }); dummy(N, 700, 520); const b = dummy(N, 830, 520), c = dummy(N, 960, 520), d = dummy(N, 1090, 520); const ev = swingOnce(N); assert.equal(of(ev, 'bounce')[0].pts.length, 3); assert.ok(b.hp < 1e9 && c.hp < 1e9); assert.equal(d.hp, 1e9); });
+  const N = night({ w3:1 }, { wear:'Button' }); dummy(N, 700, 520); const b = dummy(N, 860, 520), c = dummy(N, 990, 520), d = dummy(N, 1100, 520); const ev = swingOnce(N); assert.equal(of(ev, 'bounce')[0].pts.length, 3); assert.ok(b.hp < 1e9 && c.hp < 1e9); assert.equal(d.hp, 1e9); });
 
 test('Kissen: mehrere Materialien wirken zugleich', () => {
   const N = night({ w3:1 }, { wear:['Sock', 'Wool'] }); dummy(N, 720, 480); dummy(N, 720, 560); const ev = swingOnce(N); assert.ok(of(ev, 'wrap').length && of(ev, 'thread').length); });
@@ -109,7 +109,7 @@ const fret = (N, k, x, y, o = {}) => { const e = add(N, k, x, y); Object.assign(
 const attack = (N, e) => { Object.assign(e, { cd:0, st:'walk', turn:99, ax:0, ay:0 }); const path = []; for (let i = 0; i < 200 && !(path.length && e.st === 'rest'); i++) { N.nod.inv = 9; step(N, still); N.ev.length = 0; if (e.st === 'rush') path.push([e.x, e.y]); } return path; };
 
 test('Dust Bunny: hüpft in kleinen Gruppen', () => {
-  const N = night(); const a = fret(N, 'bunny', 200, 300), b = fret(N, 'bunny', 380, 420), c = fret(N, 'bunny', 250, 500); N.nod.x = 1150; N.nod.y = 650; N.nod.cd = 1e9; run(N, 6);
+  const N = night(); const a = fret(N, 'bunny', 200, 300), b = fret(N, 'bunny', 380, 420), c = fret(N, 'bunny', 250, 500); N.nod.x = 1090; N.nod.y = 650; N.nod.cd = 1e9; run(N, 10);
   assert.ok(b.pack === a.id || c.pack === a.id || c.pack === b.id, 'Gruppe'); const far = Math.max(Math.hypot(a.x - b.x, a.y - b.y), Math.hypot(a.x - c.x, a.y - c.y)); assert.ok(far < 160, 'Abstand ' + far); });
 
 test('Sockling: springt in einem Satz bis knapp hinter Nod', () => {

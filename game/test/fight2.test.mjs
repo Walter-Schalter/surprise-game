@@ -2,7 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { createNight, step, add, hurt } from '../fight/night.js'; import { derive, BUILT, PATCH } from '../core/stats.js'; import { QUILT, M } from '../core/data.js'; import { starts } from '../fight/starts.js'; import { worth } from '../fight/hit.js'; import { think } from './bot.mjs';
 
-const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, ...o }); N.foes = []; N.spawnT = -1e9; N.paradeAt = q.n5 ? 0 : 1e9; N.sheepT = q.d10 ? N.sheepT : 0; N.ev.length = 0; return N; };
+const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, ...o }); N.foes = []; N.spawnT = -1e9; N.paradeAt = q.n5 ? 0 : 1e9; N.sheepT = q.d10 ? N.sheepT : 0; N.ev.length = 0; Object.assign(N.nod, { x:640, y:520, px:640, py:520 }); return N; };
 const dummy = (N, x, y, hp = 1e9, k = 'bunny') => { const e = add(N, k, x, y); Object.assign(e, { born:1, stun:1e9, hp, max:hp, f:1 }); return e; };
 const still = { x:0, y:0 };
 const run = (N, secs, I = still) => { const ev = []; for (let i = 0; i < Math.round(secs * 60); i++) { step(N, typeof I === 'function' ? I(i) : I); ev.push(...N.ev); N.ev.length = 0; } return ev; };

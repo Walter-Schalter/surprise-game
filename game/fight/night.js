@@ -1,6 +1,6 @@
 // Eine Nacht, nur Regeln, kein Bild. 60 feste Schritte je Sekunde. Alles Sichtbare und Hörbare erfährt es über N.ev.
 import { M, hpAt, quotaAt, capAt, crowd } from '../core/data.js'; import { rng } from '../core/rng.js'; import { INFO, act, mix, choose, lint, snagged, LINT } from './frets.js';
-import { ARENA, HOLE, CHEST, hurt, kill, drop, rain, BIG, GOLD } from './hit.js'; import { SWING, WINDUP, TWIN, STOP, strike, windup, dash } from './moves.js'; import { timeUp, ringing, wake } from './snooze.js'; import { wears, PILLOW } from './pillow.js';
+import { ARENA, HOLE, CHEST, hurt, kill, drop, rain, BIG, GOLD } from './hit.js'; import { SWING, WINDUP, TWIN, STOP, strike, windup, dash, cone, inCone, period, CONE } from './moves.js'; import { timeUp, ringing, wake } from './snooze.js'; import { wears, PILLOW } from './pillow.js';
 import { toss, shots, clap } from './air.js'; import { puddles, weather, mired, fogged, PUDDLE, CLOUD, brush } from './world2.js'; import { odd as oddOf, rare as rareOf } from './keepsakes.js'; import { pops } from './pillow.js'; import { sheep, parade, column, march, feedBall, roll, shield, moods, speed, tangle, strings, marbles, SHEEP, PARADE } from './extras.js';
 import { MATERIALS } from '../core/data.js'; import { pick as pickSpecial, SPECIAL } from './special.js'; import { separate } from './grid.js'; import { valuesOf, NONE, HUGE, FLING, BONUS } from './twists.js'; import { LATE, press } from './late.js'; import { envAt } from './deep.js'; import { ruleValues, choicesOf, ruleFor, gilding, NAP, FLOAT } from './rules.js'; import { pactOf } from './pact.js'; import { dreamOf, gearset, turn, later, lit, fortAt, TRAIL, BELL } from './world5.js'; import { swingset, sway, chutes, echoes, bubbles, hold, SWINGS } from './world4.js'; import { whirls, backswing, hopping, sailing } from './pillow.js';
 import { isles, tide, wet, drift, fade, onChalk, chalkMap, TIDE, CHALK } from './world3.js'; import { size, reline, BODY, CHOIR } from './moves.js'; import { planes } from './pillow.js'; import { motes, meteor, METEOR } from './extras.js';
@@ -22,13 +22,13 @@ export function createNight({ stats, floor = 1, seed = 1, best = 0, wear = null,
     shots:[], wave:null, sheep:null, sheepT:0, clock:null, ball:null, ballN:0, paraded:false, paradeAt:0, shieldT:0, calm:0, wind:false, sure:0, markT:1,
     nose:S.keen ? nose || MATERIALS.filter(m => m[2] <= best + 1).at(-1)[0] : null, off:null, keep:[...keep], dry:{ ...dry }, found:[], odd:{ ...oddOf(keep), ...rareOf(keep) }, twin:null, special:null, file:null, isles:[], tide:0, tideT:0, chalk:[], chalkMap:null, planes:[], maps:[], grip:0, puff:0, soaked:0, heat:0, motes:[], moteT:4, frozen:0, choirT:0, meteorT:0, reline:false, strings:[], balls:[], strongs:0, puddles:[], clouds:[], pops:[], tangleT:2, sweet:0, lint:[], area:S.area * BUNCH.area ** (S.bunch || 0), snooze:null, storm:0, stormK:0, rainT:0, plan:dreamOf(dream, S.architect, best), env:floor, gears:[], tock:1, gearT:0, soots:[], trails:[], coil:0, twice:null, chimes:[], stars:0, starCd:0, starDue:false, starAt:null, unravelN:0, unravelDue:false, fort:null, form:'plain', woke:false,
     swings:0, seats:[], ride:0, chutes:[], whirls:[], echoes:[], bubbles:[], bubbleN:0, sail:0, back:null, held:false, holdT:0, holdN:0, want:{ dash:0, snooze:false, toss:0 },
-    nod:{ x:640, y:520, px:640, py:520, vx:0, vy:0, f:1, sw:9, cd:0, inv:0, hurt:0, done:true, kx:0, ky:0, hold:0, charge:0, dash:0, dashT:0, dashCd:0, safe:0, ddx:1, ddy:0, again:false, hand:0, away:null, tossCd:0, shield:false, glide:false, slid:null } };
+    nod:{ x:640, y:580, px:640, py:580, ux:1, uy:0, per:1, hatch:0, vx:0, vy:0, f:1, sw:9, cd:0, inv:0, hurt:0, done:true, kx:0, ky:0, hold:0, charge:0, dash:0, dashT:0, dashCd:0, safe:0, ddx:1, ddy:0, again:false, hand:0, away:null, tossCd:0, shield:false, glide:false, slid:null } };
   if (S.parade) N.paradeAt = N.rnd.range(PARADE.from, PARADE.to);
   const newest = () => MATERIALS.filter(m => m[2] <= best + 1).map(m => m[0]).reverse().find(m => !N.wears.includes(m)) || null;
   if (N.wears.length) { if (S.second) { const extra = newest(); if (extra) N.wears.push(extra); } if (S.twin) N.off = off || newest(); } // w21 und w17 bringen ihr eigenes Material mit
   if (N.wears.length && S.third) { const extra = newest(); if (extra) N.wears.push(extra); } // w39: das dritte Kissen
   if (N.odd.firstWhump) N.sure = 1; N.left += N.odd.pebble + hard.secs; N.total += N.odd.pebble + hard.secs;
-  enter(N, true); if (N.S.express) express(N); return N; }
+  N.nod.per = period(N); N.nod.cd = SWING.hit; enter(N, true); if (N.S.express) express(N); return N; }
 
 // Night Express (d15): wer zwischen zwei Kontrollpunkten einsteigt, bekommt die Ebenen davor zu 60 % gutgeschrieben
 export const EXPRESS = .6;
@@ -46,17 +46,17 @@ function retune(N, id) {
 
 function enter(N, first) {
   const f = N.floor, id = ruleFor(N.choices, f); if (id !== N.rule) { retune(N, id); N.told = false; }
-  if (N.rule && !N.told) { N.told = true; N.ev.push({ k:'rule', id:N.rule, x:640, y:200 }); } N.goldT = 2; N.quota = Math.ceil(quotaAt(f) * Math.max(.5, N.soft) * N.tw.quota); N.kills = 0; N.open = false; N.foes = []; N.loot = []; N.lint = []; N.clouds = []; N.pops = []; const env = N.env = N.plan?.world ? envAt(f, N.plan.world) : envAt(f); // Zimmer und Weltregel: d22 wählt selbst, ab 126 die erste der beiden Welten
-  N.puddles = puddles(N, env, 640, first ? 520 : 600); N.mix = N.plan?.frets.length ? N.plan.frets.map(k => [k, 1]) : mix(f, N.rnd); N.spawnT = 0; N.strongAt = f >= 2 ? 2 + Math.floor(N.rnd() * Math.min(6, N.quota * .5)) : -1; N.spawned = 0;
-  N.press = press(f); N.nerve = Math.min(1.5, .45 + f * .06); N.maxBusy = Math.min(7, 1 + Math.floor(f / 3)) + Math.round(LATE.busy * N.press); N.cap = N.tw.swarm > 1 ? Math.min(SWARM, capAt(f) * N.tw.swarm) : capAt(f);
+  if (N.rule && !N.told) { N.told = true; N.ev.push({ k:'rule', id:N.rule, x:640, y:200 }); } N.goldT = 2; N.quota = Math.ceil(quotaAt(f) * Math.max(.5, N.soft) * N.tw.quota * (N.S.quota ?? 1)); N.kills = 0; N.open = false; N.foes = []; N.loot = []; N.lint = []; N.clouds = []; N.pops = []; const env = N.env = N.plan?.world ? envAt(f, N.plan.world) : envAt(f); // Zimmer und Weltregel: d22 wählt selbst, ab 126 die erste der beiden Welten
+  N.puddles = puddles(N, env, 640, 580); N.mix = N.plan?.frets.length ? N.plan.frets.map(k => [k, 1]) : mix(f, N.rnd); N.spawnT = 0; N.strongAt = f >= 2 ? 2 + Math.floor(N.rnd() * Math.min(6, N.quota * .5)) : -1; N.spawned = 0;
+  N.press = press(f); N.nerve = Math.min(1.5, .45 + f * .06); N.maxBusy = Math.min(f <= 10 ? 3 : 7, 1 + Math.floor(f / 3)) + Math.round(LATE.busy * N.press); N.cap = N.tw.swarm > 1 ? Math.min(SWARM, capAt(f) * N.tw.swarm) : capAt(f);
   const box = f === BOX.small.floor ? BOX.small : f % 5 === 0 ? BOX.big : null, royal = N.S.royal || 0; // Royal Chests: jede Nacht wieder, härter und reicher
   if (box && (royal || f > N.best && !N.chests.includes(f))) { const hp = Math.round(box.hp * (1 + ROYAL.hp * royal)); N.chest = { x:CHEST.x, y:CHEST.y, hp, max:hp, beads:box.beads + royal, rich:1 + ROYAL.rich * royal, small:box === BOX.small, rest:BOX.rest, on:false, hit:0 }; } else N.chest = null;
   N.special = pickSpecial(f, N.special, !box, N.rnd); N.file = N.special === 'Parade' ? { t:SPECIAL.parade.at, n:0, f:N.rnd() < .5 ? 1 : -1, y:N.rnd.range(ARENA.y0 + 90, ARENA.y1 - 90) } : null;
   if (N.special === 'Quiet Night') N.maxBusy = SPECIAL.quiet.busy;
-  N.isles = isles(N, env, 640, first ? 520 : 600); N.seats = swingset(env, N); N.gears = gearset(env); N.tock = 1; N.gearT = 0; N.soots = []; N.trails = []; N.twice = null; N.chimes = []; N.fort = N.S.fort ? fortAt(640, first ? 520 : 600) : null; N.ride = 0; N.chutes = []; N.whirls = []; N.echoes = []; N.bubbles = []; N.back = null; N.sail = 0; N.tide = N.tideT = 0; N.chalk = []; N.chalkMap = chalkMap(); N.planes = []; N.maps = []; N.motes = []; N.soaked = 0; N.meteorT = N.S.meteor ? METEOR.after : 0;
-  const n = N.nod; n.x = n.px = 640; n.y = n.py = first ? 520 : 600; n.vx = n.vy = n.kx = n.ky = 0; n.hold = n.charge = n.dash = n.dashT = 0; N.storm = 0;
+  N.isles = isles(N, env, 640, 580); N.seats = swingset(env, N); N.gears = gearset(env); N.tock = 1; N.gearT = 0; N.soots = []; N.trails = []; N.twice = null; N.chimes = []; N.fort = N.S.fort ? fortAt(640, 580) : null; N.ride = 0; N.chutes = []; N.whirls = []; N.echoes = []; N.bubbles = []; N.back = null; N.sail = 0; N.tide = N.tideT = 0; N.chalk = []; N.chalkMap = chalkMap(); N.planes = []; N.maps = []; N.motes = []; N.soaked = 0; N.meteorT = N.S.meteor ? METEOR.after : 0;
+  const n = N.nod; n.x = n.px = 640; n.y = n.py = 580; n.hatch = 0; n.vx = n.vy = n.kx = n.ky = 0; n.hold = n.charge = n.dash = n.dashT = 0; N.storm = 0;
   n.away = null; n.from = null; N.shots = []; N.wave = null; N.sheep = null; N.twin = null; N.strings = []; N.sheepT = SHEEP.after; for (const b of N.ball ? [N.ball, ...N.balls.slice(1)] : []) { b.x = b.px = n.x; b.y = b.py = n.y; }
-  const start = Math.min(N.cap * .6, (6 + f * .6) * N.tw.swarm); for (let i = 0; i < start; i += group(N)) spawnGroup(N, true);
+  const start = Math.min(N.cap * .85, (22 + Math.min(8, f * .8)) * N.tw.swarm); for (let i = 0; i < start; i += group(N)) spawnGroup(N, true);
   N.ev.push({ k:'floor', floor:f, first, chest:!!N.chest });
   if (N.special === 'Golden Lint') { const e = spawn(N, true); Object.assign(e, { gold:true, rare:false, strong:false, z:1, worth:SPECIAL.gold.loot }); e.hp = e.max = hpAt(f) * INFO[e.k].hp * N.S.thin * GOLD.hp; N.ev.push({ k:'gold', x:e.x, y:e.y - 30, id:e.id }); }
   if (N.special) N.ev.push({ k:'special', name:N.special, x:640, y:200 }); }
@@ -76,7 +76,7 @@ export function add(N, k, x, y, strong = false) {
   const e = { id:N.ids++, soak:0, strokes:0, sopped:0, hide:0, hideCd:2, map:0, mapCd:1, chalkT:0, flip:0, k, x, y, px:x, py:y, vx:0, vy:0, ax:0, ay:0, f:R() < .5 ? -1 : 1, st:'walk', c:0, turn:0, cd:R.range(.8, 3) * (1 - LATE.soon * N.press), stun:0, p:R() * 6, hp, max:hp, hit:0, kx:0, ky:0, born:0, strong, huge:false, z:(strong ? 1.4 : 1) * N.tw.size, sleep:0, ballT:0, mark:false, par:false, slow:0, knot:0, knotT:0, shared:-1, tangle:false, drowsy:0, skid:0, cork:0, glue:0, glueT:0, air:0, sx:x, sy:y, jx:x, jy:y, boom:0, bounces:0, rare:false, rareT:0, guard:false, pack:0, dodge:0, faceT:0, curve:0, leap:0, lintT:0, bounced:false, tx:1, ty:0, fly:0, dead:false, seen:0,
     gold:false, worth:0, inside:false, flyDmg:0, flown:null,
     heap:0, heapCd:0, crowd:0, seeds:5, regrow:0, hx:x, hy:y, hold:0, mate:null, holdCd:0, puff:0, hops:0, hop:0, hopT:0, hopDmg:0, bub:false,
-    hush:0, haste:0, spin:0, whirr:0, gearCd:0, sootCd:0, ring:0, ringCd:2 + N.ids * .7 % 3, tick:0, jump:false, flit:0, fvx:0, fvy:0, trailCd:0, float:0, nap:false, gear:null, boost:1, long:1, doomed:false };
+    hush:0, haste:0, spin:0, whirr:0, gearCd:0, sootCd:0, ring:0, ringCd:2 + N.ids * .7 % 3, tick:0, jump:false, flit:0, fvx:0, fvy:0, trailCd:0, float:0, nap:false, aim:false, blink:0, gear:null, boost:1, long:1, doomed:false };
   if (N.tw.silent && !strong) { e.nap = true; e.sleep = e.stun = NAP.time; } // Silent Night // alle Felder von Anfang an: ein Bauplan für jeden Fret, das rechnet viel schneller
   N.foes.push(e); N.ev.push({ k:'spawn', x, y, strong }); return e; }
 
@@ -93,7 +93,7 @@ function hitNod(N, e) {
   if (shield(N)) return;
   if (N.odd.duck) for (const o of N.foes) { const dx = o.x - n.x, dy = o.y - n.y, q = Math.hypot(dx, dy) || 1; o.kx += dx / q * 520; o.ky += dy / q * 360; } // Squeaky Duck
   N.calm = 0; const loss = 1.5 * N.hard.cost * (1 - N.S.safe); N.left = Math.max(0, N.left - loss); n.inv = 1.1; n.hurt = 1; const d = Math.hypot(n.x - e.x, n.y - e.y) || 1; n.kx = (n.x - e.x) / d * 330; n.ky = (n.y - e.y) / d * 240; N.combo = 0;
-  N.ev.push({ k:'ouch', x:n.x, y:n.y - 60, loss, id:e.id, kind:e.k });
+  e.blink = 1; N.ev.push({ k:'ouch', x:n.x, y:n.y - 60, loss, id:e.id, kind:e.k, from:{ x:e.x, y:e.y } });
   if (N.bonus > 0) { N.left = Math.max(0, N.left - N.bonus); N.bonus = 0; N.ev.push({ k:'bonus', on:false, hit:true }); }
   if (N.snooze) wake(N); }
 
@@ -103,32 +103,29 @@ function move(N, I, dt) {
   n.inv = Math.max(0, n.inv - dt); n.hurt = Math.max(0, n.hurt - dt * 2.5);
   const v = 235 * N.S.move * (n.sw < .2 ? .72 : 1) * (n.hold > WINDUP.hold ? WINDUP.slow : 1) * (!n.dashT && snagged(N) ? LINT.slow : 1) * (!n.dashT && mired(N, n.x, n.y) ? PUDDLE.slow : 1) * (fogged(N) ? CLOUD.slow : 1) * (!n.dashT && wet(N, n.x, n.y) ? TIDE.slow : 1) * (onChalk(N, n.x, n.y) ? CHALK.fast : 1) * (N.soaked > 0 ? .6 : 1) * (N.ride > 0 ? SWINGS.fast : 1) * (N.trails.length && lit(N) ? TRAIL.fast : 1) * speed(N);
   const grip = N.tw.lowgrav ? 5 : 13; n.vx += (I.x * v - n.vx) * grip * dt; n.vy += (I.y * v * .86 - n.vy) * grip * dt; // Low Gravity: Nod gleitet
+  if (Math.hypot(I.x, I.y) > .2) aim(n, Math.atan2(I.y * CONE.flat, I.x), dt); // Kegel zeigt dorthin, wo man hinläuft (am PC: zur Maus)
   if (!n.dashT) { n.x += (n.vx + n.kx) * dt; n.y += (n.vy + n.ky) * dt; }
   n.kx *= .86; n.ky *= .86;
   dash(N, I, dt);
   sailing(N, dt);
   if (N.tw.bounce) rebound(N);
-  n.x = Math.max(ARENA.x0, Math.min(ARENA.x1, n.x)); n.y = Math.max(N.open ? HOLE.y + 20 : ARENA.y0, Math.min(ARENA.y1, n.y)); if (n.y < ARENA.y0 && Math.abs(n.x - HOLE.x) > 46) n.y = ARENA.y0;
-  if (n.sw > .22 && Math.abs(I.x) > .2 && !n.dashT) n.f = Math.sign(I.x); }
+  n.x = Math.max(ARENA.x0, Math.min(ARENA.x1, n.x)); n.y = Math.max(ARENA.y0, Math.min(ARENA.y1, n.y));
+  if (n.sw > .22 && Math.abs(n.ux) > .25 && !n.dashT) n.f = Math.sign(n.ux); }
+// Zielrichtung dreht zügig mit, aber nicht sprunghaft
+export const TURN = 16;
+function aim(n, to, dt) { const at = Math.atan2(n.uy, n.ux); let d = to - at; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; const a = at + Math.max(-TURN * dt, Math.min(TURN * dt, d)); n.ux = Math.cos(a); n.uy = Math.sin(a); }
 
 // Nod prallt im Rutschen und beim Zurückgestoßenwerden vom Rand ab
 function rebound(N) {
   const n = N.nod; let hit = false;
   if (n.x < ARENA.x0 || n.x > ARENA.x1) { const out = n.x < ARENA.x0 ? -1 : 1; if (n.dashT && n.ddx * out > 0) { n.ddx = -n.ddx; hit = true; } if (n.kx * out > 40) { n.kx = -n.kx; hit = true; } }
-  if (n.y > ARENA.y1 || n.y < ARENA.y0 && !N.open) { const out = n.y < ARENA.y0 ? -1 : 1; if (n.dashT && n.ddy * out > 0) { n.ddy = -n.ddy; hit = true; } if (n.ky * out > 40) { n.ky = -n.ky; hit = true; } }
+  if (n.y > ARENA.y1 || n.y < ARENA.y0) { const out = n.y < ARENA.y0 ? -1 : 1; if (n.dashT && n.ddy * out > 0) { n.ddy = -n.ddy; hit = true; } if (n.ky * out > 40) { n.ky = -n.ky; hit = true; } }
   if (hit) N.ev.push({ k:'boing', x:n.x, y:n.y - 20 }); }
 
-// Von selbst schlagen, sobald etwas in Reichweite ist
+// Der Kegel füllt sich und schlägt, sobald er voll ist, ob etwas darin steht oder nicht: Man stellt sich passend hin
 function autoSwing(N) {
-  const n = N.nod; if (n.cd > 0 || N.phase !== 'play' || n.hold > WINDUP.hold || n.away) return; // ohne Kissen kein Schlag
-  const z = size(N), reach = 100 * Math.sqrt(N.area) * z.reach, wide = 56 * Math.sqrt(N.area) * z.wide; let T = null, bd = 1e9;
-  for (const e of N.foes) { const dx = Math.abs(e.x - n.x), dy = Math.abs(e.y - n.y); if (e.born > .6 && dx < reach && dy < wide) { const d = dx + dy * 1.4 - ((e.x - n.x) * n.f > 0 ? 26 : 0); if (d < bd) { bd = d; T = e; } } }
-  const b = N.chest; if (!T && b?.on && Math.abs(b.x - n.x) < reach + 40 && Math.abs(b.y - n.y) < wide + 20) T = b;
-  if (!T) T = [N.sheep, N.clock].find(o => o && Math.abs(o.x - n.x) < reach && Math.abs(o.y - n.y) < wide + 10);
-  if (!T) for (const c of N.chutes) if (!c.own && Math.abs(c.x - n.x) < reach && Math.abs(c.y - n.y) < wide + 10) { T = c; break; }
-  if (!T) return;
-  if (Math.abs(T.x - n.x) > 6) n.f = Math.sign(T.x - n.x);
-  n.sw = 0; n.done = false; n.cd = 1 / (M.aspd * N.S.aspd * (N.S.twin || N.form === 'twin' ? TWIN.speed : 1) * (N.S.body ? BODY.slow : 1)); if (N.S.twin) n.hand ^= 1; N.ev.push({ k:'swing', x:n.x, y:n.y, f:n.f, hand:n.hand });
+  const n = N.nod; if (!n.done || n.cd > SWING.hit || N.phase !== 'play' || n.hold > WINDUP.hold || n.away) return; // ohne Kissen kein Schlag
+  n.sw = 0; n.done = false; n.cd = SWING.hit; if (N.S.twin) n.hand ^= 1; N.ev.push({ k:'swing', x:n.x, y:n.y, f:n.f, hand:n.hand });
   if (N.S.tap && ++N.swings % (6 - N.S.tap) === 0) n.again = true; } // Double Tap: jeder 5./4./3. Schlag
 
 export function step(N, I) {
@@ -151,14 +148,14 @@ export function step(N, I) {
   windup(N, I, dt);
   toss(N, I, dt);
   autoSwing(N);
-  if (!n.done && n.sw >= SWING.hit) { n.done = true; strike(N); if (n.again) { n.again = false; n.done = false; n.sw = .05; N.ev.push({ k:'double', x:n.x, y:n.y - 30 }, { k:'swing', x:n.x, y:n.y, f:n.f, double:true }); } }
+  if (!n.done && n.sw >= SWING.hit) { n.done = true; n.cd = n.per = period(N); strike(N); if (n.again) { n.again = false; n.done = false; n.sw = .05; N.ev.push({ k:'double', x:n.x, y:n.y - 30 }, { k:'swing', x:n.x, y:n.y, f:n.f, double:true }); } }
   if (N.comboT > 0 && (N.comboT -= dt) <= 0) N.combo = 0;
   shots(N, dt); clap(N, dt); reline(N);
   if (N.S.choir && N.phase === 'play' && (N.choirT += dt) >= CHOIR.every) { N.choirT -= CHOIR.every; N.ev.push({ k:'choir', x:n.x, y:n.y - 70 }); }
   if (N.phase === 'play') { tide(N, dt); meteor(N, dt); motes(N, dt); }
   if (N.phase === 'play') { sway(N, dt); chutes(N, dt, hitNod); hold(N, dt); if (N.phase === 'over') return; }
   fade(N, dt); planes(N, dt); drift(N, dt); if (N.soaked > 0) N.soaked -= dt; if (N.heat > 0) N.heat *= Math.exp(-dt / 4);
-  foes(N, dt); lint(N, dt); weather(N, dt); pops(N, dt); echoes(N, dt); whirls(N, dt); backswing(N, dt); bubbles(N, dt); later(N, dt);
+  foes(N, dt); aimed(N); lint(N, dt); weather(N, dt); pops(N, dt); echoes(N, dt); whirls(N, dt); backswing(N, dt); bubbles(N, dt); later(N, dt);
   if (N.chest?.call) { N.chest.call = false; for (const e of N.foes) e.guard = true; for (let i = 0; i < ROYAL.guards + ROYAL.more * N.S.royal; i++) spawn(N).guard = true; N.ev.push({ k:'guard', x:N.chest.x, y:N.chest.y }); }
   if (N.phase === 'over') return; // beim Aufschrecken aus dem Snooze endet alles sofort
   const boxed = !!N.chest?.on; // Truhenzeit: kein Nachschub
@@ -170,8 +167,13 @@ export function step(N, I) {
   roll(N, dt); moods(N, dt); strings(N, dt); marbles(N, dt);
   if (N.chest) N.chest.hit = Math.max(0, N.chest.hit - dt * 6);
   collect(N, dt, false);
-  if (N.phase === 'play' && N.open && Math.abs(n.x - HOLE.x) < 46 && n.y < HOLE.y + 52) { N.phase = 'down'; N.pt = 0; n.hold = n.charge = n.dash = n.dashT = 0; if (N.floor > N.best) N.best = N.floor; N.ev.push({ k:'down', floor:N.floor }); return; }
+  // Auf der offenen Luke stehen bleiben, dann geht es hinunter
+  n.hatch = N.phase === 'play' && N.open && Math.hypot(n.x - HOLE.x, (n.y - HOLE.y) * CONE.flat) < HOLE.r ? n.hatch + dt : 0;
+  if (n.hatch >= HOLE.stand) { n.hatch = 0; N.phase = 'down'; N.pt = 0; n.hold = n.charge = n.dash = n.dashT = 0; if (N.floor > N.best) N.best = N.floor; N.ev.push({ k:'down', floor:N.floor }); return; }
   if (N.phase === 'play') { const resting = boxed && !N.snooze && (N.chest?.rest ?? 0) > 0; if (resting) N.chest.rest -= dt; else if (N.frozen > 0) N.frozen -= dt; else N.left = Math.max(0, N.left - dt); if (N.snooze) N.snooze.left = N.left; if (N.left <= 0) timeUp(N); } }
+
+// Wer beim nächsten Schlag getroffen würde, bekommt einen weißen Rand
+function aimed(N) { const k = cone(N); for (const e of N.foes) e.aim = !e.dead && inCone(k, e.x, e.y, CONE.body * e.z); }
 
 export const SWARM = 150; // Grenze bei Tiny Frets, damit es flüssig bleibt
 // Double Alarm: einmal je Nacht steht zur Halbzeit ein Wecker im Zimmer, wer ihn trifft, bekommt die Zugabe
@@ -202,7 +204,7 @@ function foes(N, dt) {
   N.busy = 0; for (const e of N.foes) if (e.st === 'tell' || e.st === 'rush') N.busy++;
   N.maps.length = 0; for (const e of N.foes) if (e.k === 'atlas' && e.map > 0) N.maps.push(e);
   for (const e of N.foes) {
-    e.born = Math.min(1, e.born + dt * 3.2); e.hit = Math.max(0, e.hit - dt * 7.5); e.p += dt; if (e.born < 1 || e.dead) continue;
+    e.born = Math.min(1, e.born + dt * 3.2); e.hit = Math.max(0, e.hit - dt * 7.5); if (e.blink > 0) e.blink -= dt; e.p += dt; if (e.born < 1 || e.dead) continue;
     if (e.sleep > 0) e.sleep -= dt; if (e.ballT > 0) e.ballT -= dt;
     if (e.hopT > 0) hopping(N, e, dt); if (e.float > 0) { e.float -= dt; e.hop = e.float > 0 ? Math.sin((1 - e.float / FLOAT.time) * Math.PI) * FLOAT.high : 0; }
     if (e.skid > 0 && (N.t * 60 + e.id | 0) % 6 === 0 && N.wears.includes('Linen')) brush(N, e.x, e.y, 50);

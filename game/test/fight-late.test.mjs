@@ -7,7 +7,7 @@ const { hurt } = await import('../fight/hit.js');
 
 const still = { x:0, y:0 };
 const run = (N, secs, I = still) => { const ev = []; for (let i = 0; i < Math.round(secs * 60); i++) { step(N, I); ev.push(...N.ev); N.ev.length = 0; } return ev; };
-const night = (wear, floor = 30, q = {}) => { const N = createNight({ stats:derive({ w3:1, ...q }), seed:3, floor, best:125, wear }); N.foes = []; N.puddles = []; N.seats = []; N.gears = []; N.isles = []; N.loot = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.file = null; N.chest = null; N.quota = 1e9; N.left = N.total = 1e9; N.nod.cd = 1e9; N.ev.length = 0; return N; };
+const night = (wear, floor = 30, q = {}) => { const N = createNight({ stats:derive({ w3:1, ...q }), seed:3, floor, best:125, wear }); N.foes = []; N.puddles = []; N.seats = []; N.gears = []; N.isles = []; N.loot = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.file = null; N.chest = null; N.quota = 1e9; N.left = N.total = 1e9; N.nod.cd = 1e9; N.ev.length = 0; Object.assign(N.nod, { x:640, y:520, px:640, py:520 }); return N; };
 const dummy = (N, x, y, k = 'bunny', hp = 1e6) => { const e = add(N, k, x, y); Object.assign(e, { born:1, stun:1e9, sleep:0, hp, max:hp, f:1 }); N.ev.pop(); return e; };
 
 test('Cogling: ein getroffener, verzahnter schickt den Partner als Kreisel durch die Menge', () => {
@@ -66,4 +66,4 @@ test('False Morning: die neue Nacht bringt auch die Einmal-Kräfte zurück', () 
 test('Clockmoths machen bei den Lauf-Regeln mit', () => {
   const hop = (rule, x, y) => { const N = night(null, 30); N.tw = ruleValues(rule); N.nod.x = 560; N.nod.y = 470; const e = dummy(N, x, y, 'clockmoth'); Object.assign(e, { stun:0, cd:1e9 }); run(N, 1.2); return { dx:e.x - x, dy:e.y - y }; };
   const away = hop('backwards', 660, 470); assert.ok(away.dx > 40 && Math.abs(away.dy) < 30, JSON.stringify(away)); // flieht geradewegs, statt seitlich auszuweichen
-  const lane = hop('border', 640, 262); assert.ok(lane.dx > 40 && Math.abs(lane.dy) < 45, JSON.stringify(lane)); });        // oben am Rand entlang
+  const lane = hop('border', 640, 292); assert.ok(lane.dx > 40 && Math.abs(lane.dy) < 45, JSON.stringify(lane)); });        // oben am Rand entlang

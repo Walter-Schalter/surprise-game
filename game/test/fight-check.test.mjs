@@ -19,6 +19,6 @@ test('F9: Starke ab Ebene 2, kleine Truhe auf Ebene 3 mit 8 Treffern und 1 Perle
   assert.equal(quiet({ floor:3, best:3 }).chest, null); assert.equal(quiet({ floor:3, chests:[3] }).chest, null);
   const B = quiet({ floor:5 }); assert.equal(B.chest.max, 14); B.chest.on = true; for (let i = 0; i < 14; i++) hitChest(B); assert.equal(B.loot.filter(l => l.m === 'bead').length, 3); });
 
-test('F11: auf den Ebenen 1 bis 4 dauert das Ausholen länger', () => {
+test('F11: bis Ebene 10 dauert jedes Ausholen mindestens 0,9 s, danach wie gewohnt', () => {
   const tell = floor => { const N = quiet({ floor }); N.chest = null; N.nod.cd = 1e9; const e = add(N, 'bunny', N.nod.x + 100, N.nod.y); Object.assign(e, { born:1, st:'tell', c:0 }); let i = 0; while (e.st === 'tell' && i < 300) { step(N, still); i++; } return i / 60; };
-  const t = [1, 2, 4, 5, 9].map(tell); assert.ok(t[0] > t[1] && t[1] > t[2] && t[2] > t[3], t.join()); assert.ok(t[0] / t[3] > 1.4 && t[0] / t[3] < 1.55); assert.equal(t[3], t[4]); });
+  const t = [1, 2, 5, 10].map(tell); assert.ok(t.every(s => s >= .88), t.join()); assert.ok(tell(12) < .65, String(tell(12))); });

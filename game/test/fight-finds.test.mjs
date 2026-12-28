@@ -6,7 +6,7 @@ import { hurt, drop, STRING, GOLD } from '../fight/hit.js'; import { STORM } fro
 const still = { x:0, y:0 };
 const run = (N, secs, I = still) => { const ev = []; for (let i = 0; i < Math.round(secs * 60); i++) { step(N, typeof I === 'function' ? I(i) : I); ev.push(...N.ev); N.ev.length = 0; } return ev; };
 const of = (ev, k) => ev.filter(e => e.k === k);
-const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, ...o }); N.foes = []; N.puddles = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.ev.length = 0; return N; };
+const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, ...o }); N.foes = []; N.puddles = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.ev.length = 0; Object.assign(N.nod, { x:640, y:520, px:640, py:520 }); return N; };
 const dummy = (N, x, y, hp = 1e9, k = 'bunny') => { const e = add(N, k, x, y); Object.assign(e, { born:1, stun:1e9, hp, max:hp, f:1 }); N.ev.pop(); return e; };
 
 test('Rare: ohne Fundstück keine Wirkung', () => { assert.deepEqual(rare([]), { marble:0, umbrella:0, whistle:0, moon:0, kite:0 }); });

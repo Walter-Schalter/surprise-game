@@ -2,6 +2,12 @@
 import { coil, sweep, fort, morph } from './world5.js'; import { mirror, flood } from './rules.js'; import { set } from './late.js'; import { FEATHERS } from './air.js';
 import { M, MATERIALS } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, level, PILLOW } from './pillow.js'; import { hitProps, yawn, string, YAWN } from './extras.js'; import { burst, clapLater } from './air.js'; import { wipe, brush } from './world2.js'; import { bubble, charged, BUBBLE, ECHO } from './world4.js';
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
+// Der Kegel vor Nod: Er füllt sich, schlägt von selbst, und genau er ist die Trefferfläche. Der Boden ist schräg gesehen (flat)
+export const CONE = { range:200, half:.58, flat:1.3, most:1.45, body:14 };
+export function cone(N) { const z = size(N), n = N.nod; return { x:n.x, y:n.y, ux:n.ux, uy:n.uy, r:CONE.range * Math.sqrt(N.area) * (1 + (z.reach - 1) * .5), half:Math.min(CONE.most, CONE.half * z.wide) }; }
+export function inCone(c, x, y, body = CONE.body) {
+  const dx = x - c.x, dy = (y - c.y) * CONE.flat, d = Math.hypot(dx, dy); if (d > c.r + body) return false; if (d <= body) return true;
+  return Math.abs(Math.atan2(c.ux * dy - c.uy * dx, c.ux * dx + c.uy * dy)) <= c.half + Math.asin(body / d); }
 export const WINDUP = { time:.7, hold:.15, radius:150, dmg:2.2, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
 export const DASH = { time:.18, speed:920, cd:1.4, safe:.3 };
 // Trefferhalt: kurz je Treffer, aber aus einem Vorrat, der nur langsam nachfüllt. So steht nie mehr als ein Achtel der Zeit still.
@@ -18,6 +24,9 @@ export function size(N) {
 const onBeat = N => !!N.S.choir && (N.choirT < CHOIR.window || N.choirT > CHOIR.every - CHOIR.window);
 export const STOP = { smack:.035, whump:.085, spin:.11, bank:.13, refill:.12, min:.02 };
 export const HITS = { push:360, keep:2, beat:3, heavy:1.4, more:.02, miles:[5, 10, 25, 50, 100, 200, 500] }; // keep: so lange hält eine Serie; jeder dritte Treffer sitzt satter
+
+// Zeit zwischen zwei Schlägen
+export const period = N => 1 / (M.aspd * N.S.aspd * (N.S.twin || N.form === 'twin' ? TWIN.speed : 1) * (N.S.body ? BODY.slow : 1));
 
 // Zählt Treffer zur Serie und hält das Bild ganz kurz an
 export function landed(N, c, stop) {
@@ -37,18 +46,18 @@ export function strike(N) {
   const own = N.wears; if (N.S.twin && N.nod.hand && N.off) N.wears = [N.off];
   swung(N); N.wears = own; }
 function swung(N) {
-  const n = N.nod, z = size(N), reach = 112 * Math.sqrt(N.area) * z.reach, wide = 62 * Math.sqrt(N.area) * z.wide, { crit, dmg } = damage(N, N.S.body ? BODY.dmg : 1), got = []; let c = 0;
+  const n = N.nod, k = cone(N), reach = k.r, wide = k.r * Math.sin(k.half) / CONE.flat, inside = (o, body) => inCone(k, o.x, o.y, body), { crit, dmg } = damage(N, N.S.body ? BODY.dmg : 1), got = []; let c = 0;
   // Schlagrhythmus: in einer Serie landet jeder dritte Schlag schwerer (mehr Rückstoß und Trefferhalt, gleicher Schaden)
   const heavy = N.comboT > 0 && (N.beat + 1) % HITS.beat === 0, kick = (heavy ? HITS.heavy : 1) * (N.S.body || N.form === 'body' ? BODY.push : 1);
   for (const e of N.foes) {
-    const dx = (e.x - n.x) * n.f, dy = e.y - n.y; if (dx < -30 || dx > reach + e.z * 16 || Math.abs(dy) > wide + e.z * 8) continue;
-    const d = Math.hypot(e.x - n.x, dy) || 1;
-    if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:n.f * .9, dy:dy / d * .5, push:(crit ? 620 : has(N, 'Fluff') ? PILLOW.Fluff.push : has(N, 'Cork') ? 420 : HITS.push) * kick, whump:crit })) { c++; got.push(e); } }
+    if (!inside(e, CONE.body * e.z)) continue;
+    const dx = e.x - n.x, dy = e.y - n.y, d = Math.hypot(dx, dy) || 1;
+    if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:dx / d * .9, dy:dy / d * .7, push:(crit ? 620 : has(N, 'Fluff') ? PILLOW.Fluff.push : has(N, 'Cork') ? 420 : HITS.push) * kick, whump:crit })) { c++; got.push(e); } }
   onHits(N, got, dmg); onSwing(N, dmg); inner(N, got, dmg);
-  if (N.tw.mirror) mirror(N, reach, wide, dmg);
+  if (N.tw.mirror) mirror(N, k, dmg);
   if (N.tw.feathers) flood(N, FEATHERS.speed, FEATHERS.life, FEATHERS.max);
   if (has(N, 'Springs')) coil(N, got, dmg);
-  if (crit) sweep(N, s => { const dx = (s.x - n.x) * n.f; return dx > -60 && dx < reach + s.r * .5 && Math.abs(s.y - n.y) < wide + s.r * .5; });
+  if (crit) sweep(N, s => inside(s, s.r * .5));
   fort(N, dmg, got.length);
   if (has(N, 'Leather')) N.grip = got.length ? Math.min(PILLOW.Leather.most, N.grip + 1) : 0;
   if (has(N, 'Canvas') && Math.hypot(n.vx, n.vy) > PILLOW.Canvas.min) wave(N, dmg);
@@ -57,10 +66,10 @@ function swung(N) {
   if (N.S.bubble && got.length && ++N.bubbleN % BUBBLE.every === 0) { const e = got.find(e => !e.dead && !e.strong && !e.bub && !e.par && !set(N, e)); if (e) bubble(N, e, n.f, dmg); }
   if (got.length) N.sail = 0;
   if (has(N, 'Linen')) { wipe(N, n.x + n.f * 60, n.y, 60); brush(N, n.x + n.f * 80, n.y, 110); } // Linen wischt auch ohne Treffer
-  const b = N.chest; if (b?.on && Math.abs((b.x - n.x) * n.f - 40) < reach && (b.x - n.x) * n.f > -50 && Math.abs(b.y - n.y) < wide + 30 && hitChest(N)) c++;
-  c += hitProps(N, o => { const dx = (o.x - n.x) * n.f; return dx > -40 && dx < reach + 20 && Math.abs(o.y - n.y) < wide + 24; });
+  const b = N.chest; if (b?.on && inside(b, 40) && hitChest(N)) c++;
+  c += hitProps(N, o => inside(o, 24));
   if (c && crit) whumped(N);
-  if (c) { N.beat = N.comboT > 0 ? N.beat + 1 : 1; landed(N, c, (crit ? STOP.whump : STOP.smack) + (heavy ? HITS.more : 0)); N.ev.push({ k:crit ? 'whump' : 'smack', x:n.x + n.f * 60, y:n.y - 30, n:heavy ? c + 2 : c, heavy }); } else N.ev.push({ k:'miss', x:n.x + n.f * 60, y:n.y - 30 }); }
+  if (c) { N.beat = N.comboT > 0 ? N.beat + 1 : 1; landed(N, c, (crit ? STOP.whump : STOP.smack) + (heavy ? HITS.more : 0)); N.ev.push({ k:crit ? 'whump' : 'smack', x:n.x + n.ux * 80, y:n.y + n.uy * 60 - 30, n:heavy ? c + 2 : c, heavy }); } else N.ev.push({ k:'miss', x:n.x + n.ux * 80, y:n.y + n.uy * 60 - 30 }); }
 
 // Nach jedem gelandeten WHUMP: Cold Side verbraucht sich, Federn fliegen
 function whumped(N) { if (N.sure > 0) N.sure--; if (N.S.lining && N.wears.length) N.reline = true; if (N.S.forms) morph(N); burst(N); }
@@ -101,7 +110,7 @@ export function spin(N) {
   if (crit) sweep(N, s => Math.hypot(s.x - n.x, (s.y - n.y) * 1.3) < r + s.r * .5);
   fort(N, dmg / WINDUP.dmg, got.length);
   if (N.odd.moon) for (const l of N.loot) l.pull = true; // Tin Moon: alle Beute kommt angeflogen
-  n.sw = 0; n.done = true; n.cd = 1 / (M.aspd * N.S.aspd); clapLater(N); if (c && crit) whumped(N);
+  n.sw = 0; n.done = true; n.cd = n.per = period(N); clapLater(N); if (c && crit) whumped(N);
   N.ev.push({ k:'spin', x:n.x, y:n.y, r, n:c }); landed(N, c, STOP.spin); }
 
 // Blanket Dash: kurzer Rutscher durch Gegner hindurch, dabei nicht treffbar

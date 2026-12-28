@@ -4,7 +4,7 @@ import { M, WORLDS } from '../core/data.js'; import { hurt, ARENA } from './hit.
 export const swinging = floor => WORLDS > 3 && Math.floor((floor - 1) / 25) === 3;
 // Die Schaukel nimmt dmg vom Leben, aber höchstens most Schläge: Sonst räumt sie jede Ebene frei, egal wie zäh die Frets sind
 // u läuft je Schaukel in 6 s von 0 bis 1: erst liegt die Bahn sichtbar am Boden, ab warn fegt der Sitz hindurch, ab end Ruhe
-export const SWINGS = { cycle:6, warn:.25, end:.45, half:65, top:250, bottom:720, reach:40, dmg:.35, most:6, push:620, boost:620, ride:1.4, fast:1.35, side:430 };
+export const SWINGS = { cycle:6, warn:.25, end:.45, half:65, top:262, bottom:700, reach:40, dmg:.35, most:6, push:620, boost:620, ride:1.4, fast:1.35, side:430 };
 export const CHUTE = { h:90, fall:34, r:22, low:30, max:30, regrow:5, seeds:5 };
 export const HEAP = { near:56, join:.9, full:.5, scatter:74, push:420 };
 export const ECHO = { wait:2, dmg:.25 };                                  // w33, Anteil je Stufe
@@ -12,7 +12,7 @@ export const BUBBLE = { every:4, time:1.7, speed:80, r:56, most:5, dmg:1.4, burs
 export const HOLD = { secs:8, per:.1, most:10, at:1 };                    // d21: ab der letzten Sekunde
 
 // Bahnen links und rechts, nie über Mauseloch und Truhe in der Mitte
-function lane(N, s) { s.x = N.rnd.range(s.side ? 800 : 150, s.side ? 1130 : 480); s.dir = N.rnd() < .5 ? -1 : 1; s.y = s.dir > 0 ? SWINGS.top : SWINGS.bottom; s.seen = new Set(); s.nod = false; }
+function lane(N, s) { s.x = N.rnd.range(s.side ? 790 : 240, s.side ? 1040 : 490); s.dir = N.rnd() < .5 ? -1 : 1; s.y = s.dir > 0 ? SWINGS.top : SWINGS.bottom; s.seen = new Set(); s.nod = false; }
 export function swingset(floor, N) {
   if (!swinging(floor)) return [];
   return [0, 1].map(side => { const s = { x:0, dir:1, u:side * .5, y:0, side, seen:null, nod:false }; lane(N, s); return s; }); }

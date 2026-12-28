@@ -1,8 +1,8 @@
 // Welt 3 (Ebene 51–75): Die Flut hebt und senkt sich, außerhalb der Inseln steht man knöcheltief. Wasser schadet nie.
 // Dazu die Kreidestriche der Chalkie, die alle schneller machen, und der Spritzring der Spongle.
-import { WORLDS } from '../core/data.js';
+import { ARENA, HOLE } from './hit.js'; import { WORLDS } from '../core/data.js';
 export const TIDE = { cycle:16, warn:6, up:8, rise:1.2, fall:14.8, slow:.7, drift:55 }; // Sekunden im Zyklus: ab warn Ansage, ab up steigt es, ab fall sinkt es
-export const ISLES = { min:3, max:4, r:[95, 135], hole:120, chest:105 };
+export const ISLES = { min:3, max:4, r:[95, 135], hole:70, chest:105 };
 export const CHALK = { every:.09, life:3, near:22, fast:1.3, max:240 };
 export const SPONGE = { fill:6, wet:3, big:.3, slow:.45, r:110, push:420, soak:1.2, dmg:.9 };
 export const flooded = floor => WORLDS > 2 && Math.floor((floor - 1) / 25) === 2;
@@ -11,7 +11,7 @@ export const flooded = floor => WORLDS > 2 && Math.floor((floor - 1) / 25) === 2
 export function isles(N, floor, sx, sy) {
   if (!flooded(floor)) return [];
   const R = N.rnd, n = ISLES.min + (R() * (ISLES.max - ISLES.min + 1) | 0), out = [{ x:sx, y:sy, r:R.range(...ISLES.r) }];
-  for (let i = 0; i < 120 && out.length < n; i++) { const r = R.range(...ISLES.r), x = R.range(70 + r, 1210 - r), y = R.range(250 + r * .5, 700 - r * .4);
+  for (let i = 0; i < 120 && out.length < n; i++) { const r = R.range(...ISLES.r), x = R.range(ARENA.x0 + r, ARENA.x1 - r), y = R.range(ARENA.y0 + r * .5, ARENA.y1 - r * .4);
     if (out.some(p => Math.hypot(p.x - x, (p.y - y) * 1.3) < p.r + r + 30)) continue; out.push({ x, y, r }); }
   return out; }
 
@@ -25,7 +25,7 @@ export function tide(N, dt) {
   if (was < TIDE.up && u >= TIDE.up) N.ev.push({ k:'tide', up:true }); if (was < TIDE.fall && u >= TIDE.fall) N.ev.push({ k:'tide', up:false }); }
 // Steht (x, y) im Wasser? Inseln, Mauseloch und Truhe bleiben trocken.
 export function wet(N, x, y) {
-  if (!(N.tide > .5) || dry(x, y, 640, 250, ISLES.hole) || N.chest && dry(x, y, N.chest.x, N.chest.y, ISLES.chest)) return false;
+  if (!(N.tide > .5) || dry(x, y, HOLE.x, HOLE.y, ISLES.hole) || N.chest && dry(x, y, N.chest.x, N.chest.y, ISLES.chest)) return false;
   for (let i = 0; i < N.isles.length; i++) { const p = N.isles[i]; if (dry(x, y, p.x, p.y, p.r)) return false; }
   return true; }
 const dry = (x, y, px, py, r) => { const dx = x - px; return dx < r && dx > -r && Math.hypot(dx, (y - py) * 1.3) < r; };

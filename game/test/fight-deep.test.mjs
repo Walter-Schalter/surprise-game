@@ -16,7 +16,7 @@ const of = (ev, k) => ev.filter(e => e.k === k);
 const worldOf = kind => Math.floor(MATERIALS.findIndex(m => m[3] === kind) / 5) + 1;
 // die erste Gruppe, die eine Regel anbietet
 const floorFor = id => { for (let f = 126; f < 900; f += 5) if (R.offers(f).includes(id)) return f; throw new Error('nie angeboten: ' + id); };
-const night = (id, o = {}) => { const floor = id ? floorFor(id) : 130; const N = createNight({ stats:derive({}), seed:3, floor, best:floor - 1, rule:id, ...o }); N.foes = []; N.puddles = []; N.seats = []; N.gears = []; N.isles = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.file = null; N.chest = null; N.quota = 1e9; N.left = N.total = 1e9; N.nod.cd = 1e9; N.goldT = 1e9; N.ev.length = 0; return N; };
+const night = (id, o = {}) => { const floor = id ? floorFor(id) : 130; const N = createNight({ stats:derive({}), seed:3, floor, best:floor - 1, rule:id, ...o }); N.foes = []; N.puddles = []; N.seats = []; N.gears = []; N.isles = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.file = null; N.chest = null; N.quota = 1e9; N.left = N.total = 1e9; N.nod.cd = 1e9; N.goldT = 1e9; N.ev.length = 0; Object.assign(N.nod, { x:640, y:520, px:640, py:520 }); return N; };
 const dummy = (N, x, y, hp = 1e300, k = 'bunny') => { const e = add(N, k, x, y); Object.assign(e, { born:1, stun:1e9, sleep:0, nap:false, hp, max:hp, f:1 }); N.ev.pop(); return e; };
 const free = (N, x, y, k = 'bunny') => { const e = dummy(N, x, y, 1e300, k); Object.assign(e, { stun:0, cd:1e9, turn:1e9, ax:0, ay:0 }); return e; };
 const swing = N => { N.nod.cd = 0; const ev = run(N, .2); N.nod.cd = 1e9; return ev; };
@@ -46,7 +46,7 @@ test('Die Regel ersetzt den Twist, gilt für die ganze Gruppe und endet mit ihr'
   assert.equal(N.rule, 'heavy'); assert.equal(N.twist, 'heavy'); assert.ok(!N.tw.swarm || N.tw.swarm === 1); assert.ok(N.S.aspd < stats.aspd); assert.equal(of(N.ev, 'rule').length, 1);
   const other = R.RULES.find(r => !R.offers(f).includes(r.id)).id; assert.equal(createNight({ stats, floor:start, rule:other }).rule, null);
   assert.equal(createNight({ stats, floor:120, rule:'heavy' }).rule, null);
-  const down = n => { n.foes = []; n.open = true; n.nod.x = 640; n.nod.y = 190; n.left = 1e9; return run(n, 1.6); };
+  const down = n => { n.foes = []; n.open = true; n.nod.x = 640; n.nod.y = 455; n.left = 1e9; return run(n, 1.6); };
   for (let i = 1; i < 5; i++) { down(N); assert.equal(N.floor, start + i); assert.equal(N.rule, 'heavy'); }
   down(N); assert.equal(N.floor, start + 5); assert.equal(N.rule, null); assert.equal(N.twist, 'tiny'); assert.ok(Math.abs(N.S.aspd - stats.aspd) < 1e-9 && Math.abs(N.S.dmg - stats.dmg) < 1e-9);
   const M2 = createNight({ stats, floor:start, rule:{ [start]:'heavy' } }); assert.equal(M2.rule, 'heavy'); });
@@ -56,15 +56,15 @@ test('Mirror Nod: das Spiegelbild trifft auf der anderen Seite', () => {
   assert.equal(of(ev, 'echo').length, 1); assert.ok(of(ev, 'hit').some(e => e.id === near.id)); assert.ok(of(ev, 'hit').some(e => e.id === far.id && e.src === 'mirror')); });
 
 test('Border Patrol: die Frets laufen im Kreis am Rand', () => {
-  const N = night('border'); N.nod.x = 640; N.nod.y = 470; const e = free(N, 640, 420); run(N, 12); const edge = () => Math.min(e.y - 238, 700 - e.y, e.x - 46, 1234 - e.x); assert.ok(edge() < 150, String(edge()));
+  const N = night('border'); N.nod.x = 640; N.nod.y = 470; const e = free(N, 640, 420); run(N, 12); const edge = () => Math.min(e.y - 262, 686 - e.y, e.x - 176, 1104 - e.x); assert.ok(edge() < 150, String(edge()));
   const at = [e.x, e.y]; run(N, 2); assert.ok(Math.hypot(e.x - at[0], e.y - at[1]) > 50); assert.ok(edge() < 150); });
 
 test('Backwards Day: Frets fliehen, Treffer ziehen sie heran', () => {
-  const N = night('backwards'); N.nod.x = 500; N.nod.y = 500; const e = free(N, 620, 500); run(N, 1); assert.ok(Math.hypot(e.x - 500, e.y - 500) > 140);
+  const N = night('backwards'); N.nod.x = 500; N.nod.y = 500; const e = free(N, 620, 500); run(N, 1); assert.ok(Math.hypot(e.x - 500, e.y - 500) > 135);
   const d = dummy(N, 700, 450); hurt(N, d, 1, { dx:1, src:'swing' }); assert.ok(d.kx < 0); const o = dummy(N, 700, 550); hurt(N, o, 1, { dx:1, src:'wave' }); assert.ok(o.kx < 0 && o.ky < 0); });
 
 test('Copycats: Frets laufen wie Nod', () => {
-  const N = night('copycats'); N.nod.x = 300; N.nod.y = 600; const e = free(N, 700, 350); run(N, .8, { x:0, y:-1 }); assert.ok(e.y < 320, String(e.y)); const y = e.y; run(N, 1); assert.ok(Math.abs(e.y - y) < 40); });
+  const N = night('copycats'); N.nod.x = 300; N.nod.y = 600; const e = free(N, 700, 350); run(N, .8, { x:0, y:-1 }); assert.ok(e.y < 340, String(e.y)); const y = e.y; run(N, 1); assert.ok(Math.abs(e.y - y) < 40); });
 
 test('Feather Flood: jeder Schlag schickt drei Federn', () => {
   const N = night('feathers'); N.nod.x = 200; N.nod.y = 500; N.nod.f = 1; dummy(N, 260, 500); const far = dummy(N, 520, 500); const ev = swing(N).concat(run(N, .6)); assert.equal(of(ev, 'feathers')[0].n, 3); assert.ok(of(ev, 'hit').some(h => h.id === far.id && h.src === 'feather')); });

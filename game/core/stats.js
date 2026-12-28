@@ -20,7 +20,7 @@ export const ROW = .02;
 // Zahl-Flicken wirken wie in den Daten. Diese hier wirken im Spiel anders als im Modell:
 const REAL = { f1:(s, l) => { s.pick *= 1.22 ** l; }, s3:(s, l) => { s.snoozeTime += l; }, w18:(s, l) => { s.whump *= 1 + .6 * l; }, n4:(s, l) => { s.thin *= .91 ** l; } };
 export function derive(q = {}) {
-  const s = { dmg:1, aspd:1, area:1, move:1, fluff:1, value:1, spawn:1, bead:1, craft:1, keep:1, time:0, ftime:0, safe:0, pick:1, whump:3, thin:1, snoozeTime:5, has:{} };
+  const s = { dmg:1, aspd:1, area:1, move:1, fluff:1, value:1, spawn:1, bead:1, craft:1, keep:1, time:0, ftime:0, safe:0, pick:1, whump:3, thin:1, snoozeTime:5, quota:1, has:{} };
   for (const n of QUILT) { const l = q[n.id]; if (!l) continue; s.has[n.id] = l; if (REAL[n.id]) REAL[n.id](s, l); else if (n.mark === 'Z') for (const e of n.sim) e.op === 'x' ? s[e.key] *= (1 + e.v) ** l : s[e.key] += e.v * l; }
   // Kampf-Flicken: neue Fähigkeiten
   s.windup = q.w6 || 0; s.dash = q.d5 || 0; s.snooze = q.s1 || 0;

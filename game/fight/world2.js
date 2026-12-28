@@ -1,5 +1,5 @@
 // Welt 2 (Ebene 26–50): klebrige Pfützen bremsen alle, auch die Frets. Dazu Duftwolken (Lavendling) und Wachskleckse (Waxbee).
-import { WORLDS } from '../core/data.js';
+import { ARENA, HOLE } from './hit.js'; import { WORLDS } from '../core/data.js';
 export const worldOf = floor => Math.floor((floor - 1) / 25); // 0 = Welt 1
 export const PUDDLE = { min:2, max:4, r:[56, 92], slow:.6 };
 export const CLOUD = { speed:230, fly:.6, r:76, life:2.6, slow:.6 };
@@ -13,8 +13,8 @@ export const fogged = N => N.clouds.some(c => inside(c, N.nod.x, N.nod.y));
 export function puddles(N, floor, sx, sy) {
   const out = []; if (WORLDS < 2 || worldOf(floor) !== 1) return out; // mit geschlossener Welt 2 keine unsichtbaren Pfützen
   const R = N.rnd, n = PUDDLE.min + (R() * (PUDDLE.max - PUDDLE.min + 1) | 0);
-  for (let i = 0; i < 80 && out.length < n; i++) { const r = R.range(...PUDDLE.r), x = R.range(70 + r, 1210 - r), y = R.range(260 + r * .7, 690 - r * .5);
-    if (Math.abs(x - 640) < 160 + r && y < 330 + r * .8) continue; if (Math.hypot(x - sx, (y - sy) * 1.3) < r + 90) continue; if (out.some(p => Math.hypot(p.x - x, (p.y - y) * 1.3) < p.r + r)) continue;
+  for (let i = 0; i < 80 && out.length < n; i++) { const r = R.range(...PUDDLE.r), x = R.range(ARENA.x0 + r, ARENA.x1 - r), y = R.range(ARENA.y0 + 16 + r * .6, ARENA.y1 - r * .4);
+    if (Math.hypot(x - HOLE.x, (y - HOLE.y) * 1.3) < r + 60) continue; if (Math.hypot(x - sx, (y - sy) * 1.3) < r + 90) continue; if (out.some(p => Math.hypot(p.x - x, (p.y - y) * 1.3) < p.r + r)) continue;
     out.push({ x, y, r }); }
   return out; }
 

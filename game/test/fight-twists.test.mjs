@@ -6,7 +6,7 @@ import { TWISTS, NONE, valuesOf, HUGE, BONUS } from '../fight/twists.js';
 const still = { x:0, y:0 };
 const run = (N, secs, I = still) => { const ev = []; for (let i = 0; i < Math.round(secs * 60); i++) { step(N, I); ev.push(...N.ev); N.ev.length = 0; } return ev; };
 const of = (ev, k) => ev.filter(e => e.k === k);
-const night = (twist, q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, floor:31, twist, ...o }); N.foes = []; N.puddles = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.file = null; N.chest = null; N.left = 99; N.total = 99; N.ev.length = 0; return N; };
+const night = (twist, q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, floor:31, twist, ...o }); N.foes = []; N.puddles = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.file = null; N.chest = null; N.left = 99; N.total = 99; N.ev.length = 0; Object.assign(N.nod, { x:640, y:520, px:640, py:520 }); return N; };
 const dummy = (N, x, y, hp = 1e9) => { const e = add(N, 'bunny', x, y); Object.assign(e, { born:1, stun:1e9, hp, max:hp, f:1 }); N.ev.pop(); return e; };
 const swing = N => { N.nod.cd = 0; const ev = run(N, .2); N.nod.cd = 1e9; return ev; };
 
@@ -20,7 +20,7 @@ test('Ohne Twist und mit unbekanntem Twist läuft die Nacht Schritt für Schritt
   assert.deepEqual(play(undefined), play(null)); assert.deepEqual(play(undefined), play('gibtsnicht')); assert.equal(createNight({ stats:derive({}), twist:'gibtsnicht' }).twist, null); });
 
 test('Everything Bounces: Getroffene fliegen, prallen ab und rammen; Nod prallt vom Rand zurück', () => {
-  const N = night('bounce'); const a = dummy(N, 700, 520), b = dummy(N, 800, 520); hurt(N, a, 10, { dx:1 }); assert.ok(a.fly > 0 && a.cork > 0); const ev = run(N, .6); assert.ok(b.hp < 1e9, 'gerammt'); assert.equal(b.fly, 0, 'Gerammte fliegen nicht weiter');
+  const N = night('bounce'); N.nod.cd = 1e9; const a = dummy(N, 700, 520), b = dummy(N, 800, 520); hurt(N, a, 10, { dx:1 }); assert.ok(a.fly > 0 && a.cork > 0); const ev = run(N, .6); assert.ok(b.hp < 1e9, 'gerammt'); assert.equal(b.fly, 0, 'Gerammte fliegen nicht weiter');
   const W = night('bounce'); const c = dummy(W, ARENA.x1 - 30, 520); hurt(W, c, 1, { dx:1, push:600 }); assert.ok(of(run(W, .4), 'boing').length >= 1); assert.ok(c.x < ARENA.x1);
   const D = night('bounce', { d5:1 }); D.nod.x = ARENA.x1 - 40; const d = run(D, .15, { x:1, y:0, dash:true }); assert.ok(of(d, 'boing').length >= 1 && D.nod.ddx < 0);
   const P = night(null, { d5:1 }); P.nod.x = ARENA.x1 - 40; assert.equal(of(run(P, .15, { x:1, y:0, dash:true }), 'boing').length, 0); assert.ok(ev); });

@@ -17,7 +17,7 @@ const { DEEP } = await import('../fight/snooze.js');
 const still = { x:0, y:0 };
 const run = (N, secs, I = still) => { const ev = []; for (let i = 0; i < Math.round(secs * 60); i++) { step(N, typeof I === 'function' ? I(i) : I); ev.push(...N.ev); N.ev.length = 0; } return ev; };
 const of = (ev, k) => ev.filter(e => e.k === k);
-const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, floor:52, ...o }); N.foes = []; N.puddles = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.file = null; N.chest = null; N.left = 99; N.ev.length = 0; return N; };
+const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, floor:52, ...o }); N.foes = []; N.puddles = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.file = null; N.chest = null; N.left = 99; N.ev.length = 0; Object.assign(N.nod, { x:640, y:520, px:640, py:520 }); return N; };
 const dummy = (N, x, y, hp = 1e9, k = 'bunny') => { const e = add(N, k, x, y); Object.assign(e, { born:1, stun:1e9, hp, max:hp, f:1 }); N.ev.pop(); return e; };
 const free = (N, k, x, y) => { const e = dummy(N, x, y, 1e9, k); Object.assign(e, { stun:0, cd:0 }); N.nerve = 1; N.maxBusy = 9; return e; };
 const swing = N => { N.nod.cd = 0; const ev = run(N, .2); N.nod.cd = 1e9; return ev; };
@@ -87,10 +87,10 @@ test('Flicken ab Ebene 50: gebaut, sobald Welt 3 offen ist, und jeder ändert et
 test('w25 Body Pillow: viel breiter und stärker, aber langsamer', () => {
   const N = night({ w25:1 }); assert.equal(size(N).reach, BODY.reach); const a = dummy(N, 640 + 220, 520, 1000); swing(N); assert.ok(a.hp < 1000);
   const plain = night(); const b = dummy(plain, 860, 520, 1000); swing(plain); assert.equal(b.hp, 1000);
-  const count = q => { const M = night(q); dummy(M, 700, 520); return of(run(M, 4, () => { M.foes[0].x = 700; M.foes[0].kx = 0; return still; }), 'swing').length; }; assert.ok(count({ w25:1 }) < count({}) * .7); });
+  const count = q => { const M = night(q); dummy(M, 700, 520); return of(run(M, 4, () => { M.foes[0].x = 700; M.foes[0].kx = 0; return still; }), 'swing').length; }; assert.ok(count({ w25:1 }) < count({}) * .8); });
 test('w27 Meteor Nap: auf jeder Ebene ein Einschlag kurz nach der Ankunft', () => {
   const N = createNight({ stats:derive({ w27:1 }), seed:3, floor:52 }); N.ev.length = 0; assert.equal(N.meteorT, METEOR.after); N.spawnT = -1e9; N.foes = []; const a = dummy(N, N.nod.x + 150, N.nod.y, 1e6); let ev = run(N, 1); assert.equal(of(ev, 'meteor').length, 1); assert.ok(a.hp < 1e6);
-  N.open = true; N.nod.x = HOLE.x; N.nod.y = HOLE.y + 30; ev = run(N, 2.5); assert.equal(N.floor, 53); assert.equal(of(ev, 'meteor').length, 1); });
+  N.open = true; N.nod.x = HOLE.x; N.nod.y = HOLE.y; ev = run(N, 2.5); assert.equal(N.floor, 53); assert.equal(of(ev, 'meteor').length, 1); });
 test('w29 Pufferfish: wächst mit Treffern und platzt', () => {
   const N = night({ w29:1 }); const a = dummy(N, 720, 520); let ev = []; for (let i = 0; i < PUFF.full - 1; i++) { ev.push(...swing(N)); a.x = 720; a.kx = 0; } assert.equal(of(ev, 'pufferburst').length, 0); assert.ok(size(N).reach > 1.2); const hp = a.hp; ev = swing(N); assert.equal(of(ev, 'pufferburst').length, 1); assert.equal(N.puff, 0); assert.ok(hp - a.hp > 10, 'Platzen trifft extra'); });
 test('w32 Loose Lining: nach jedem WHUMP steckt ein anderes Material im Kissen', () => {

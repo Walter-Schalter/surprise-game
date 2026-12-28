@@ -1,7 +1,7 @@
 // Verhalten der Frets. Jeder Fret ist ein kleiner Zustand mit Uhr: st = Zustand, c = Zeit darin.
 // Gemeinsam: warten → ausholen (sichtbare Warnung) → angreifen → verschnaufen. Rückgabe true = kann gerade treffen.
 // Jede Art läuft, zielt und greift auf ihre eigene Weise an.
-import { MATERIALS } from '../core/data.js'; import { LAND, puff, wax } from './world2.js'; import { CHALK, SPONGE, chalk, wet } from './world3.js'; import { blow, HEAP, CHUTE } from './world4.js'; import { cog, soot, toll, flit, glow, COG, MOTH } from './world5.js'; import { deep, deepMix } from './deep.js'; import { LATE, AIM } from './late.js'; import { ruleWalk, BACK } from './rules.js';
+import { ARENA } from './hit.js'; import { MATERIALS } from '../core/data.js'; import { LAND, puff, wax } from './world2.js'; import { CHALK, SPONGE, chalk, wet } from './world3.js'; import { blow, HEAP, CHUTE } from './world4.js'; import { cog, soot, toll, flit, glow, COG, MOTH } from './world5.js'; import { deep, deepMix } from './deep.js'; import { LATE, AIM } from './late.js'; import { ruleWalk, BACK } from './rules.js';
 export const KINDS = MATERIALS.map(m => m[3]); // nur die Frets der gebauten Welten
 export const INFO = { // hp Leben, v Tempo, r Körper, near Abstand für Angriff, tell Warnzeit, rush Tempo und Dauer, rest Pause, sit Verschnaufen, n Beute, light Rückstoß
   bunny: { mat:'Fluff', hp:1, v:46, r:22, near:125, tell:.6, rush:300, len:.34, rest:2.6, sit:.45, light:1.15, n:1, hop:1 },  // hüpft in kleinen Gruppen
@@ -44,6 +44,11 @@ export const DODGE = { range:135, chance:.5, cd:2.5, push:430 }; // Downling
 export const LINT = { every:.09, life:1.2, near:24, slow:.65 };  // Faden der Woolly
 // Auf den ersten Ebenen dauert das Ausholen länger (Ebene 1 rund 1,5-fach, ab Ebene 5 normal), damit man das Ausweichen lernt
 export const LEARN = { until:5, more:.12 };
+// Gemütliche Menge: Die Frets trippeln langsam, die meisten haben es nicht auf Nod abgesehen
+export const CALM = { pace:.65, hunt:.4, kinds:new Set(['bunny', 'sock', 'wool', 'down', 'button']) };
+// Bis Ebene 10 dauert jedes Ausholen mindestens so lange, damit man jeden Angriff kommen sieht
+export const WARN = { min:.9, until:10 };
+export const tellSlow = (floor, tell) => Math.max(floor <= WARN.until ? WARN.min / tell : 1, 1 + LEARN.more * Math.max(0, LEARN.until - floor));
 // Der neueste Fret ist am häufigsten, alte bleiben dabei.
 // Ab der siebten Art mischen nur die sechs neuesten, dazu je Ebene eine zufällige alte.
 export function mix(floor, rnd) { if (deep(floor)) return deepMix(floor); const all = KINDS.filter((_, i) => MATERIALS[i][2] <= floor), k = all.length > 6 ? [all[rnd() * (all.length - 6) | 0], ...all.slice(-6)] : all; return k.map((id, i) => [id, i === k.length - 1 ? 3 : i === k.length - 2 ? 2 : 1.4]); }
@@ -56,7 +61,7 @@ function steer(N, e, dx, dy, d) {
   const lead = e.pack && N.foes.find(o => o.id === e.pack && !o.dead);
   if (lead) { const lx = lead.x - e.x, ly = lead.y - e.y, q = Math.hypot(lx, ly) || 1; if (q > 58) { e.ax = lx / q; e.ay = ly / q * .7; e.turn = e.c + .35; } else { e.ax = lead.ax; e.ay = lead.ay; e.turn = e.c + .3 + R() * .4; } return; }
   e.pack = 0;
-  const near = d < I.near * 2.2 && R() < N.nerve, a = near || e.k === 'button' && R() < .7 ? Math.atan2(dy, dx) + (R() - .5) * (e.k === 'button' ? .6 : 1.2) : R() * 6.283; e.ax = Math.cos(a); e.ay = Math.sin(a) * .7; }
+  const near = d < I.near * 2.2 && R() < N.nerve * CALM.hunt, a = near || e.k === 'button' && R() < .7 ? Math.atan2(dy, dx) + (R() - .5) * (e.k === 'button' ? .6 : 1.2) : R() * 6.283; e.ax = Math.cos(a); e.ay = Math.sin(a) * .7; }
 
 function walk(N, e, dt, dx, dy, d) {
   const I = INFO[e.k]; if (e.c > e.turn && e.k !== 'cogling') steer(N, e, dx, dy, d);
@@ -89,7 +94,7 @@ function walk(N, e, dt, dx, dy, d) {
   if (e.rare || e.gold) { if (d < 260) { ax = -dx / d; ay = -dy / d; } pace = 1.5; }
   // n8: Wachen eilen zur Truhe
   if (e.guard && N.chest?.on) { const cx = N.chest.x - e.x, cy = N.chest.y - e.y, q = Math.hypot(cx, cy); if (q > 150) { ax = cx / q; ay = cy / q; pace = 2.2; } else e.guard = false; }
-  if (!(e.k === 'ropeworm' && e.hold) && e.k !== 'clockmoth') { e.vx += (ax * I.v * pace - e.vx) * 6 * dt; e.vy += (ay * I.v * pace - e.vy) * 6 * dt; }
+  if (!(e.k === 'ropeworm' && e.hold) && e.k !== 'clockmoth') { const v = I.v * pace * (CALM.kinds.has(e.k) && !e.rare && !e.gold && !e.guard && !N.tw.border && !N.tw.copycat && !N.tw.backwards ? CALM.pace : 1); e.vx += (ax * v - e.vx) * 6 * dt; e.vy += (ay * v - e.vy) * 6 * dt; }
   if (e.k === 'button') { if (e.faceT <= 0 && Math.abs(dx) > 8 && Math.sign(dx) !== e.f) { e.f = Math.sign(dx); e.faceT = ARMOR.turn; } } // dreht sich träge
   else if (Math.abs(e.vx) > 6) e.f = Math.sign(e.vx);
   // Downling: weicht dem Ausholen aus
@@ -108,7 +113,7 @@ function mate(N, e, dt) {
   return e.mate; }
 
 // Satchel Snail schiebt Kleinere vor sich her
-function shove(N, e, dt) { for (const o of N.foes) { const ahead = (o.x - e.x) * e.f; if (!(ahead > 0 && ahead < SATCHEL.reach) || o === e || o.dead || o.strong || o.par || o.k === 'satchel' || o.st === 'rush') continue; if (Math.abs(o.y - e.y) < 26) { o.x += e.f * SATCHEL.push * dt; o.x = Math.max(48, Math.min(1232, o.x)); } } }
+function shove(N, e, dt) { for (const o of N.foes) { const ahead = (o.x - e.x) * e.f; if (!(ahead > 0 && ahead < SATCHEL.reach) || o === e || o.dead || o.strong || o.par || o.k === 'satchel' || o.st === 'rush') continue; if (Math.abs(o.y - e.y) < 26) { o.x += e.f * SATCHEL.push * dt; o.x = Math.max(ARENA.x0 + 2, Math.min(ARENA.x1 - 2, o.x)); } } }
 
 // Spät im Spiel reicht der Satz bis zu Nod: erst schneller, dann auch länger. Steht schon beim Zielen fest, damit die Vorwarnung es zeigen kann.
 function stretch(N, e, d) {
@@ -139,11 +144,11 @@ function rush(N, e, dt) {
   if (e.k === 'sock') v = e.leap;                                   // ein Satz mit festem Ziel
   else if (e.k === 'down' || e.k === 'towelin') { const a = e.curve / e.long * dt, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } // Bogenflug
   else if (e.k === 'wool') {                                        // rollt geradeaus, prallt einmal ab
-    if (!e.bounced && (e.x <= 48 && e.tx < 0 || e.x >= 1232 && e.tx > 0)) { e.tx = -e.tx; e.bounced = true; e.f = -e.f; } else if (!e.bounced && (e.y <= 240 && e.ty < 0 || e.y >= 698 && e.ty > 0)) { e.ty = -e.ty; e.bounced = true; }
+    if (!e.bounced && (e.x <= ARENA.x0 + 2 && e.tx < 0 || e.x >= ARENA.x1 - 2 && e.tx > 0)) { e.tx = -e.tx; e.bounced = true; e.f = -e.f; } else if (!e.bounced && (e.y <= ARENA.y0 + 2 && e.ty < 0 || e.y >= ARENA.y1 - 2 && e.ty > 0)) { e.ty = -e.ty; e.bounced = true; }
     if ((e.lintT -= dt) <= 0) { e.lintT = LINT.every; N.lint.push({ x:e.x, y:e.y, t:LINT.life }); N.ev.push({ k:'dust', x:e.x, y:e.y - 2 }); } }
   else if (e.k === 'paperduck') { const a = Math.cos(e.c * 8) * 2.6 * dt, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } // Schlängelflug
   else if (e.k === 'spongle') v *= 1 - SPONGE.slow * e.soak * .6;
-  else if (e.k === 'corky' && e.bounces < 2) { if (e.x <= 48 && e.tx < 0 || e.x >= 1232 && e.tx > 0) { e.tx = -e.tx; e.f = -e.f; e.bounces++; N.ev.push({ k:'dust', x:e.x, y:e.y }); } else if (e.y <= 240 && e.ty < 0 || e.y >= 698 && e.ty > 0) { e.ty = -e.ty; e.bounces++; N.ev.push({ k:'dust', x:e.x, y:e.y }); } }
+  else if (e.k === 'corky' && e.bounces < 2) { if (e.x <= ARENA.x0 + 2 && e.tx < 0 || e.x >= ARENA.x1 - 2 && e.tx > 0) { e.tx = -e.tx; e.f = -e.f; e.bounces++; N.ev.push({ k:'dust', x:e.x, y:e.y }); } else if (e.y <= ARENA.y0 + 2 && e.ty < 0 || e.y >= ARENA.y1 - 2 && e.ty > 0) { e.ty = -e.ty; e.bounces++; N.ev.push({ k:'dust', x:e.x, y:e.y }); } }
   e.vx = e.tx * v; e.vy = e.ty * v;
   if (e.c >= len) { e.st = 'rest'; e.c = 0; if (e.k === 'sock') { e.vx = e.vy = 0; N.ev.push({ k:'dust', x:e.x, y:e.y }); } else if (e.k === 'waxbee') wax(N, e.x, e.y); }
   return true; }
@@ -153,7 +158,7 @@ function bounce(N, e) {
   const [len, high, r] = BALLOON.hops[e.hops], u = Math.min(1, e.c / len);
   e.x = e.sx + (e.jx - e.sx) * u; e.y = e.sy + (e.jy - e.sy) * u; e.air = Math.sin(u * Math.PI) * high; e.vx = e.vy = 0;
   if (u >= 1) { e.air = 0; e.boom = r; N.ev.push({ k:'plop', x:e.x, y:e.y, n:e.hops }); e.c = 0; e.sx = e.x; e.sy = e.y;
-    if (++e.hops >= BALLOON.hops.length) { e.st = 'rest'; e.hops = 0; e.puff = 0; } else { e.jx = Math.max(48, Math.min(1232, e.x + (e.jx - N.nod.x) * .2 + e.tx * 40)); e.jy = Math.max(240, Math.min(698, e.y + e.ty * 30)); } }
+    if (++e.hops >= BALLOON.hops.length) { e.st = 'rest'; e.hops = 0; e.puff = 0; } else { e.jx = Math.max(ARENA.x0 + 2, Math.min(ARENA.x1 - 2, e.x + (e.jx - N.nod.x) * .2 + e.tx * 40)); e.jy = Math.max(ARENA.y0 + 2, Math.min(ARENA.y1 - 2, e.y + e.ty * 30)); } }
   return false; }
 
 export function act(N, e, dt) {
@@ -168,7 +173,7 @@ export function act(N, e, dt) {
   if (e.stun > 0) { e.stun -= dt; e.vx *= .86; e.vy *= .86; return false; }
   if (e.st === 'walk') { walk(N, e, dt, dx, dy, d); return false; }
   if (e.k === 'balloony' && e.st !== 'rush') e.puff = e.st === 'tell' ? Math.min(1, e.c / I.tell) : Math.max(0, e.puff - dt * 2);
-  if (e.st === 'tell') { e.c -= dt * (1 - 1 / (1 + LEARN.more * Math.max(0, LEARN.until - N.floor))); e.vx *= .8; e.vy *= .8; if (e.c < I.tell * .75) { e.tx = dx / d; e.ty = dy / d; e.f = Math.sign(dx) || 1; e.jx = nod.x; e.jy = nod.y; if (!e.curve) e.curve = (N.rnd() < .5 ? -1 : 1) * (e.k === 'towelin' ? 3.4 : 2.4); if (e.k === 'down' || e.k === 'towelin') { const a = -e.curve * I.len * .45, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } if (e.k === 'atlas') { e.tx = Math.sign(dx) || 1; e.ty = 0; } if (N.press) stretch(N, e, d); } if (e.c >= I.tell) launch(N, e, d); return false; }
+  if (e.st === 'tell') { e.c -= dt * (1 - 1 / tellSlow(N.floor, I.tell)); e.vx *= .8; e.vy *= .8; if (e.c < I.tell * .75) { e.tx = dx / d; e.ty = dy / d; e.f = Math.sign(dx) || 1; e.jx = nod.x; e.jy = nod.y; if (!e.curve) e.curve = (N.rnd() < .5 ? -1 : 1) * (e.k === 'towelin' ? 3.4 : 2.4); if (e.k === 'down' || e.k === 'towelin') { const a = -e.curve * I.len * .45, x = e.tx; e.tx = x * Math.cos(a) - e.ty * Math.sin(a); e.ty = x * Math.sin(a) + e.ty * Math.cos(a); } if (e.k === 'atlas') { e.tx = Math.sign(dx) || 1; e.ty = 0; } if (N.press) stretch(N, e, d); } if (e.c >= I.tell) launch(N, e, d); return false; }
   if (e.st === 'rush') return rush(N, e, dt);
   e.vx *= .85; e.vy *= .85; if (e.c > I.sit) { e.st = 'walk'; e.c = e.turn = 0; e.cd = I.rest * (.7 + N.rnd() * .6) / N.nerve * (1 - LATE.rest * N.press); } return false; }
 

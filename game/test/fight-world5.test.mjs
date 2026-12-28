@@ -14,7 +14,7 @@ const { size } = await import('../fight/moves.js');
 const still = { x:0, y:0 };
 const run = (N, secs, I = still) => { const ev = []; for (let i = 0; i < Math.round(secs * 60); i++) { step(N, typeof I === 'function' ? I(i) : I); ev.push(...N.ev); N.ev.length = 0; } return ev; };
 const of = (ev, k) => ev.filter(e => e.k === k);
-const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, floor:105, best:125, ...o }); N.foes = []; N.puddles = []; N.gears = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.file = null; N.chest = null; N.quota = 1e9; N.left = N.total = 1e9; N.nod.cd = 1e9; N.ev.length = 0; return N; };
+const night = (q = {}, o = {}) => { const N = createNight({ stats:derive(q), seed:3, floor:105, best:125, ...o }); N.foes = []; N.puddles = []; N.gears = []; N.spawnT = -1e9; N.paradeAt = 1e9; N.sheepT = 0; N.file = null; N.chest = null; N.quota = 1e9; N.left = N.total = 1e9; N.nod.cd = 1e9; N.ev.length = 0; Object.assign(N.nod, { x:640, y:520, px:640, py:520 }); return N; };
 const dummy = (N, x, y, hp = 1e9, k = 'bunny') => { const e = add(N, k, x, y); Object.assign(e, { born:1, stun:1e9, hp, max:hp, f:1 }); N.ev.pop(); return e; };
 const free = (N, k, x, y) => { const e = dummy(N, x, y, 1e9, k); Object.assign(e, { stun:0, cd:1e9 }); N.nerve = 1; N.maxBusy = 9; return e; };
 const swing = N => { N.nod.cd = 0; const ev = run(N, .2); N.nod.cd = 1e9; return ev; };

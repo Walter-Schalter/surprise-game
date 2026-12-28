@@ -1,6 +1,6 @@
 // Traumregeln (ab Ebene 126): je Fünfergruppe wählt man vor der Nacht eine aus drei Vorschlägen. Die sechs Dream Twists
 // zählen mit (hier mit mehr Beute), dazu acht eigene. Eine Regel ersetzt den Twist. Wirkung läuft über die Werte in v.
-import { rng } from '../core/rng.js'; import { TWISTS, NONE } from './twists.js'; import { deep, groupOf, groupStart } from './deep.js';
+import { inCone, CONE } from './moves.js'; import { rng } from '../core/rng.js'; import { TWISTS, NONE } from './twists.js'; import { deep, groupOf, groupStart } from './deep.js';
 import { hurt, ARENA, GOLD } from './hit.js';
 
 // Beute-Faktoren sind mit dem Automaten geeicht (Beute je Minute gegenüber „ohne Regel“, Ziel +20 bis +80 %)
@@ -51,9 +51,10 @@ export function ruleWalk(N, e, ax, ay, pace, dx, dy, d) {
   return BORDER.pace; }
 
 // Mirror Nod: derselbe Schlag, gespiegelt an der Bildmitte
-export function mirror(N, reach, wide, dmg) {
+export function mirror(N, k, dmg) {
   const n = N.nod, x = 1280 - n.x, f = -n.f; N.ev.push({ k:'echo', x, y:n.y - 30, f });
-  for (const e of N.foes) { const dx = (e.x - x) * f, dy = e.y - n.y; if (e.dead || dx < -30 || dx > reach + e.z * 16 || Math.abs(dy) > wide + e.z * 8) continue; hurt(N, e, dmg * MIRROR.dmg, { dx:f * .9, dy:0, push:260, src:'mirror' }); } }
+  const m = { ...k, x, ux:-k.ux };
+  for (const e of N.foes) { if (e.dead || !inCone(m, e.x, e.y, CONE.body * e.z)) continue; hurt(N, e, dmg * MIRROR.dmg, { dx:f * .9, dy:0, push:260, src:'mirror' }); } }
 
 // Feather Flood: ein Fächer Federn nach vorn
 export function flood(N, speed, life, max) {
