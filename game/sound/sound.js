@@ -2,7 +2,7 @@
 // Weich und satt statt piepsig: gedämpfte Wellen, etwas Raumhall, jede Wiederholung klingt leicht anders.
 import { bar, BPM, BEATS, LAYERS } from './music.js';
 export function createSound(set) {
-  let ac, fx, verb, noise, music, musicBus, bell, timer, last = {}, pitch = 0, pitchT = 0, level = 1, barNo = 0, barT = 0;
+  let ac, fx, verb, noise, music, musicBus, bell, timer, last = {}, pitch = 0, pitchT = 0, level = 1, barNo = 0, beatNo = 0, beatT = 0, tempo = 1;
   const S = { ready:false }, R = Math.random, vary = (x, p = .05) => x * (1 + (R() - .5) * 2 * p);
   const gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; if (to) g.connect(to); return g; };
   const filter = (type, f, to, q = .7) => { const b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
@@ -19,11 +19,12 @@ export function createSound(set) {
       const room = ac.createConvolver(); room.buffer = ir; const wet = gain(.55, S.vol); room.connect(wet); verb = filter('lowpass', 2600, room);
       const mroom = ac.createConvolver(); mroom.buffer = ir; const mwet = gain(.7, S.mvol); mroom.connect(mwet);
       musicBus = gain(1); music = filter('lowpass', 3200, musicBus); musicBus.connect(S.mvol); musicBus.connect(mroom);
-      bell = null; S.ready = true; S.volume(); barT = ac.currentTime + .3; timer = setInterval(() => S.tick(), 200); S.tick();
+      bell = null; S.ready = true; S.volume(); beatT = ac.currentTime + .3; timer = setInterval(() => S.tick(), 200); S.tick();
     } catch {} };
   S.volume = () => { if (S.vol) { S.vol.gain.value = (set.sound ?? .7) * .8; S.mvol.gain.value = (set.music ?? .6) * .55; } };
   S.pause = p => { if (ac) p ? ac.suspend() : ac.resume(); };
   S.music = l => { level = Math.max(1, Math.min(LAYERS, l | 0)); };
+  S.tempo = x => { tempo = x; }; // Second Wind: die Musik wird schneller
 
   // Ein Ton: Tonhöhe gleitet von f0 nach f1, weicher Einsatz, weiches Ausklingen
   const tone = (f0, f1, len, g, { type = 'sine', at = 0, atk = .008, wet = 0, to = fx } = {}) => {
@@ -65,6 +66,23 @@ export function createSound(set) {
     open:k => { chord(349, [0, 4, 7, 12], .09, .14 * k, .8); },
     down:k => { tone(440, 130, .55, .24 * k, { wet:.4 }); hush(1600, 150, .5, .18 * k, { wet:.3 }); },
     floor:() => {},
+    throw:k => { hush(vary(700, .15), vary(1900, .15), .3, .22 * k, { type:'bandpass', q:1.2, atk:.08 }); for (let i = 0; i < 3; i++) hush(900, 500, .07, .08 * k, { type:'bandpass', q:1.5, at:.08 + i * .1 }); },
+    catch:k => { tone(vary(140), 80, .1, .28 * k); hush(900, 250, .08, .18 * k); },
+    feathers:k => { for (let i = 0; i < 4; i++) hush(vary(2600, .25), 1100, .09, .07 * k, { type:'bandpass', q:2, at:i * .02, wet:.3 }); chime(vary(1175, .03), .05 * k, .2, .02); },
+    clap:k => { tone(90, 34, .5, .5 * k, { wet:.4 }); hush(1400, 80, .45, .24 * k, { wet:.3 }); },
+    yawn:k => { tone(vary(300), 430, .35, .16 * k, { type:'triangle', atk:.18, wet:.4 }); tone(vary(430), 190, .6, .15 * k, { type:'triangle', at:.33, atk:.05, wet:.4 }); },
+    sheep:k => { for (let i = 0; i < 5; i++) tone(vary(340, .03) - i * 6, 300 - i * 6, .09, .08 * k, { type:'triangle', at:i * .07, atk:.02 }); },
+    sheepHit:k => { chord(440, [0, 4, 9], .08, .12 * k, .6); hush(800, 250, .12, .14 * k); },
+    clock:k => { chime(740, .08 * k, .4, 0); chime(932, .06 * k, .35, .12); },
+    punch:k => { for (let i = 0; i < 4; i++) chime(vary(i % 2 ? 659 : 831, .006), .13 * k, .55, i * .08, .5); tone(110, 40, .5, .42 * k, { wet:.3 }); },
+    parade:k => { [0, 4, 7, 4, 9, 7].forEach((s, i) => tone(294 * 2 ** (s / 12), 294 * 2 ** (s / 12), .2, .11 * k, { type:'triangle', at:i * .16, atk:.01, wet:.3 })); for (let i = 0; i < 6; i++) hush(500, 200, .07, .1 * k, { at:i * .16 }); },
+    ball:k => { tone(vary(180), 320, .18, .14 * k, { atk:.05 }); hush(700, 1500, .16, .08 * k, { atk:.08 }); },
+    snore:k => { hush(150, 700, .3, .3 * k, { atk:.2, q:3 }); hush(600, 120, .45, .26 * k, { at:.28, q:2 }); tone(95, 60, .4, .25 * k, { at:.26, type:'triangle' }); },
+    mark:k => { tone(vary(700), 720, .16, .07 * k, { type:'triangle', atk:.05, wet:.4 }); },
+    rip:k => { hush(vary(3000, .2), 600, .16, .22 * k, { type:'bandpass', q:1.4 }); tone(vary(200), 80, .18, .24 * k); },
+    cold:k => { chord(784, [0, 7, 14], .06, .07 * k, .8); },
+    windUp:k => { hush(300, 1500, .8, .1 * k, { type:'bandpass', q:1, atk:.5 }); chord(392, [0, 5, 7], .1, .08 * k, .5); },
+    glide:k => { hush(600, 1800, .6, .09 * k, { type:'bandpass', q:.8, atk:.35, wet:.3 }); },
     alarm:() => { for (let i = 0; i < 6; i++) { chime(vary(i % 2 ? 784 : 988, .006), .14, .5, i * .12, .4); hush(3000, 1500, .03, .05, { at:i * .12 }); } },
     // Es klingelt 3 s lang leise weiter, bis man sich entscheidet
     ring:() => { bell = gain(1, fx); for (let k = 0; k < 3; k++) for (let i = 0; i < 4; i++) chime(i % 2 ? 784 : 988, .09, .35, .75 + k * .8 + i * .11, .3, bell); },
@@ -94,12 +112,14 @@ export function createSound(set) {
   // Plant die Musik immer ein Stück im Voraus
   S.tick = (ahead = 1.4) => { // ahead: so weit im Voraus
     if (!ac || ac.state !== 'running') return;
-    const beat = 60 / BPM, now = ac.currentTime; if (barT < now) barT = now + .1;
-    while (barT < now + ahead) { if (set.music > 0) for (const n of bar(barNo, level)) VOICE[n.v](n, barT - now + n.t * beat, n.len * beat); barNo++; barT += BEATS * beat; } };
+    const now = ac.currentTime; if (beatT < now) beatT = now + .1;
+    while (beatT < now + ahead) { const beat = 60 / BPM / tempo; if (set.music > 0) for (const n of bar(barNo, level)) if (n.t >= beatNo && n.t < beatNo + 1) VOICE[n.v](n, beatT - now + (n.t - beatNo) * beat, n.len * beat); if (++beatNo >= BEATS) { beatNo = 0; barNo++; } beatT += beat; } };
 
   S.events = ev => { for (const e of ev) {
     if (e.k === 'floor') S.music(1 + Math.floor((e.floor - 1) / 5));
     else if (e.k === 'charge') S.play(e.full ? 'chargeFull' : 'charge');
     else if (e.k === 'combo') S.play('combo', e.n >= 50 ? 1.5 : e.n >= 25 ? 1.25 : 1);
-    else { if (e.k === 'alarm' && e.late) continue; if (bell && (e.k === 'snooze' || e.k === 'alarm')) { bell.gain.value = 0; bell = null; } S.play(e.k); } } };
+    else if (e.k === 'wind') { S.tempo(e.on ? 1.3 : 1); if (e.on) S.play('windUp'); }
+    else if (e.k === 'glide') { if (e.on) S.play('glide'); }
+    else { if (e.k === 'alarm' || e.k === 'snoozeWon' || e.k === 'snoozeLost') S.tempo(1); if (e.k === 'alarm' && e.late) continue; if (bell && (e.k === 'snooze' || e.k === 'alarm')) { bell.gain.value = 0; bell = null; } S.play(e.k); } } };
   return S; }
