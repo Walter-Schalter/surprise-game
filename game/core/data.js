@@ -193,7 +193,7 @@ n38|Extra Shifts|N|122|3|1.5|0|n37|xbead:.05|S|Jede erledigte Aufgabe bringt noc
 f26|Fluffier Frets XI|F|124|12|1.6|0|f25|xfluff:.15|Z|+15 % Beute pro Fret
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
-export const PRICE = {"0":9,"5":740,"10":13000,"15":210000,"20":6900000,"25":190000000,"35":1.15e+11,"45":4.2e+13,"50":3e+15,"60":8e+17,"75":9.5e+22,"82":7.7e+24,"90":8.4e+28,"100":1.9e+31,"110":5.2e+36,"118":4e+38,"125":1.44e+41,"150":1.3e+48};
+export const PRICE = {"0":9,"5":740,"10":13000,"15":210000,"20":6900000,"25":190000000,"35":1.15e+11,"45":4.2e+13,"50":3e+15,"60":1.2e+18,"75":1.1e+23,"82":3e+23,"90":2.4e+29,"100":4e+31,"110":1.3e+37,"118":7.2e+38,"125":1.35e+41,"150":1.3e+48};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
 export const HP = {"1":26,"3":30,"5":48,"10":693.0,"15":9750.0,"20":158000.0,"25":285000.0,"35":9750000.0,"45":30000000.0,"50":615000000.0,"60":1950000000.0,"75":735000000000.0,"90":150000000000000.0,"100":2850000000000000.0,"110":1.2e+18,"125":6.52e+19,"150":4.2e+23};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
