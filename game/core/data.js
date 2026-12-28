@@ -90,7 +90,7 @@ n10|Restless Night III|N|40|4|1.6|0|n6|xspawn:.12|Z|+12 % Gegner
 f17|Avalanche|F|42|3|1.7|3|f8|xfluff:0.16|S|Der Beuteball teilt sich und rollt eigene Bahnen
 w22|Firmer Stuffing V|W|42|5|1.5|0|w19|xdmg:.25|Z|+25 % Schlagkraft
 t16|Neat Stitches V|T|43|5|1.5|0|t14|xvalue:.15|Z|+15 % Verkaufspreis
-t17|Masterpiece|T|44|3|1.7|4|t16|xvalue:0.12|S|Sehr selten gelingt ein Meisterstück: verkaufen oder als dauerhaft als Waffe behalten
+t17|Masterpiece|T|44|3|1.7|4|t16|xvalue:0.12|S|Sehr selten gelingt ein Meisterstück: verkaufen oder dauerhaft als Waffe behalten
 f18|Fluffier Frets V|F|44|5|1.5|0|f15|xfluff:.15|Z|+15 % Beute pro Gegner
 w23|Long Pillowcase III|W|45|3|1.7|0|w14|xarea:.10|Z|+10 % Schlagbreite und Reichweite
 n11|Rare Breeds|N|46|3|1.7|4|n2|xfluff:0.12|S|Seltene Varianten mit eigenem Verhalten und eigener Beute
