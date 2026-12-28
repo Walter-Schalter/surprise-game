@@ -64,7 +64,7 @@ f9|Fluffier Frets III|F|20|5|1.5|0|f6|xfluff:.15|Z|+15 % Beute pro Gegner
 w16|Combo Yawn|W|21|3|1.7|0|w8|xdmg:0.1|S|Ab 15 Treffern ohne Pause gähnt Nod: Gegner ringsum schlafen kurz ein
 s5|Cold Side|S|21|3|1.7|0|s2|xdmg:0.07|S|Kissen umdrehen: Jeder Snooze lädt das nächste WHUMP sicher auf
 d10|Counting Sheep|D|22|3|1.7|0|d9|+ftime:0.6|S|Ein Schaf hüpft durchs Bild; triffst du es, gibt es Schlaf (im Mittel +0,6 s je Ebene und Level)
-f11|Lucky Button II|F|22|4|1.6|0|f3|xfluff:0.08|Z|Knöpfe fallen 25 % öfter
+f11|Lucky Button II|F|22|4|1.6|0|f3|xfluff:0.08|S|Knöpfe fallen 25 % öfter
 t13|Bulk Order|T|23|3|1.7|0|t6|xvalue:0.1|S|Großauftrag über mehrere Nächte, der auch alte Materialien braucht
 d11|Sleepwalk|D|23|1|1|4|d8|xmove:0.15|S|Drei Sekunden ohne Treffer: Nod gleitet und zieht Schlaftrunkene mit
 d12|Snore Shield|D|24|3|1.7|0|d11|+safe:0.1|S|Alle 12/10/8 s verpufft ein Treffer als Schnarch-Stoß
@@ -147,9 +147,9 @@ w42|Every Pillow at Once|W|116|1|1|23|w35|xdmg:.8|S|Jeder WHUMP wechselt den Kis
 s10|False Morning|S|120|1|1|25|s9|xfluff:0.5|S|Selten ist der Wecker selbst nur geträumt: Die Nacht beginnt neu, Beute bleibt
 `);
 // Grundpreis eines Flickens nach der Ebene, ab der es ihn gibt (Stützstellen, dazwischen gleichmäßig wachsend). Aus der Simulation geeicht: design/tune.mjs
-export const PRICE = {"0":9,"5":220,"10":8000,"15":3900000,"20":150000000,"25":3200000000,"35":15000000000000,"45":3400000000000000,"55":2100000000000000000,"65":1.2e+21,"75":2.5e+23,"85":1e+26,"95":2.8e+29,"105":3.9999999999999995e+32,"115":3.0000000000000003e+35,"125":3.7999999999999994e+37};
+export const PRICE = {"0":9,"5":220,"10":2100,"15":28000,"20":2100000,"25":140000000,"35":660000000000,"45":150000000000000,"55":92000000000000000,"65":53000000000000000000,"75":1.1e+22,"85":4.3999999999999995e+24,"95":1.2000000000000001e+28,"105":1.7000000000000001e+31,"115":1.3e+34,"125":1.7e+36};
 // Leben eines Frets nach Ebene, ebenfalls geeicht. Hinter der letzten Stütze wächst es wie davor weiter.
-export const HP = {"1":5,"3":8,"5":13,"10":55,"15":1300,"20":14000,"25":140000,"35":16000000,"45":140000000,"55":980000000,"65":8400000000,"75":79000000000,"85":2000000000000,"95":76000000000000,"105":590000000000000,"115":8600000000000000,"125":85000000000000000};
+export const HP = {"1":5,"3":8,"5":13,"10":55,"15":1800,"20":45000,"25":82000,"35":9400000,"45":82000000,"55":570000000,"65":4900000000,"75":46000000000,"85":1200000000000,"95":45000000000000,"105":350000000000000,"115":5000000000000000,"125":50000000000000000};
 const curve = (T, f) => { const k = Object.keys(T).map(Number), i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(x => x <= f))), a = k[i], b = k[i + 1]; return T[a] * (T[b] / T[a]) ** ((f - a) / (b - a)); };
 export const hpAt = f => curve(HP, f), at = f => curve(PRICE, f);
 export const nice = x => { if (x < 10) return Math.max(1, Math.round(x)); const p = 10 ** (Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };
