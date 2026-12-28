@@ -224,3 +224,60 @@ Gesehen: „Huddle“, „Parade“, „Golden Lint“, „Quiet Night“ samt U
 ### Nicht geprüft
 
 Volle 10 Minuten am Stück mit einem Menschen; echtes Handy, iPhone, Ton, Spielgefühl. Zweites Kissen nur als eingeschaltete Fähigkeit (nicht am Bild nachgewiesen), übrige Album-Seiten nicht durchgeblättert. Das Ende einer Nacht auf Ebene 51 (192 Frets) hat der Automat nicht erreicht.
+
+## Runde 4
+
+Geprüft: Stand `f8510d2`, Chromium ohne Grafikchip, 915×412×2 und 740×360×2 mit Berührungen, 1280×720 mit Maus. Tests: 226 von 226 grün, mit `TTD_WORLDS=3` 225 von 225. Am Spiel wurde nichts geändert. In den Nächten steuerte der Automat.
+
+### Alte Funde nachgeprüft
+
+- **S1:** weg. Steht Nod unten rechts, werden die Knöpfe durchsichtig (30 %), Nod ist zu sehen.
+- **S2:** weg („… und hau sie dann auf“).
+- **S3:** weg. Zwei Hinweise in der ersten Nacht und der Winks-Zettel in der Werkstatt erscheinen. Rest siehe T3.
+- **S6:** weg.
+- **S9:** besser, „Golden Lint“ & Co. haben jetzt einen lesbaren Schatten. Rest siehe T4.
+
+### Kampfknöpfe am Handy (Punkt 4)
+
+Sie blieben sichtbar bei: Daumen bewegen, Daumen still halten, Knopf halten, Pause, Drehen, Mausereignis ohne Bewegung. Ausnahme siehe T1.
+
+### Neue Funde
+
+#### T1 – stört (Vermutung für echte Handys) – core
+**Ein einziges Mausereignis mit Bewegung nimmt mitten im Ziehen die Knöpfe und den Stick weg.**
+Schritte: 915×412, Nacht, Daumen länger als 0,9 s liegen lassen, im Testbrowser ein Mausereignis an anderer Stelle einspeisen.
+Gesehen: Eingabe springt auf „Maus“, alle drei Knöpfe verschwinden. Weiterziehen mit demselben Finger ändert nichts, erst neu Aufsetzen holt sie zurück. `core/input.js`: die 0,9 s zählen ab dem letzten Aufsetzen, nicht ab der letzten Fingerbewegung. Ob ein echtes Handy solche Ereignisse schickt, ist nicht geprüft.
+
+#### T2 – klein – home / core
+**Hinweis-Kästen liegen am kleinen Handy über den Knöpfen und der Raummitte.**
+Schritte: 740×360, `?worlds=3`, Stand ab Ebene 60 mit Abkürzung, Nacht starten.
+Gesehen: „2 Ebenen im Schlaf geschafft“ verdeckt zwei der drei Knöpfe; zwei Kästen übereinander füllen das halbe Spielfeld. Der Abkürzungs-Hinweis kommt in jeder solchen Nacht wieder.
+
+#### T3 – klein – home
+**Wer sofort „Zur Decke“ tippt, sieht die Winks-Erklärung nie.**
+Schritte: neuer Stand, erste Werkstatt, nach etwa 1,5 s „Zur Decke“.
+Gesehen: kein Zettel, auch später nicht (`hello` in `home/workshop-ui.js` überspringt ab der zweiten Werkstatt). Wartet man, erscheint er.
+
+#### T4 – klein – art
+**„Die Flut kommt!“ ist über dem Wasser schlecht zu lesen.**
+Schritte: `?worlds=3`, Ebene 63 oder 74, auf die Flut warten.
+Gesehen: goldene Überschrift und kleiner Untertitel gehen in Wasser, Wanddeko und Treffer-Effekten unter.
+
+#### T5 – klein – fight
+**„Tiny Frets“ bringt in späten Ebenen nicht doppelt so viele Frets.**
+Schritte: Ebene 51, Twist wählen, Nacht starten.
+Gesehen: höchstens 150 statt 95 Frets gleichzeitig (`SWARM = 150`), Ziel 287 statt 192. Der Text sagt „Doppelt so viele“.
+
+#### T6 – klein – core / home
+**Während der Nacht steht nirgends, welcher Twist läuft.**
+Gesehen: Die Wahl bleibt über Nächte und Neuladen bestehen, im Nachtbild gibt es kein Zeichen dafür. Wer sie vergisst, wundert sich. Einschätzung.
+
+### Ohne Befund (Runde 4)
+
+- Welt 3 (`?worlds=3`): Ebenen 50, 52, 57, 63, 68, 74, 75, 76 in den drei Größen, dazu der Übergang 50 → 51 im Spiel: keine Seitenfehler. Flut, Werkstatt, Decke, Album mit neuen Stoffseiten. Die Stofftexte passen zu den Werten in `fight/pillow.js`.
+- Dream Twists: Auswahl, „Kein Twist“, alle sechs je eine Nacht (Werte bzw. Ereignisse kamen an), Neuladen mitten in der Nacht (Wahl bleibt, Münzen unverändert).
+- Sehr alter Spielstand (Code `6cea875`): lädt, Nacht und Werkstatt laufen, der Twist-Knopf erscheint ab hoher Ebene.
+
+### Nicht geprüft
+
+Echtes Handy, iPhone, Ton, Spielgefühl, Tempo in Welt 3. Die hohen Ebenen wurden zum Teil erreicht, indem die höchste Ebene eines Spielstands von Ebene 57 im Test angehoben wurde.
