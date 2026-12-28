@@ -44,3 +44,8 @@ Stand: 28.12.2026. Neues Feedback kommt nach oben und geht immer vor.
 - Keine Spoiler zu Geschichte, späten Gebieten oder Geheimnissen (siehe `design/SPOILERS.md`, nur für die Entwicklung).
 - Einfach erklären, ohne Programmier-Wissen vorauszusetzen.
 - Mit Phase 1 erst beginnen, wenn „Los“ kommt.
+
+## Freigabe für den Bau (28.12.2026)
+- So viel wie möglich bauen, nicht auf ein Okay warten, nach dem Limit von selbst weitermachen.
+- Arbeit auf eigene, beschriftete Chats verteilen: einer verteilt, einer gestaltet, einer prüft. Kleinere Modelle sind dafür in Ordnung.
+- Mütze 6a ist abgenommen, der Design-Chat darf sie weiter verfeinern.

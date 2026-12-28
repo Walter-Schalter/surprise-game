@@ -1,0 +1,8 @@
+# 02 · Figuren & Welten
+**Deine Dateien:** `game/art/` (alles), `tasks/02-art.md`. **Ziel:** Das Spiel soll aussehen wie ein handgezeichnetes Bilderbuch bei Kerzenlicht, aus einem Guss, ruhig und weich. Design und Flüssigkeit sind dem Besitzer am wichtigsten.
+
+1. **Nod verfeinern.** Er ist im Spiel klein und steckt halb unter der Mütze. Grundform (Mütze 6a, müder Wanderer, Schal, Umhang) bleibt, sie ist abgenommen. Bessere Falten und Lesbarkeit in Spielgröße, Laufbewegung mit Gewicht (Strecken, Stauchen, Umhang schwingt nach), Ausholen und Durchziehen des Kissens deutlich spürbar, Blinzeln, Gähnen im Stand.
+2. **Raum.** Das Zimmer ist zu dunkel und gleichförmig: Boden, Wand und Teppich brauchen mehr Farbtrennung, Kerzenlicht soll warm auf den Boden fallen, Mondlicht als kühler Gegenpol. Figuren müssen sich immer klar abheben. Ein Raum je fünf Ebenen (1–5 Schlafzimmer, 6–10 unter dem Bett, 11–15 Nähecke, 16–20 Kommode, 21–25 Spielzeugkiste). Schnittstelle: `room(K, index)`, `index = Math.floor((floor - 1) / 5) % 5`; im Blick wird nur beim Wechsel neu gezeichnet, während die Blende geschlossen ist.
+3. **Frets.** Die Grundformen gefallen dem Besitzer („süß“) und bleiben. Bewegung je Art: hoppeln, kriechen, rollen, flattern, kippeln. Ausholen muss man auf einen Blick erkennen. Starke Fassung (`e.strong`) mit eigenem Merkmal, nicht nur größer.
+4. **Wirkungen darstellen** für neue Ereignisse aus Aufgabe 03 (Namen stehen dort): Rundumschlag, Rutscher, Snooze-Licht, Beuteregen, Knopf-Fund.
+5. Weiter mit 60 Bildern je Sekunde: alles Statische nur einmal zeichnen. Vorher und nachher `?bench` vergleichen, es darf nicht langsamer werden.
