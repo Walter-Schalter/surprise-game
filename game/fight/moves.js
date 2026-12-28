@@ -1,5 +1,5 @@
 // Nods Können: Schlag, Rundumschlag (Big Windup) und Rutscher (Blanket Dash).
-import { M } from '../core/data.js'; import { hurt, hitChest } from './hit.js';
+import { M } from '../core/data.js'; import { hurt, hitChest } from './hit.js'; import { onHits, onSwing, has, PILLOW } from './pillow.js';
 export const SWING = { hit:.11, active:.3 }; // Schlag trifft nach 0,11 s
 export const WINDUP = { time:.7, hold:.15, radius:150, dmg:3, push:760, slow:.6 }; // hold: ab da ruht der normale Schlag
 export const DASH = { time:.18, speed:920, cd:1.4, safe:.3 };
@@ -14,15 +14,14 @@ export function freeze(N, s) { N.stop = Math.max(N.stop, s); }
 function damage(N, factor = 1) { const crit = N.rnd() < N.S.crit; return { crit, dmg:M.dmg * N.S.dmg * (crit ? N.S.whump : 1) * factor }; }
 
 export function strike(N) {
-  const n = N.nod, reach = 112 * Math.sqrt(N.area), wide = 62 * Math.sqrt(N.area), { crit, dmg } = damage(N); let c = 0;
+  const n = N.nod, reach = 112 * Math.sqrt(N.area), wide = 62 * Math.sqrt(N.area), { crit, dmg } = damage(N), got = []; let c = 0;
   for (const e of N.foes) {
     const dx = (e.x - n.x) * n.f, dy = e.y - n.y; if (dx < -30 || dx > reach + e.z * 16 || Math.abs(dy) > wide + e.z * 8) continue;
     const d = Math.hypot(e.x - n.x, dy) || 1;
-    if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:n.f * .9, dy:dy / d * .5, push:crit ? 620 : N.wear === 'Fluff' ? 540 : 300, whump:crit })) { c++; if (N.wear === 'Fluff') fling(N, e, dmg); } }
+    if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:n.f * .9, dy:dy / d * .5, push:crit ? 620 : has(N, 'Fluff') ? PILLOW.Fluff.push : 300, whump:crit })) { c++; got.push(e); } }
+  onHits(N, got, dmg); onSwing(N, dmg);
   const b = N.chest; if (b?.on && Math.abs((b.x - n.x) * n.f - 40) < reach && (b.x - n.x) * n.f > -50 && Math.abs(b.y - n.y) < wide + 30 && hitChest(N)) c++;
   if (c) { landed(N, c, crit ? .09 : .035); N.ev.push({ k:crit ? 'whump' : 'smack', x:n.x + n.f * 60, y:n.y - 30, n:c }); } else N.ev.push({ k:'miss', x:n.x + n.f * 60, y:n.y - 30 }); }
-
-function fling(N, e, dmg) { e.fly = .45; e.flyDmg = dmg * (.5 + .25 * N.S.wear); e.flown = new Set([e.id]); }
 
 // Big Windup: Taste halten lädt auf, Loslassen schlägt rundum
 export function windup(N, I, dt) {
@@ -34,11 +33,12 @@ export function windup(N, I, dt) {
   } else if (n.hold) { if (n.charge >= 1) spin(N); n.hold = n.charge = 0; } }
 
 export function spin(N) {
-  const n = N.nod, r = WINDUP.radius * Math.sqrt(N.area), { crit, dmg } = damage(N, WINDUP.dmg); let c = 0;
+  const n = N.nod, r = WINDUP.radius * Math.sqrt(N.area), { crit, dmg } = damage(N, WINDUP.dmg), got = []; let c = 0;
   for (const e of N.foes) {
     const dx = e.x - n.x, dy = e.y - n.y; if (Math.hypot(dx, dy * 1.3) > r + e.z * 16) continue;
     const d = Math.hypot(dx, dy) || 1;
-    if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:dx / d, dy:dy / d * .7, push:WINDUP.push, whump:crit, stun:.6, src:'spin' })) { c++; if (N.wear === 'Fluff') fling(N, e, dmg / WINDUP.dmg); } }
+    if (hurt(N, e, dmg * N.rnd.range(.9, 1.1), { dx:dx / d, dy:dy / d * .7, push:WINDUP.push, whump:crit, stun:.6, src:'spin' })) { c++; got.push(e); } }
+  onHits(N, got, dmg / WINDUP.dmg, true);
   const b = N.chest; if (b?.on && Math.hypot(b.x - n.x, (b.y - n.y) * 1.3) < r + 40 && hitChest(N, 3)) c++;
   n.sw = 0; n.done = true; n.cd = 1 / (M.aspd * N.S.aspd);
   N.ev.push({ k:'spin', x:n.x, y:n.y, r, n:c }); landed(N, c, .11); }

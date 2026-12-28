@@ -79,3 +79,27 @@ test('w8 Double Tap: jeder 5./4./3. Schlag trifft zweimal', () => {
   for (const [lvl, every] of [[1, 5], [2, 4], [3, 3]]) { const N = night({ w8:lvl }); const e = dummy(N, 700, 520); const ev = [];
     for (let i = 0; i < 60 * 12; i++) { e.x = 700; e.kx = e.ky = 0; e.y = 520; N.nod.x = 640; N.nod.y = 520; step(N, still); ev.push(...N.ev.splice(0)); N.left = 20; }
     const swings = of(ev, 'swing').filter(s => !s.double).length, doubles = of(ev, 'double').length, hits = of(ev, 'hit').length; assert.equal(doubles, Math.floor(swings / every), `Stufe ${lvl}: ${doubles} von ${swings}`); assert.ok(Math.abs(hits - swings - doubles) <= 1); } });
+
+// Ein Schlag nach rechts auf die übergebenen Puppen
+const swingOnce = N => { const ev = run(N, .2); return ev; };
+
+test('Kissen Fluff: Getroffene fliegen und rammen andere', () => {
+  const N = night({ w3:1 }, { wear:'Fluff' }); const a = dummy(N, 700, 520), b = dummy(N, 810, 520); const ev = run(N, .6); assert.ok(a.x > 740, 'x ' + a.x); assert.ok(of(ev, 'hit').some(e => e.src === 'fly' && e.id === b.id), 'b gerammt'); });
+
+test('Kissen Sock: Treffer wickelt ein, der Fret wird langsam und herangezogen', () => {
+  const N = night({ w3:1 }, { wear:'Sock' }); const a = dummy(N, 736, 520); const ev = swingOnce(N); assert.equal(of(ev, 'wrap')[0].id, a.id); assert.ok(a.slow > 1); run(N, .3); assert.ok(a.x < 725, 'x ' + a.x);
+  const walk = slow => { const O = night(); const e = add(O, 'bunny', 200, 300); Object.assign(e, { born:1, cd:99, ax:1, ay:0, turn:99, slow }); run(O, 1); return e.x - 200; }; assert.ok(walk(9) < walk(0) * .7); });
+
+test('Kissen Wool: Faden zieht Getroffene zusammen und reicht Schaden weiter', () => {
+  const N = night({ w3:1 }, { wear:'Wool' }); const a = dummy(N, 720, 480), b = dummy(N, 720, 560); const ev = swingOnce(N); assert.equal(of(ev, 'thread')[0].pts.length, 2); run(N, .2); assert.ok(b.y - a.y < 70, 'Abstand ' + (b.y - a.y));
+  const before = b.hp; hurt(N, a, 100); assert.ok(Math.abs(before - b.hp - 25) < 1e-9, String(before - b.hp)); });
+
+test('Kissen Feather: jeder dritte Schlag schickt einen Stoß weit nach vorn', () => {
+  const N = night({ w3:1 }, { wear:'Feather' }); const near = dummy(N, 700, 520), far = dummy(N, 900, 520); const ev = []; for (let i = 0; i < 90; i++) { near.x = 700; near.kx = 0; ev.push(...run(N, 1 / 60)); if (of(ev, 'gust').length) break; }
+  assert.equal(of(ev, 'gust').length, 1); assert.equal(of(ev, 'swing').length, 3); assert.ok(far.hp < 1e9); });
+
+test('Kissen Button: ein Knopf springt von Gegner zu Gegner', () => {
+  const N = night({ w3:1 }, { wear:'Button' }); dummy(N, 700, 520); const b = dummy(N, 830, 520), c = dummy(N, 960, 520), d = dummy(N, 1090, 520); const ev = swingOnce(N); assert.equal(of(ev, 'bounce')[0].pts.length, 3); assert.ok(b.hp < 1e9 && c.hp < 1e9); assert.equal(d.hp, 1e9); });
+
+test('Kissen: mehrere Materialien wirken zugleich', () => {
+  const N = night({ w3:1 }, { wear:['Sock', 'Wool'] }); dummy(N, 720, 480); dummy(N, 720, 560); const ev = swingOnce(N); assert.ok(of(ev, 'wrap').length && of(ev, 'thread').length); });
