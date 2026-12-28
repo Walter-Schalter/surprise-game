@@ -31,3 +31,12 @@
 2. Hinweistexte verdecken am Anfang einer Ebene manchmal das Mauseloch. Etwas tiefer setzen.
 3. Menüs können `figure(c, art, stufe, stark, blick)` aus `art/frets.js` für fertige Standbilder nutzen.
 4. Bitte einmal auf einem echten Handy `?bench` öffnen.
+
+## Auftrag 13: Räume 6 bis 25 klarer
+- **Neu `game/art/edges.js`:** `low()` rückt Wand und Einrichtung 30 Punkte tiefer, damit sie im Kampf zu sehen sind, `nook()` macht die Mitte hell und den Rand dunkel, `collar()` fasst die Falltür ein, `edge()` stellt Dinge an den Rand (x < 140 oder x > 1140).
+- **Böden** ruhiger, dunkler und mit weniger Rot, Teppiche mittig unter der Falltür, jede Falltür mit eigener Einfassung.
+- **Wasser (`tide.js`)** spart die Dinge am Rand aus. Die trockene Stelle liegt jetzt an der Falltür statt am alten Mauseloch, mit gleichem Maß wie in `fight/world3.js`.
+- **Pfützen** dunkler, damit gelbe Frets davor auffallen.
+- **Geprüft:** alle 20 Räume mit laufendem Kampf in 915×412 (doppelt scharf) und in 1280×720, vier davon in 1024×768. **Nicht geprüft:** echtes Handy, echte Grafikkarte, Safari, Firefox.
+- **Wünsche an 03:** Deckel und Steinrand der Falltür je Welt einfärben. Bei 1024×768 bleibt unten ein schwarzer Streifen von etwa 20 Punkten, das war schon vorher so.
+- **Nachtrag, Räume 1 bis 5:** Wand und Einrichtung ebenfalls 30 Punkte tiefer, dazu Dinge am Rand (`game/art/sides1.js`). Teppiche, Farben und Licht unverändert. Das Maßband der Nähecke kommt jetzt aus einer Dose. Angesehen im laufenden Kampf in 915×412 (doppelt scharf) und 1280×720.

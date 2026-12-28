@@ -1,0 +1,22 @@
+name: Spiel auf GitHub Pages
+on:
+  push:
+    branches: [claude/inspiring-einstein-0i56pt]
+    paths: ['game/**', 'pages/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  pages:
+    if: github.event.repository.has_pages || github.event_name == 'workflow_dispatch' # erst, wenn Pages in den Einstellungen an ist
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: node pages/build.mjs _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
