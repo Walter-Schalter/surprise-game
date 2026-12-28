@@ -3,6 +3,13 @@
 Stand: 27.12.2026. Neues Feedback kommt nach oben und geht immer vor.
 
 ## Feedback
+- 28.12.2026, Held: **Gegner sind süß und bleiben.** Der bisherige Held gefällt nicht. Von vier Vorschlägen (`art-probe/heroes.png`) gefällt **A, der Schlummerschatten** (Gesicht im Schatten der Mütze, leuchtende Augen). Dazu sechs Varianten in `art-probe/shades.png`, **Auswahl offen**.
+- 28.12.2026, Antworten (**noch nicht in GAME_PLAN.md und PHASES.md eingearbeitet**):
+  - Ein unfassbar riesiger Skilltree, der immer Neuerungen bringt. Nach 5 Welten vielleicht eine neue Dimension mit anderem Setting, aber erst später.
+  - Alle 5 Ebenen kommen neue Gegner **hinzu**. Rezepte bestehen dann aus mehreren Zutaten, die logisch aufeinander aufbauen. **Neue Welt alle 25 Ebenen.** Wann genau neue Rezepte kommen, entscheidet die Entwicklung.
+  - Am liebsten PC und Handy, mit gemeinsamem Spielstand.
+  - Snooze und Kissen als Waffe: passt so.
+  - Die alten Figuren waren zu kantig und zusammengewürfelt. Stil in Richtung des Vorbilds.
 - 28.12.2026 (**noch nicht in GAME_PLAN.md und PHASES.md eingearbeitet**, offene Fragen zuerst klären):
   - **Kein Neustart** (Fall Deeper und Night Sky entfallen in dieser Form).
   - Nach Ebene 5 muss keine neue Welt kommen. Fünf Ebenen lang gleiche Gegner, nur stärker und mit kleinen Design-Anpassungen.

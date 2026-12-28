@@ -1,0 +1,7 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Helden-Auswahl</title><style>html,body{margin:0;background:#1b1319}canvas{display:block;width:1280px;height:720px}</style><canvas id="c" width="2560" height="1440"></canvas><script type="module">
+import { HEROES } from './shades.js'; import { FRETS } from './cast.js'; import { room, glow, flame } from './room.js'; import { part, el } from './pen.js';
+const c = document.getElementById('c').getContext('2d'); c.scale(2, 2); c.drawImage(room(1280, 720, 2), 0, 0, 1280, 720); flame(c, 260, 174, 1); flame(c, 1012, 170, 2); c.fillStyle = 'rgba(24,16,22,.32)'; c.fillRect(0, 0, 1280, 720);
+const put = (fn, x, y, z, f = 1) => { c.save(); c.translate(x, y); c.scale(z * f, z); fn(c); c.restore(); }, sh = (x, y, r) => { c.fillStyle = 'rgba(16,8,16,.45)'; c.fill(el(x, y, r, r * .3)); };
+HEROES.forEach((h, i) => { const x = 160 + (i % 3) * 412, y = i < 3 ? 385 : 690; c.globalCompositeOperation = 'lighter'; glow(c, x + 20, y - 90, 170, .13); c.globalCompositeOperation = 'source-over'; sh(x + 4, y + 2, 66); put(h.draw, x, y, 1.900); part(c, el(x - 122, y - 215, 19), { f:'#c58b4d', l:'#4e2f1c', w:3 }); c.fillStyle = '#fff6e4'; c.font = '700 22px Georgia,serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(h.id, x - 122, y - 214);
+  sh(x + 192, y + 1, 27); put(h.draw, x + 192, y, .84); });
+document.body.dataset.ready = 1;</script></html>
