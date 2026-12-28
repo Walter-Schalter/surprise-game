@@ -35,6 +35,8 @@ export function derive(q = {}) {
   // Kampf-Flicken Welt 4
   s.echo = q.w33 || 0; s.bubble = q.w35 || 0; s.hold = q.d21 || 0; s.pact = q.n14 || 0;
   s.third = q.w39 || 0; s.unravel = q.n16 || 0; s.architect = q.d22 || 0; s.fort = q.w41 || 0; s.forms = q.w42 || 0; s.falsemorn = q.s10 || 0;
+  // Das Zimmer fasst höchstens das Doppelte. Was darüber hinaus nachdrängt, macht jeden Fret wertvoller
+  s.fluff *= Math.max(1, s.spawn / 2) ** .5;
   // Spielgefühl-Flicken: benannte Werte für Kampf und Werkstatt
   s.crit = .08 * (q.w2 || 0); s.wear = q.w3 || 0; s.safe = Math.min(.8, s.safe);
   s.night = Math.min(M.maxNight, M.sleep + s.time); s.over = Math.max(0, M.sleep + s.time - M.maxNight);
