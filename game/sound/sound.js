@@ -141,6 +141,7 @@ export function createSound(set) {
     bubble:k => { tone(vary(320, .1), 900, .22, .1 * k, { atk:.05, wet:.3 }); },
     bubblepop:k => { tone(vary(900, .1), 240, .1, .22 * k, { atk:.002 }); hush(3000, 700, .12, .18 * k, { type:'bandpass', q:1 }); },
     hold:k => { chord(392, [0, 7, 12, 19], .11, .1 * k, 1.1); tone(196, 196, 1.4, .08 * k, { type:'triangle', atk:.4, wet:.5 }); },
+    rule:() => { chord(330, [0, 7, 14, 19], .12, .09, 1.2); hush(400, 2400, .9, .07, { type:'bandpass', q:.8, atk:.5, wet:.5 }); },
     // Welt 5
     tock:() => { tone(196, 150, .09, .12, { type:'triangle', atk:.002, wet:.25 }); hush(2400, 1200, .03, .07, { type:'bandpass', q:3 }); tone(147, 110, .12, .09, { type:'triangle', at:.13, wet:.25 }); },
     soot:k => { hush(vary(600, .2), 220, .26, .15 * k, { type:'bandpass', q:.9, atk:.06 }); },

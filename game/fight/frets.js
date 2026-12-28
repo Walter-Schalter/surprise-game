@@ -1,7 +1,7 @@
 // Verhalten der Frets. Jeder Fret ist ein kleiner Zustand mit Uhr: st = Zustand, c = Zeit darin.
 // Gemeinsam: warten → ausholen (sichtbare Warnung) → angreifen → verschnaufen. Rückgabe true = kann gerade treffen.
 // Jede Art läuft, zielt und greift auf ihre eigene Weise an.
-import { MATERIALS } from '../core/data.js'; import { LAND, puff, wax } from './world2.js'; import { CHALK, SPONGE, chalk, wet } from './world3.js'; import { blow, HEAP, CHUTE } from './world4.js'; import { cog, soot, toll, flit, glow, COG, MOTH } from './world5.js';
+import { MATERIALS } from '../core/data.js'; import { LAND, puff, wax } from './world2.js'; import { CHALK, SPONGE, chalk, wet } from './world3.js'; import { blow, HEAP, CHUTE } from './world4.js'; import { cog, soot, toll, flit, glow, COG, MOTH } from './world5.js'; import { deep, deepMix } from './deep.js'; import { ruleWalk } from './rules.js';
 export const KINDS = MATERIALS.map(m => m[3]); // nur die Frets der gebauten Welten
 export const INFO = { // hp Leben, v Tempo, r Körper, near Abstand für Angriff, tell Warnzeit, rush Tempo und Dauer, rest Pause, sit Verschnaufen, n Beute, light Rückstoß
   bunny: { mat:'Fluff', hp:1, v:46, r:22, near:125, tell:.6, rush:300, len:.34, rest:2.6, sit:.45, light:1.15, n:1, hop:1 },  // hüpft in kleinen Gruppen
@@ -46,7 +46,7 @@ export const LINT = { every:.09, life:1.2, near:24, slow:.65 };  // Faden der Wo
 export const LEARN = { until:5, more:.12 };
 // Der neueste Fret ist am häufigsten, alte bleiben dabei.
 // Ab der siebten Art mischen nur die sechs neuesten, dazu je Ebene eine zufällige alte.
-export function mix(floor, rnd) { const all = KINDS.filter((_, i) => MATERIALS[i][2] <= floor), k = all.length > 6 ? [all[rnd() * (all.length - 6) | 0], ...all.slice(-6)] : all; return k.map((id, i) => [id, i === k.length - 1 ? 3 : i === k.length - 2 ? 2 : 1.4]); }
+export function mix(floor, rnd) { if (deep(floor)) return deepMix(floor); const all = KINDS.filter((_, i) => MATERIALS[i][2] <= floor), k = all.length > 6 ? [all[rnd() * (all.length - 6) | 0], ...all.slice(-6)] : all; return k.map((id, i) => [id, i === k.length - 1 ? 3 : i === k.length - 2 ? 2 : 1.4]); }
 export const choose = (N, w) => { let s = 0; for (const x of w) s += x[1]; let r = N.rnd() * s; for (const [id, p] of w) if ((r -= p) <= 0) return id; return w[0][0]; };
 
 // Neue Laufrichtung: dem Anführer der Gruppe nach, sonst herumstreunen oder auf Nod zu
@@ -84,6 +84,7 @@ function walk(N, e, dt, dx, dy, d) {
   else if (e.k === 'bellbug') { if (toll(N, e, dt)) return; }                                               // steht zum Läuten still
   else if (e.k === 'clockmoth') flit(N, e, dt, dx, dy, d);
   else if (e.k === 'dawnling') { if (d < 340) { const w = Math.sin(e.p * 2.2) * .7; ax = -dx / d - dy / d * w + (e.x < 130 ? 1.2 : e.x > 1150 ? -1.2 : 0); ay = -dy / d + dx / d * w + (e.y < 300 ? 1 : e.y > 640 ? -1 : 0); } glow(N, e, dt); }
+  if (N.tw.border || N.tw.backwards || N.tw.copycat) { pace = ruleWalk(N, e, ax, ay, pace, dx, dy, d); ax = N.wx; ay = N.wy; } // Traumregeln, die das Laufen ändern
   // n11: seltene Frets laufen weg und verschwinden nach einer Weile wieder
   if (e.rare || e.gold) { if (d < 260) { ax = -dx / d; ay = -dy / d; } pace = 1.5; }
   // n8: Wachen eilen zur Truhe

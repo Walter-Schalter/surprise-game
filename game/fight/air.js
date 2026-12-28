@@ -33,7 +33,7 @@ export function toss(N, I, dt) {
 export function burst(N) {
   if (!N.S.fburst) return;
   const n = N.nod, count = 2 + 2 * N.S.fburst, a0 = n.f > 0 ? 0 : Math.PI;
-  for (let i = 0; i < count && N.shots.length < FEATHERS.max; i++) { const a = a0 + i / count * 6.2832, x = n.x, y = n.y - 8; N.shots.push({ x, y, px:x, py:y, vx:Math.cos(a) * FEATHERS.speed, vy:Math.sin(a) * FEATHERS.speed * .8, a, t:FEATHERS.life, seen:new Set() }); }
+  for (let i = 0; i < count && N.shots.length < FEATHERS.max; i++) { const a = a0 + i / count * 6.2832, x = n.x, y = n.y - 8; N.shots.push({ x, y, px:x, py:y, vx:Math.cos(a) * FEATHERS.speed, vy:Math.sin(a) * FEATHERS.speed * .8, a, t:FEATHERS.life, seen:new Set(), k:1 }); }
   N.ev.push({ k:'feathers', x:n.x, y:n.y - 30, n:count }); }
 
 export function shots(N, dt) {
@@ -41,7 +41,7 @@ export function shots(N, dt) {
   const dmg = base(N) * FEATHERS.dmg;
   for (const s of N.shots) {
     s.t -= dt; s.x += s.vx * dt; s.y += s.vy * dt;
-    for (const e of N.foes) { const dx = e.x - s.x; if (dx > 60 || dx < -60 || e.dead || s.seen.has(e.id) || !near(e, s.x, s.y, FEATHERS.r + e.z * 10)) continue; if (hurt(N, e, dmg, { dx:s.vx / FEATHERS.speed, dy:s.vy / FEATHERS.speed, push:180, src:'feather' })) s.seen.add(e.id); } }
+    for (const e of N.foes) { const dx = e.x - s.x; if (dx > 60 || dx < -60 || e.dead || s.seen.has(e.id) || !near(e, s.x, s.y, FEATHERS.r + e.z * 10)) continue; if (hurt(N, e, dmg * s.k, { dx:s.vx / FEATHERS.speed, dy:s.vy / FEATHERS.speed, push:180, src:'feather' })) s.seen.add(e.id); } }
   let k = 0; for (const s of N.shots) if (s.t > 0) N.shots[k++] = s; N.shots.length = k; } // verbrauchte Federn heraus, ohne neue Liste
 
 // Druckwelle kurz nach dem Rundumschlag: Gegner weg, Beute her
