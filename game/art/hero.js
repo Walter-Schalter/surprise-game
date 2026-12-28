@@ -40,6 +40,6 @@ export function createHero(G) {
       G.push(0, dip - up * 1.2, 1, 1, tilt - lean * .45 + Math.sin(t * 2.2) * .01); G.spr(S['face-' + look], al, fl); G.pop(); G.spr(S.scarf, al, fl);
       const ci = near(CAP_BENDS, sp.tail[0]); G.push(0, dip - up * 1.8 - yawn * 1.5 + land * 1.2, 1, 1, tilt * 1.15 - lean * .5 + (sp.tail[0] - CAP_BENDS[ci]) * .05); G.spr(S['cap' + ci], al, fl); G.pop();
       if (back === false) pil(); G.pop(); G.pop();
-      if (!mask && n.sw > .088 && n.sw < .23) { const u = (n.sw - .088) / .142, s = Math.sqrt(N.S.area) * .92; G.at(S.swoosh, x + f * (4 + lunge), y - 34, f * s, s, (-.85 + u * 1.25) * f, (1 - u) ** .8 * .9); }
+      if (!mask && n.sw > .088 && n.sw < .23) { const u = (n.sw - .088) / .142, s = Math.sqrt(N.S.area) * .92; G.at(S.swoosh, x + f * (4 + lunge), y - 34, f * s, s, (-.85 + u * 1.25) * f, (1 - u) ** .8 * .9 * (1 - .4 * (H.heat || 0))); }
       if (!over && n.shield) { const q = 1 + Math.sin(t * 2.2) * .025; G.at(S.bubble, x, y - 50 - hov, 1.18 * q, 1.18 / q, 0, .8); } return { x, y, m }; } };
   return H; }
